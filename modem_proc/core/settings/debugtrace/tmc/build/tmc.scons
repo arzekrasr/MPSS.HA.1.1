@@ -1,0 +1,62 @@
+#===============================================================================
+#
+# GENERAL DESCRIPTION
+#    Build script for HAL QDSS-STM Library.
+#
+# Copyright (c) 2011,2017,2021 by QUALCOMM Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/settings/debugtrace/tmc/build/tmc.scons#4 $
+# EDIT HISTORY FOR MODULE
+# ---------------------------------------------------------------------------
+#
+# when         who         what, where, why
+# ----------   -------     -----------------
+# 06/30/17     rs          Added support for both sdm845 and sdm670 in this file.
+# ---------------------------------------------------------------------------
+
+Import('env')
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "../config"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+
+env.RequirePublicApi(['HAL','DAL','DEBUGTRACE','SERVICES','SYSTEMDRIVERS'])
+env.RequireRestrictedApi(['DEBUGTRACE'])
+env.RequireProtectedApi(['DEBUGTRACE'])
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+
+
+if 'USES_DEVCFG' in env:
+   DEVCFG_IMG = ['DAL_DEVCFG_IMG']
+   env.AddDevCfgInfo(DEVCFG_IMG, 
+   {
+       '845_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tmc/config/sdm845/daltmc.xml'],
+       '670_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tmc/config/sdm670/daltmc.xml'],       
+       '6150_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tmc/config/sm6150/daltmc.xml'],       
+       'nicobar_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tmc/config/nicobar/daltmc.xml'],    
+       'kamorta_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tmc/config/kamorta/daltmc.xml'], 
+       'agatti_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tmc/config/agatti/daltmc.xml'], 
+       'divar_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tmc/config/divar/daltmc.xml'],   
+       '7150_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tmc/config/sm7150/daltmc.xml'],       
+   })
+   if 'USES_WLAN_PD' in env:
+      env.AddDevCfgInfo(['DAL_DEVCFG_WLAN_PD_IMG','DEVCFG_CORE_WLAN_MPSS_USER'],      {
+         '845_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tmc/config/sdm845/daltmc.xml'],
+         '670_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tmc/config/sdm670/daltmc.xml'],	 
+         'nicobar_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tmc/config/nicobar/daltmc.xml'],	
+         'kamorta_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tmc/config/kamorta/daltmc.xml'],
+         'agatti_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tmc/config/agatti/daltmc.xml'],
+         'divar_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tmc/config/divar/daltmc.xml'], 
+         '7150_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tmc/config/sm7150/daltmc.xml'],	 
+      })
+

@@ -1,0 +1,62 @@
+#r===============================================================================
+#
+#
+# GENERAL DESCRIPTION
+#
+# Copyright (c) 2014 Qualcomm Technologies Incorporated. All Rights Reserved
+#
+# Qualcomm Proprietary
+#
+# Export of this technology or software is regulated by the U.S. Government.
+# Diversion contrary to U.S. law prohibited.
+#
+# All ideas, data and information contained in or disclosed by
+# this document are confidential and proprietary information of
+# Qualcomm Technologies Incorporated and all rights therein are expressly reserved.
+# By accepting this material the recipient agrees that this material
+# and the information contained therein are held in confidence and in
+# trust and will not be used, copied, reproduced in whole or in part,
+# nor its contents revealed in any manner to others without the express
+# written permission of Qualcomm Technologies Incorporated.
+#
+#-------------------------------------------------------------------------------
+#
+# $Header: //components/rel/rfdevice_coupler.mpss/1.22/build/modem_rfdevice_coupler.api#1 $
+# $DateTime: 2021/03/09 03:37:09 $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 07/14/15   px      Add rffe coupler support
+# 12/26/15   ndb     Created
+#===============================================================================
+
+Import('env')
+
+if env.PathExists('${INC_ROOT}/rfa'):
+    env.Replace(RF_ROOT = '${INC_ROOT}/rfa')
+else:
+    env.Replace(RF_ROOT = '${INC_ROOT}/modem/rfa')
+
+if env.PathExists('${INC_ROOT}/rfdevice_coupler'):
+    env.Replace(RFDEVICE_COUPLER_ROOT = '${INC_ROOT}/rfdevice_coupler')
+else:
+    env.Replace(RFDEVICE_COUPLER_ROOT = '${INC_ROOT}/modem/rfdevice_coupler')
+
+env.PublishPublicApi('RFDEVICE_COUPLER',  ['${RFDEVICE_COUPLER_ROOT}/api'])
+
+#Start public VIOLATIONS
+env.PublishRestrictedApi ('RFDEVICE_COUPLER_VIOLATIONS',[
+   '${RF_ROOT}/rf/hal/common/inc',
+   '${RF_ROOT}/device/rffe/inc',
+   '${RF_ROOT}/device/rffe/inc',
+   '${RF_ROOT}/rfc/common/inc',    
+   '${RF_ROOT}/rf/common/rf/core/inc',
+   '${RF_ROOT}/variation/inc',
+   '${RF_ROOT}/device/rfdev_intf/inc',
+   '${RF_ROOT}/rf/common/rf/rfc/inc',	
+    ])

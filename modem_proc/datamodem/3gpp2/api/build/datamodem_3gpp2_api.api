@@ -1,0 +1,34 @@
+#===============================================================================
+#
+# Data Subsystem API
+#
+# GENERAL DESCRIPTION
+#    API Build script
+#
+# Copyright (c) 2009-2009 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/data.mpss/3.5..2.1/3gpp2/api/build/datamodem_3gpp2_api.api#2 $
+#  $DateTime: 2019/10/22 02:53:17 $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+#
+#===============================================================================
+Import('env')
+
+# ------------------------------------------------------------------------------
+# Include Paths
+#-------------------------------------------------------------------------------
+env.PublishRestrictedApi('DATAMODEM', [ 
+    "${INC_ROOT}/datamodem/3gpp2/api",
+])
+

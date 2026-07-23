@@ -1,0 +1,14 @@
+#===============================================================================
+# Copyright (c) 2014-2015 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#===============================================================================
+Import('env')
+
+env.Append(HEXAGON_WARN = " -Werror")
+fs_gateway_root = '${BUILD_ROOT}/core/kernel/fs_gateway'
+env.Replace(MPSS_FS_GATEWAY_ROOT = fs_gateway_root)
+
+# Only Enable for non-MN variants. 
+if 'USES_CUST_1' not in env:
+	env.LoadSoftwareUnits()

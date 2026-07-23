@@ -1,0 +1,10 @@
+<config>
+  <image_tree>
+    <name>MPSS.HA.1.1</name>
+    <build_id>MPSS.HA.1.1-00413-DIVAR_GENSP_PACK-1</build_id>
+    <branch_point_revision>None</branch_point_revision>
+    <revision>00413</revision>
+    <spin>1</spin>
+    <client>DIVAR_GENSP_PACK</client>
+  </image_tree>
+</config>

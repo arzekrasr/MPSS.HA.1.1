@@ -1,0 +1,55 @@
+# -------------------------------------------------------------------------- #
+# $Header: //depot/SBA/users/lteswint/ebf/mpl/BF-ENG-feb9-lted-prose-to-utils-MPSS.TA.2.1-00407-8976_GEN_TEST-1/modem_proc/utils/build/utils.api#3 $
+# --------------------------------------------------------------------------- #
+# Copyright (c) 2014 Qualcomm Technologies Incorporated.
+#
+# All Rights Reserved. Qualcomm Confidential and Proprietary
+# Export of this technology or software is regulated by the U.S. Government.
+# Diversion contrary to U.S. law prohibited.
+#
+# All ideas, data and information contained in or disclosed by
+# this document are confidential and proprietary information of
+# Qualcomm Technologies Incorporated and all rights therein are expressly reserved.
+# By accepting this material the recipient agrees that this material
+# and the information contained therein are held in confidence and in
+# trust and will not be used, copied, reproduced in whole or in part,
+# nor its contents revealed in any manner to others without the express
+# written permission of Qualcomm Technologies Incorporated.
+# --------------------------------------------------------------------------- #
+
+# --------------------------------------------------------------------------- #
+# Import SCons Environment                                                    #
+# --------------------------------------------------------------------------- #
+Import('env')
+
+env.Replace(UTILS_ROOT = '${INC_ROOT}/utils')
+
+env.PublishPublicApi('UTILS',            ['${UTILS_ROOT}/api',   ])
+env.PublishPublicApi('A2',                 [ '${UTILS_ROOT}/api/a2', ])
+env.PublishPublicApi('MUTILS_DSM',                 [ '${UTILS_ROOT}/api/mutils_dsm', ])
+env.PublishPublicApi('QSH', [
+  '${UTILS_ROOT}/api/qsh',
+  '${UTILS_ROOT}/api/private/qsh',
+  '${UTILS_ROOT}/api/qsh/backend',
+  '${UTILS_ROOT}/api/qsh/autogen/${BUILDPATH}',
+  '${UTILS_ROOT}/api/common',
+  '${UTILS_ROOT}/api/common/collections',
+])
+env.PublishPublicApi('COMMON',     [ '${UTILS_ROOT}/api/common', ])
+env.PublishPublicApi('MCPM',           [ '${UTILS_ROOT}/api/mcpm',  ])
+env.PublishPublicApi('OSYS',            ['${UTILS_ROOT}/api/osys',  ])
+env.PublishPublicApi('RTPERSRC',    ['${UTILS_ROOT}/api/osys/rtpersrc', ])
+env.PublishPublicApi('RTSRC',          [ '${UTILS_ROOT}/api/osys/rtsrc',  ])
+env.PublishPublicApi('RTXSRC',        [ '${UTILS_ROOT}/api/osys/rtxsrc',  ])
+env.PublishPublicApi('PUBLIC',          ['${UTILS_ROOT}/api/public',   ])
+
+env.PublishPublicApi('OSYS_LTE',          ['${UTILS_ROOT}/osys',   ])
+env.PublishPublicApi('OSYS_RTPERSRC_LTE',          ['${UTILS_ROOT}/osys/rtpersrc',   ])
+env.PublishPublicApi('OSYS_RTSRC_LTE',          ['${UTILS_ROOT}/osys/rtsrc',   ])
+env.PublishPublicApi('OSYS_RTXSRC_LTE',          ['${UTILS_ROOT}/osys/rtxsrc',   ])
+env.PublishPublicApi('QSH_API',          ['${UTILS_ROOT}/api/qsh',   ])
+env.PublishPublicApi('QSH_PUBLIC',          ['${UTILS_ROOT}/api/public',   ])
+
+env.PublishPublicApi('PROSE', [ '${UTILS_ROOT}/api/prose'])
+
+env.LoadAPIUnits()

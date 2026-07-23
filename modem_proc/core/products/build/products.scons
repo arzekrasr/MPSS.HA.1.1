@@ -1,0 +1,212 @@
+#===============================================================================
+#
+# Product Team Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2016 by QUALCOMM Technologies Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.adsp/2.2/products/build/product.scons#1 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 16/12/17   MarthaM     Minidump support for sdm670.
+# 09/09/2015 jbilling    RCINIT dynamic task update (minor)
+# 12/2/2014  jbilling  : Make Shared IMEM location runtime detection to satisfy common binary
+# 05/1/2014  jbilling  : Add CTI interrupt handler, add cmmbuilder calls
+# 11/11/11   amcheriy  : First cut for Badger MPSS 2.0
+#===============================================================================
+import os
+Import('env')
+env = env.Clone()
+
+SRCPATH = "${BUILD_ROOT}/core/products/src"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0) 
+
+env.Append(CPPPATH = ["${INC_ROOT}/core/api/products",])
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_API = [
+  'DAL',
+  'SECUREMSM',
+  'SERVICES',
+  'MPROC',
+  'WIREDCONNECTIVITY',
+  'MEMORY',
+  'DEBUGTOOLS',
+  'POWER',
+  'KERNEL',
+  'SYSTEMDRIVERS',
+  'HWENGINES',
+  'PRODUCTS',
+]
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_API)
+
+env.PublishPrivateApi('PRODUCTS', 
+	['${BUILD_ROOT}/core/products/inc/',
+	 '${BUILD_ROOT}/core/products/inc/${MSM_ID}',]
+	)
+
+PRODUCTS_COMMON_SOURCES = [
+  '${BUILDPATH}/cti_irq.c',
+  '${BUILDPATH}/product_info.c',
+]
+
+PRODUCTS_COMMON_SOURCES_USER = [
+  '${BUILDPATH}/core_user_info.c',
+]
+
+products_minidump_support=False
+
+if 'USES_PRODUCTS_MINIDUMP' in env:
+	if env['MSM_ID'] in ['670']:
+		products_minidump_support=True
+		PRODUCTS_COMMON_SOURCES += [
+		'${BUILDPATH}/minidump/bridge.S',
+		'${BUILDPATH}/minidump/ss_minidump_tcm.S',
+		'${BUILDPATH}/minidump/ss_minidump_main.c',
+		'${BUILDPATH}/minidump/ss_minidump_qurt.c',
+		'${BUILDPATH}/minidump/ss_minidump_cipher.c',
+		'${BUILDPATH}/minidump/ss_minidump_alloc.c',
+		'${BUILDPATH}/minidump/ss_minidump_dalsys.c',
+		'${BUILDPATH}/minidump/ss_minidump_clk.c',
+        '${BUILDPATH}/minidump/ss_minidump_scribble.c',
+		'${BUILDPATH}/minidump/ss_minidump_timer.c',
+		'${BUILDPATH}/minidump/ss_minidump_log.c',
+		'${BUILDPATH}/minidump/ss_minidump_wlan.c',
+		]
+
+if products_minidump_support!=True:
+	PRODUCTS_COMMON_SOURCES += [
+		'${BUILDPATH}/stub/ss_minidump_stub.c',
+		]
+
+if env['MSM_ID'] in ['670','6150','7150','nicobar','kamorta']:
+  PRODUCTS_COMMON_SOURCES += [
+	'${BUILDPATH}/qdsp6_testbus.c',
+  ]
+
+if 'USES_STATIC_QDSP6_TEST_BUS_CONFIG' in env:
+	env.Append(CPPDEFINES=['FEATURE_STATIC_QDSP6_TEST_BUS_CONFIG'])
+
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+RCINIT_IMG = ['CORE_MODEM','CORE_QDSP6_SW', 'CBSP_QDSP_SW_IMAGE', 'QDSP6_SW_IMAGE']
+
+env.AddBinaryLibrary(
+   ['CORE_MODEM','CORE_QDSP6_SW', 'CBSP_QDSP_SW_IMAGE', 'QDSP6_SW_IMAGE'],
+   '${BUILDPATH}/products',
+   PRODUCTS_COMMON_SOURCES)
+
+env.AddBinaryLibrary('CORE_USER_PIC', '${BUILDPATH}/products', PRODUCTS_COMMON_SOURCES_USER)
+
+#-------------------------------------------------------------------------------
+if 'USES_RCINIT' in env:
+   env.AddRCInitFunc(
+    RCINIT_IMG,                       
+    {
+     'sequence_group'             : 'RCINIT_GROUP_7',             # required
+     'init_name'                  : 'cti',                        # required
+     'init_function'              : 'cti_irq_init',               # required
+     'priority_amss_order'        : '2',                       # right above sleep
+     'dependencies'               : ['err_init'],
+     'policy_optin'               : ['default', 'ftm', ]
+    })
+	
+   if 'RCINIT_DYN_PRIO_GROUP' not in env:
+      rcinit_dyn_prio_group = 'RCINIT_GROUP_7'
+   else:
+      rcinit_dyn_prio_group = env['RCINIT_DYN_PRIO_GROUP']
+     
+   # Register dynamic thread
+   env.AddRCInitTask(
+    RCINIT_IMG,
+    {
+     'sequence_group'             : rcinit_dyn_prio_group,
+     'thread_name'                : 'cti_workloop',
+     'thread_entry'               : 'RCINIT_NULL',
+     'stack_size_bytes'           : '4096',
+     'priority_amss_order'        : 'CTI_WORKLOOP_PRI_ORDER',
+    })
+
+#------------------------------------------------------------------------------- 
+if 'USES_RCINIT' in env:
+   env.AddRCInitFunc(
+    RCINIT_IMG,
+    {
+     'sequence_group'             : 'RCINIT_GROUP_2',         # required
+     'init_name'                  : 'product_info_init',        # required
+     'init_function'              : 'product_info_init',        # required
+     'dependencies'               : ['dalsys','adc',]
+    })
+
+#------------------------------------------------------------------------------- 
+if 'USES_PRODUCTS_MINIDUMP' in env:
+	if env['MSM_ID'] in ['670']:	
+		if 'USES_RCINIT' in env:
+		   env.AddRCInitFunc(
+		   RCINIT_IMG,
+		   {
+			 'sequence_group'             : 'RCINIT_GROUP_7',         # required
+			 'init_name'                  : 'md_ss_cold_init',        # required
+			 'init_function'              : 'md_ss_cold_init',        # required
+			 'dependencies'               : ['dalsys',]
+		   })	
+#------------------------------------------------------------------------------- 
+if env['MSM_ID'] in ['670','6150','7150','nicobar','kamorta']:
+	if 'USES_STATIC_QDSP6_TEST_BUS_CONFIG' in env:
+		if 'USES_RCINIT' in env:
+			env.AddRCInitFunc(
+				RCINIT_IMG,
+				{		
+					'sequence_group'             : 'RCINIT_GROUP_0',         # required
+					'init_name'                  : 'qdsp6_testbus_static_init',        # required
+					'init_function'              : 'qdsp6_testbus_static_init',        # required
+					'dependencies'			 	 : ['timer_drv_init',]
+				})
+	else:
+		if 'USES_RCINIT' in env:
+			env.AddRCInitFunc(
+			RCINIT_IMG,
+			{
+				'sequence_group'             : 'RCINIT_GROUP_1',         # required
+				'init_name'                  : 'qdsp6_testbus_init',        # required
+				'init_function'              : 'qdsp6_testbus_init',        # required
+				'dependencies'               : ['diag','err_init',]
+			})
+
+#-------------------------------------------------------------------------------	
+if 'USES_CMMBUILDER' in env:
+    T32PATH= env['BUILD_ROOT'] + '/core/products/scripts'
+
+    env.AddCMMScripts ('MPSS', [T32PATH], \
+    { 
+        'std_cti_mpss_wrapper.cmm'  :   [['Wake and halt MPSS', 'HALTPROCESSOR'] , \
+                                        ['Wake and attach MPSS', 'WAKEPROCESSOR'] ,\
+                                        ['Halt MPSS at Warmboot', 'WARMBOOTWAKE'] ,\
+                                        ['Inject crash on MPSS', 'CRASHPROCESSOR'] ,\
+                                        ['Setup other cores to break on this core', 'SETCOREASCTIMASTER'] , \
+                                        ['Send CTI-BREAK to all cores', 'SENDCTIBREAKTOALLCORES'] , \
+                                        ['Send CTI-GO to all cores', 'SENDCTIGOTOALLCORES'] 
+                                    ],
+                                    
+        'start_tracing_ETB.cmm' : 	'Start Trace ETB' , \
+        'start_tracing_TPIU.cmm': 	'Start Trace TPIU' \
+    }, \
+        'products')
+   
+
+env.LoadSoftwareUnits()

@@ -1,0 +1,12 @@
+/* List of files to compress for CLADE Low Priority */
+*modem_proc/mcfg*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/1x/cp*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/lte/RRC*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/tdscdma/rrc*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/wcdma/rrc*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/gps*:(  EXCLUDE_FILE(cc_task_uimage.o cc_task.o cc_dmov_uimage.o cc_msg_uimage.o navsdd.o aries_ipc_diag_log.o cm.o mc_clock.o cc_dmov.o mgp_gpm.o navsdd_api.o cc_islandstm_uimage.o mc_gnsssearchstrategy.o cc_clkdrv.o) .text EXCLUDE_FILE(cc_task_uimage.o cc_task.o cc_dmov_uimage.o cc_msg_uimage.o navsdd.o aries_ipc_diag_log.o cm.o mc_clock.o cc_dmov.o mgp_gpm.o navsdd_api.o cc_islandstm_uimage.o mc_gnsssearchstrategy.o cc_clkdrv.o) .text.* .gnu.linkonce.t.* )
+*modem_proc/mmcp*:(  .text  .text.* .gnu.linkonce.t.* )
+
+*modem_proc/mpower/test*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/tdscdma/test*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/wcdma/test*:(  .text  .text.* .gnu.linkonce.t.* )

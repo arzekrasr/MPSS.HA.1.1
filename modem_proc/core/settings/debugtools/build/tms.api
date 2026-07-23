@@ -1,0 +1,36 @@
+#===============================================================================
+#
+# TMS Settings API Registration
+#
+# GENERAL DESCRIPTION
+#    TMS Settings API Registration
+#
+# Copyright (c) 2017 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/settings/debugtools/build/tms.api#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 01/25/17   jlg     Initial version; moving Device Configuration settings to core/settings directory
+#
+#===============================================================================
+
+Import('env')
+
+# --------------------------------------------------------------------------- #
+# Search for additional APIs                                                  #
+# --------------------------------------------------------------------------- #
+
+env.LoadAPIUnits()
+

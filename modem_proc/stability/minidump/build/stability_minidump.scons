@@ -1,0 +1,108 @@
+#===============================================================================
+#
+# Utils DEBUG
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2014 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/stability.mpss/2.4/minidump/build/stability_minidump.scons#2 $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 06/19/19    stv    Return if minidump features are not enabled
+# 01/21/19    stv    Remove poipu from scons to allow minidump src compilation
+# 04/13/17    vd     Initial version.
+#===============================================================================
+Import('env')
+
+from glob import glob
+from os.path import join, basename
+import os
+
+#Don't compile minidump files if one of the minidump features are not enabled 
+if 'USES_FEATURE_TS_MINIDUMP' not in env:
+  Return()
+
+def search_inc(dir):
+    env.Append(CPPPATH = [dir])
+    for item in os.listdir(dir):
+        if os.path.isdir(os.sep.join([dir, item])):
+            search_inc(os.sep.join([dir, item]))
+
+
+VERSION_IMG = [
+   'IMAGE_TREE_VERSION_AUTO_GENERATE',
+]
+
+#-------------------------------------------------------------------------------
+# Setup source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "../src"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Set MSG_BT_SSID_DFLT for legacy MSG macros
+#-------------------------------------------------------------------------------
+env.Append(CPPDEFINES = [
+   "MSG_BT_SSID_DFLT=MSG_SSID_UTILS_DEBUG",
+])
+
+if env['PRODUCT_LINE'].startswith("MPSS.AT"):
+  env.Append(CPPDEFINES = 'FEATURE_MINIDUMP_ATLAS')
+  env.PrintInfo('#define FEATURE_MINIDUMP_ATLAS')
+
+#-------------------------------------------------------------------------------
+# Set Feature flag to get the Modem image version details
+#-------------------------------------------------------------------------------
+if env.IsTargetEnable(VERSION_IMG):
+   env.Append(CPPDEFINES=['FEATURE_DEBUG_VERSION_IMAGE_ENABLED'])
+
+#-------------------------------------------------------------------------------
+# Necessary Public and Restricted API's
+#-------------------------------------------------------------------------------
+env.RequirePublicApi(['SHUTDOWN'], area='PERF')
+env.RequirePublicApi(['DEBUGTOOLS'], area='core')
+env.RequirePublicApi(['UTILS'], area='QSH')
+
+# ATF api folder
+#path_atf = env.subst('${MODEM_ROOT}/utils/a2/driver/test/api/atf')
+#if os.path.isdir(path_atf):
+ # search_inc(path_atf)
+
+#-------------------------------------------------------------------------------
+# Generate the library and add to an image
+#-------------------------------------------------------------------------------
+
+# Construct the list of source files by looking for *.c
+STABILITY_MINIDUMP_SOURCES = ['${BUILDPATH}/' + basename(fname)
+                   for fname in glob(join(env.subst(SRCPATH), '*.c'))]
+
+# Compile the STABILITY MINIDUMP source and convert to a binary library
+env.AddBinaryLibrary(['MODEM_MODEM'], '${BUILDPATH}/stability_minidump', STABILITY_MINIDUMP_SOURCES, pack_exception=['USES_CUSTOMER_GENERATE_LIBS'])
+
+env.AddRCInitFunc(           
+       ['CORE_MODEM'],           
+       {
+        'sequence_group'             : 'RCINIT_GROUP_4', # required
+        'init_name'                  : 'minidump_init',                      
+        'init_function'              : 'minidump_init',
+        'dependencies'               : ['']
+       })
+
+
+#-------------------------------------------------------------------------------
+# Continue loading software units
+#-------------------------------------------------------------------------------
+env.LoadSoftwareUnits()

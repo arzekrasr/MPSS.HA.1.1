@@ -1,0 +1,14 @@
+{
+qurt_tcm_utcb_from_stack;
+override_heap_Base;
+_fini;
+override_heap_Limit;
+_init;
+qurt_osam_stack_usage_fill_count;
+qurt_fastint_stack;
+qurt_osam_stack_fill_count;
+devcfgManagerInit;
+main;
+coreapi_report_init;
+_rtld_debug;
+};

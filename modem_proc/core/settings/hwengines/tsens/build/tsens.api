@@ -1,0 +1,27 @@
+#===============================================================================
+#
+# TSENS Settings API Registration
+#
+# GENERAL DESCRIPTION
+#    TSENS Settings API Registration
+#
+# Copyright (c) 2017 Qualcomm Technologies, Inc.
+# All Rights Reserved.
+# Qualcomm Technologies Confidential and Proprietary.
+#
+#===============================================================================
+
+Import('env')
+
+#-------------------------------------------------------------------------------
+# Publish Restricted APIs
+#-------------------------------------------------------------------------------
+env.PublishRestrictedApi('TSENS_SETTINGS_INTERFACE', [
+   "${INC_ROOT}/core/settings/hwengines/tsens/interface",
+])
+
+#--------------------------------------------------------------------------- #
+# Search for additional APIs                                                 #
+#--------------------------------------------------------------------------- #
+env.LoadAPIUnits()
+

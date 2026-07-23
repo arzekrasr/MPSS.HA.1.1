@@ -1,0 +1,142 @@
+# vi: tw=128 ts=3 sw=3 et
+# @file servreg_log.scons
+# @brief This file contains the API details for the Service Registry Services, API 2.0
+#===============================================================================
+# NOTE: The @brief description above does not appear in the PDF.
+# The tms_mainpage.dox file contains the group/module descriptions that
+# are displayed in the output PDF generated using Doxygen and LaTeX. To
+# edit or update any of the group/module text in the PDF, edit the
+# tms_mainpage.dox file or contact Tech Pubs.
+#===============================================================================
+#===============================================================================
+# Copyright (c) 2017-2018,2020 Qualcomm Technologies Incorporated.
+# All Rights Reserved.
+# Qualcomm Confidential and Proprietary.
+#===============================================================================
+#===============================================================================
+# Edit History
+# $Header: //components/rel/core.mpss/10.0/debugtools/sr_log/build/sr_log.scons#2 $
+# $DateTime: 2020/05/18 06:32:10 $
+# $Change: 23907785 $
+# $Author: pwbldsvc $
+#===============================================================================
+
+Import('env')
+
+BUILD_TAGS_ROOT = env.get('TMS_BUILD_TAGS_ROOT')
+BUILD_TAGS_USER = env.get('TMS_BUILD_TAGS_USER')
+BUILD_TAGS_ROOT_MODEM = env.get('TMS_BUILD_TAGS_ROOT_MODEM')
+BUILD_TAGS_ROOT_NON_MODEM = env.get('TMS_BUILD_TAGS_ROOT_NON_MODEM')
+
+BUILD_TAGS_COMMON = BUILD_TAGS_ROOT + BUILD_TAGS_USER
+
+#Logger enabled
+Sr_Logger_Enabled = False
+
+#Logger Trace enabled
+Trace_Enabled = False
+
+#Logger DIAG enabled
+Diag_Enabled = False
+
+#Maximum tasks macro for limit of listener tasks to be spawned (each task will have "domain_count" clients)
+env.Append(CPPDEFINES = ["SR_LOG_MAX_TASKS=10"])
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+
+env.VariantDir('${BUILDPATH}', '../src', duplicate=0)
+
+#-------------------------------------------------------------------------------
+# External Dependency
+#-------------------------------------------------------------------------------
+
+#-------------------------------------------------------------------------------
+# Internal Dependency
+#-------------------------------------------------------------------------------
+
+env.RequirePublicApi([
+   'BOOT',
+   'DAL',
+   'TMS',
+   'DEBUGTOOLS',
+   'DEBUGTRACE',
+   'HWENGINES',
+   'HAL',
+   'MPROC',
+   'POWER',
+   'SERVICES',
+   'STORAGE',
+   'SYSTEMDRIVERS',
+   'WIREDCONNECTIVITY',
+   'COMMON',
+   'SERVREG_LOC',
+   'SERVREG_NOTIF',
+   'KERNEL', # needs to be last (also contains wrong comdef.h)
+])
+
+env.RequireRestrictedApi([
+   'TMS_RESTRICTED',
+   'DEBUGTOOLS', # alias to TMS
+   'MPROC',
+])
+
+#-------------------------------------------------------------------------------
+# Sources
+#-------------------------------------------------------------------------------
+
+# NHLOS API DETECTION
+
+SR_LOG_SRC = [
+   '${BUILDPATH}/sr_log_service.c',
+]
+
+if (Trace_Enabled == True):
+    env.Append(CPPDEFINES = ["SERVREG_LOG_TRACE_ENABLE"])
+    SR_LOG_SRC.append('${BUILDPATH}/sr_log_trace.c')
+
+#Include DIAG commands for test/core-only builds
+if env.IsTargetEnable(['CORE_MODEM']): #MODEM 
+    if 'USES_CORE_TEST' in env:
+        Diag_Enabled = True
+else: #ADSP/CDSP/SLPI
+    if 'HCBSP' in env:  
+        Diag_Enabled = True
+
+if (Diag_Enabled == True):
+    env.Append(CPPDEFINES = ["SERVREG_LOG_DIAG_ENABLE"])
+    SR_LOG_SRC.append('${BUILDPATH}/sr_log_diag.c')
+  
+#-------------------------------------------------------------------------------
+# Libraries
+#-------------------------------------------------------------------------------
+if (Sr_Logger_Enabled == True):
+
+   if 'USES_SERVICE_REGISTRY' in env:
+   
+      env.AddLibrary(BUILD_TAGS_ROOT, '${BUILDPATH}/sr_log_root', SR_LOG_SRC)
+
+#     env.AddLibrary(BUILD_TAGS_USER, '${BUILDPATH}/sr_log_user', SR_LOG_SRC)
+
+#-------------------------------------------------------------------------------
+# Task Provisioning Information
+#-------------------------------------------------------------------------------
+
+      if 'USES_RCINIT' in env:
+         
+         env.AddRCInitFunc(
+            BUILD_TAGS_ROOT,
+            {
+               'sequence_group'             : 'RCINIT_GROUP_7',
+               'init_name'                  : 'sr_log_init',
+               'init_function'              : 'sr_log_init',
+            })
+        
+#         env.AddRCInitFunc(
+#            BUILD_TAGS_USER,
+#            {
+#               'sequence_group'             : 'RCINIT_GROUP_7',
+#               'init_name'                  : 'sr_log_init',
+#               'init_function'              : 'sr_log_init',
+#            })

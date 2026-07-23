@@ -1,0 +1,87 @@
+#===============================================================================
+#
+# SMEM Settings Registrations
+#
+# GENERAL DESCRIPTION
+#    SMEM Framework Settings Registrations
+#
+# Copyright (c) 2017, 2021 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/settings/mproc/smem/build/smem.scons#4 $
+#  $DateTime: 2021/04/12 00:35:07 $
+#  $Author: pwbldsvc $
+#  $Change: 30066255 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 05/09/17   vr     Initial version
+#===============================================================================
+import os
+Import('env')
+env = env.Clone()
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "${BUILD_ROOT}/core/settings/mproc/smem"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Required APIs
+#-------------------------------------------------------------------------------
+env.RequirePublicApi(['DAL'])
+
+#-------------------------------------------------------------------------------
+# Register Device Configuration files
+#-------------------------------------------------------------------------------
+if env.has_key('USES_DEVCFG'):
+   DEVCFG_IMG = ['DAL_DEVCFG_IMG']
+   DEVCFG_XML = '../config/smem_devcfg_%s.xml'
+
+   devcfg_cfg_dict = {}
+
+   if os.path.exists(env.subst('../config/smem_devcfg_${CHIPSET}.xml')):
+      devcfg_cfg_dict['devcfg_xml'] = ['../config/smem_devcfg_${CHIPSET}.xml']
+   else:
+      devcfg_cfg_dict['devcfg_xml'] = [DEVCFG_XML % env['TARGET_FAMILY']]
+  
+   # Bear Targets
+   devcfg_cfg_dict['8937_xml'] = [DEVCFG_XML % 'bear']
+   devcfg_cfg_dict['8952_xml'] = [DEVCFG_XML % 'bear']
+   devcfg_cfg_dict['8953_xml'] = [DEVCFG_XML % 'bear']
+   devcfg_cfg_dict['8956_xml'] = [DEVCFG_XML % 'bear']
+   devcfg_cfg_dict['8976_xml'] = [DEVCFG_XML % 'bear']
+   devcfg_cfg_dict['9645_xml'] = [DEVCFG_XML % 'bear']
+  
+   # HB Targets
+   devcfg_cfg_dict['8996_xml'] = [DEVCFG_XML % 'msm8996']
+   devcfg_cfg_dict['8998_xml'] = [DEVCFG_XML % 'msm8998']
+   devcfg_cfg_dict['660_xml']  = [DEVCFG_XML % 'sdm660']
+   devcfg_cfg_dict['9665_xml'] = [DEVCFG_XML % 'sdx20']
+   devcfg_cfg_dict['24_xml']   = [DEVCFG_XML % 'sdx24']
+ 
+   # Hoya Targets
+   devcfg_cfg_dict['845_xml']  = [DEVCFG_XML % 'sdm845']
+   devcfg_cfg_dict['670_xml']  = [DEVCFG_XML % 'sdm670']
+   devcfg_cfg_dict['6150_xml']  = [DEVCFG_XML % 'sm6150']
+   devcfg_cfg_dict['nicobar_xml']  = [DEVCFG_XML % 'nicobar']
+   devcfg_cfg_dict['kamorta_xml']  = [DEVCFG_XML % 'kamorta']
+   devcfg_cfg_dict['agatti_xml']  = [DEVCFG_XML % 'kamorta']
+   devcfg_cfg_dict['divar_xml']  = [DEVCFG_XML % 'divar']  
+   devcfg_cfg_dict['7150_xml']  = [DEVCFG_XML % 'sm7150']
+
+   # Add all cfg files
+   env.AddDevCfgInfo(DEVCFG_IMG, devcfg_cfg_dict)
+
+#-------------------------------------------------------------------------------
+# Load sub scripts
+#-------------------------------------------------------------------------------
+env.LoadSoftwareUnits()

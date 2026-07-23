@@ -1,0 +1,25 @@
+#===============================================================================
+#
+# UTILS COMMON API
+#
+# Copyright (c) 2017 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/utils.mpss/5.4/common/build/utils_common.api#1 $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     -----------------------------------------------------------
+# 06/21/18   mm      Initial check-in
+#===============================================================================
+
+Import('env')
+
+env.LoadAPIUnits() 

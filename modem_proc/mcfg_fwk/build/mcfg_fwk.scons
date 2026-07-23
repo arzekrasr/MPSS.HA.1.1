@@ -1,0 +1,79 @@
+#===============================================================================
+#
+# MODEM_CFG Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2012 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/mcfg_fwk.mpss/7.8.1.1/build/mcfg_fwk.scons#1 $
+#  $DateTime: 2021/04/08 00:04:19 $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 01/14/12   sbt     Initial creation
+#===============================================================================
+
+#-----------------------------------------
+# Import and clone the SCons environment
+#-----------------------------------------
+Import('env')
+
+#-----------------------------------------
+# Publish Protected Include Paths only avail to the rest of MCFG
+#-----------------------------------------
+env.PublishProtectedApi('MCFG', ["${INC_ROOT}/mcfg_fwk/mcfg_proc/inc"])
+env.PublishProtectedApi('MCFG', ["${INC_ROOT}/mcfg_fwk/mcfg_auth/inc"])
+env.PublishProtectedApi('MCFG', ["${INC_ROOT}/mcfg_fwk/mcfg_nv/inc"])
+env.PublishProtectedApi('MCFG', ["${INC_ROOT}/mcfg_fwk/mcfg_gen/inc"])
+env.PublishProtectedApi('MCFG', ["${INC_ROOT}/mcfg_fwk/mcfg_qmi/inc"])
+env.PublishProtectedApi('MCFG', ["${INC_ROOT}/mcfg_fwk/mcfg_sel/inc"])
+env.PublishProtectedApi('MCFG', ["${INC_ROOT}/mcfg_fwk/mcfg_utils/inc"])
+env.PublishProtectedApi('MCFG', ["${INC_ROOT}/mcfg_fwk/mcfg_diag/inc"])
+
+#-------------------------------------------------------------------------------
+# Load cleanpack script to remove private files etc. from customer builds
+#-------------------------------------------------------------------------------
+import os
+if os.path.exists('mcfg_fwk_cleanpack.py'):
+    env.LoadToolScript('mcfg_fwk_cleanpack.py')
+
+env.Append(HEXAGONCC_WARN = ' -Werror-high -Werror-medium ')
+env.Append(HEXAGONCXX_WARN = ' -Werror-high -Werror-medium ')
+
+if not(env['PRODUCT_LINE'].startswith("MPSS.AT") or env['PRODUCT_LINE'].startswith("MPSS.CE") or env['PRODUCT_LINE'].startswith("MPSS.HE")):
+  env.Append(HEXAGONCC_WARN = ' -Werror-high ')
+  env.Append(HEXAGONCXX_WARN = ' -Werror-high ')
+
+if env['PRODUCT_LINE'].startswith("MPSS.DPM"):
+  env.Append(CPPDEFINES = ["FEATURE_MCFG_LEGACY_CLEANUP"])
+elif env['PRODUCT_LINE'].startswith("MPSS.BO"):
+  env.Append(CPPDEFINES = ["FEATURE_MCFG_REMOTE_STORAGE"])
+  env.Append(CPPDEFINES = ["FEATURE_MCFG_SSREQ_W_REASON"])
+else:
+  env.Append(CPPDEFINES = ["FEATURE_MCFG_DIAG_SUPPORT"])
+  if ('USES_GNSS_SA' not in env) and ('USES_MCFG_MULTI_MBN' in env):  # Enable MultiMBN.
+    print "\n[MCFG_FWK_DEBUG: mcfg_fwk.scons] 'MultiMBN' feature enabled!"
+    env.Append(CPPDEFINES = ["FEATURE_MCFG_MULTI_MBN_SUPPORT"])
+    print "\n[MCFG_FWK_DEBUG: mcfg_fwk.scons] MulitMBN max size is %d bytes" % 0x80000
+    env.Append(CPPDEFINES = ["MCFG_MULTI_MBN_MAX_SIZE=0x80000"])
+  else: # Enable remote discovery.
+    env.Append(CPPDEFINES = ["FEATURE_MCFG_REMOTE_STORAGE"])
+    print "\n[MCFG_FWK_DEBUG: mcfg_fwk.scons] 'RemoteDiscovery' feature enabled!"
+  env.Append(CPPDEFINES = ["FEATURE_MCFG_SSREQ_W_REASON"])
+  env.Append(CPPDEFINES = ["FEATURE_MCFG_DATA_API_CLEANUP_SUPPORT"])
+
+#-----------------------------------------
+# Search for additional Units (must come last)
+#-----------------------------------------
+env.LoadSoftwareUnits()

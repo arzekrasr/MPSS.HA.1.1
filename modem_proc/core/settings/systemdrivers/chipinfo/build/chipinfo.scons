@@ -1,0 +1,39 @@
+#===============================================================================
+#
+# CHIP INFO Settings
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2011-2017 QUALCOMM Technologies Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/settings/systemdrivers/chipinfo/build/chipinfo.scons#2 $
+#  $DateTime: 2020/07/26 11:21:23 $
+#  $Author: pwbldsvc $
+#  $Change: 25101703 $
+#
+#===============================================================================
+
+import os
+Import('env')
+
+#-----------------------------------------------------------------------------
+# Define paths
+#-----------------------------------------------------------------------------
+SRCPATH = "../config"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# DEVCFG 
+#-------------------------------------------------------------------------------
+
+if 'USES_DEVCFG' in env:
+  env.AddDevCfgInfo(['DAL_DEVCFG_IMG'],
+   {
+    'soc_xml' : env.FindFiles(['*'], SRCPATH)
+   })

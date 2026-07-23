@@ -1,0 +1,8 @@
+{
+    dlopen;
+    dlclose;
+    dlsym;
+    dladdr;
+    dlerror;
+    dlinfo;
+};

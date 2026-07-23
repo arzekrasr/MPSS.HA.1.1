@@ -1,0 +1,184 @@
+#===============================================================================
+#
+#                             Edit History
+#
+# $ Header: $
+# when         who     what, where, why
+# ----------   ---     ---------------------------------------------------------
+# 2014/10/13   sc      Updated for Istari
+# 2014/04/02   sc      Updated for Tesla
+# 2013/11/13   sc      Updated for Bagheera
+# 2013/05/21   sc      Updated for Thorin and Gimli
+# 2013/02/07   sc      Provided interim solution for DevCfg
+# 2012/10/09   sc      Cleaned up the HWIO modules for 8x26 and 8x10
+# 2012/10/09   sc      Updated for Dino
+# 2012/09/27   sc      Added modem images
+# 2012/09/12   sc      Provided SW workaround for MSA owned partitions
+# 2012/06/27   sc      Updated with MSS APU and BOOT ROM
+# 2012/06/18   sc      Updated for Frodo
+# 2012/05/30   sc      Updated for Elan
+# 2011/12/09   sc      Initial Creation for xPU2 modem
+#
+#===============================================================================
+# Copyright (c) 2011 - 2015
+# Qualcomm Technologies Incorporated.
+# All Rights Reserved.
+# Qualcomm Confidential and Proprietary
+#===============================================================================
+
+#-------------------------------------------------------------------------------
+# HAL XPU2 Libs
+#-------------------------------------------------------------------------------
+Import('env')
+env = env.Clone()
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "../src/"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+
+if env['MSM_ID'] in ['8974', '9x25', '8x26', '8x10', '8962', '8926', '8916', '8936', '9x45', '8996', '9x55','8998','8997','9x65','845','670']:
+  env.Append(CPPDEFINES = ["FEATURE_MSA_PART_HARDCODED_SW_WORKAROUND"])
+
+  #-------------------------------------------------------------------------------
+  # Internal depends within CoreBSP
+  #-------------------------------------------------------------------------------
+  CBSP_APIS = [
+     'DAL',
+     'DEBUGTOOLS',
+     'HAL',
+     'KERNEL_XPU2',
+     'SERVICES',
+     'SYSTEMDRIVERS',
+     'KERNEL',   
+  ]
+  
+  env.RequirePublicApi(CBSP_APIS)
+  env.RequireRestrictedApi(CBSP_APIS)
+  
+  #-------------------------------------------------------------------------------
+  # Internal depends within subunit
+  #-------------------------------------------------------------------------------
+  env.PublishPrivateApi('KERNEL_XPU2_HAL', [
+     '${INC_ROOT}/core/kernel/xpu2/hal/src',
+     '${INC_ROOT}/core/kernel/xpu2/hal/config/${MSM_ID}', #for target specific HWIO
+  ])
+  
+  #-------------------------------------------------------------------------------
+  # Compiler options
+  #-------------------------------------------------------------------------------
+  
+  #-------------------------------------------------------------------------------
+  # HWIO
+  #-------------------------------------------------------------------------------
+  
+  if env.has_key('HWIO_IMAGE'):
+     if env['HAL_PLATFORM'] in ['8974', '8962']:
+           env.AddHWIOFile('HWIO', [
+              {
+                 'filename': '${INC_ROOT}/core/kernel/xpu2/hal/config/${MSM_ID}/HALxpu2HWIOTarget.h',
+                 'modules': ['BIMC_S_DDR0', 'BIMC_S_DDR1', 'BOOT_ROM_MPU1032_4_M17L10_AHB',
+                             'MSS_APU0132_5'],
+                 'filter-include': ['.*XPU.*', '.*RPU.*', '.*APU.*', '.*MPU.*'],
+                 'output-offsets': True,
+                 'header': '#include "msmhwiobase.h"'
+              }
+           ])
+     elif env['HAL_PLATFORM'] in ['9x25']:
+           env.AddHWIOFile('HWIO', [
+              {
+                 'filename': '${INC_ROOT}/core/kernel/xpu2/hal/config/${MSM_ID}/HALxpu2HWIOTarget.h',
+                 'modules': ['BIMC_S_DDR0', 'BOOT_ROM_MPU1032_4_M17L10_AHB', 'MSS_APU0132_5',
+                             'PERIPH_SS_QPIC_QPIC_MPU_MPU0132_8_M39L16_AHB_40'],
+                 'filter-include': ['.*XPU.*', '.*RPU.*', '.*APU.*', '.*MPU.*'],
+                 'output-offsets': True,
+                 'header': '#include "msmhwiobase.h"'
+              }
+           ])
+     elif env['HAL_PLATFORM'] in ['8x26', '8926']:
+           env.AddHWIOFile('HWIO', [
+              {
+                 'filename': '${INC_ROOT}/core/kernel/xpu2/hal/config/${MSM_ID}/HALxpu2HWIOTarget.h',
+                 'modules': ['BIMC_S_DDR0', 'BOOT_ROM_MPU1032_4_M17L10_AHB',
+                             'MSS_APU0132_5'],
+                 'filter-include': ['.*XPU.*', '.*RPU.*', '.*APU.*', '.*MPU.*'],
+                 'output-offsets': True,
+                 'header': '#include "msmhwiobase.h"'
+              }
+           ])
+     elif env['HAL_PLATFORM'] in ['8x10']:
+           env.AddHWIOFile('HWIO', [
+              {
+                 'filename': '${INC_ROOT}/core/kernel/xpu2/hal/config/${MSM_ID}/HALxpu2HWIOTarget.h',
+                 'modules': ['BIMC_S_DDR0', 'BOOT_ROM_MPU1032_4_M17L10_AHB',
+                             'MSS_APU0132_5'],
+                 'filter-include': ['.*XPU.*', '.*RPU.*', '.*APU.*', '.*MPU.*'],
+                 'output-offsets': True,
+                 'header': '#include "msmhwiobase.h"'
+              }
+           ])
+     elif env['HAL_PLATFORM'] in ['8916', '8936']:
+           env.AddHWIOFile('HWIO', [
+              {
+                 'filename': '${INC_ROOT}/core/kernel/xpu2/hal/config/${MSM_ID}/HALxpu2HWIOTarget.h',
+                 'modules': ['BIMC_S_DDR0', 'BOOT_ROM_MPU1032_3_M20L12_AHB',
+                             'MSS_APU0132_5'],
+                 'filter-include': ['.*XPU.*', '.*RPU.*', '.*APU.*', '.*MPU.*'],
+                 'output-offsets': True,
+                 'header': '#include "msmhwiobase.h"'
+              }
+           ])
+     elif env['HAL_PLATFORM'] in ['9x45', '9x55','9x65']:
+           env.AddHWIOFile('HWIO', [
+              {
+                 'filename': '${INC_ROOT}/core/kernel/xpu2/hal/config/${MSM_ID}/HALxpu2HWIOTarget.h',
+                 'modules': ['BIMC_S_DDR0', 'BOOT_ROM_MPU1032_3_M20L12_AHB',
+                             'QPIC_QPIC_MPU_MPU1132_8_M39L16_AHB_40', 'IPA_XPU2', 'TLMM_MPU1132_16_M22L12_AHB'],
+                 'filter-include': ['.*XPU.*', '.*RPU.*', '.*APU.*', '.*MPU.*'],
+                 'output-offsets': True,
+                 'header': '#include "msmhwiobase.h"'
+              }
+           ])
+     elif env['HAL_PLATFORM'] in ['8996','8998']:
+           env.AddHWIOFile('HWIO', [
+              {
+                 'filename': '${INC_ROOT}/core/kernel/xpu2/hal/config/${MSM_ID}/HALxpu2HWIOTarget.h',
+                 'modules': ['BIMC_S_DDR0', 'BIMC_S_DDR1', 'BOOT_ROM_MPU1032_4_M17L10_AHB'],
+                 'filter-include': ['.*XPU.*', '.*RPU.*', '.*APU.*', '.*MPU.*'],
+                 'output-offsets': True,
+                 'header': '#include "msmhwiobase.h"'
+              }
+           ])         
+  
+  #-------------------------------------------------------------------------------
+  # Sources, libraries
+  #-------------------------------------------------------------------------------
+  
+  HAL_XPU2_COMMON_SOURCES = [
+     '${BUILDPATH}/HALxpu2.c',
+     '${BUILDPATH}/HALxpu2InfoImpl.c',
+  ]
+  env.AddBinaryLibrary(['MBA_CORE_SW', 'MODEM_IMAGE', 'CORE_MODEM', 'CORE_QDSP6_SW'],
+                       '${BUILDPATH}/HALxpu2MSS',
+                       [HAL_XPU2_COMMON_SOURCES])
+
+HAL_XPU2_PACKOUT_HEADER_FILES = env.FindFiles(
+   '*.h',
+   '${INC_ROOT}/core/kernel/xpu2/hal/config/')
+
+HAL_XPU2_PACKOUT_HEADER_FILES += env.FindFiles(
+   '*.h',
+   '${INC_ROOT}/core/kernel/xpu2/hal/src/')
+
+HAL_XPU2_PACKOUT_SOURCE_FILES= [
+     '${BUILDPATH}/HALxpu2.c',
+     '${BUILDPATH}/HALxpu2InfoImpl.c',
+  ]
+env.CleanPack(['MBA_CORE_SW', 'MODEM_IMAGE', 'CORE_MODEM', 'CORE_QDSP6_SW'],
+                HAL_XPU2_PACKOUT_HEADER_FILES)
+
+env.CleanPack(['MBA_CORE_SW', 'MODEM_IMAGE', 'CORE_MODEM', 'CORE_QDSP6_SW'],
+                HAL_XPU2_PACKOUT_SOURCE_FILES)

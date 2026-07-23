@@ -1,0 +1,49 @@
+#===============================================================================
+#
+# Modem MCS API wrapper script
+#
+# GENERAL DESCRIPTION
+#    build script to load API's for modem/mcs
+#
+# Copyright (c) 2012 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/wcdma.mpss/8.4.0/build/wcdma.api#2 $
+#  $DateTime: 2020/01/22 08:56:27 $
+#
+#                      EDIT HISTORY FOR FILE
+#                      
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#  
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 04/03/15   cc      Remove scons violation for geran cust files
+# 03/18/15   as      Fixed scons violation - removed INC_ROOT/utils/osys
+# 11/13/14   as      Removing sconscop violations - INC_ROOT/(modem)/(misc)\
+# 04/29/14   as      CR584941:Removed mcs/hwio Restricted API violations to compile 8994 builds using 9x35 headers
+# 05/24/13   geg     FR 3383: Segment Loading
+# 05/03/12   jgr     Add moved public files
+# 02/04/11   rmsd    Added online path also which was missing earlier.
+# 12/22/10   stk     Published WCDMA headers as restricted APIs.
+# 12/15/10   stk     Moved LoadAPIUnits outside of if/else clause.
+# 12/09/10   stk     Published WCDMA\API as restricted.
+# 07/10/10   enj     Initial revision
+#
+#===============================================================================
+Import('env')
+
+if env.PathExists('${BUILD_ROOT}/wcdma'):
+    env.Replace(WCDMA_ROOT = '${INC_ROOT}/wcdma')
+else:    
+    env.Replace(WCDMA_ROOT = '${INC_ROOT}/modem/wcdma')
+
+
+env.PublishPublicApi('WCDMA', ['${WCDMA_ROOT}/api', ])
+env.PublishPublicApi('PUBLIC', [ '${WCDMA_ROOT}/api/public' ])
+
+env.LoadAPIUnits()
+

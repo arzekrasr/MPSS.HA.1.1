@@ -1,0 +1,39 @@
+#===============================================================================
+#
+# DESCRIPTION:  Sconscript file for Buses include paths.
+#
+#===============================================================================
+#
+#                             Edit History
+#
+# $Header: //components/rel/core.mpss/10.0/buses/build/paths.sconscript#2 $
+#
+# when       who     what, where, why
+# --------   ---     -------------------------------------------------------
+# 02/03/20	 bn      Changed buses API path
+# 03/03/16   vp      Remove ICB and SPMI (Moved to systemdrivers)
+# 10/08/13   VV      Added Uart_lite path
+# 02/28/12   dj      Added ICB path
+# 02/27/12   PS      Added SPI path
+# 01/12/12   PS      Initial release
+#
+#===============================================================================
+#                  Copyright 2012-2013,2020 QUALCOMM Incorporated.
+#                           All Rights Reserved.
+#                         QUALCOMM Proprietary/GTDR
+#===============================================================================
+
+Import('env')
+
+# Public APIs these are accessible by anyone internal or external to CoreBSP
+env.PublishPublicApi('BUSES', [
+   "${INC_ROOT}/core/api/buses",
+   "${INC_ROOT}/core/api/buses/spi",
+   "${INC_ROOT}/core/api/buses/i2c",
+   
+])
+
+# Restricted APIs these are accessible by anyone with in CoreBSP
+env.PublishRestrictedApi('BUSES', [
+])
+

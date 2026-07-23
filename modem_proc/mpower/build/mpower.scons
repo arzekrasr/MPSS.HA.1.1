@@ -1,0 +1,412 @@
+#===============================================================================
+#
+# MPOWER main scon script.
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2021 by QUALCOMM Technologies, Inc.  All Rights Reserved.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //depot/SBA/users/lteswint/ebf/mpl/BF-ENG-MCPM-HA-TA-HIch-MPSS.HA.1.0-00134-KAMORTA_RUMI_EVAL-1/modem_proc/mpower/build/mpower.scons#3 $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 09/22/15   yz      Added scons support for MCPM common VU 
+# 03/23/15   vr      Added path to QSH public APIs
+# 12/25/14   yz      Scons violations fix
+# 12/16/13   bd      Generating QDSS Events Locally
+# 02/15/13   vs      Ported from Dime release branch.
+#
+#===============================================================================
+
+Import('env')
+
+# Load cleanpack script:
+import os
+if os.path.exists('mpower_cleanpack.py'):
+	env.LoadToolScript('mpower_cleanpack.py')
+
+if env.PathExists('${BUILD_ROOT}/mpower'):
+	env.Replace(MPOWER_ROOT = '${INC_ROOT}/mpower')
+else:    
+	env.Replace(MPOWER_ROOT = '${INC_ROOT}/modem/mpower')
+
+env.RequirePublicApi([
+        'KERNEL',
+        'DAL',
+        'SYSTEMDRIVERS',
+        ],
+        area='CORE')
+
+env.RequirePublicApi([
+        'COMMON',
+        ],
+        area='RFA')
+
+env.RequirePublicApi([
+        'POWER',
+        'SERVICES',
+        ],
+        area='CORE')
+
+env.RequirePublicApi([
+        'MCS',
+        ],
+        area='MCS')
+
+env.RequirePublicApi([
+        'MPOWER',
+        ],
+        area='MPOWER')
+
+env.RequirePublicApi([
+        'DEBUGTOOLS',
+        ],
+        area='CORE')
+
+env.RequirePublicApi([
+        'CDMA',
+        'MEAS',
+        ],
+        area='RFA')
+
+env.RequirePublicApi([
+        'STORAGE',
+        ],
+        area='CORE')
+
+env.RequirePublicApi([
+        'GSM',
+        ],
+        area='RFA')
+
+env.RequirePublicApi([
+        'RF',
+        ],
+        area='FW')
+
+env.RequirePublicApi([
+        'PUBLIC',
+        ],
+        area='MMCP')
+
+env.RequirePublicApi([
+        'QSH',
+        ],
+        area='UTILS')
+
+env.RequirePublicApi([
+        'WCDMA',
+        ],
+        area='RFA')
+
+env.RequirePublicApi([
+        'PUBLIC',
+        ],
+        area='ONEX')
+
+env.RequirePublicApi([
+        'GERAN',
+        ],
+        area='FW')
+
+env.RequirePublicApi([
+        'MMCP',
+        ],
+        area='MMCP')
+
+env.RequirePublicApi([
+        'MPROC',
+        ],
+        area='CORE')
+
+env.RequirePublicApi([
+        'GNSS',
+        ],
+        area='RFA')
+
+env.RequirePublicApi([
+        'GERAN',
+        ],
+        area='GERAN')
+
+env.RequirePublicApi([
+        'PUBLIC',
+        ],
+        area='TDSCDMA')
+
+env.RequirePublicApi([
+        'LM',
+        'LTE',
+        ],
+        area='RFA')
+
+
+#next one added manually
+env.RequirePublicApi([
+        'COMMON',
+        'LTE',
+        ],
+        area='FW')
+
+env.RequirePublicApi([
+        'CCS',
+        ],
+        area='RFMODEM_BOLT')
+
+env.RequirePublicApi([
+        'MPOWER_MCPM_COMMON',
+        ],
+        area='MPOWER')
+
+env.RequirePublicApi([
+        'MPOWER_CMN',
+        ],
+        area='MPOWER_CMN')
+
+
+if 'USES_INTERNAL_BUILD' in env:
+  if 'USES_GNSS_SA' not in env: 
+      env.RequirePublicApi([
+              'MPOWER_MCPM_INC',
+              ],
+              area='MPOWER')
+  else:
+      env.RequirePublicApi([
+              'MPOWER_MCPM_L1EM_STUB',
+              ],
+              area='MPOWER')
+else:
+   env.RequirePublicApi([
+            'MPOWER_MCPM_L1EM_STUB',
+            ],
+            area='MPOWER')
+env.RequirePublicApi([
+        'MPOWER_MCPM_INC',
+        ],
+        area='MPOWER')
+
+env.RequirePublicApi([
+        'MPOWER_MCPM_HW_SRC',
+        ],
+        area='MPOWER')
+
+env.RequirePublicApi([
+        'MPOWER_MCPM_HW_DEFAULT_SRC',
+        ],
+        area='MPOWER')
+
+env.RequirePublicApi([
+        'MPOWER_MCPM_L1EM_CMN',
+        ],
+        area='MPOWER')
+
+env.RequirePublicApi([
+        'MPOWER_MCPM_L1EM_HW_INC',
+        ],
+        area='MPOWER')
+
+# The following two API folders are for L1EM's default v.s chipset specific implementations
+# !! The practice needs to be sure that chipset specific folder is searched first and before default folder!
+
+env.RequirePublicApi([
+        'MPOWER_MCPM_L1EM_CHIPSET_INC',
+        ],
+        area='MPOWER')
+
+env.RequirePublicApi([
+        'MPOWER_MCPM_L1EM_TARGET_INC',
+        ],
+        area='MPOWER')
+
+env.RequireRestrictedApi(['VIOLATIONS'])
+
+#Source files that may be changed at chipset level. Any source files in this folder will be
+#compiled instead of similar named files in any other HW directories.
+MPOWER_CHIPSET_DIR = []
+MPOWER_HW_DIR = [] # Location of the HW specific files
+HW_PATHS = [] # final list of all directories for HW code
+MPOWER_HW_DIR = ['${MPOWER_ROOT}/mcpm/hw/default/src']
+MPOWER_CHIPSET_DIR = ['${MPOWER_ROOT}/mcpm/hw/${CHIPSET}/src']
+HW_PATHS   += MPOWER_CHIPSET_DIR #to compile chipset directories *before* any HW ones
+HW_PATHS   += MPOWER_HW_DIR
+
+
+# cust file relocation
+# Protected is "private within the SU" vs. Restricted with is visible to other SUs
+env.PublishProtectedApi('MPOWER', [
+        '${MPOWER_ROOT}/cust/inc',
+        '${MPOWER_ROOT}/variation/inc',
+        '${MPOWER_ROOT}/mcpm/common/inc',
+        '${MPOWER_ROOT}/mcpm/inc',
+		#'${MPOWER_ROOT}/mcpm/src',
+        HW_PATHS,
+        '${MPOWER_ROOT}/mcpm/test/common/inc',
+        '${MPOWER_ROOT}/mcpm/test/common/hw/inc',
+		'${MPOWER_ROOT}/mplm/common/src',
+        '${MPOWER_ROOT}/mplm/inc',
+        '${MPOWER_ROOT}/mplm/hw/src',
+         ])
+
+Export('MPOWER_HW_DIR')
+Export('MPOWER_CHIPSET_DIR')
+
+INC_PATHS        = [] # Location of the include files
+L1EM_CMN_DIRS    = [] # Location of the common files
+L1EM_TARGET_DIRS = [] # Location of the HW specific files
+#Source files that may be changed at chipset level. Any source files in this folder will be
+#compiled instead of similar named files in any other HW directories.
+L1EM_CHIPSET_DIR = []
+L1EM_PL_DIR = []
+
+# For internal builds build entire L1EM, otherwise, for customer builds only source stubs file
+# to strip out the L1EM code
+if 'USES_INTERNAL_BUILD' in env:
+	if 'USES_GNSS_SA' not in env: 
+    #NOTE: The order of entries in the list determines which HW folders will be searched first
+    #      to find files that may exist in both chipset and default levels
+		L1EM_TARGET_DIRS  = [
+			'${MPOWER_ROOT}/mcpm/test/target/${L1EM_MPOWER_BRANCH}/default'
+			]
+		L1EM_CMN_DIRS = [
+			'${MPOWER_ROOT}/mcpm/test/common',
+			'${MPOWER_ROOT}/mcpm/test/common/hw',
+			'${MPOWER_ROOT}/mcpm/test/dcvs',
+			'${MPOWER_ROOT}/mcpm/test/cmgr',			
+			]
+		L1EM_CHIPSET_DIR = [
+			'${MPOWER_ROOT}/mcpm/test/target/${L1EM_MPOWER_BRANCH}/${MPOWER_CHIPSET}'
+            ]
+		L1EM_PL_DIR = [
+			'${MPOWER_ROOT}/mcpm/test/target/${L1EM_MPOWER_BRANCH}/${MPOWER_CHIPSET}/PL/${L1EM_PRODUCT_LINE}'
+			]	
+	else:
+		L1EM_CMN_DIRS = [
+			'${MPOWER_ROOT}/mcpm/test/stubs'
+            ]
+else:
+	L1EM_CMN_DIRS = [
+		'${MPOWER_ROOT}/mcpm/test/stubs'
+        ]	
+
+if 'USES_MSGR' in env:
+	env.AddUMID('${BUILDPATH}/mcpm_api.umid', ['${MPOWER_ROOT}/api/mcpm_api.h'])
+
+INC_PATHS    += L1EM_PL_DIR				  
+INC_PATHS    += L1EM_CHIPSET_DIR #include chipset directories *before* any HW ones
+INC_PATHS    += L1EM_TARGET_DIRS
+INC_PATHS    += L1EM_CMN_DIRS 
+INC_SUB_DIRS  = [ '/inc' ] # sub-directories of INC_PATHS that can contain include files
+L1EM_INC_DIRS = [] # final list of all include directories for L1EM code
+
+#construct the inc path list
+for dir_paths in INC_PATHS:
+	for sub_dirs in INC_SUB_DIRS:
+		L1EM_INC_DIRS += [ dir_paths + sub_dirs ]
+
+env.PrintInfo("L1EM include directories: " + ', '.join(L1EM_INC_DIRS))
+
+#export the include directories to be further processed into -I parameter
+env.PublishProtectedApi('MPOWERL1EM', [
+	L1EM_INC_DIRS
+    ])
+
+#export path locations to be processed further for source files in any sub level l1emulator scons files
+Export('L1EM_TARGET_DIRS')
+Export('L1EM_CMN_DIRS')
+Export('L1EM_CHIPSET_DIR')
+Export('L1EM_PL_DIR')
+
+
+# Require these for all components within the SU as they all have compile time
+# variation.  In the future this can be pushed down to the component .scons
+# files only for components that have compile time variation.
+env.RequireProtectedApi(['MPOWERL1EM'])
+env.RequireProtectedApi(['MPOWER'])
+
+
+#delete all blocks to end of file when modem folder is removed
+
+env.RequirePublicApi([
+    'HWENGINES',
+    'DEBUGTOOLS',
+    'SERVICES',
+    'SYSTEMDRIVERS',
+    'WIREDCONNECTIVITY',
+    'STORAGE',
+    'DAL',
+    'POWER',
+    'BUSES',
+    'MEMORY',
+    'SECUREMSM',
+    'DEBUGTRACE',
+    'KERNEL',                             # needs to be last
+    ], area='core')
+
+# Construct the list of source files by looking for *.c based on feature flag.
+# if 'MSM_ID' in env and env['MSM_ID'] == '8998':
+#  MPOWER_CMN_SOURCES = ['${BUILDPATH}/' + basename(fname)
+#                   for fname in glob(join(env.subst(SRCPATH), '*.c'))]
+# else:
+
+
+#MPOWER_CMN_SOURCES = [
+	#'${MPOWER_ROOT}/mcpm/common/src/mcpm_nv_cfg.c',
+    #'${MPOWER_ROOT}/mcpm/common/src/mcpm_state.c',
+    #'${MPOWER_ROOT}/mcpm/common/src/mcpm_stats.c',
+    #'${MPOWER_ROOT}/mcpm/common/src/mcpm_utils.c',
+    #'${MPOWER_ROOT}/mcpm/common/src/mcpm.c',
+    #'${MPOWER_ROOT}/mcpm/common/src/mcpm_npa.c',
+    #'${MPOWER_ROOT}/mcpm/common/src/mcpm_rm.c',
+	#'${MPOWER_ROOT}/mcpm/common/src/mcpm_mcvs_pd.c',
+	#'${MPOWER_ROOT}/mcpm/common/src/mcpm_npa_vector.c',
+	#'${MPOWER_ROOT}/mcpm/common/src/mcpm_unit_test.c',
+    #]
+
+# Compile sources and convert to a binary library
+#env.AddBinaryLibrary(['MODEM_MODEM'], '${MPOWER_ROOT}/mcpm/common/', MPOWER_CMN_SOURCES, pack_exception=['USES_CUSTOMER_GENERATE_LIBS'])
+
+#-----------------------------------
+# TODO: Update all CHIPSET IDS for SAHI and ELDARIAN
+#------------------------------------
+CHIPSET = env.get('CHIPSET')
+if (CHIPSET == "kamorta"):
+	env.Append(CFLAGS = "-DMCPM_JACALA")
+elif (CHIPSET == "qtang2"):
+	env.Append(CFLAGS = "-DMCPM_JACALA")
+elif (CHIPSET == "atherton"):
+	env.Append(CFLAGS = "-DMCPM_JACALA")
+elif (CHIPSET == "divar"):
+	env.Append(CFLAGS = "-DMCPM_JACALA")
+elif (CHIPSET == "aminiaq"):
+	env.Append(CFLAGS = "-DMCPM_JACALA")	
+else:
+	env.PrintError("Unknown target, please change mba.scons file ")
+
+#if env['MSM_ID'] in ['8952']:
+#    env.Append(CPPDEFINES = ["-DMCPM_SAHI"])
+#elif env['MSM_ID'] in ['8976']:
+#    env.Append(CPPDEFINES = ["-DMCPM_ELDARIAN"])
+#elif env['MSM_ID'] in ['8956']:
+#    env.Append(CPPDEFINES = ["-DMCPM_ELDARIAN"])
+#elif env['MSM_ID'] in ['8953']:
+#    env.Append(CPPDEFINES = ["-DMCPM_JACALA"])
+#else:
+#    env.PrintError("Unknown target, please change mba.scons file ")
+if 'QDSS_TRACER_SWE' in env:
+	env.SWEBuilder(['${BUILDPATH}/mcpm_tracer_evt_ids.h'], None)
+	env.Append(CPPPATH = ['${BUILD_ROOT}/mpower/mcpm/common/build/$BUILDPATH'])
+
+#----------------------------------------------------.---------------------------
+# Continue loading software units
+#-------------------------------------------------------------------------------
+env.LoadSoftwareUnits()

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<NvData McfgXmlVersion="2.0">
+<NvConfigurationData carrierIndex="0" version="data.0.0" type="1"/>
+  <NvEfsFile name="bandpref" id="none" description="" comment="" category="Unknown" mcfgAttributes="0x09" mcfgVariant="2" targetPath="/ds/atcop/strings/bandpref" buildPath="modem_proc/datamodem/datacfg/efs/default/bandpref"/>
+	<NvEfsFile name="mru" id="none" description="" comment="" category="Unknown" mcfgAttributes="0x09" mcfgVariant="2" targetPath="/ds/atcop/strings/mru" buildPath="modem_proc/datamodem/datacfg/efs/default/mru"/>
+	<NvEfsFile name="mru_lte" id="none" description="" comment="" category="Unknown" mcfgAttributes="0x09" mcfgVariant="2" targetPath="/ds/atcop/strings/mru_lte" buildPath="modem_proc/datamodem/datacfg/efs/default/mru_lte"/>
+	<GroupFile name="mcfg_sw_gen_Gen_3GPP.xml" description="" comment="" category="" version="data.0.0" mcfgAttributes="0x09" buildPath="modem_proc/datamodem/datacfg/xml/common/ROW/mcfg_sw_gen_Gen_3GPP.xml"/>
+</NvData>

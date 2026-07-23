@@ -1,0 +1,32 @@
+#===============================================================================
+#
+# Buses Scons
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2007, 2021 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/wiredconnectivity/uart/build/uart.scons#3 $
+#  $DateTime: 2021/06/19 11:01:20 $
+#  $Author: pwbldsvc $
+#  $Change: 31373260 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+#
+#===============================================================================
+Import('env')
+
+if env['MSM_ID'] in ['845','670', '6150','7150','nicobar','kamorta','divar'] :
+    env.LoadSoftwareUnits(level=1, dir_patterns=['../uart_qupv3/build'])
+else :
+    env.LoadSoftwareUnits(level=1, dir_patterns=['../uart_blsp/build'])

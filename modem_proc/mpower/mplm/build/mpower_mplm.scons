@@ -1,0 +1,69 @@
+#===============================================================================
+#
+# MPOWER MPLM scon script.
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2021 by QUALCOMM Technologies, Inc.  All Rights Reserved.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/mpower.mpss/13.1/mplm/build/mpower_mplm.scons#5 $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 08/11/21   xd      Divar marco added
+# 10/21/16   stw     change '-Wno-error-high -Wno-error-medium -Wno-error-low'  to ' -Werror' and adding extra white space " " to fix CW
+# 01/15/14   sz      Enabled Werror for hexagon 6.4.04.
+# 05/14/14   sz      Ported from Bolt MCPM.
+#
+#===============================================================================
+
+Import('env')
+env = env.Clone()
+
+from glob import glob
+from os.path import join, basename
+
+
+#env.PublishProtectedApi('MPLM_TEST', [
+#        '${MPOWER_ROOT}/mplm/test/target/sys_inc'
+#         ])
+#env.RequireProtectedApi(['MPLM_TEST'])
+
+#-----------------------------------------------------------------------------
+# Define paths
+#-----------------------------------------------------------------------------
+
+SRCPATH = "../"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+ 
+if env['MSM_ID'] in ['kamorta','qtang2', 'atherton']:
+ env.Append(CFLAGS = "-DMCPM_KAMORTA")
+elif env['MSM_ID'] in ['divar']:
+ env.Append(CFLAGS = "-DMCPM_DIVAR")
+#-------------------------------------------------------------------------------
+# Convert warnings to errors in all MPLM components
+# Add flag to convert all build errors due to deprecated APIs to warnings
+# TODO : Remove deprecated flag once all deprecated APIs are removed in MPSS builds. 
+#-------------------------------------------------------------------------------
+# Enable warnings -> errors for all 
+import os
+
+env.Append(HEXAGON_WARN = " -Werror -Wno-error=deprecated-declarations ")
+  
+#-------------------------------------------------------------------------------
+# Invoke sub build files
+#-------------------------------------------------------------------------------
+env.LoadSoftwareUnits()
+
+
+

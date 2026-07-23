@@ -1,0 +1,36 @@
+#===============================================================================
+# LIBDL INC PATHs
+#
+# GENERAL DESCRIPTION
+#    LIBDL INC PATHs
+#
+# Copyright (c) 2013 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/kernel/libdl/build/libdl.api#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#===============================================================================
+Import('env')
+
+#-------------------------------------------------------------------------------
+# Publish Public APIs
+# These are accessible internal or external to CoreBSP
+#-------------------------------------------------------------------------------
+env.PublishPublicApi('LIBDL', [
+   "${INC_ROOT}/core/kernel/libdl/inc",
+])
+
+
+env.PublishRestrictedApi('LIBDL_RESTRICTED', [
+   "${INC_ROOT}/core/kernel/libdl/src",
+])
+
+# --------------------------------------------------------------------------- #
+# Search for additional APIs                                                  #
+# --------------------------------------------------------------------------- #
+
+env.LoadAPIUnits()

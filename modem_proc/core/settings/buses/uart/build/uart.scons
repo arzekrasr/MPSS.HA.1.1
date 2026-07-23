@@ -1,0 +1,107 @@
+#===============================================================================
+#
+# UART Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2017, 2021 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/settings/buses/uart/build/uart.scons#5 $
+#  $DateTime: 2021/06/19 11:01:20 $
+#  $Author: pwbldsvc $
+#  $Change: 31373260 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+#6/10/2021   BN      Added the Divar xml support
+#6/29/2017   RC      Added the SDM670 xml support
+#===============================================================================
+import os.path
+
+Import('env')
+
+#-------------------------------------------------------------------------------
+#  Publish protected APIs
+#-------------------------------------------------------------------------------
+
+#  There are none.
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+
+CBSP_APIS = [
+   'DAL',
+   'BUSES',
+   'DEBUGTOOLS',
+   'HAL',
+   'HWENGINES',
+   'MEMORY',
+   'MPROC',
+   'POWER',
+   'SYSTEMDRIVERS',
+   'SERVICES',
+   'STORAGE',
+   'KERNEL',
+   'WIREDCONNECTIVITY',
+]
+
+env.RequirePublicApi( CBSP_APIS )
+env.RequireRestrictedApi( CBSP_APIS )
+
+IMAGES = ['CORE_MODEM', 'CORE_QDSP6_SW', 'MODEM_IMAGE', 'CBSP_MODEM_IMAGE', 'APPS_IMAGE', 'CBSP_APPS_IMAGE', 'QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE']
+
+
+if 'USES_DEVCFG' in env:
+   DEVCFG_IMG = ['DAL_DEVCFG_IMG']
+   if env.has_key('MODEM_PROC') or env.has_key('ADSP_PROC'):
+      env.AddDevCfgInfo(DEVCFG_IMG,
+      {
+               '845_xml' : ['${BUILD_ROOT}/core/settings/buses/uart/config/uart_845.xml'],
+               '24_xml'  : ['${BUILD_ROOT}/core/settings/buses/uart/config/uart_sdx24.xml'],
+			   '670_xml' : ['${BUILD_ROOT}/core/settings/buses/uart/config/uart_670.xml'],
+			   '6150_xml' : ['${BUILD_ROOT}/core/settings/buses/uart/config/uart_6150.xml'],
+			   'nicobar_xml' : ['${BUILD_ROOT}/core/settings/buses/uart/config/uart_nicobar.xml'],
+			   'kamorta_xml' : ['${BUILD_ROOT}/core/settings/buses/uart/config/uart_kamorta.xml'],			   
+			   'divar_xml' : ['${BUILD_ROOT}/core/settings/buses/uart/config/uart_divar.xml'],			   
+			   '7150_xml' : ['${BUILD_ROOT}/core/settings/buses/uart/config/uart_7150.xml'],
+			   'agatti_xml' : ['${BUILD_ROOT}/core/settings/buses/uart/config/uart_agatti.xml'],
+      })
+
+   elif env.has_key('APPS_PROC'):
+
+      #  If there is a processor specific .xml file use that.
+      #  Otherwise, use the generic .xml file for the MSM.
+
+      msm        = env['MSM_ID']
+      proc_name  = env['PROC_NAME'].lower()
+      config_dir = "%s/core/settings/buses/uart/config" % ( env['BUILD_ROOT'] )
+
+      print "PROC_NAME = %s" % (env['PROC_NAME'])
+
+      proc_xml   = "%s/uart_%s_%s.xml" % ( config_dir, msm, proc_name )
+      msm_xml    = "%s/uart_%s.xml"    % ( config_dir, msm )
+
+      print "proc_name = %s" % proc_name
+      print "prox_xml = %s" % proc_xml
+      print "msm_xml = %s" % msm_xml
+
+      if( os.path.exists( proc_xml )):
+         devcfg_xml = proc_xml
+      elif( os.path.exists( msm_xml )):
+         devcfg_xml = msm_xml
+      else:
+         devcfg_xml = '';
+
+      env.AddDevCfgInfo( DEVCFG_IMG, {'devcfg_xml': devcfg_xml })
+
+      print "devcfg_xml = %s" % ( devcfg_xml )

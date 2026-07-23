@@ -1,0 +1,98 @@
+#===============================================================================
+#
+# ADC Settings Build Script
+#
+# GENERAL DESCRIPTION
+#    ADC Settings Build Script
+#
+# Copyright (c) 2017, 2018 Qualcomm Technologies, Inc.
+# All Rights Reserved.
+# Qualcomm Technologies Confidential and Proprietary.
+#
+#===============================================================================
+
+Import('env')
+env = env.Clone()
+
+if env['MSM_ID'] not in ['845', '24', '670','6150','7150','nicobar','kamorta','divar']:
+   Return();
+
+#-------------------------------------------------------------------------------
+# SRC PATH
+#-------------------------------------------------------------------------------
+
+SRCPATH = "${BUILD_ROOT}/core/settings/hwengines/adc"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+
+CBSP_API = [
+   'DAL',
+   'BUSES',
+   'HWENGINES',
+   'SERVICES',
+   'SYSTEMDRIVERS',
+   'PMIC',
+   'POWER',
+]
+
+CBSP_RESTRICTED_API = [
+   'ADC_SETTINGS_INTERFACE',
+]
+
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_RESTRICTED_API)
+
+#-------------------------------------------------------------------------------
+# XML files
+#-------------------------------------------------------------------------------
+
+if 'USES_DEVCFG' in env:
+   #devcfg_name = env['MSM_ID'] + '_xml'
+   env.AddDevCfgInfo(['DAL_DEVCFG_IMG'],
+   {
+      'kamorta_xml': ['${BUILD_ROOT}/core/settings/hwengines/adc/config/kamorta/internal/adc_props.xml',
+					  '${BUILD_ROOT}/core/settings/hwengines/adc/config/kamorta/internal/vadc_props.xml',
+					  '${BUILD_ROOT}/core/settings/hwengines/adc/config/kamorta/internal/vadctm_props.xml',
+                      '${BUILDPATH}/config/kamorta/internal/AdcInternalSettings.c',
+                      '${BUILDPATH}/config/kamorta/internal/VAdcInternalSettings.c',
+                      '${BUILDPATH}/config/kamorta/VAdcSettings.c',
+                      '${BUILDPATH}/config/kamorta/internal/VAdcTMInternalSettings.c',
+                      '${BUILDPATH}/config/kamorta/VAdcTMSettings.c'],
+	  'agatti_xml': ['${BUILD_ROOT}/core/settings/hwengines/adc/config/agatti/internal/adc_props.xml',
+					  '${BUILD_ROOT}/core/settings/hwengines/adc/config/agatti/internal/vadc_props.xml',
+					  '${BUILD_ROOT}/core/settings/hwengines/adc/config/agatti/internal/vadctm_props.xml',
+                      '${BUILDPATH}/config/agatti/internal/AdcInternalSettings.c',
+                      '${BUILDPATH}/config/agatti/internal/VAdcInternalSettings.c',
+                      '${BUILDPATH}/config/agatti/VAdcSettings.c',
+                      '${BUILDPATH}/config/agatti/internal/VAdcTMInternalSettings.c',
+                      '${BUILDPATH}/config/agatti/VAdcTMSettings.c'],
+      'divar_xml':  ['${BUILD_ROOT}/core/settings/hwengines/adc/config/divar/internal/adc_props.xml',
+					  '${BUILD_ROOT}/core/settings/hwengines/adc/config/divar/internal/vadc_props.xml',
+					  '${BUILD_ROOT}/core/settings/hwengines/adc/config/divar/internal/vadctm_props.xml',
+                      '${BUILDPATH}/config/divar/internal/AdcInternalSettings.c',
+                      '${BUILDPATH}/config/divar/internal/VAdcInternalSettings.c',
+                      '${BUILDPATH}/config/divar/VAdcSettings.c',
+                      '${BUILDPATH}/config/divar/internal/VAdcTMInternalSettings.c',
+                      '${BUILDPATH}/config/divar/VAdcTMSettings.c'],
+					  
+   })
+
+#-------------------------------------------------------------------------------
+# Pack files (files to remove)
+#-------------------------------------------------------------------------------
+
+ADC_IMAGES = ['CORE_MODEM', 'CORE_APPS', 'ADC_BOOT_DRIVER']
+
+# Remove BSP files
+ALL_CONFIG_FILES = env.FindFiles(['*'], '${BUILD_ROOT}/core/settings/hwengines/adc/config/')
+MY_CONFIG_FILES =  env.FindFiles(['*'], '${BUILD_ROOT}/core/settings/hwengines/adc/config/${MSM_ID}/')
+if env['MSM_ID'] in ['kamorta']:
+   AGATTI_CONFIG_FILES = env.FindFiles(['*'], '${BUILD_ROOT}/core/settings/hwengines/adc/config/agatti/')
+   PACK_CONFIG_FILES = list(set(ALL_CONFIG_FILES) - set(MY_CONFIG_FILES)- set(AGATTI_CONFIG_FILES))
+else:
+   PACK_CONFIG_FILES = list(set(ALL_CONFIG_FILES) - set(MY_CONFIG_FILES))
+env.CleanPack(ADC_IMAGES, PACK_CONFIG_FILES)
+

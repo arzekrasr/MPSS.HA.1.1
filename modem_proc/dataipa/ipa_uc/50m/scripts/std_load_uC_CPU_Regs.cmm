@@ -1,0 +1,21 @@
+REGISTER.SET R0 var.value(gCrashRegs.stacked_r0)
+REGISTER.SET R1 var.value(gCrashRegs.stacked_r1)
+REGISTER.SET R2 var.value(gCrashRegs.stacked_r2)
+REGISTER.SET R3 var.value(gCrashRegs.stacked_r3)
+REGISTER.SET R12 var.value(gCrashRegs.stacked_r12)
+REGISTER.SET MSP var.value(gCrashRegs.sp)
+REGISTER.SET PC var.value(gCrashRegs.pc)
+REGISTER.SET LR var.value(gCrashRegs.lr)
+REGISTER.SET XPSR var.value(gCrashRegs.xpsr)
+
+d.set A:0xE000ED28 %long var.value(gCrashRegs.ConfigurableFaultStatus)
+d.set A:0xE000ED2C %long var.value(gCrashRegs.HardFaultStatus)
+d.set A:0xE000ED30 %long var.value(gCrashRegs.DebugFaultStatus)
+d.set A:0xE000ED3C %long var.value(gCrashRegs.AuxFaultStatus)
+
+d.set A:0xE000ED34 %long var.value(gCrashRegs.MemManageAddress)
+d.set A:0xE000ED38 %long var.value(gCrashRegs.BusFaultAddress)
+
+d.set A:0xE000E100 %long var.value(gCrashRegs.NVICIRQsEnabled)
+d.set A:0xE000E200 %long var.value(gCrashRegs.NVICIRQsPending)
+

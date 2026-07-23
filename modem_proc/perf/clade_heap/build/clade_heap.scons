@@ -1,0 +1,60 @@
+#===============================================================================
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2015, 2016 Qualcomm Technologies Incorporated.
+#-------------------------------------------------------------------------------
+#  $Header: //components/rel/perf.mpss/4.4.2/clade_heap/build/clade_heap.scons#1 $
+#  $DateTime: 2022/10/12 18:54:20 $
+#  $Author: pwbldsvc $
+#  $Change: 40258507 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+#===============================================================================
+
+Import('env')
+env = env.Clone()
+    
+#-------------------------------------------------------------------------------
+# Internal definition
+#-------------------------------------------------------------------------------
+SRCPATH = '${BUILD_ROOT}/perf/clade_heap/src'
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+env.PublishPrivateApi( 'CLADEHEAP', [ '${INC_ROOT}/perf/clade_heap/inc' ] )
+
+#-------------------------------------------------------------------------------
+# External dependencies
+#-------------------------------------------------------------------------------
+env.RequirePublicApi([ 'KERNEL' , 'SERVICES' , 'DEBUGTOOLS', 'DAL', 'POWER' ], area='CORE')
+env.RequirePublicApi(['PERF'], area='PERF')
+
+#-------------------------------------------------------------------------------
+# Sources
+#-------------------------------------------------------------------------------
+BASE_SOURCES = [
+    '${BUILDPATH}/clade_heap.c',
+]
+
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+
+env.AddLibrary(
+    ['CORE_QDSP6_SW','MODEM_PAGEONLY'],
+    '${BUILDPATH}/clade_heap', BASE_SOURCES )
+RCINIT_IMG = ['CORE_QDSP6_SW']
+if 'USES_FEATURE_CLADE_HEAP' in env:
+	if 'USES_RCINIT' in env:
+		env.AddRCInitFunc(
+		RCINIT_IMG,
+		{
+			'sequence_group'             : 'RCINIT_GROUP_1',      # required
+			'init_name'                 : 'clade_check_heap_initialized',       # required
+			'init_function'             : 'clade_check_heap_initialized',  # required
+			'dependencies'              : []
+		})

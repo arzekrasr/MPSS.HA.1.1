@@ -1,0 +1,30 @@
+#===============================================================================
+#
+# APR Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009,2016 by QUALCOMM Technologies, Inc.
+# All Rights Reserved.
+# Confidential and Proprietary - QUALCOMM Technologies, Inc.
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/apr.common/3.0/datalink/build/apr_datalink.scons#1 $
+#  $DateTime: 2018/09/08 02:33:12 $
+#  $Author: pwbldsvc $
+#  $Change: 17076026 $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+#
+#===============================================================================
+Import('env')
+
+env.LoadSoftwareUnits()

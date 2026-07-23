@@ -1,0 +1,112 @@
+#===============================================================================
+#
+# micro diagbuffer build script
+#
+# GENERAL DESCRIPTION
+#    Builds the micro_diagbuffer library for Micro Diag Buffer.
+#
+# Copyright (c) 2015-2017 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary and Confidential
+#===============================================================================
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 08/30/17   sa	     Changed flag to treat warning as errors.
+# 12/05/16   rs      Added Flag to treat all compiler warnings as errors
+#
+#===============================================================================
+Import('env')
+env = env.Clone()
+
+env.PrintInfo("micro_diagbuffer.scons") 
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+
+SRCPATH = "${BUILD_ROOT}/core/services/diag/micro_diagbuffer/src"
+SRCPATHSCRIPTS = env['BUILD_ROOT']+'/core/services/diag/micro_diagbuffer/scripts'
+
+env.VariantDir('${BUILDPATH}/micro_diagbuffer/src', SRCPATH, duplicate=0) 
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_API = [
+   'DAL',
+   'POWER',
+   'SERVICES',
+   'SYSTEMDRIVERS',
+   'DEBUGTOOLS',
+   'DEBUGTRACE',
+   # needs to be last also contains wrong comdef.h
+   'KERNEL',
+   'WIREDCONNECTIVITY',
+]
+
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_API)
+env.RequireProtectedApi(['POWER_UTILS'])
+
+env.Append(CCFLAGS = "-G0")
+
+#-------------------------------------------------------------------------------
+# Define enable QDSS flag if this build supports QDSS
+#-------------------------------------------------------------------------------
+if 'USES_QDSS_SWE' in env:
+  env.Append(CPPDEFINES=['MICRO_ENABLE_QDSS'])
+
+#-------------------------------------------------------------------------------
+# Source code
+#-------------------------------------------------------------------------------
+
+MICRO_DIAGBUFFER_UIMAGE_SOURCES = [
+   '${BUILDPATH}/micro_diagbuffer/src/micro_diagbuffer_log_api.c',
+   '${BUILDPATH}/micro_diagbuffer/src/micro_diagbuffer_event_api.c',
+   '${BUILDPATH}/micro_diagbuffer/src/micro_diagbuffer_msg_api.c',
+   '${BUILDPATH}/micro_diagbuffer/src/micro_diagbuffer.c',
+]
+
+MICRO_DIAGBUFFER_FULL_SOURCE = [
+   '${BUILDPATH}/micro_diagbuffer/src/micro_diagbuffer_read.c',
+   '${BUILDPATH}/micro_diagbuffer/src/micro_diagbuffer_drain.c',
+]
+
+MICRO_DIAGBUFFER_SHARED_SOURCE = [
+      '${BUILDPATH}/micro_diagbuffer/src/diag_micro.c',
+]  
+
+
+if 'USES_ISLAND_FEATURE' in env:
+   env.Append(CPPDEFINES=["DIAG_UIMAGE_MODE"])   
+#-------------------------------------------------------------------------------
+# Add Libraries to micro image
+#------------------------------------------------------------------------------- 
+if 'USES_ISLAND' in env: 
+  diagbuffer_micro_uimage = env.AddLibrary(['CORE_QDSP6_SW'],'${BUILDPATH}/diagbuffer_micro_uimage', MICRO_DIAGBUFFER_UIMAGE_SOURCES+MICRO_DIAGBUFFER_SHARED_SOURCE)
+  env.AddIslandLibrary(['CORE_QDSP6_SW'], diagbuffer_micro_uimage)
+  env.AddSymbolToIslandWhitelist(['CORE_QDSP6_SW'], diagbuffer_micro_uimage, ['event_report_ext','event_report_payload_ext','log_submit_ext'])
+  
+
+#-------------------------------------------------------------------------------
+# Add Libraries to full image
+#-------------------------------------------------------------------------------
+DIAG_BUFFER_IMGS = ['MODEM_IMAGE', 'CBSP_MODEM_IMAGE', 
+             'APPS_IMAGE', 'CBSP_APPS_IMAGE',
+             'QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE', 
+             'SINGLE_IMAGE', 'CBSP_SINGLE_IMAGE']
+if 'USES_ISLAND' in env:   
+  diagbuffer_micro_full = env.AddLibrary(DIAG_BUFFER_IMGS,'${BUILDPATH}/diagbuffer_micro_full', MICRO_DIAGBUFFER_FULL_SOURCE)
+else:
+  diagbuffer_micro_full = env.AddLibrary(DIAG_BUFFER_IMGS,'${BUILDPATH}/diagbuffer_micro_full', MICRO_DIAGBUFFER_FULL_SOURCE+MICRO_DIAGBUFFER_SHARED_SOURCE)
+
+#--------------------------------------------------------------------------------
+# Enable this to remove compile optimizations (for debugging)
+# DO NOT leave enabled when checking in file
+#--------------------------------------------------------------------------------
+#env.Replace(HEXAGONCC_OPT = "-O0")
+
+#--------------------------------------------------------------------------------
+# Enable this to treat compiler warnings as errors
+#--------------------------------------------------------------------------------
+env.Replace(HEXAGON_WARN = "-Werror -Wall")

@@ -1,0 +1,151 @@
+#===============================================================================
+#
+# SME CRYPTO SHARED Lib
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2010 - 2020, 2022 by QUALCOMM Technologies Inc.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#===============================================================================
+Import('env')
+env = env.Clone()
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "${BUILD_ROOT}/core/securemsm/crypto/shared"
+
+env.Append(CPPPATH = "${COREBSP_ROOT}/securemsm/secmath/src")
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# External depends outside CoreBSP
+#-------------------------------------------------------------------------------
+env.RequireExternalApi([
+   'DSM',
+   'MODEM_DATA',
+   'MODEM_HDR',
+   'MULTIMEDIA',
+   'MULTIMEDIA_CORE',
+   'MULTIMEDIA_AUDIO',
+   'BREW',
+])
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_API = [
+   'BOOT',
+   'DAL',
+   'DEBUGTOOLS',
+   'HAL',
+   'MPROC',
+   'SECUREMSM',
+   'SERVICES',
+   'STORAGE',
+   'SYSTEMDRIVERS',
+   'HWENGINES',
+   'POWER',
+
+   # needs to be last also contains wrong comdef.h
+	'KERNEL',
+]
+
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_API)
+SME_PROTECTED_API = [
+    'SMECOM',
+    'SFS',
+    'SSL',
+    'SMETEST',
+    'CRYPTO',
+    'CRYPTODRIVERS',
+    'UCLIB',
+    'STATICEXT',
+]
+env.RequireProtectedApi(SME_PROTECTED_API)
+
+#-------------------------------------------------------------------------------
+# Compiler, object, and linker definitions
+#-------------------------------------------------------------------------------
+
+# do not generate thumb code for inline assembler code
+env.Append(ARMCC_OPT = ' --arm')
+
+#----------------------------------------------------------------------------
+# Crypto Shared Library
+#----------------------------------------------------------------------------
+SME_CRYPTO_SHARED_LIB_SOURCES = [
+    '${BUILDPATH}/src/secapi.c',
+    '${BUILDPATH}/src/secpkxarm.c', 
+    '${BUILDPATH}/src/secencarm.c', 
+    '${BUILDPATH}/src/secencarmarc4.c', 
+    '${BUILDPATH}/src/secencarmaes.c', 
+    '${BUILDPATH}/src/secencarmdes.c', 
+    '${BUILDPATH}/src/sechsharm.c',
+    '${BUILDPATH}/src/seccryptarm.c',
+    '${BUILDPATH}/src/seccrypthw.c', 
+    '${BUILDPATH}/src/secenchw.c', 
+    '${BUILDPATH}/src/sechshhw.c',   
+    '${BUILDPATH}/src/secnlsfast.c', 
+    '${BUILDPATH}/src/secapidrm.c', 
+    '${BUILDPATH}/src/secapiaesutils.c', 
+    '${BUILDPATH}/src/seciovec.c', 
+    '${BUILDPATH}/src/seccrypt.c', 
+    '${BUILDPATH}/src/seccrypts.c', 
+    '${BUILDPATH}/src/seccryptsched.c', 
+    '${BUILDPATH}/src/secenc.c', 
+    '${BUILDPATH}/src/sechsh.c', 
+    '${BUILDPATH}/src/secpkx.c', 
+    '${BUILDPATH}/src/secpkxi.c', 
+    '${BUILDPATH}/src/seccsprng.c', 
+    '${BUILDPATH}/src/seccryptsnow3g.c',
+    '${BUILDPATH}/src/secapisecurechannel.c',
+    '${BUILDPATH}/src/seccryptzuc.c',
+    '${BUILDPATH}/src/seckasumiisr.c',
+    '${BUILDPATH}/src/seccryptkasumi.c',
+    '${BUILDPATH}/src/mod_exp_api.c',
+    '${BUILDPATH}/src/montmul_opt.S',
+    '${BUILDPATH}/src/ecies_core.c',
+    '${BUILDPATH}/src/ecies_shared.c',
+    '${BUILDPATH}/src/curve25519.c',
+    '${BUILDPATH}/src/secapi_kdf.c',
+    '${BUILDPATH}/src/secapi_cipher.c',
+    '${BUILDPATH}/src/secapi_pkey.c',
+    '${BUILDPATH}/src/secapi_common.c',
+    '${BUILDPATH}/src/secapi_mac.c',
+    '${BUILDPATH}/src/secapi_hash.c',
+]
+
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+if env.has_key('USES_SEC'):
+   env.AddBinaryLibrary(
+     ['SINGLE_IMAGE', 'CBSP_SINGLE_IMAGE',
+      'MODEM_IMAGE',  'CBSP_MODEM_IMAGE',
+      'APPS_IMAGE',   'CBSP_APPS_IMAGE',
+      'QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE'],
+      '${BUILDPATH}/sme_crypto_shared',
+      SME_CRYPTO_SHARED_LIB_SOURCES)
+
+#-------------------------------------------------------------------------------
+# Setup RCINIT so we start Seccryptarm task
+#------------------------------------------------------------------------------- 
+
+if 'USES_RCINIT' in env:
+   RCINIT_IMG = ['CORE_MODEM', 'CORE_QDSP6_SW']
+   env.AddRCInitTask(
+    RCINIT_IMG,
+    {
+      'sequence_group'             : 'RCINIT_GROUP_1',                  # required
+      'thread_name'                : 'seccryptarm',                     # required
+      'stack_size_bytes'           : '16384',
+      'priority_amss_order'        : 'SECCRYPTARM_PRI_ORDER',
+      'cpu_affinity'               : 'REX_ANY_CPU_AFFINITY_MASK',
+    })
+

@@ -1,0 +1,57 @@
+#===============================================================================
+#
+# DAL Framework Settings Registrations
+#
+# GENERAL DESCRIPTION
+#    DAL Framework Settings Registrations
+#
+# Copyright (c) 2017, 2018 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/settings/dal/framework/build/framework.scons#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 02/23/17   jlg     Initial version; moving Device Configuration settings to core/settings directory
+#
+#===============================================================================
+Import('env')
+env = env.Clone()
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "${BUILD_ROOT}/core/settings/dal/framework"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Required APIs
+#-------------------------------------------------------------------------------
+env.RequirePublicApi(['DAL'])
+
+#-------------------------------------------------------------------------------
+# Register Device Configuration files
+#-------------------------------------------------------------------------------
+if 'USES_DEVCFG' in env:
+    if env.has_key('USES_QPIC_NAND') is True:
+        env.AddDevCfgInfo(['DEVCFG_MBA_CORE_SW'], {'soc_xml': ['../config/dalsystem_mba.xml']})
+
+    env.AddDevCfgInfo(['DAL_DEVCFG_IMG'], {'soc_xml': ['../config/dalsystem_root.xml',
+                                                       '../config/dalsystemcall_root.xml',
+                                                       '../config/daltimer_root.xml']})
+
+
+#-------------------------------------------------------------------------------
+# Load sub scripts
+#-------------------------------------------------------------------------------
+env.LoadSoftwareUnits()

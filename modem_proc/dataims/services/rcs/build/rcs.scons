@@ -1,0 +1,48 @@
+﻿#===============================================================================
+#
+# TCXOMGR Scons
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Confidential and Proprietary - Qualcomm Technologies, Inc.
+#
+# Copyright (c) 2010-2019 Qualcomm Technologies, Inc. All rights reserved.
+#
+# This software may be subject to U.S. and international export, re-export, or transfer
+# ("export") laws. Diversion contrary to U.S. and international law is strictly prohibited.
+#
+# Qualcomm Snapdragon is a product of Qualcomm Technologies, Inc. 
+#
+# Qualcomm and Snapdragon are trademarks of Qualcomm Technologies Incorporated, registered in
+# the United States and other countries.
+#
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/dataims.mpss/5.5/services/rcs/build/rcs.scons#1 $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 11/21/10    ae     Initial version.
+#===============================================================================
+Import('env')
+
+
+	
+if 'USES_IMS_RCS' not in env:
+	Return()
+	
+env = env.Clone()
+#env.Replace(HEXAGONCC_OPT = "${HEXAGON_OPT_2}")
+
+#-------------------------------------------------------------------------------
+# Continue loading software units
+#-------------------------------------------------------------------------------
+env.LoadSoftwareUnits()
+

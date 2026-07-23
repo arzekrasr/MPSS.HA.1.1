@@ -1,0 +1,73 @@
+#=============================================================================
+# HWIO Settings
+#
+# Target:    All
+# Processor: All
+#
+#=============================================================================
+# $Header: //components/rel/core.mpss/10.0/settings/systemdrivers/hwio/build/hwio.scons#2 $
+#=============================================================================
+#  Copyright 2010 - 2017 QUALCOMM Technologies Incorporated.
+#  All Rights Reserved.
+#  QUALCOMM Proprietary/GTDR
+#=============================================================================
+
+import os
+
+Import('env')
+
+# The LLVM compiler added in several dozen -Wunused-function warnings with entries
+# in device configuration.  We will suppress these warnings for the devcfg_img
+# SCons image only.
+env.Append(CFLAGS = ' -Wno-unused-function')
+
+#-----------------------------------------------------------------------------
+# Define paths
+#-----------------------------------------------------------------------------
+
+SRCPATH = "../config"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0) 
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+env.RequirePublicApi(['CBSP_API', 'DAL', 'KERNEL', 'SERVICES'])
+env.RequireRestrictedApi(['SYSTEMDRIVERS_HWIO', 'HWIO_DEVCFG_INTERFACE'])
+    
+#-------------------------------------------------------------------------------
+# DEVCFG 
+#-------------------------------------------------------------------------------
+
+if 'USES_DEVCFG' in env:
+  source_path = os.path.abspath(SRCPATH)
+  image_path = os.path.join(source_path, env['CHIPSET'])
+
+  # We cannot stub out HWIO - raise build error if chipset config path doesn't exist.
+  if not os.path.exists(image_path):
+    env.PrintError("Missing HWIO config files for chipset: {}".format(env['CHIPSET']))
+    Exit(1)
+
+  file_list = env.FindFiles(['*'], image_path)
+  file_list.append(os.path.join(source_path, 'DalHWIO.xml'))
+
+  # Replace absolute path with BUILDPATH for all compiled files.
+  build_file_list = [file.replace(source_path, '${BUILDPATH}') if file.endswith('.c') else file for file in file_list]
+
+  env.AddDevCfgInfo(['DAL_DEVCFG_IMG'], 
+  {
+    'soc_xml': build_file_list,
+  })
+  env.PublishPrivateApi('SYSTEMDRIVERS_HWIO_DEVCFG', [
+     "../config/${CHIPSET}"
+  ])
+
+  #-------------------------------------------------------------------------------
+  # Pack out files
+  #-------------------------------------------------------------------------------
+  
+  # Remove target config files
+  ALL_CONFIG_FILES = env.FindFiles(
+  ['*'],
+  '../config/')
+  PACK_CONFIG_FILES = list(set(ALL_CONFIG_FILES) - set(file_list))
+  env.CleanPack(['CORE_MODEM'], PACK_CONFIG_FILES)

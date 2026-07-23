@@ -1,0 +1,136 @@
+#line 1 "../src/ipa_uc.scl"
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+#line 1 "../inc/IPA_3_5/ipa_uc_mem_layout.h"
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+       
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#line 16 "../src/ipa_uc.scl"
+
+UC_IRAM_LOAD 0x0 0x4000             
+{
+  IRAM_EXEC 0x0 0x4000              
+  {
+    * (+RO) 
+  }
+}
+
+UC_DRAM_LOAD 0x4000 NOCOMPRESS 0x1E00
+{
+  DRAM_EXEC 0x4000 0x1400
+  {
+    * (InRoot$$Sections)
+    *armlib*
+    * (.slow_code)
+    * (+RW)
+    * (+ZI)
+  }
+
+  ARM_LIB_STACK 0x5E00 EMPTY -0x200 { }
+}
+

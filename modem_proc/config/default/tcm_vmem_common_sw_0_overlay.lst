@@ -1,0 +1,84 @@
+*( .text._ZN10HandlePool13get_meta_infoElP21rflm_dm_handle_meta_s .text.cold._ZN10HandlePool13get_meta_infoElP21rflm_dm_handle_meta_s ) /* hotness=433.94 */
+
+*( .text.rflm_dm_get_handle_info .text.cold.rflm_dm_get_handle_info ) /* hotness=349.94 */
+
+*( .text.rf_common_leave_critical_section .text.cold.rf_common_leave_critical_section ) /* hotness=49.25 */
+
+*( .text.rf_common_enter_critical_section .text.cold.rf_common_enter_critical_section ) /* hotness=47.00 */
+
+*( .text.rflm_dm_get_autopin_buf_ptr .text.cold.rflm_dm_get_autopin_buf_ptr ) /* hotness=11.22 */
+
+*( .text.rflm_dm_get_populated_flag .text.cold.rflm_dm_get_populated_flag ) /* hotness=9.20 */
+
+*( .text.rflm_dm_get_script_buf_ptr .text.cold.rflm_dm_get_script_buf_ptr ) /* hotness=7.62 */
+
+*( .text.rflm_autopin_is_enabled .text.cold.rflm_autopin_is_enabled ) /* hotness=5.95 */
+
+*( .text.rfcommon_asdiv_get_current_position .text.cold.rfcommon_asdiv_get_current_position ) /* hotness=5.57 */
+
+*( .text.rflm_txagc_modem_set_iqmc .text.cold.rflm_txagc_modem_set_iqmc ) /* hotness=2.57 */
+
+*( .text.rflm_autopin_xpt_sanity_check .text.cold.rflm_autopin_xpt_sanity_check ) /* hotness=2.57 */
+
+*( .text.rflm_txagc_modem_set_iq_gain .text.cold.rflm_txagc_modem_set_iq_gain ) /* hotness=2.25 */
+
+*( .text.mpssperf_default_timer_callback_function .text.cold.mpssperf_default_timer_callback_function ) /* hotness=2.21 */
+
+*( .text.rflm_txagc_lookup_apt_opt1 .text.cold.rflm_txagc_lookup_apt_opt1 ) /* hotness=2.08 */
+
+*( .text.rflm_txagc_sync_data_buffer .text.cold.rflm_txagc_sync_data_buffer ) /* hotness=1.75 */
+
+*( .text.rflm_txagc_modem_set_xpt_mode .text.cold.rflm_txagc_modem_set_xpt_mode ) /* hotness=1.65 */
+
+*( .text.rflm_txagc_get_data .text.cold.rflm_txagc_get_data ) /* hotness=1.37 */
+
+*( .text.rf_dispatch_command .text.cold.rf_dispatch_command ) /* hotness=1.34 */
+
+*( .text.rflm_fbrx_get_gps_state .text.cold.rflm_fbrx_get_gps_state ) /* hotness=1.29 */
+
+*( .text.rflm_txagc_modem_config_fw_data .text.cold.rflm_txagc_modem_config_fw_data ) /* hotness=0.94 */
+
+*( .text.rflm_fbrx_get_run_decision .text.cold.rflm_fbrx_get_run_decision ) /* hotness=0.93 */
+
+*( .text.rflm_ccs_get_interface .text.cold.rflm_ccs_get_interface ) /* hotness=0.38 */
+
+*( .text.rflm_fbrx_update_tx_smps_pwr .text.cold.rflm_fbrx_update_tx_smps_pwr ) /* hotness=0.35 */
+
+*( .text.rflm_fbrx_convert_sum_to_dc_dbfs .text.cold.rflm_fbrx_convert_sum_to_dc_dbfs ) /* hotness=0.30 */
+
+*( .text.rfcmn_core_maat_update_send_msgr .text.cold.rfcmn_core_maat_update_send_msgr ) /* hotness=0.23 */
+
+*( .text._ZN28rfcommon_asdiv_tuner_manager21get_asdiv_device_listEh23rfdevice_type_enum_typePP14rfdevice_class .text.cold._ZN28rfcommon_asdiv_tuner_manager21get_asdiv_device_listEh23rfdevice_type_enum_typePP14rfdevice_class ) /* hotness=0.21 */
+
+*( .text.rfcmn_core_maat_log_maat_update .text.cold.rfcmn_core_maat_log_maat_update ) /* hotness=0.19 */
+
+*( .text.rflm_txagc_get_active_enh_buff_ptr .text.cold.rflm_txagc_get_active_enh_buff_ptr ) /* hotness=0.19 */
+
+*( .text.rfdevice_instance_num_get .text.cold.rfdevice_instance_num_get ) /* hotness=0.18 */
+
+*( .text.rfm_update_maat_info .text.cold.rfm_update_maat_info ) /* hotness=0.17 */
+
+*( .text.rflm_fbrx_get_gain_state .text.cold.rflm_fbrx_get_gain_state ) /* hotness=0.14 */
+
+*( .text.rflm_ccs_thread .text.cold.rflm_ccs_thread ) /* hotness=0.13 */
+
+*( .text.rflm_txagc_fbrx_wtr_data_prep .text.cold.rflm_txagc_fbrx_wtr_data_prep ) /* hotness=0.12 */
+
+*( .text._ZN8rfc_intf24get_cmn_rf_device_objectE23rfdevice_type_enum_typeh .text.cold._ZN8rfc_intf24get_cmn_rf_device_objectE23rfdevice_type_enum_typeh ) /* hotness=0.12 */
+
+*rflm_approx_ulin_to_dB_cubelut8.o( .text ) /*hotness=0.12 */
+
+*( .text.fw_rf_autopin_fbrx_tx_capt_proc .text.cold.fw_rf_autopin_fbrx_tx_capt_proc ) /* hotness=0.10 */
+
+*( .text.rflm_fbrx_get_log_capture_buffer_available_status .text.cold.rflm_fbrx_get_log_capture_buffer_available_status ) /* hotness=0.08 */
+
+*( .text.rfcmn_core_maat_update_handler .text.cold.rfcmn_core_maat_update_handler ) /* hotness=0.08 */
+
+*( .text.rflm_fbrx_get_exp_gain .text.cold.rflm_fbrx_get_exp_gain ) /* hotness=0.06 */
+
+*( .text.rf_apps_extract_umid .text.cold.rf_apps_extract_umid ) /* hotness=0.05 */
+
+*( .text.rflm_fbrx_update_bsc_results .text.cold.rflm_fbrx_update_bsc_results ) /* hotness=0.03 */
+
+
+

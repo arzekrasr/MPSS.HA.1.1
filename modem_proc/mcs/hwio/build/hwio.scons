@@ -1,0 +1,128 @@
+#===============================================================================
+#
+# MCS HWIO Scons
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2020 Qualcomm Technologies Incorporated.
+# All Rights Reserved.
+# Qualcomm Confidential and Proprietary
+
+# Export of this technology or software is regulated by the U.S. Government.
+# Diversion contrary to U.S. law prohibited.
+
+# All ideas, data and information contained in or disclosed by
+# this document are confidential and proprietary information of
+# Qualcomm Technologies Incorporated and all rights therein are expressly reserved.
+# By accepting this material the recipient agrees that this material
+# and the information contained therein are held in confidence and in
+# trust and will not be used, copied, reproduced in whole or in part,
+# nor its contents revealed in any manner to others without the express
+# written permission of Qualcomm Technologies Incorporated.
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/mcs.mpss/5.2/hwio/build/hwio.scons#12 $
+#
+#===============================================================================
+from glob import glob
+from os.path import join, basename
+
+Import('env')
+
+#-------------------------------------------------------------------------------
+# Skip Compilation on APQ builds
+#-------------------------------------------------------------------------------
+if 'USES_GNSS_ONLY_NO_WWAN' in env:
+    Return()
+
+#-------------------------------------------------------------------------------
+# Setup source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "../src"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Necessary API's for test purposes
+#-------------------------------------------------------------------------------
+env.RequirePublicApi(['QTF'], area='MOB')
+
+#-------------------------------------------------------------------------------
+# Generate the library and add to an image
+#-------------------------------------------------------------------------------
+# Construct the list of source files
+MCS_HWIO_SOURCES = ['${BUILDPATH}/' + basename(fname)
+                    for fname in glob(join(env.subst(SRCPATH), '*.c'))]
+
+env.AddLibrary(['MODEM_MODEM', 'MOB_MCS_COPPER'], 
+               '${BUILDPATH}/hwio', 
+               MCS_HWIO_SOURCES)
+
+#-------------------------------------------------------------------------------
+
+RCINIT_MODEM_CAPABILITY_INIT = {
+ 'sequence_group'             : env.subst('$MODEM_DRIVER'),   # required
+ 'init_name'                  : 'hwio_cap_init',              # required
+ 'init_function'              : 'hwio_cap_init',              # opt
+ 'dependencies'               : ['mcpm'],                     # opt [py list]
+ 'policy_optin'               : ['default', 'ftm', ],
+}
+
+if 'USES_MODEM_RCINIT' in env:
+   RCINIT_MODEM_CAPABILITY = ['MODEM_MODEM', 'CORE_QDSP6_SW']
+   env.AddRCInitFunc(RCINIT_MODEM_CAPABILITY, RCINIT_MODEM_CAPABILITY_INIT)
+
+# Load test units
+env.LoadSoftwareUnits()
+
+#--------------------------------------------------------------------------------
+# HWIO
+#  ie. ./build/ms>build 9635.gen.test IMAGE=hwio --filter=mcs/hwio CHIPSET=mdm9x35
+#--------------------------------------------------------------------------------
+
+if env.has_key('HWIO_IMAGE'):
+
+  CHIPSET  = env.get('CHIPSET')
+  HWIOFILE = '$MCS_ROOT/api/hwio/$CHIPSET/mcs_hwio_modem.h'
+
+  # Modem (Habanero) registers
+  if (CHIPSET == 'kamorta' or CHIPSET == 'qtang2' or CHIPSET == 'atherton' or CHIPSET == 'divar' or CHIPSET == 'aminiaq'):
+    env.AddHWIOFile('HWIO', [
+      {
+        'filename': HWIOFILE,
+        'bases': ['MSS_TOP'], 
+        'output-fvals' : True,
+        'output-phys': True,
+        'output-resets': True,
+        # if required... 'modules-exclude': ['MSS_NAV'],
+        'modules': ['TCSR_TCSR_MUTEX','TCSR_TCSR_REGS','SECURITY_CONTROL_CORE',
+                    'QDSS_QDSS_QDSS_CSR','QDSS_AODBG_SWAOCSR_SWAOCSR_SWAOCSR',
+                    'QDSS_QDSS_ETFETB_ETFETB_CXTMC_F128W16K',
+		    'QDSS_QDSS_ETFETB_ETFETB_CXTMC_F128W8K',
+                    'QDSS_QDSS_QDSS_DL_SLV_QATBFUNNEL_QATBFUNNEL_QATBFUNNEL_64W8SP',
+                    'QDSS_QDSS_QDSS_DL_SLV_TPDA_TPDA_TPDA_S16_W64_D8_M64_EMBED',
+		    'QDSS_QDSS_QDSS_DL_SLV_TPDA_TPDA_TPDA_S22_W64_D8_M64_EMBED',
+                    'QDSS_QDSS_ETR_ETR_CXTMC_R64W32D','QDSS_QDSS_IN_FUN0_IN_FUN0_CXATBFUNNEL_128W8SP',
+                    'QDSS_QDSS_IN_FUN1_IN_FUN1_CXATBFUNNEL_128W8SP','QDSS_QDSS_MERG_FUN_MERG_FUN_CXATBFUNNEL_128W2SP',
+                    'QDSS_QDSS_CSTPIU_CSTPIU_CSTPIU','MCCC_MCCC_REGS','MTC_CLK'],
+        'module-filter-include': {'TCSR_TCSR_MUTEX': ['TCSR_MSS_MODEM'],
+                                  'TCSR_TCSR_REGS': ['TCSR_SOC_HW_VERSION'],
+                                  'SECURITY_CONTROL_CORE': ['QFPROM','FEATURE_CONFIG3'],
+                                  'MCCC_MCCC_REGS': ['MCCC_MCCC_CLK_PERIOD']},
+        'create-array': [
+          [ '^RXFE_ADC_\w+_ADC0$', { 'array-offset': 0x0100, 'max-index': 3, 'arg': 'a', 'arg-pos': -1 } ],
+          [ '^RXFE_WB_\w+_WB0$',   { 'array-offset': 0x1000, 'max-index': 3, 'arg': 'w', 'arg-pos': -1 } ],
+          [ '^RXFE_NB_\w+_NB0$',   { 'array-offset': 0x1000, 'max-index': 5, 'arg': 'n', 'arg-pos': -1 } ],
+          [ '^RXFE_CMNNOTCH_FILT0_CFG[0-1]$', { 'array-offset': 0x0010, 'max-index': 3, 'arg': 'n', 'arg-pos': -6 } ],
+          [ '^MSS_CC_MSS_BBRX0_MUX_SEL$', { 'array-offset': 0x0004, 'max-index': 3, 'arg': 'a', 'arg-pos': -9 } ],
+          [ '^MSS_CC_MSS_BBRX0_MISC$', { 'array-offset': 0x0004, 'max-index': 3, 'arg': 'a', 'arg-pos': -6 } ],
+          [ '^TXR_\w+_A0$', { 'array-offset': 0x2000, 'max-index' : 1, 'arg': 'n', 'arg-pos': -1 } ],
+          [ '^TXC_\w+_A0$', { 'array-offset': 0x2000, 'max-index' : 1, 'arg': 'n', 'arg-pos': -1 } ],
+          [ '^TX_STMR_TRIG_\w+_0$', { 'array-offset': 0x4, 'max-index': 1, 'arg': 'c', 'arg-pos': -1 } ],
+          [ '^MCDMA_TS_DMA_CH0_WORD[0-2]$', { 'array-offset': 0x100, 'max-index': 4, 'arg': 'n', 'arg-pos': -7 } ],
+          [ '^(TX|ET)?DAC_.*_0$', { 'array-offset': 0x800, 'max-index': 1, 'arg': 'c', 'arg-pos': -1 } ],
+        ],
+        'unroll-array': [ 'TX_LTE_CA_MIXER_ROTATOR_CTRL_WD_Cc', 'TX_LTE_CA_MIXER_ROTATOR_CTRL_WD_OFFSET_Cc', 'TX_LTE_CA_IQ_GAIN_Cc', 'TX_LTE_CA_IQ_GAIN_SET2_Cc', 'TX_LTE_CA_IQ_GAIN_SET3_Cc', 'TX_LTE_CA_IQ_GAIN_IMM_Cc', 'TX_LTE_CA_TIMESTAMP_Tc', 'TX_LTE_CA_UP2_DM_BP_SEL_Cc', 'TX_LTE_CA_SAMPLE_COUNT_Cc', 'TX_LTE_CA_IQ_GAIN_LATCHED_Cc' ],
+      }
+    ])

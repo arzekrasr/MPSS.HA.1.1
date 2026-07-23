@@ -1,0 +1,157 @@
+#===============================================================================
+#
+# Target-Level Build Script for Modem Processor
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2016 by QUALCOMM Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/bsp/testpd_img/build/testpd_img.scons#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Change: 18983508 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 05/27/16   tkuo    ported
+#===============================================================================
+import sys
+import os
+Import('env')
+
+env = env.Clone()
+
+#------------------------------------------------------------------------------
+# Check if we need to load this script or just bail-out
+#------------------------------------------------------------------------------
+# alias first alias is always the target then the other possibles
+aliases = ['testpd_img']
+
+# # init environment variables
+# boot_img_name="bootimage_relocflag_${BUILD_ID}"
+# boot_img_name_non_reloc="bootimage_nonrelocflag_${BUILD_ID}"
+
+env.InitImageVars(
+   alias_list=aliases,           # aliases
+   proc='qdsp6',              # proc
+   config='qdsp6_sw',
+   plat='qurt',
+   # target=boot_img_name,# target (elf, image file name)
+   tools = [
+       '${BUILD_ROOT}/core/bsp/build/scripts/mbn_builder.py',
+       '${BUILD_ROOT}/core/bsp/build/scripts/QurtImageSconsBuilder.py',
+       '${BUILD_ROOT}/core/bsp/build/scripts/hexagon_strip_builder.py',
+       '${BUILD_ROOT}/core/bsp/build/scripts/QurtRamfsSconsBuilder.py',
+#       '${BUILD_ROOT}/tools/build/scons/sectools/sectools_builder.py',
+       '${BUILD_ROOT}/sectools/sectools_builder.py',
+       ]
+   )
+
+if not env.CheckAlias(alias_list=aliases):
+   Return()
+   
+#---------------------------------------------------------------------------
+# Now that we know we need to build something, the first thing we need
+# to do is add our image to BuildProducts.txt, so that tools can verify
+# when our build is successful.  Make sure we append, so that we don't
+# overwrite other images that have written to this file.
+#---------------------------------------------------------------------------
+
+testpd_files = []
+testpd_files.append(env.BuildProductsFile ("${BUILDPATH}/BuildProducts.txt", "${BUILD_ROOT}/build/ms/bin/${SHORT_BUILDPATH}/testpd.mbn"))
+
+#---------------------------------------------------------------------------
+# Load in CBSP uses and path variables
+#---------------------------------------------------------------------------
+env.LoadToolScript('build_utils', toolpath = ['${BUILD_ROOT}/build/scripts'])
+env.InitTargetVariation()
+env.InitBuildConfig()
+
+#---------------------------------------------------------------------------
+# Load in the tools scripts
+#---------------------------------------------------------------------------
+
+env.Replace(QDSP6_LIBDIR = "${COREBSP_ROOT}/kernel/qurt/install/modemv65/lib")
+env.LoadToolScript('hexagon', toolpath = ['${BUILD_ROOT}/tools/build/scons/scripts'])
+# don't use this path for sectools due to scons error. will update it as soon as multi_pd_img.scons moves to new path
+env.LoadToolScript('sectools_builder', toolpath = ['${BUILD_ROOT}/sectools'])
+#env.LoadToolScript('sectools_builder', toolpath = ['${BUILD_ROOT}/tools/build/scons/sectools'])
+    
+env.Append(CFLAGS = ARGUMENTS.get('T_CFLAGS', '') + ' ')
+env.Append(LFLAGS = ARGUMENTS.get('T_LFLAGS', '') + ' ')
+
+#this is the path for kernel to be used in multi PD build
+env.Replace(QDSP6_QURT_TOOLDIR = "${COREBSP_ROOT}/kernel/qurt/install/modemv5/scripts")
+if 'AddDummySegBuilder' not in env.get('BUILDERS'):
+   env.LoadToolScript('kernel_builders', toolpath=['${COREBSP_ROOT}/bsp/build/scripts'])
+#---------------------------------------------------------------------------
+# Load in the tools scripts
+#---------------------------------------------------------------------------
+target_images = [testpd_files]
+build_ms_targets = []
+
+
+#input to this scons
+user_img = env.RealPath('${BUILD_MS_ROOT}/M${BUILD_ASIC}${BUILD_ID}${BUILD_VER}_USER_MERGED.elf', posix=True)
+
+#rename user_merged.elf to testpd_merged.elf
+testpd_img = env.InstallAs('${BUILD_MS_ROOT}/TESTPD_MERGED.elf', user_img)
+
+# Strip File
+user_stripped_img_name =  env.RealPath('${BUILD_MS_ROOT}/M${BUILD_ASIC}${BUILD_ID}${BUILD_VER}/TESTPD_MERGED_STRIPPED.elf', posix=True)
+
+# Stripped USER image for LE meta build
+user_stripped_img = env.HexagonStripBuilder(user_stripped_img_name, testpd_img, OPTIONS='-s -g')
+
+target_images += [testpd_img, user_stripped_img]
+
+# generate mbn out of the RamFS ELF
+install_root = env.subst('${MBN_ROOT}')
+image_name = 'testpd'
+installed_unsigned_root = env.SectoolGetUnsignedInstallPath(install_base_dir=install_root)
+
+multipd_mbn_mn = env.MbnBuilder("${SHORT_BUILDPATH}/mpd", testpd_img, IMAGE_TYPE="qdsp6sw",
+   FLASH_TYPE=env['TARGET_FLASH_TYPE'],ENABLE_RELOCATABLE=True,
+   MBN_FILE=os.path.join(installed_unsigned_root, image_name))
+
+#----------------------------------------------------------------------------
+# Sectools signing
+# Default mapping will be used if msm_jtag_mapping.xml does not exist
+#----------------------------------------------------------------------------
+# Sign MN RamFS MBN
+msm_jtag_mapping_path = env.RealPath('${BUILD_ROOT}/build/ms/msm_jtag_mapping.xml')
+sectools_mn_signed_mbn = env.SectoolBuilder(
+       target_base_dir = '${SHORT_BUILDPATH}', 
+       source= multipd_mbn_mn,
+       sign_id="qdsp6sw",
+       msmid = env['MSM_ID'],
+     #  soc_hw_version = "0x30020000",
+     #  config = '${BUILD_ROOT}/sectools/config/integration/secimagev2.xml',
+     #  soc_vers = "0x3005",
+       sectools_install_base_dir = install_root,
+       install_file_name = image_name + '.mbn',
+       msm_jtag_mapping_file=msm_jtag_mapping_path)
+
+
+msm_jtag_mapping_path = env.RealPath('${BUILD_ROOT}/build/ms/msm_jtag_mapping.xml')
+
+target_images.extend([sectools_mn_signed_mbn])
+
+target_images.extend([build_ms_targets,
+                     multipd_mbn_mn,
+                     # target_elf,
+                     # obj_mbn
+                     ])
+
+
+print FindFile('build.cmd', '${BUILD_MS_ROOT}')
+for alias in aliases:
+   env.Alias(alias, target_images)

@@ -1,0 +1,32 @@
+#=============================================================================
+# SOFTWARE SWITCHES Settings
+#
+# Target:    All
+# Processor: All
+#
+#=============================================================================
+# $Header: //components/rel/core.mpss/10.0/settings/systemdrivers/SoftwareSwitches/build/SoftwareSwitches.scons#1 $
+#=============================================================================
+#               Copyright 2017 QUALCOMM Technologies, Incorporated.
+#                           All Rights Reserved.
+#                         QUALCOMM Proprietary/GTDR
+#=============================================================================
+
+import os
+
+Import('env')
+
+#-----------------------------------------------------------------------------
+# Define paths
+#-----------------------------------------------------------------------------
+
+SRCPATH = "../config"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+if 'USES_DEVCFG' in env:
+   DEVCFG_IMG = ['DAL_DEVCFG_IMG']
+   env.AddDevCfgInfo(DEVCFG_IMG, 
+   {
+      'soc_xml' : ['${BUILD_ROOT}/core/settings/systemdrivers/SoftwareSwitches/config/SoftwareSwitches.xml']
+   })   

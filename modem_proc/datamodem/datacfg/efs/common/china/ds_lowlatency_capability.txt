@@ -1,0 +1,6 @@
+capmask_super_low:4095;
+capmask_very_low:3839;
+capmask_low:3711;
+capmask_normal:64;
+capmask_reserved1:4095;
+capmask_reserved2:4095;

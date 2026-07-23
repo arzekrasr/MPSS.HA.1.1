@@ -1,0 +1,234 @@
+/* List of files to compress for Q6zip. Empty list disables the feature */
+
+__swapped_segments_text_start__ = .;
+
+/* TEXT */
+*modem_proc/mmcp/mmode*:(  .text  EXCLUDE_FILE(sdtask.o cmdbg.o sdss.o cmtask.o cmstats.o cmwaoc.o cmcc.o cmpmprx.o cmcall.o cm.o cmltecall.o cmlog.o qmi_voice_cm_if.o) .text.* .gnu.linkonce.t.* )
+*modem_proc/mmcp/policyman*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/mmcp/wms*:(  .text  .text.* .gnu.linkonce.t.* )
+
+*modem_proc/mmcp/nas/cb*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/mmcp/nas/cnm*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/mmcp/nas/mm*:(  .text  EXCLUDE_FILE(emm_rrc_handler.o mmcoord.o mmtask.o emm_database.o mmutils.o emm_utility.o emm_security.o) .text.* .gnu.linkonce.t.* )
+*modem_proc/mmcp/nas/mn*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/mmcp/nas/rabm*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/mmcp/nas/reg*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/mmcp/nas/sm*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/mmcp/nas/tc*:(  .text  .text.* .gnu.linkonce.t.* )
+/* 8K *modem_proc/mmcp/nas/services*:(  .text  .text.* .gnu.linkonce.t.* ) */
+
+*modem_proc/datamodem/3gpp2*:(  .text  EXCLUDE_FILE(dsrlpi.o ds3gmmgsdiif.o ds707_sec_pkt_mgr_util.o ds3gsubsmgr.o) .text.* .gnu.linkonce.t.* )
+
+*modem_proc/datamodem/protocols/inet*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/datamodem/protocols/linklayer*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/datamodem/protocols/mip*:(  .text  .text.* .gnu.linkonce.t.* )
+
+*modem_proc/datamodem/interface/qmicore*:(  .text EXCLUDE_FILE(ds_qmi_svc.o) .text.* .gnu.linkonce.t.* )
+/* 268K *modem_proc/datamodem/interface/qmidata*:(  .text  .text.* .gnu.linkonce.t.* ) */
+*modem_proc/datamodem/interface/qmimsglib*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/datamodem/interface/rmifacectls*:(EXCLUDE_FILE(ds_rmnet_xport.o)  .text EXCLUDE_FILE(ds_rmnet_meta_sm.o ds_rmnet_task.o ds_rmnet_xport.o) .text.* .gnu.linkonce.t.* )
+*modem_proc/datamodem/interface/sysapi*:(  .text EXCLUDE_FILE(ps_sys_event.o ps_sys.o)  .text.* .gnu.linkonce.t.* )
+/* 10K *modem_proc/datamodem/interface/tasks*:(  .text  .text.* .gnu.linkonce.t.* )  */
+/* ps_iface_ipfltr_ipa.o: ps_iface_ipfltri_ipa_low_latency_traffic_status_cb */
+*modem_proc/datamodem/interface/netiface*:(EXCLUDE_FILE(ps_iface_ipfltr_ipa.o)  .text EXCLUDE_FILE(ps_iface_ipfltr_ipa.o ps_phys_link.o) .text.* .gnu.linkonce.t.* )
+*modem_proc/datamodem/interface/pssock*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/datamodem/interface/api*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/datamodem/interface/atcop*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/datamodem/interface/dsnet*:(  .text  .text.* .gnu.linkonce.t.* )
+/* 12K *modem_proc/datamodem/interface/dsprofile*:(  .text  .text.* .gnu.linkonce.t.* ) */
+/* 29K *modem_proc/datamodem/interface/dsprofiledb*:(  .text  .text.* .gnu.linkonce.t.* ) */
+*modem_proc/datamodem/interface/dss*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/datamodem/interface/dssock*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/datamodem/interface/dssvc*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/datamodem/interface/ifacectls*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/datamodem/interface/mux*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/datamodem/interface/utils*:(  EXCLUDE_FILE(ps_system_heap.o ps_system_heap_cs.o ps_crit_sect_rex.o ps_crit_sect_qtf.o ps_crit_sect_cs.o ps_timer_rex.o pstimer.o ds_Utils_CritSect.o qmi_crit_sect_rex.o) .text  EXCLUDE_FILE(ps_system_heap.o ps_system_heap_cs.o ps_crit_sect_rex.o ps_crit_sect_qtf.o ps_crit_sect_cs.o ps_timer_rex.o pstimer.o ds_Utils_CritSect.o qmi_crit_sect_rex.o) .text.* .gnu.linkonce.t.* )
+
+*modem_proc/datamodem/3gpp/comptask*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/datamodem/3gpp/csd*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/datamodem/3gpp/dsprofile*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/datamodem/3gpp/embms*:(  .text  .text.* .gnu.linkonce.t.* )
+/* 2K *modem_proc/datamodem/3gpp/msgr*:(  .text  .text.* .gnu.linkonce.t.* ) */
+*modem_proc/datamodem/3gpp/lteps*:(  .text  .text.* .gnu.linkonce.t.* )
+/* 12K *modem_proc/datamodem/3gpp/pdcp*:(  .text  .text.* .gnu.linkonce.t.* ) */
+/* 250K *modem_proc/datamodem/3gpp/ps*:(  .text  .text.* .gnu.linkonce.t.* ) */
+*modem_proc/datamodem/3gpp/rmsm*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/datamodem/3gpp/umtsps*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/datamodem/wlan*:(  .text  .text.* .gnu.linkonce.t.* )
+
+*modem_proc/ims*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/dataims*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/datamodem/ims*:(  .text  .text.* .gnu.linkonce.t.* )
+
+*modem_proc/uim/estk*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/uim/gstk*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/uim/mmgsdi*:(  .text  .text.* .gnu.linkonce.t.* )
+/* 33K *modem_proc/uim/nvruim*:(  .text  .text.* .gnu.linkonce.t.* ) */
+/* 7K *modem_proc/uim/obdapp*:(  .text  .text.* .gnu.linkonce.t.* ) */
+*modem_proc/uim/pbm*:(  .text  .text.* .gnu.linkonce.t.* )
+/* 4K *modem_proc/uim/uimcallctrl*:(  .text  .text.* .gnu.linkonce.t.* ) */
+*modem_proc/uim/uimdiag*:(  .text  .text.* .gnu.linkonce.t.* )
+/* 14K *modem_proc/uim/uimdrv*:(  .text  .text.* .gnu.linkonce.t.* ) */
+*modem_proc/uim/uimqmi*:(  .text  .text.* .gnu.linkonce.t.* )
+
+/* 283K *modem_proc/qchat*:( .text  EXCLUDE_FILE(*osal_memdebug.o ) .text.* .gnu.linkonce.t.* ) */
+
+*modem_proc/mcfg*:(  .text EXCLUDE_FILE(*mcfg_nv.o *mcfg_mmu.o) .text.* .gnu.linkonce.t.* )
+
+*modem_proc/wcdma/rrc*:(  .text  EXCLUDE_FILE(rrcsibproc.o  rrcrbe.o rrctmr.o rrcnv.o rrcllctrchie.o rrcrbcommon.o rrccmd.o) .text.* .gnu.linkonce.t.* )
+*modem_proc/tdscdma/rrc*:(  .text EXCLUDE_FILE(dispatcher.o dsrrcllcoc.o dsrrcscmgr.o rcasn1util.o rrccsputil.o rrcllcrbie.o rrcsibproc.o scfaparser.o tdscfaparser.o tdsl1m.o tdsl1trm.o tdsrrcasn1_ieDec.o tdsrrcasn1_pduDec.o tdsrrcasn1util.o tdsrrccho.o tdsrrccmd.o tdsrrccsp.o tdsrrccsputil.o tdsrrccu.o tdsrrcdata.o tdsrrcdispatcher.o tdsrrcdt.o tdsrrcifreq.o tdsrrciho.o tdsrrcirat.o tdsrrclbt.o tdsrrclcm.o tdsrrcllcmsgie.o tdsrrcllc.o tdsrrcllcoc.o tdsrrcllcpcie.o tdsrrcllcrbie.o tdsrrcllctrchie.o tdsrrcmcm.o tdsrrcmeas.o tdsrrcmisc.o tdsrrcnv.o tdsrrcpcreconfig.o tdsrrcqsh.o tdsrrcrbcommon.o tdsrrcrbe.o tdsrrcrbreconfig.o tdsrrcrbr.o tdsrrcrce.o tdsrrcscmgr.o tdsrrcsibcollect.o tdsrrcsibdb.o tdsrrcsibproc.o tdsrrcsmc.o tdsrrctcreconfig.o tdsrrctmr.o tdsrrctvm.o tdsrrcueimeas.o tdsrrcumi.o tdsrrcwrm.o tdsrrcossinit.o) .text.* .gnu.linkonce.t.* )
+*modem_proc/lte/RRC*:(EXCLUDE_FILE(lte_rrc_controller.o lte_rrc_csp.o lte_rrc_irat_to_tds_mgr.o lte_rrc_irat_utils.o lte_rrc_llcdb.o lte_rrc_llc.o lte_rrc_pendq.o lte_rrc_plmn_search.o lte_rrc_sec.o lte_rrc_sib.o lte_rrc_stm.o lte_rrc_utils.o lte_rrc_misc.o lte_rrc_dt.o lte_rrc_ueinfo.o lte_rrc_sib.o lte_rrc_csg_asf.o lte_rrc_irat_to_w_mgr.o lte_rrc_osys_asn1Dec.o lte_rrc_osys_asn1Enc.o lte_rrc_osys_els_asn1Dec.o lte_rrc_osys_els_asn1Enc.o) .text  EXCLUDE_FILE(lte_rrc_controller.o lte_rrc_csp.o lte_rrc_irat_to_tds_mgr.o lte_rrc_irat_utils.o lte_rrc_llcdb.o lte_rrc_llc.o lte_rrc_pendq.o lte_rrc_plmn_search.o lte_rrc_sec.o lte_rrc_sib.o lte_rrc_stm.o lte_rrc_utils.o lte_rrc_misc.o lte_rrc_dt.o lte_rrc_ueinfo.o lte_rrc_sib.o lte_rrc_csg_asf.o lte_rrc_irat_to_w_mgr.o lte_rrc_osys_asn1Dec.o lte_rrc_osys_asn1Enc.o lte_rrc_osys_els_asn1Dec.o lte_rrc_osys_els_asn1Enc.o) .text.* .gnu.linkonce.t.* )
+*modem_proc/1x/cp*:(  .text  EXCLUDE_FILE(mccqsh.o mccsup.o mc.o) .text.* .gnu.linkonce.t.* )
+*modem_proc/hdr/cp*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/geran/grr*:(  .text  EXCLUDE_FILE(rr_general.o  rr_main.o rr_control.o rr_gprs_debug.o rr_multi_sim.o rr_timer.o) .text.* .gnu.linkonce.t.* )
+
+
+
+/* 213K *modem_proc/core/apttests*:(  .text  .text.* .gnu.linkonce.t.* ) */
+/* 122K *modem_proc/core/storage/efs*:(  .text  .text.* .gnu.linkonce.t.* ) */
+*modem_proc/core/securemsm/smetest*:(  .text  .text.* .gnu.linkonce.t.* )
+
+/* 29K *modem_proc/gps/gnss/common*:(  .text  .text.* .gnu.linkonce.t.* ) */
+*modem_proc/gps/gnss/diag*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/gps/gnss/loc_mw*:(EXCLUDE_FILE(loc_api.o) .text EXCLUDE_FILE(loc_api.o) .text.* .gnu.linkonce.t.* )
+/* 32K *modem_proc/gps/gnss/otdoa*:(  .text  .text.* .gnu.linkonce.t.* ) */
+/* 10K *modem_proc/gps/gnss/mgp/common*:(  .text  .text.* .gnu.linkonce.t.* ) */
+/* 618K *modem_proc/gps/gnss/mgp/me*:(  .text  .text.* .gnu.linkonce.t.* ) */
+*modem_proc/gps/gnss/mgp/pe*:(  .text  .text.* .gnu.linkonce.t.* )
+
+/* 4K *modem_proc/gps/gnss/osapi*:(  .text  .text.* .gnu.linkonce.t.* ) */
+*modem_proc/gps/gnss/pd_comms*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/gps/gnss/ppm*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/gps/gnss/sdp*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/gps/gnss/sm*:(  .text EXCLUDE_FILE(tm_l1_iface.o) .text.* .gnu.linkonce.t.* )
+*modem_proc/gps/gnss/tle*:(  .text  .text.* .gnu.linkonce.t.* )
+
+*modem_proc/wcdma/test*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/tdscdma/test*:(  .text  .text.* .gnu.linkonce.t.* )
+
+/* 199K *modem_proc/mpower*:(  .text .text.* .gnu.linkonce.t.* ) */
+/* 24K *modem_proc/core/services/compression*:(  .text  .text.* .gnu.linkonce.t.* ) */
+/* 20K *modem_proc/core/services/nv*:(  .text  .text.* .gnu.linkonce.t.* ) */
+
+*modem_proc/sec*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/cta*:( .text  EXCLUDE_FILE(*ifta.o *priv_utils.o) .text.* .gnu.linkonce.t.* )
+/* 17K *modem_proc/core/testframework*:(  .text  .text.* .gnu.linkonce.t.* ) */
+
+. = ALIGN(4K);
+__swapped_segments_text_end__ = .;
+
+/* RODATA */
+__swapped_segments_rodata_start__ = .;
+
+/* RODATA */
+*modem_proc/mmcp/mmode*:(  .rodata  EXCLUDE_FILE(sdtask.o cmdbg.o sdss.o cmtask.o cmstats.o cmwaoc.o cmcc.o  cmcall.o cm.o cmltecall.o cmlog.o qmi_voice_cm_if.o) .rodata.* .gnu.linkonce.r.* )
+*modem_proc/mmcp/policyman*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/mmcp/wms*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+
+*modem_proc/mmcp/nas/cb*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/mmcp/nas/cnm*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/mmcp/nas/mm*:(  EXCLUDE_FILE(emm_rrc_handler.o) .rodata  EXCLUDE_FILE(emm_rrc_handler.o mmcoord.o emm_rrc_handler.o) .rodata.* .gnu.linkonce.r.* )
+*modem_proc/mmcp/nas/mn*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/mmcp/nas/rabm*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/mmcp/nas/reg*:(  .rodata   EXCLUDE_FILE(reg_state.o reg_state_inactive.o)  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/mmcp/nas/sm*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/mmcp/nas/tc*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+/* *modem_proc/mmcp/nas/services*:(  .rodata  .rodata.* .gnu.linkonce.r.* ) */
+
+*modem_proc/datamodem/3gpp2*:(  .rodata  EXCLUDE_FILE(dsrlpi.o ds3gmmgsdiif.o ds707_sec_pkt_mgr_util.o ds3gsubsmgr.o) .rodata.* .gnu.linkonce.r.* )
+
+*modem_proc/datamodem/protocols/inet*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/datamodem/protocols/linklayer*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/datamodem/protocols/mip*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+
+*modem_proc/datamodem/interface/qmicore*:(  .rodata EXCLUDE_FILE(ds_qmi_svc.o)  .rodata.* .gnu.linkonce.r.* )
+/* *modem_proc/datamodem/interface/qmidata*:(  .rodata  .rodata.* .gnu.linkonce.r.* ) */
+*modem_proc/datamodem/interface/qmimsglib*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+/* ds_rmnet_xport.o: rmnet_xport_ep_cfg_done_cb, referenced by IPA */
+*modem_proc/datamodem/interface/rmifacectls*:( EXCLUDE_FILE(ds_rmnet_xport.o) .rodata  EXCLUDE_FILE(ds_rmnet_meta_sm.o ds_rmnet_task.o ds_rmnet_xport.o) .rodata.* .gnu.linkonce.r.* )
+*modem_proc/datamodem/interface/sysapi*:(  .rodata  EXCLUDE_FILE(ps_sys_event.o ps_sys.o) .rodata.* .gnu.linkonce.r.* )
+/* *modem_proc/datamodem/interface/tasks*:(  .rodata  .rodata.* .gnu.linkonce.r.* )  */
+*modem_proc/datamodem/interface/netiface*:( EXCLUDE_FILE(ps_iface_ipfltr_ipa.o) .rodata  EXCLUDE_FILE(ps_iface_ipfltr_ipa.o ps_phys_link.o) .rodata.* .gnu.linkonce.r.* )
+*modem_proc/datamodem/interface/pssock*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/datamodem/interface/api*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/datamodem/interface/atcop*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/datamodem/interface/dsnet*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+/* *modem_proc/datamodem/interface/dsprofile*:(  .rodata  .rodata.* .gnu.linkonce.r.* ) */
+/* *modem_proc/datamodem/interface/dsprofiledb*:(  .rodata  .rodata.* .gnu.linkonce.r.* ) */
+*modem_proc/datamodem/interface/dss*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/datamodem/interface/dssock*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/datamodem/interface/dssvc*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/datamodem/interface/ifacectls*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/datamodem/interface/mux*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/datamodem/interface/utils*:(  EXCLUDE_FILE(ps_system_heap.o ps_system_heap_cs.o ps_crit_sect_rex.o ps_crit_sect_qtf.o ps_crit_sect_cs.o ps_timer_rex.o pstimer.o ds_Utils_CritSect.o qmi_crit_sect_rex.o) .rodata  EXCLUDE_FILE(ps_system_heap.o ps_system_heap_cs.o ps_crit_sect_rex.o ps_crit_sect_qtf.o ps_crit_sect_cs.o ps_timer_rex.o pstimer.o ds_Utils_CritSect.o qmi_crit_sect_rex.o) .rodata.* .gnu.linkonce.r.* )
+
+*modem_proc/datamodem/3gpp/comptask*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/datamodem/3gpp/csd*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/datamodem/3gpp/dsprofile*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/datamodem/3gpp/embms*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+/* *modem_proc/datamodem/3gpp/msgr*:(  .rodata  .rodata.* .gnu.linkonce.r.* ) */
+*modem_proc/datamodem/3gpp/lteps*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+/* *modem_proc/datamodem/3gpp/pdcp*:(  .rodata  .rodata.* .gnu.linkonce.r.* ) */
+/* *modem_proc/datamodem/3gpp/ps*:(  .rodata  .rodata.* .gnu.linkonce.r.* ) */
+*modem_proc/datamodem/3gpp/rmsm*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/datamodem/3gpp/umtsps*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/datamodem/wlan*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+
+*modem_proc/ims*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/dataims*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/datamodem/ims*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+
+*modem_proc/uim/estk*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/uim/gstk*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/uim/mmgsdi*:(  .rodata   EXCLUDE_FILE(mmgsdiutil.o)  .rodata.* .gnu.linkonce.r.* )
+/* *modem_proc/uim/nvruim*:(  .rodata  .rodata.* .gnu.linkonce.r.* ) */
+/* *modem_proc/uim/obdapp*:(  .rodata  .rodata.* .gnu.linkonce.r.* ) */
+*modem_proc/uim/pbm*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+/* *modem_proc/uim/uimcallctrl*:(  .rodata  .rodata.* .gnu.linkonce.r.* ) */
+*modem_proc/uim/uimdiag*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+/* *modem_proc/uim/uimdrv*:(  .rodata  .rodata.* .gnu.linkonce.r.* ) */
+*modem_proc/uim/uimqmi*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+
+/* *modem_proc/qchat*:( .rodata  EXCLUDE_FILE(*osal_memdebug.o ) .rodata.* .gnu.linkonce.r.* ) */
+
+*modem_proc/mcfg*:(  .rodata EXCLUDE_FILE(*mcfg_nv.o *mcfg_mmu.o) .rodata.* .gnu.linkonce.r.* )
+*modem_proc/wcdma/rrc*:(  .rodata   EXCLUDE_FILE(rrcsibproc.o  rrcrbe.o rrctmr.o rrcnv.o rrcllctrchie.o rrcrbcommon.o rrccmd.o)  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/tdscdma/rrc*:( EXCLUDE_FILE(tdscfaparser.o tdsrrciho.o tdsrrcasn1_pduDec.o tdsrrcasn1_ieDec.o tdsrrctmr.o) .rodata   EXCLUDE_FILE(dispatcher.o dsrrcllcoc.o dsrrcscmgr.o rcasn1util.o rrccsputil.o rrcllcrbie.o rrcsibproc.o scfaparser.o tdscfaparser.o tdsl1m.o tdsl1trm.o tdsrrcasn1_ieDec.o tdsrrcasn1_pduDec.o tdsrrcasn1util.o tdsrrccho.o tdsrrccmd.o tdsrrccsp.o tdsrrccsputil.o tdsrrccu.o tdsrrcdata.o tdsrrcdispatcher.o tdsrrcdt.o tdsrrcifreq.o tdsrrciho.o tdsrrcirat.o tdsrrclbt.o tdsrrclcm.o tdsrrcllcmsgie.o tdsrrcllc.o tdsrrcllcoc.o tdsrrcllcpcie.o tdsrrcllcrbie.o tdsrrcllctrchie.o tdsrrcmcm.o tdsrrcmeas.o tdsrrcmisc.o tdsrrcnv.o tdsrrcpcreconfig.o tdsrrcqsh.o tdsrrcrbcommon.o tdsrrcrbe.o tdsrrcrbreconfig.o tdsrrcrbr.o tdsrrcrce.o tdsrrcscmgr.o tdsrrcsibcollect.o tdsrrcsibdb.o tdsrrcsibproc.o tdsrrcsmc.o tdsrrctcreconfig.o tdsrrctmr.o tdsrrctvm.o tdsrrcueimeas.o tdsrrcumi.o tdsrrcwrm.o)  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/lte/RRC*:(EXCLUDE_FILE(lte_rrc_controller.o lte_rrc_csp.o lte_rrc_irat_to_tds_mgr.o lte_rrc_irat_utils.o lte_rrc_llcdb.o lte_rrc_llc.o lte_rrc_pendq.o lte_rrc_plmn_search.o lte_rrc_sec.o lte_rrc_sib.o lte_rrc_stm.o lte_rrc_utils.o __lte_rrc_llc_int.o mmgsdi.o __lte_rrc_dt_int.o __lte_rrc_plmn_search_int.o  lte_rrc_ueinfo.o lte_rrc_sib.o lte_rrc_csg_asf.o lte_rrc_irat_to_w_mgr.o lte_rrc_osys_asn1Dec.o lte_rrc_osys_asn1Enc.o lte_rrc_osys_els_asn1Dec.o lte_rrc_osys_els_asn1Enc.o) .rodata EXCLUDE_FILE(lte_rrc_controller.o lte_rrc_csp.o lte_rrc_irat_to_tds_mgr.o lte_rrc_irat_utils.o lte_rrc_llcdb.o lte_rrc_llc.o lte_rrc_pendq.o lte_rrc_plmn_search.o lte_rrc_sec.o lte_rrc_sib.o lte_rrc_stm.o lte_rrc_utils.o __lte_rrc_llc_int.o mmgsdi.o __lte_rrc_dt_int.o __lte_rrc_plmn_search_int.o  lte_rrc_ueinfo.o lte_rrc_sib.o lte_rrc_csg_asf.o lte_rrc_irat_to_w_mgr.o lte_rrc_osys_asn1Dec.o lte_rrc_osys_asn1Enc.o lte_rrc_osys_els_asn1Dec.o lte_rrc_osys_els_asn1Enc.o) .rodata.* .gnu.linkonce.r.* )
+*modem_proc/1x/cp*:(  .rodata  EXCLUDE_FILE(mccqsh.o mccsup.o mc.o) .rodata.* .gnu.linkonce.r.* )
+*modem_proc/hdr/cp*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/geran/grr*:(  EXCLUDE_FILE(rr_control.o) .rodata  EXCLUDE_FILE(rr_general.o  rr_main.o rr_control.o rr_gprs_debug.o rr_multi_sim.o rr_timer.o rr_plmn_list.o) .rodata.* .gnu.linkonce.r.* )
+
+
+
+/* *modem_proc/core/apttests*:(  .rodata  .rodata.* .gnu.linkonce.r.* ) */
+/* *modem_proc/core/storage/efs*:(  .rodata  .rodata.* .gnu.linkonce.r.* ) */
+*modem_proc/core/securemsm/smetest*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+
+/* *modem_proc/gps/gnss/common*:(  .rodata  .rodata.* .gnu.linkonce.r.* ) */
+*modem_proc/gps/gnss/diag*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/gps/gnss/loc_mw*:(EXCLUDE_FILE(loc_api.o) .rodata EXCLUDE_FILE(loc_api.o) .rodata.* .gnu.linkonce.r.* )
+/* *modem_proc/gps/gnss/otdoa*:(  .rodata  .rodata.* .gnu.linkonce.r.* ) */
+/* *modem_proc/gps/gnss/mgp/common*:( .rodata  .rodata.* .gnu.linkonce.r.* ) */
+/* *modem_proc/gps/gnss/mgp/me*:( .rodata  .rodata.* .gnu.linkonce.r.* ) */
+*modem_proc/gps/gnss/mgp/pe*:( .rodata  .rodata.* .gnu.linkonce.r.* )
+/* *modem_proc/gps/gnss/osapi*:(  .rodata  .rodata.* .gnu.linkonce.r.* ) */
+*modem_proc/gps/gnss/pd_comms*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/gps/gnss/ppm*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/gps/gnss/sdp*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/gps/gnss/sm*:(  .rodata EXCLUDE_FILE(tm_l1_iface.o) .rodata.* .gnu.linkonce.r.* )
+*modem_proc/gps/gnss/tle*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+
+*modem_proc/wcdma/test*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+*modem_proc/tdscdma/test*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+
+/* *modem_proc/mpower*:(  .rodata  EXCLUDE_FILE(*_ut_*.o mcpm_unit_test.o) .rodata.* .gnu.linkonce.r.* ) */
+/* *modem_proc/core/services/compression*:(  .rodata  .rodata.* .gnu.linkonce.r.* ) */
+/* *modem_proc/core/services/nv*:(  .rodata  .rodata.* .gnu.linkonce.r.* ) */
+*modem_proc/sec*:(  .rodata  .rodata.* .gnu.linkonce.r.* )
+
+*modem_proc/cta*:( .rodata  EXCLUDE_FILE(*ifta.o *priv_utils.o) .rodata.* .gnu.linkonce.r.* )
+/* *modem_proc/core/testframework*:(  .rodata  EXCLUDE_FILE(*DalTF_Info.o) .rodata.* .gnu.linkonce.r.* ) */
+
+. = ALIGN (4K);   /* ensures correct size for the rodata section */
+__swapped_segments_rodata_end__ = .;

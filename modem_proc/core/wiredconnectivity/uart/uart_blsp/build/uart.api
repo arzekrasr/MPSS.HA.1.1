@@ -1,0 +1,35 @@
+#===============================================================================
+#
+# DESCRIPTION:  Sconscript file for UART include paths.
+#
+#===============================================================================
+#
+#                             Edit History
+#
+# $Header: //components/rel/core.mpss/10.0/wiredconnectivity/uart/uart_blsp/build/uart.api#1 $
+#
+# when       who     what, where, why
+# --------   ---     -------------------------------------------------------
+# 04/02/17   VV	     Initial version
+#===============================================================================
+#                  Copyright 2017 Qualcomm Technologies Incorporated.
+#                           All Rights Reserved.
+#                         QUALCOMM Proprietary/GTDR
+#===============================================================================
+
+Import('env')
+
+
+SRCPATH = "${BUILD_ROOT}/core/wiredconnectivity/uart/uart_blsp"
+
+env.Replace( UART_ROOT = SRCPATH )
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+#  Publish Private APIs
+#-------------------------------------------------------------------------------
+
+env.PublishRestrictedApi('WIREDCONNECTIVITY', [
+   "${UART_ROOT}/mdd/inc",
+])
+

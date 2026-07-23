@@ -1,0 +1,63 @@
+#----------------------------------------------------------------------------
+# Copyright (c) 2014-2017, 2018, 2021 Qualcomm Technologies, Inc. All Rights Reserved.
+#
+# FILE:            core/debugtrace/cti/dal/build/ctidal.scons
+#
+# DESCRIPTION:     SCons for CTI DAL Interface.
+#
+# $Header: //components/rel/core.mpss/10.0/settings/debugtrace/cti/build/cti.scons#3 $
+#
+# EDIT HISTORY FOR MODULE
+# ---------------------------------------------------------------------------
+#
+# when         who         what, where, why
+# ----------   -------     -----------------
+# 06/30/17     rs          Included MSM_ID for warlock chip and added support 
+#                          for both sdm845 and sdm670 in the build.
+# 24/21/14     rpoddar     Initial revision.
+#
+#----------------------------------------------------------------------------
+
+Import('env')
+
+if env['MSM_ID'] not in ['845', '670','6150','7150','nicobar','kamorta','agatti','divar']:
+    Return()
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+env.VariantDir('${BUILDPATH}', '../config', duplicate=0)
+
+env.RequirePublicApi(['HAL', 'DAL', 'DEBUGTRACE', 'SERVICES', 'KERNEL'])
+env.RequireRestrictedApi(['DEBUGTRACE'])
+env.RequireProtectedApi(['DEBUGTRACE'])
+
+if env['MSM_ID'] in ['845', '670', '6150','7150','nicobar','kamorta','agatti','divar']:
+    config=env['MSM_ID']
+else:
+    Return()
+
+#----------------------------------------------------------------------------
+# Publish Private APIs
+#----------------------------------------------------------------------------
+env.PublishPrivateApi('QDSS_CTI_HAL', 
+                        ["../interface/" + env['CHIPSET']])
+	
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+
+if 'USES_DEVCFG' in env:
+   DEVCFG_IMG = ['DAL_DEVCFG_IMG']
+   # env.AddDevCfgInfo(DEVCFG_IMG,
+   # {
+   # 'devcfg_xml' : ['../config/'+ config +'/dalcti.xml',
+                   # '${BUILDPATH}/${CHIPSET}/cti_config.c']
+   # })
+   # if 'USES_WLAN_PD' in env:
+       # env.AddDevCfgInfo(['DAL_DEVCFG_WLAN_PD_IMG','DEVCFG_CORE_WLAN_MPSS_USER'],
+                         # {
+               # 'devcfg_xml' : ['../config/'+ config +'/dalcti.xml',
+                               # '${BUILDPATH}/${CHIPSET}/cti_config.c']
+               # })
+

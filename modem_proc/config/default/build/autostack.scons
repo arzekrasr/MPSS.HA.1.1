@@ -1,0 +1,153 @@
+Import( 'env' )
+
+#enabling autostack for 131 tasks
+
+tasks = [ 
+	'fs', 
+	'cd', # 196, 24576B
+	'pwrdb', # 198, 16384B
+	'policyman', # 199, 4096B
+	'ui', # 199, 10240B
+	'cta', # 200, 16384B
+	'uim_2', # 201, 4096B
+	'uim', # 201, 4096B
+	'rfa_fwsw', # 130, 2048B
+	'slpc_1x', # 131, 4096B
+	'slpc_hdr', # 131, 4096B
+	'slpc_wcdma', # 131, 4096B
+	'slpc_wcdma2', # 131, 4096B
+	'slpc_lte2', # 131, 4096B
+	'slpc_tds', # 131, 4096B
+	'slpc_lte', # 131, 4096B
+	'slpc_gsm', # 131, 4096B
+	'slpc_gsm3', # 131, 4096B
+	'slpc_gsm2', # 131, 4096B
+	'tds_l1', # 131, 4608B
+	'gsm_l1_t_1', # 131, 8000B
+	'gsm_l1_t_2', # 131, 8000B
+	'hdrrx', # 131, 2800B
+	'rf_ic', # 132, 16384B
+	#'rflte_core', # 132, 16384B
+	'rf_fwrsp', # 132, 16384B
+	'tx', # 135, 6144B
+	'wcdma_l1_0', # 137, 4608B
+	'hdrdec', # 138, 3584B
+	'hdrtx', # 139, 7680B
+	'rx', # 140, 4096B
+	'srch', # 141, 6400B
+	'pgi', # 142, 8192B
+	'hdrsrch', # 143, 7000B
+	'rxtx', # 144, 4096B
+	#'ipa_dl', # 151, 8192B
+	'tds_l2_ul', # 153, 4608B
+	'wl2_ul_0', # 153, 4608B
+	'wmac_hs_dl0', # 154, 2048B
+	'wl2_dl_0', # 155, 4608B
+	'tds_l2_dl', # 155, 4608B
+	'gsm_l2', # 156, 4000B
+	'gsm_mac1', # 157, 8192B
+	'gsm_mac2', # 157, 8192B
+	'gsm_rlcd_2', # 158, 8192B
+	'gsm_rlcd_1', # 158, 8192B
+	'gsm_rlcu_2', # 159, 8192B
+	'gsm_rlcu_1', # 159, 8192B
+	'tds_rrc', # 162, 32768B
+	'wplt', # 163, 4608B
+	'wwanmectrl', # 163, 16384B
+	'rrc_0', # 163, 32768B
+	'rrc_1', # 163, 32768B
+	'gsm_rr', # 164, 32768B
+	'dswcsd_ul', # 165, 8192B
+	#'ps_rm', # 165, 4096B
+	#'ipa_ctl', # 166, 8192B
+	#'ipa_ul', # 166, 8192B
+	'dswcsd_dl', # 166, 8192B
+	'ds_gcsd', # 167, 8192B
+	'gsm_llc_1', # 168, 8192B
+	'gsm_llc_2', # 168, 8192B
+	'comp', # 169, 16384B
+	'rlc_l', # 170, 4096B
+	'rlc_c', # 170, 4096B
+	'rlc_r', # 170, 4096B
+	'mm', # 170, 16384B
+	'reg', # 171, 16384B
+	'tc', # 172, 2048B
+	'sm', # 173, 16384B
+	'mn_cnm', # 174, 6144B
+	'mc', # 175, 16384B
+	'sd', # 176, 16384B
+	'hdrmc', # 176, 8400B
+	'auth', # 177, 4096B
+	'mmoc', # 178, 8192B
+	#'rf_apps', # 178, 16384B
+	#'mgpmc', # 179, 16384B
+	'lm', # 180, 16384B
+	'gnss_msgr', # 181, 16384B
+	'sm_tm', # 181, 32768B
+	'gnss_sdp', # 182, 47104B
+	'pdcommtcp', # 184, 16384B
+	'pdcommwms', # 185, 16384B
+	#'tcxomgr', # 186, 8192B
+	'tdso', # 187, 2048B
+	'cxm', # 188, 8192B
+	#'limitsmgr', # 188, 8192B
+	'trm_test', # 188, 8192B
+	'gpsfft', # 225, 8192B
+	'gps_fs', # 226, 16384B
+	'gsdi', # 207, 8192B
+	'mmgsdi_1', # 207, 8192B
+	'mmgsdi_2', # 207, 8192B
+	'mlog_task', # 249, 6144B
+	'hmon', # 249, 4192B
+	#'ds', # 209, 16384B
+	'dcc', # 211, 16384B 
+	'time_ipc', # 202, 4096B
+	'wwanmemp', # 205, 16384B
+	'gstk', # 208, 16384B
+	'qmi_modem', # 210, 16384B
+	'ds_sig', # 212, 8192B
+	'dh', # 213, 4096B
+	#'ps', # 215, 8192B
+	'thermal', # 190, 8192B
+	'hitapp', # 191, 4096B
+	'cm', # 192, 12288B
+	'qmi_mmode', # 192, 16384B
+	'ftm', # 193, 16384B
+	'qmi_wms', # 194, 9216B
+	'wms', # 194, 9216B
+	####'nf', # 195, 131072B
+	'nvruim', # 203, 8192B
+	'ssm', # 205, 4096B
+	'nv', # 205, 4096B
+	'trm', # 205, 4096B
+	'modem_cfg', # 205, 32768B
+	'qmi_pbm', # 206, 8192B
+	'pbm', # 206, 8192B
+	'simlock', # 207, 4096B
+	'time_srv', # 207, 2048B
+	'qvp_rtp', # 217, 40960B
+	'secips', # 218, 16384B
+	'secrnd', # 220, 16384B
+	'secssl', # 221, 16384B
+	'sec', # 222, 16384B
+	'cb', # 223, 8192B
+	'seccryptarm', # 224, 16384B
+	'sectestapp', # 232, 16384B
+	'a2_log', # 249, 8192B
+	'mlog_task', # 249, 6144B
+	'hmon', # 249, 4192B
+	'qsh', # 251, 4096B
+	'ims',
+	'tle',
+	'lte_rrc',
+	'lte_qmi',
+]
+
+for name in tasks:
+    env.PatchRCInitTask(
+        [ 'CORE_QDSP6_SW', 'MODEM_MODEM', 'QDSP6_SW_IMAGE' ],
+        {
+            'thread_name'    : name,
+            'stack_size_bytes' : '576', # Setting all above task to use 576 Base Stack Size
+        }
+    )

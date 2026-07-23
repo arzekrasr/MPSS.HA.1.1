@@ -1,0 +1,419 @@
+#===============================================================================
+# UIM UIMDRV Subsystem build script
+# GENERAL DESCRIPTION
+#    build script for modem/uim/uimdrv
+#
+# Copyright (c) 2010-2017,2019, 2020 - 2021 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: $
+#  $DateTime: $
+#  $Author: $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 04/05/21   ykr     Divar BU changes
+# 12/23/20   ykr     Atherton BU changes
+# 11/03/20   rkg     QTANG2 BU changes
+# 12/05/19   kb      Added off-target support
+# 07/08/19   srk     Kamorta RUMI changes
+# 04/29/19   ykr     RENNELL Bringup Changes
+# 06/27/17   ku      Build flag for remote feature
+# 05/10/17   kv      Enable subs manager and sam card mode
+# 04/03/17   ks      UIM automatic slot mapping support
+# 01/30/17   nc      Support for HE PL
+# 11/24/16   ks      Adding support for spcom interface
+# 06/14/16   gm      Stub out GPIO info logging upon timeout
+# 06/15/16   sam     Stub out LDO config related functionality
+# 06/10/16   gm      Remove the test code of Simulate Null byte
+# 06/06/16   ssr     Enabled lcgioe and lwgniagioe flavor
+# 05/23/16   sam     Stub out UIM supply voltage indication code for IOE flavour
+# 04/20/16   sam     Support for enhanced subscription manager
+# 03/28/16   sam     Support for SAM card
+# 03/26/16   ssr     Disable Hotswap functionality for IoE flavor
+# 03/25/16   ssr     Removal of some features for IoE flavor
+# 03/08/16   ssr     Adding uimcdma and uimgsm stubs based on the IOE varient
+# 03/01/16   av      Replace PRODUCT_LINE with USES flag
+# 02/01/16   gm      Featurize uim_2 task based on dual SIM support
+# 12/10/15   ks      Rel12 polling enhancement
+# 09/24/15   ll      Add guards depends on UARTDM version and clock tree HW
+# 09/10/15   na      Restricting EFS APDU Logging with Feature
+# 09/02/15   hyo     Drivers and state machine abstraction
+# 08/11/15   hyo     usb uicc removal
+# 08/04/15   ks      Featurising QMI UIM RMT support
+# 04/28/15   ll      9x55 Bring-up changes
+# 11/26/14   av      Changes to make sure tasks opt for inclusion in FTM mode
+# 09/18/14   sam     Featurisation of uim_3_task
+# 09/18/14   akv     UIMDRV UT enhancements
+# 01/29/14   akv     RX ISR refactoring
+# 01/24/14   yk      Code clean up
+# 01/14/14   ak      Add uim_sigs.c
+# 12/12/13   ks      BTSAP in client mode, intial implementation
+# 10/15/13   sam     Removed virtual_uimdrv.c- file moved to offtarget location
+# 10/07/13   ak      Remove dead code - uimtk.c, uimgnusr.c
+# 09/23/13   vr      qtf-crm MOB migration
+# 07/20/13   ks      Advanced Subscription Manager changes
+# 07/12/13   nmb     Global Reorganization
+# 06/24/13   js      TSTS changes
+# 04/30/13   yt      Remove non-existent paths
+# 04/02/13   av      Move UIMDRV to group4 of RCINIT
+# 01/28/13   js      Removing UIM Subscription Manager Code
+# 12/05/12   js      UIM Parallel Processing changes
+# 10/26/12   akv     HW Enumeration changes
+# 09/18/12   nk      Changes to support modem folder removal
+# 03/07/12   yt      RCInit changes
+# 12/01/12   av      Del refrences to files deleted as part of feature cleanup
+# 11/17/11   js      Added BUSES
+# 11/17/11   js      Added UTILS
+# 10/13/11   yt      Added support for RCInit
+# 04/27/11   yb      Enabled inclusion of wms.h
+# 03/21/10   nk      Require MCS Public API
+# 12/20/10   nk      Fixed compilation error
+# 10/22/10   nk      Moved USES_RUIM check after env.Clone()
+# 10/11/10   nk      Updated with header and UESES Flag Check
+#
+#===============================================================================
+
+
+
+#-----------------------------------------
+# Import and clone the SCons environment
+#-----------------------------------------
+Import('env')
+env = env.Clone()
+
+# Verify that USES_RUIM is set, otherwise bail out now
+if 'USES_RUIM' not in env:
+    Return()
+
+#-----------------------------------------
+# Setup source PATH
+#-----------------------------------------
+SRCPATH = "../src"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-----------------------------------------
+# Set MSG_BT_SSID_DFLT for legacy MSG macros
+#-----------------------------------------
+env.Append(CPPDEFINES = [
+   "MSG_BT_SSID_DFLT=MSG_SSID_RUIM",
+])
+
+#-----------------------------------------
+# Necessary Public API's
+#-----------------------------------------
+CORE_APIS = [
+    'DEBUGTOOLS',
+    'SERVICES',
+    'STORAGE',
+    'POWER',
+    'SYSTEMDRIVERS',
+    'BUSES',
+    'DAL',
+    'SPSS',
+    # needs to be last also contains wrong comdef.h
+    'KERNEL',
+    ]
+
+# We need the Core BSP API's
+env.RequirePublicApi(CORE_APIS, area="CORE")
+
+# We need the UIM API's
+env.RequirePublicApi(['UIM', 'ONEX'])
+
+# We need the MMODE API's
+env.RequirePublicApi(['MMODE'])
+
+# We need our "inc" dir too + other UIM "inc" dirs
+env.RequireRestrictedApi(['UIM', 'RFA', 'NAS', 'MCS', 'UTILS'])
+
+# We need MCS MEM Restricted APIs
+#env.RequireRestrictedApi(['MEM'])
+
+# We need WCDMA RRC Restricted APIs
+#env.RequireRestrictedApi(['RRC'])
+
+# We need the WMS API's
+#env.RequirePublicApi(['ONEX'])
+
+# We need the WMS API's
+env.RequirePublicApi(['MCS'])
+
+# We need the MMODE API's
+env.RequirePublicApi(['RFA'])
+
+# We need the MMODE API's
+#env.RequirePublicApi(['GERAN'])
+
+# We need the WMS API's
+env.RequirePublicApi(['WMS'])
+
+
+#-------------------------------------------------------------------------------
+# External API's not built with SCons
+#-------------------------------------------------------------------------------
+env.RequireExternalApi(['BREW'])
+
+#-----------------------------------------
+# Generate the library and add to an image
+#-----------------------------------------
+UIMDRV_C_SOURCES = [
+    '${BUILDPATH}/uim.c',
+    '${BUILDPATH}/uimgen.c',
+    '${BUILDPATH}/uimdrv.c',
+    '${BUILDPATH}/uim_sigs.c',
+    '${BUILDPATH}/uimt1.c',
+    '${BUILDPATH}/uimutil.c',
+    '${BUILDPATH}/uimusim.c',
+    '${BUILDPATH}/uimisim.c',
+    '${BUILDPATH}/uimglobals.c',
+    '${BUILDPATH}/uim_polling.c',
+    '${BUILDPATH}/uim_nvcfg.c',
+    '${BUILDPATH}/uim_logging.c',
+    '${BUILDPATH}/uim_rxstates.c',
+    '${BUILDPATH}/uim_rxtx.c',
+    '${BUILDPATH}/hal/uimdrv_hal.c',
+    '${BUILDPATH}/hal/uimdrv_hal_iso.c',
+    '${BUILDPATH}/hal/uimdrv_hal_remote.c',
+    '${BUILDPATH}/hal/uimgen_hal.c',
+    '${BUILDPATH}/hal/uimgen_hal_iso.c',
+    '${BUILDPATH}/uim_interface.c',
+    '${BUILDPATH}/hw/clkregime/uimdrv_clk.c',
+    '${BUILDPATH}/hw/uartdm/uimdrv_uartdm.c',
+    '${BUILDPATH}/hw/gpio_tlmm/uimdrv_gpio.c',
+    '${BUILDPATH}/hw/pmic/uimdrv_pmic.c',
+    '${BUILDPATH}/hw/interruptctrl/uimdrv_intctrl.c',
+    '${BUILDPATH}/hw/rumi/uimdrv_rumi.c',
+    '${BUILDPATH}/enumeration/uimdrv_main.c',
+    '${BUILDPATH}/enumeration/uimdrv_enumeration.c',
+]
+
+if 'USES_NON_REMOVABLE_UICC' in env:
+ UIMDRV_C_SOURCES += [
+    '${BUILDPATH}/hal/uimdrv_hal_iuicc.c',
+ ]
+
+if 'USES_FEATURE_UIM_EFS_APDU_LOGGING' in env:
+  if 'USES_UIM_IOE' in env:
+    UIMDRV_C_SOURCES += [
+    '${BUILDPATH}/uim_efs_logging_stubs.c',
+    ]
+  else:
+    UIMDRV_C_SOURCES += [
+    '${BUILDPATH}/uim_efs_logging.c',
+    ]
+else:
+    UIMDRV_C_SOURCES += [
+    '${BUILDPATH}/uim_efs_logging_stubs.c',
+]
+
+if 'USES_CUST_1' in env or 'USES_UIM_IOE' in env:
+  if 'USES_UIM_REMOTE' in env:
+    UIMDRV_C_SOURCES += [
+    '${BUILDPATH}/uim_remote.c',
+    '${BUILDPATH}/uim_btsap.c'
+    ]
+  else:
+    UIMDRV_C_SOURCES += [
+    '${BUILDPATH}/uim_remote_stubs.c'
+    ]
+else:
+    UIMDRV_C_SOURCES += [
+        '${BUILDPATH}/uim_remote.c',
+        '${BUILDPATH}/uim_btsap.c'
+    ]
+
+if 'USES_UIM_IOE' in env:
+   UIMDRV_C_SOURCES += [
+    '${BUILDPATH}/uim_hotswap_stub.c',
+    '${BUILDPATH}/uim_stubs_supply_voltage_indication.c',
+    '${BUILDPATH}/uim_simulate_null_stub.c',
+    '${BUILDPATH}/hw/pmic/uimdrv_ldo_config_stubs.c',
+    '${BUILDPATH}/hw/gpio_tlmm/uimdrv_gpio_logging_stubs.c',
+ ]
+else:
+   UIMDRV_C_SOURCES += [
+    '${BUILDPATH}/uim_hotswap.c',
+    '${BUILDPATH}/uim_supply_voltage_indication.c',
+    '${BUILDPATH}/uim_simulate_null.c',	
+    '${BUILDPATH}/hw/pmic/uimdrv_ldo_config.c',
+    '${BUILDPATH}/hw/gpio_tlmm/uimdrv_gpio_logging.c',
+ ]
+
+if 'USES_CDMA' not in env:
+   UIMDRV_C_SOURCES += [
+    '${BUILDPATH}/uimcdma_stubs.c',
+ ]
+else:
+   UIMDRV_C_SOURCES += [
+    '${BUILDPATH}/uimcdma.c',
+ ]
+
+if 'USES_UIM_IOE_L_ONLY' in env:
+ UIMDRV_C_SOURCES += [
+  '${BUILDPATH}/uimgsm_stubs.c',
+ ]
+else:
+ UIMDRV_C_SOURCES += [
+  '${BUILDPATH}/uimgsm.c',
+]
+
+if 'USES_MOB' not in env:
+    UIMDRV_C_SOURCES += [
+    '${BUILDPATH}/hw/rumi/uimdrv_rumi.c',
+    ]
+else:
+    UIMDRV_C_SOURCES += [
+    '${UIM_ROOT}/offtarget/test_framework/uimdrv/src/hal/uimdrv_hal_offtarget.c',
+    ]
+
+if 'USES_SAM' in env:
+    UIMDRV_C_SOURCES += [
+    '${BUILDPATH}/uimsam.c',]
+else:
+    UIMDRV_C_SOURCES += [
+    '${BUILDPATH}/uimsam_stubs.c',]
+
+if 'USES_SUB_MANAGER' in env:
+    UIMDRV_C_SOURCES += [
+    '${BUILDPATH}/uimsub_manager.c',]
+else:
+    UIMDRV_C_SOURCES += [
+    '${BUILDPATH}/uimsub_manager_stubs.c',]
+
+if 'USES_SUB_MANAGER' in env or 'USES_SAM' in env:
+    UIMDRV_C_SOURCES += [
+    '${BUILDPATH}/uimdrv_slot_mapping.c',]
+else:
+    UIMDRV_C_SOURCES += [
+    '${BUILDPATH}/uimdrv_slot_mapping_stubs.c',]
+
+# Add our library to the MODEM_AMSS image
+env.AddLibrary(['MODEM_MODEM','MOB_UIM'], '${BUILDPATH}/uim_uimdrv', UIMDRV_C_SOURCES)
+
+if env['CHIPSET'].startswith("rennell"):
+   env.Append(CPPDEFINES = ['FEATURE_UIM_RENNELL'])
+
+if env['PRODUCT_LINE'].startswith("MPSS.AT"):
+   env.Append(CPPDEFINES = ['FEATURE_UIM_ATLAS_HWIO_MACROS'])
+
+if env['PRODUCT_LINE'].startswith("MPSS.JO"):
+   env.Append(CPPDEFINES = ['FEATURE_UIM_JOLOKIA_HWIO_MACROS'])
+
+if env['PRODUCT_LINE'].startswith("MPSS.TA"):
+   env.Append(CPPDEFINES = ['FEATURE_UIM_TABASCO_HWIO_MACROS'])
+
+if env['PRODUCT_LINE'].startswith("MPSS.HE"):
+   env.Append(CPPDEFINES = ['FEATURE_UIM_HERCULES_HWIO_MACROS'])
+
+if env['PRODUCT_LINE'].startswith("MPSS.HA"):
+   env.Append(CPPDEFINES = ['FEATURE_UIM_HABANERO_HWIO_MACROS'])
+
+if env['CHIPSET'] in ['qtang2']:
+   env.Append(CPPDEFINES = ['FEATURE_UIM_QTANG2'])
+   
+if env['CHIPSET'] in ['atherton']:
+   env.Append(CPPDEFINES = ['FEATURE_UIM_ATHERTON'])
+   
+if env['CHIPSET'] in ['divar']:
+   env.Append(CPPDEFINES = ['FEATURE_UIM_DIVAR'])
+
+# Build image for which this task belongs
+RCINIT_UIM = ['MODEM_MODEM','MOB_UIM']
+
+# RC Init Function Dictionary
+RCINIT_INIT_UIM = {
+            'sequence_group'      : 'RCINIT_GROUP_4',
+            'init_name'           : 'uim_1_init',
+            'init_function'       : 'uim_1_init',
+            'dependencies'        : [''],
+            'policy_optin'        : ['default', 'ftm', ]
+    }
+
+# RC Init Task Dictionary
+RCINIT_TASK_UIM= {
+            'thread_name'          : 'uim',
+            'sequence_group'       : 'RCINIT_GROUP_4',
+            'stack_size_bytes'     : env.subst('$UIM_STKSZ'),
+            'priority_amss_order'  : 'UIM_PRI_ORDER',
+            'stack_name'           : 'uim_stack',
+            'thread_entry'         : 'uim_task',
+            'tcb_name'             : 'uim_tcb',
+            'cpu_affinity'         : env.subst('$MODEM_CPU_AFFINITY'),
+            'policy_optin'         : ['default', 'ftm', ]
+    }
+
+# Add init function to RCInit
+if 'USES_MODEM_RCINIT' in env:
+            env.AddRCInitFunc(RCINIT_UIM, RCINIT_INIT_UIM)
+            env.AddRCInitTask(RCINIT_UIM, RCINIT_TASK_UIM)
+
+# Build image for which this task belongs
+if 'USES_DUAL_SIM' in env or 'USES_SAM' in env or 'USES_SUB_MANAGER' in env:
+  RCINIT_UIM_2 = ['MODEM_MODEM','MOB_UIM']
+  # RC Init Function Dictionary
+  RCINIT_INIT_UIM_2 = {
+              'sequence_group'      : 'RCINIT_GROUP_4',
+              'init_name'           : 'uim_2_init',
+              'init_function'       : 'uim_2_init',
+              'dependencies'        : [''],
+              'policy_optin'        : ['default', 'ftm', ]
+      }
+
+  # RC Init Task Dictionary
+  RCINIT_TASK_UIM_2 = {
+              'thread_name'          : 'uim_2',
+              'sequence_group'       : 'RCINIT_GROUP_4',
+              'stack_size_bytes'     : env.subst('$UIM_STKSZ'),
+              'priority_amss_order'  : 'UIM_PRI_ORDER',
+              'stack_name'           : 'uim_2_stack',
+              'thread_entry'         : 'uim_2_task',
+              'tcb_name'             : 'uim_2_tcb',
+              'cpu_affinity'         : env.subst('$MODEM_CPU_AFFINITY'),
+              'policy_optin'         : ['default', 'ftm', ]
+      }
+
+  # Add init function to RCInit
+  if 'USES_MODEM_RCINIT' in env:
+              env.AddRCInitFunc(RCINIT_UIM_2, RCINIT_INIT_UIM_2)
+              env.AddRCInitTask(RCINIT_UIM_2, RCINIT_TASK_UIM_2)
+
+# Build image for which this task belongs
+if 'USES_FEATURE_TRIPLE_SIM' in env:
+    RCINIT_UIM_3 = ['MODEM_MODEM','MOB_UIM']
+    # RC Init Function Dictionary
+    RCINIT_INIT_UIM_3 = {
+                'sequence_group'      : 'RCINIT_GROUP_4',
+                'init_name'           : 'uim_3_init',
+                'init_function'       : 'uim_3_init',
+                'dependencies'        : [''],
+                'policy_optin'        : ['default', 'ftm', ]
+        }
+
+    # RC Init Task Dictionary
+    RCINIT_TASK_UIM_3 = {
+                'thread_name'          : 'uim_3',
+                'sequence_group'       : 'RCINIT_GROUP_4',
+                'stack_size_bytes'     : env.subst('$UIM_STKSZ'),
+                'priority_amss_order'  : 'UIM_PRI_ORDER',
+                'stack_name'           : 'uim_3_stack',
+                'thread_entry'         : 'uim_3_task',
+                'tcb_name'             : 'uim_3_tcb',
+                'cpu_affinity'         : env.subst('$MODEM_CPU_AFFINITY'),
+                'policy_optin'         : ['default', 'ftm', ]
+        }
+
+    # Add init function to RCInit
+    if 'USES_MODEM_RCINIT' in env:
+                env.AddRCInitFunc(RCINIT_UIM_3, RCINIT_INIT_UIM_3)
+                env.AddRCInitTask(RCINIT_UIM_3, RCINIT_TASK_UIM_3)
+
+# Load test units
+env.LoadSoftwareUnits()

@@ -1,0 +1,566 @@
+#===============================================================================
+#
+# Target-Level Build Script for Modem Processor - SW Configuration
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2012-2013 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/mcfg.mpss/8.1.1/bsp/mcfg_sw_img/build/mcfg_sw_img.scons#2 $
+#  $DateTime: 2021/08/11 04:02:55 $
+#  $Change: 32297428 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+#
+#===============================================================================
+import sys
+import os
+import hashlib
+Import('env')
+import subprocess
+from sets import Set
+import locale
+import glob
+import struct
+
+env = env.Clone()
+
+#------------------------------------------------------------------------------
+# Global constants & variables utilized throughout this file
+#------------------------------------------------------------------------------
+# Attempt to force the same sort order regardless of which OS is used
+locale.setlocale(locale.LC_ALL, "C")
+
+BLOCKSIZE = (300*1024)
+MCFG_TYPE = 'sw'
+MCFG_PREFIX = 'mcfg_' + MCFG_TYPE
+MCFG_MBN = MCFG_PREFIX + '.mbn'
+MCFG_CONFIGS_DIR = env.subst(os.sep.join(['${BUILD_ROOT}','mcfg','configs']))
+MCFG_IMG_CONFIGS_DIR = os.sep.join([MCFG_CONFIGS_DIR, MCFG_PREFIX])
+
+MCFG_VARIANT_CONFIGS_DIR = env.subst(os.sep.join(['${BUILD_ROOT}','mcfg', 'bsp', MCFG_PREFIX + '_img', 'build', MCFG_PREFIX, 'qdsp6', env.get('BUILD_ID'), 'configs']))
+MCFG_IMG_VARIANT_CONFIGS_DIR = os.sep.join([MCFG_VARIANT_CONFIGS_DIR, MCFG_PREFIX])
+MCFG_CUST_DIG_ARG = MCFG_PREFIX.upper() + "_DIG_SOURCE" # eg: "MCFG_SW_DIG_SOURCE"
+
+# List out all scripts/files related to XML/MBN generation. 
+# Whenever any script changes occur XML/MBNs should be regenerated
+MCFG_GENERATION_SCRIPT_TEMPLATES = [
+                    "${BUILD_ROOT}/mcfg/mcfg_gen/build/mcfg_gen.scons",
+                    "${BUILD_ROOT}/mcfg/bsp/mcfg_hw_img/build/mcfg_hw_img.scons",
+                    "${BUILD_ROOT}/mcfg/bsp/mcfg_sw_img/build/mcfg_sw_img.scons",
+                    "${BUILD_ROOT}/mcfg/build/*.pl",
+                    "${BUILD_ROOT}/mcfg/build/*.py",
+                    "${BUILD_ROOT}/mcfg/mcfg_gen/scripts/*.pm",
+                    "${BUILD_ROOT}/mcfg/mcfg_gen/scripts/*.pl",
+                    "${BUILD_ROOT}/mcfg/mcfg_gen/scripts/*.py" ]
+
+mcfg_generation_script_list = []
+for template in MCFG_GENERATION_SCRIPT_TEMPLATES:
+    for file_name in glob.glob(env.subst(template)):
+        mcfg_generation_script_list.append(file_name)
+
+currVariantName = os.getenv('VARIANT_NAME', 'No_variant_name')
+
+# MCFG_MASTER_VARIANT is used to determine which set of mbns should be copied to modem_proc/mcfg/configs/...
+if  os.getenv('MCFG_MASTER_VARIANT') is None: 
+    genVariantMbn = "Empty_variant_list"
+    for variant in os.getenv('VARIANT_LIST', 'Empty_variant_list').split(','):
+        # MBNs won't get generated for core and gps variants.  So don't pick them as master variant.
+        if variant != "Empty_variant_list" and "core" not in variant.split('.')[1].lower() and "gps" not in variant.split('.')[1].lower():
+            genVariantMbn = variant
+            break
+    if (genVariantMbn == 'Empty_variant_list'): 
+        if (currVariantName == 'No_variant_name'):
+            raise Exception("MCFG: currVariantName not populated!")
+        else:
+            env['MCFG_MASTER_VARIANT'] = currVariantName
+    else:
+        env['MCFG_MASTER_VARIANT'] = genVariantMbn
+
+#------------------------------------------------------------------------------
+# Check if we need to load this script or just bail-out
+#------------------------------------------------------------------------------
+# alias first alias is always the target then the other possibles
+aliases = ['mcfg_sw', 'mcfg', 'mpss', 'mpss_images']
+
+build_tags = ['MCFG_SW' ]
+
+# init environment variables
+env.InitImageVars(
+   alias_list=aliases,           # aliases
+   proc='qdsp6',              # proc
+   config='qdsp6_sw',                # config type, proc_name
+   plat='qurt',
+   target='MCFG_SW_IMG_${BUILD_ID}',# target (elf, image file name)
+   build_tags = build_tags,
+   deprecated_build_tags = ['CBSP_QDSP6_SW_IMAGE'],
+   tools = [ 'buildspec_builder.py',
+   '${BUILD_ROOT}/core/bsp/build/scripts/kernel_builders.py',
+            '${BUILD_ROOT}/core/bsp/build/scripts/mbn_builder.py',
+            '${BUILD_ROOT}/core/bsp/build/scripts/doc_builder.py',
+            '${BUILD_ROOT}/core/bsp/build/scripts/dnt_builder.py',
+            '${BUILD_ROOT}/mcfg/build/mcfg_mbn_builder.py']
+   )
+
+if not env.CheckAlias(alias_list=aliases):
+  Return()
+
+#---------------------------------------------------------------------------
+# Load in CBSP uses and path variables
+#---------------------------------------------------------------------------
+
+env.LoadToolScript('build_utils', toolpath = ['${BUILD_ROOT}/build/scripts'])
+env.InitTargetVariation()
+
+env.InitBuildConfig()
+env.Replace(MBN_FILE="${BUILD_MS_ROOT}/bin/${SHORT_BUILDPATH}/mcfg_sw")
+
+#--------------------------------------------------------------------------------------
+#We should bail-out for GPS-Only variant if it doesn't want MCFG.
+#Note: This condition check should be placed only after env.InitBuildConfig()
+#      function call, otherwise below conditions won't meet.
+#      Because USES_GNSS_SA flag will only be present after env.InitBuildConfig() call.
+#--------------------------------------------------------------------------------------
+if (not env.CheckAlias(alias_list='mcfg')) and ('USES_GNSS_SA' in env):
+  print "[mcfg_sw_img.scons] MCFG_DEBUG: ** bail-out MCFG script for GPS-Only variant!"
+  Return()
+
+#---------------------------------------------------------------------------
+# Now that we know we need to build something, the first thing we need
+# to do is add our image to BuildProducts.txt, so that tools can verify
+# when our build is successful.  Make sure we append, so that we don't
+# overwrite other images that have written to this file.
+#---------------------------------------------------------------------------
+prod_files = []
+prod_files.append(env.BuildProductsFile ("${BUILDPATH}/BuildProducts_mcfg_sw.txt", "${BUILD_ROOT}/build/ms/bin/${SHORT_BUILDPATH}/mcfg_sw.mbn")) 
+
+#---------------------------------------------------------------------------
+# Load in the tools scripts
+#---------------------------------------------------------------------------
+env.Replace(QDSP6_LIBDIR = "${COREBSP_ROOT}/kernel/qurt/install/modemv5/lib")
+env.Tool('hexagon', toolpath = ['${BUILD_ROOT}/tools/build/scons/scripts'])
+env.Tool('qdsp6_defs', toolpath = ['${BUILD_ROOT}/tools/build/scons/scripts'])
+if 'T_CFLAGS' in os.environ:
+   # Surround with spaces to protect against other flags added elsewhere
+   env.Append(CFLAGS = os.environ['T_CFLAGS'])
+
+#---------------------------------------------------------------------------
+#  Fix for linker error generated with Hexagon Tool Set 5.1.03 & 5.1.04
+#---------------------------------------------------------------------------
+dealloc_cflags = env.get('CFLAGS')
+if '-mno-dealloc_return' in dealloc_cflags:
+   env.Replace(QDSP6_RELEASE_LIB_DIR = "${QDSP6_RELEASE_DIR}/no-dealloc_return-libs/dinkumware/lib/${Q6VERSION}")
+
+mcfg_sw_gen_path = env.RealPath('${BUILD_ROOT}/mcfg/bsp/mcfg_sw_img/build/')        
+mcfg_sw_build_dest_name = '${SHORT_BUILDPATH}/${TARGET_NAME}_${BUILD_ASIC}${BUILD_ID}${BUILD_VER}'
+
+if env['PRODUCT_LINE'].startswith("MPSS.BO"):
+   mcfg_sw_lcs_file = env.RealPath('${BUILD_ROOT}/mcfg/mcfg_gen/build/mcfg_gen_bolt.lcs')
+else:        
+   mcfg_sw_lcs_file = env.RealPath('${BUILD_ROOT}/mcfg/mcfg_gen/build/mcfg_gen.lcs')        
+
+mcfg_conv_elf_to_mbn_script = env.RealPath('${BUILD_ROOT}/mcfg/mcfg_gen/build/mcfg_conv_elf_2_mbn.pl')        
+
+mcfg_sw_elf_filename = mcfg_sw_build_dest_name + ".elf"
+mcfg_sw_elf_mbn_filename = mcfg_sw_build_dest_name + ".mbn"
+mcfg_sw_elf_strip_filename = mcfg_sw_build_dest_name + "_strip.elf"
+
+#---------------------------------------------------------------------------
+# Libs/Objs
+#---------------------------------------------------------------------------
+mcfg_sw_img_libs = []
+mcfg_sw_img_objs = []
+
+#---------------------------------------------------------------------------
+# Libraries Section
+#---------------------------------------------------------------------------
+
+# load MODEM libs/objs build rules.
+
+if env.PathExists('${INC_ROOT}/api'):
+    au_items = env.LoadAreaSoftwareUnits('api')
+else:
+    au_items = env.LoadAreaSoftwareUnits('qmimsgs')
+mcfg_sw_img_libs.extend(au_items['LIBS'])
+mcfg_sw_img_objs.extend(au_items['OBJS'])
+au_items = env.LoadAreaSoftwareUnits('mcfg')
+mcfg_sw_img_libs.extend(au_items['LIBS'])
+mcfg_sw_img_objs.extend(au_items['OBJS'])
+
+mcfg_sw_units = [mcfg_sw_img_libs, mcfg_sw_img_objs]
+
+# returns a list of sw mbn filepaths walking within directory.
+def get_filepaths(directory):
+    file_paths = []  # List which will store all of the  mbn filepaths.
+    filepath =""       
+    # Walk the directory.
+    for root, directories, files in os.walk(directory):
+        for filename in files:
+            # Join the two strings in order to form the full filepath.        
+            if filename.endswith(".mbn"):
+                filepath = os.path.join(root, filename)
+                #print "filepath is : " + filepath    
+                file_paths.append(filepath)        
+    return file_paths
+    
+#generate master digest and write that to digest_filename
+def generate_master_digest(mbn_list, digest_filename):
+    f1=open(digest_filename,'wb')#open the file for writing in binary mode.
+    digest_list = [] #list which stores the digest per line in sorted list filepath.
+    
+    for mbn in mbn_list:
+        #print 'digest_path is : ' + mbn + '\n'
+        if os.path.exists(mbn) and os.path.getsize(mbn) > 0:
+            digest = get_trl_hash(mbn)
+            if digest == None: 
+                print "MCFG Err: Failed to create digest file because hash couldn't be retrieved from MBN data"
+                raise 
+            env.PrintDebugInfo('mcfg_sw_img','digest for line : ' + mbn + 'is :' + digest + '\n')
+            digest_list.append(digest)
+    #print "digest_list is : " 
+    #print digest_list
+    f1.write('\n'.join(digest_list))                                                      
+    f1.close()
+
+    #Creating digest for master digest file by computing digest for the appended digest data to make it easier wrt size of reading data.
+    with open(digest_filename, 'r+') as f2:
+        env.PrintDebugInfo('mcfg_sw_img','digest_filename is : ' + digest_filename + '\n')
+        master_digest = generate_hash(digest_filename)
+        #print "master_digest is : " + master_digest + '\n'
+        f2.seek(0)     
+        f2.write(master_digest)
+        f2.truncate()
+
+#This is used to generate the filepaths in compliance with rfs(dir name to be truncated upto 8 chars.)
+# Different APPS builds may have different filename constraints
+def get_rfs_filepath(filepath):
+    filepath_new = os.path.relpath(filepath,MCFG_VARIANT_CONFIGS_DIR) # substituting with the relative filepath
+    filepath_new = filepath_new.strip(".." + os.sep)          # Remove any '..' entries from relative path
+    path_list =filepath_new.split(os.sep)
+    if env.get('CHIPSET')[:3].lower() in ["mdm", "sdx"]:
+        path_str = '/'.join(path_list)  # Always return unix style paths
+    else:
+        new_list = []
+        for items in path_list[:-1]: # Skip comparing the mcfg_*w.mbn filename, hence -1 index
+                new_list.append(items[0:8])
+        path_str = '/'.join(new_list).lower()  # All lower case
+        path_str = '/'.join([path_str, MCFG_MBN]) # Add mbn filename back in 
+
+    return path_str
+
+#This is used to generate digest based on SHA-256 for filename.
+def generate_hash(filename):
+    #print "filename inside generate_hash is : " + filename + '\n'
+    with open(filename, 'rb') as f:
+        m = hashlib.sha256()
+        buf = f.read(BLOCKSIZE)
+        while len(buf) > 0:
+            m.update(buf)
+            buf = f.read(BLOCKSIZE)
+        sha_bin = m.digest()
+    
+    return sha_bin
+
+# ==================================================
+# Code for TRL based digest retrieval
+# ==================================================
+def save_hash_to_file(filename, hash_buf):
+    hash_path = os.path.dirname(filename) 
+    hash_path = hash_path.replace('configs',os.path.join('configs','debug','hash_comparison','trl_hash_from_sconsgen'))
+    if not os.path.exists(hash_path):
+      os.makedirs(hash_path)
+    hash_path = os.path.join(hash_path, 'trl_digest')
+    #import pdb; pdb.set_trace()
+    with open(hash_path, 'wb') as file:
+      file.write(hash_buf)
+
+#Parse MBN to retrieve MCFG digest from TRL 
+def get_trl_hash(filename):
+    TRL_HEADER_LEN = 12 
+    TRL_MAGIC_LEN  = 8
+    HASH_TLV_ID    = 8
+    hash_buf       = None
+
+    env.PrintDebugInfo('mcfg_sw_img',"filename inside get_trl_hash is : " + filename + '\n')
+    mbn_sz = os.path.getsize(filename)
+    with open(filename, 'rb') as mbn:
+        #last 4 bytes in MBN give offest of TRL start
+        mbn.seek(-4,os.SEEK_END)
+        trl_buffer = mbn.read()
+        trl_offset = struct.unpack('<I',trl_buffer)[0]  # use [0] since ret value of struct is always a tuple
+        mbn.seek(-1 * trl_offset,os.SEEK_END)
+        full_trl_buf = mbn.read()
+        env.PrintDebugInfo('mcfg_sw_img', "trl: %s" % full_trl_buf)
+        mbn.seek(-1 * trl_offset,os.SEEK_END)
+        mbn.seek(TRL_HEADER_LEN + TRL_MAGIC_LEN, os.SEEK_CUR)
+
+        #search for hash in TLV data of TRL
+        t_index = -1
+        while (t_index != HASH_TLV_ID and mbn.tell() < mbn_sz):
+            t_index = struct.unpack('<B',mbn.read(1))[0]
+            l_index = struct.unpack('<H',mbn.read(2))[0]
+            env.PrintDebugInfo('mcfg_sw_img', "type: %s" % t_index)
+            env.PrintDebugInfo('mcfg_sw_img', "length: %s" % l_index)
+            if (t_index != HASH_TLV_ID):
+                mbn.seek(l_index,os.SEEK_CUR)
+            else:
+                hash_buf = mbn.read(l_index)
+
+        if hash_buf != None: 
+            env.PrintDebugInfo('mcfg_sw_img','mbn: %s, digest: %s' % (filename, hash_buf))
+            #save_hash_to_file(filename, hash_buf)
+        else: 
+            print "MCFG: hash not found in TRL for %s" % filename
+
+    return hash_buf
+
+#This is main routine which calls other functions to generate consolidated information for "mbn_*w.dig" and "mbn_*w.txt".
+def generate_list_digest(target, source, env):
+    full_file_paths = get_filepaths(os.path.realpath(MCFG_IMG_VARIANT_CONFIGS_DIR))
+    full_file_paths_set = set(full_file_paths)
+    # todo: determine why HW mbns are sorting differenty on win32 vs linux
+    # adding this locale function didn't resolve the issue
+    sorted_paths = sorted(full_file_paths_set, cmp=locale.strcoll)   
+    f_oem_mbn_list = ''
+    digest_input_list = []
+
+    if str(source[-1]).endswith(".txt"):
+        f_oem_mbn_list = str(source.pop())
+    if f_oem_mbn_list:
+        digest_input_list = map_mbn_list_to_avail_mbns(f_oem_mbn_list,sorted_paths)
+    else: 
+        digest_input_list = sorted_paths
+
+    #Generating master digest file 
+    generate_master_digest(digest_input_list, str(target[1]))
+    
+    #Modify the mbn_*w.txt file to be in-line for RFS file path format.
+    rfs_file_paths = [get_rfs_filepath(fp) for fp in sorted_paths]
+    with open(str(target[0]), 'wb') as rfs_file:
+      rfs_file.write("\r\n".join(rfs_file_paths))
+        
+# End def generate_list_digest()
+
+
+# Maps mbns listed in oem file to build locations
+def map_mbn_list_to_avail_mbns(f_oem_mbn_list,complete_mbn_list):
+    oem_paths = []  # filepaths provided by oem
+    oem_build_matches = []  # build filepaths mapped to by an oem path
+
+    with open(f_oem_mbn_list, 'r') as f:
+      # remove any trailing / leading whitespace from lines 
+      if env.get('CHIPSET')[:3].lower() in ["mdm", "sdx"]:
+          oem_paths = [line.strip() for line in f]
+      else: 
+          oem_paths = [line.strip().lower() for line in f]
+
+    for search_path in oem_paths:
+        path_match_list = [mbn for mbn in complete_mbn_list if (search_path == get_rfs_filepath(mbn))]
+        if len(path_match_list) > 1: 
+            raise Exception("OEM search path '%s' maps to more than 1 MBN in the build\n-- Matching build path: \n'%s'" % (search_path, ',\n\t'.join(path_match_list)))
+        elif len(path_match_list) < 1: 
+            print "MCFG_DEBUG: OEM search path '%s' doesn't match to any MBN in the build\n-- Build location searched '%s'" % (search_path, MCFG_VARIANT_CONFIGS_DIR)
+        else: 
+            oem_build_matches.extend(path_match_list)
+
+    return oem_build_matches
+
+
+print '\t -- BUILDING-- MCFG-SW'
+#=========================================================================
+# Beging building MCFG Image
+#-------------------------------------------------------------------------
+# filter is not define or filter is current target files only, ok to build misc files
+filter_opt = env.get('FILTER_OPT')
+target_all_sw_mbns = []
+
+if 'USES_MCFG_MBN_BUILDER' in env:
+    mcfgMbnLocation  = ARGUMENTS.get('MCFG_MBN_LOCATION', 'mcfg/mcfg_gen/generic')
+    for dir_name in mcfgMbnLocation.split(",") :
+        full_path = env.RealPath("${BUILD_ROOT}/" + dir_name, posix =True)
+        mcfg_config_xml_files = env.FindFiles( file_name_patterns = ['*.xml', '*.XML'], root_dir = full_path, posix=True )
+        for mcfg_config_xml_file in mcfg_config_xml_files :
+            if ("mcfg_hw" in mcfg_config_xml_file) or ("mcfg_sw_gen_Default" in mcfg_config_xml_file) or ("mcfg_sw_gen_multi_mbn" in mcfg_config_xml_file):
+               continue
+            print mcfg_config_xml_file
+            filename = mcfg_config_xml_file.split("/")[-1]
+            filename_split = filename.split("_")
+            config = filename_split[0] + "_" + filename_split[1] + ":" + filename.split("gen_")[1].replace(".xml","")
+            dirname= mcfg_config_xml_file.split("mcfg_gen/")[1].split(filename)[0]
+            config_temp = config.split(":")[1]
+            config_dirs = "/".join(config_temp.split('-')[1:]) + "/" + config_temp.split('-')[0]
+            mbn_variant_path = os.sep.join([config.split(":")[0], dirname + config_dirs, 'mcfg_' + filename_split[1] + '.mbn'])
+            target_mbn = env.RealPath(os.sep.join([MCFG_VARIANT_CONFIGS_DIR, mbn_variant_path]), posix = True)
+            target_all_sw_mbns.append(target_mbn)
+            mcfg_mbn_node = env.McfgMbnBuilder(target_mbn, mcfg_config_xml_file)
+            env.Depends(mcfg_mbn_node,mcfg_generation_script_list)
+            mcfg_sw_units += mcfg_mbn_node
+
+            # Copy configs from master variant to legacy location
+            if env.get('MCFG_MASTER_VARIANT') == currVariantName:
+                legacy_mbn_path = env.RealPath(os.sep.join([MCFG_CONFIGS_DIR, mbn_variant_path]), posix = True)
+                mcfg_sw_units += env.InstallFiles(legacy_mbn_path, target_mbn)
+
+if filter_opt is None:
+   mcfg_sw_units += prod_files
+
+   libs_path = env['INSTALL_LIBPATH']
+   
+   #Setup the bare minimum linker commands
+   env.Replace(LINKFLAGS ="-m${Q6VERSION} -nostdlib --strip-debug --strip-all --whole-archive --section-start .start=0x0 --entry=0x0 ${LFLAGS}")
+   env.Append(LINKFLAGS = '-T' + str(mcfg_sw_lcs_file))
+   env.Replace(LINKOBJGRP = "--start-group $_LIBFLAGS_POSIX  $SOURCES.posix --end-group ")
+
+   #Invoke the build command
+   mcfg_sw_elf = env.Program(mcfg_sw_build_dest_name, 
+                          source=[mcfg_sw_img_objs],
+                          LIBS=[mcfg_sw_img_libs], 
+                          LIBPATH=libs_path)
+
+   mcfg_sw_map = env.SideEffect(env.subst(mcfg_sw_build_dest_name + '.map'), mcfg_sw_elf)
+   mcfg_sw_sym = env.SideEffect(env.subst(mcfg_sw_build_dest_name + '.sym'), mcfg_sw_elf)
+   env.Clean(mcfg_sw_elf, mcfg_sw_map)
+   env.Clean(mcfg_sw_elf, mcfg_sw_sym)
+
+   # Generate MCFG SW MBN 
+   def gen_mcfg_sw_mbn(target, source, env):
+         
+      # Strip out extra info out of the elf using qdsp-objcopy
+      print 'MCFG-SW: Strip out extra info out of the elf using Binutils objcopy'
+      cdir = os.getcwd()
+      print 'MCFG-SW:Current working dir is:'
+      print cdir
+
+      if env.PathExists("${QDSP6BIN}"):
+         MCFG_OBJCOPY_PATH = env.RealPath("${QDSP6BIN}") 
+         if env['PLATFORM'] in ['windows', 'win32']:
+            MCFG_OBJCOPY_PATH = MCFG_OBJCOPY_PATH + "\\"
+         else:
+            MCFG_OBJCOPY_PATH = MCFG_OBJCOPY_PATH + "/"
+      else:
+         env.PrintWarning("${QDSP6BIN} not found using system environment. Using system paths for MCFG_OBJCOPY_PATH")
+         MCFG_OBJCOPY_PATH = ""
+
+      hexagon_rtos_release = env.get('HEXAGON_RTOS_RELEASE')
+      hexagon_major_release = hexagon_rtos_release.split(".")[0]
+      if hexagon_major_release <= "6":
+        MCFG_OBJCOPY = MCFG_OBJCOPY_PATH + "hexagon-objcopy${EXE_EXT}"
+      else:
+        MCFG_OBJCOPY = MCFG_OBJCOPY_PATH + "hexagon-elfcopy${EXE_EXT}"
+      env.PrintInfo("MCFG_OBJCOPY_PATH            = %s" % env.RealPath("${QDSP6BIN}"))
+
+      cmd = MCFG_OBJCOPY + " -I elf32-little --only-section .mcfg_seg" + \
+           " " + mcfg_sw_elf_filename + \
+           " " + mcfg_sw_elf_strip_filename
+      env.ExecCmds(cmd, dir=mcfg_sw_gen_path)
+
+      # Run the MCFG_CONV_ELF_2_MBN script to adjust p_offset and strip out link view
+      print 'MCFG-SW: Run the MCFG_CONV_ELF_2_MBN script to adjust p_offset and remove link view'
+      cmd2 = "perl " + mcfg_conv_elf_to_mbn_script + \
+            " " + mcfg_sw_elf_strip_filename + \
+            " -o " + mcfg_sw_elf_mbn_filename 
+      env.ExecCmds(cmd2, dir=mcfg_sw_gen_path) 
+         
+   # End def gen_mcfg_sw_mbn()
+
+   print '\t -- Generating mcfg_sw_mbn'
+   mcfg_sw_mbn = env.Command(mcfg_sw_elf_mbn_filename, mcfg_sw_elf_filename, gen_mcfg_sw_mbn)
+
+   mcfg_sw_strip_elf = env.SideEffect(env.subst(mcfg_sw_build_dest_name + '_strip.elf'), mcfg_sw_mbn)
+   env.Clean(mcfg_sw_mbn, mcfg_sw_strip_elf)
+        
+#   os.rename(env.subst(mcfg_sw_build_dest_name + '.elf'), env.subst(mcfg_sw_build_dest_name + '.tmp'))
+   
+   install_mcfg_sw_elf = env.InstallAs(
+      "${BUILD_MS_ROOT}/M${BUILD_ASIC}${BUILD_ID}${BUILD_VER}_MCFG_SW.elf", mcfg_sw_elf)
+   install_mcfg_sw_mbn = env.InstallAs(
+      "${BUILD_MS_ROOT}/M${BUILD_ASIC}${BUILD_ID}${BUILD_VER}_MCFG_SW.mbn", mcfg_sw_mbn)
+
+   print '\t -- Invoke MbnBuilder for mcfg_sw_mbn'
+   cdir = os.getcwd()
+   print cdir
+   #-------------------------------------------------------------------------
+   # Build env mbn files
+   #-------------------------------------------------------------------------
+   target_mcfg_sw_mbn = env.MbnBuilder("${SHORT_BUILDPATH}/${TARGET_NAME}", install_mcfg_sw_mbn, IMAGE_TYPE='mcfg_sw',
+                                        MBN_TYPE="elf", FLASH_TYPE=env['TARGET_FLASH_TYPE'])
+                                                                               
+   #-------------------------------------------------------------------------
+   # Build mbn list and digest for auto discover
+   #-------------------------------------------------------------------------
+   if len(target_all_sw_mbns) < 1:
+       print '\t -- No MBNs generated at build time. Skip generation of RFS related files.'
+   else: 
+       f_qc_mbn_list  = os.sep.join([MCFG_IMG_VARIANT_CONFIGS_DIR,'mbn_'+MCFG_TYPE+'.txt']) 
+       mbn_digest     = os.sep.join([MCFG_IMG_VARIANT_CONFIGS_DIR,'mbn_'+MCFG_TYPE+'.dig'])
+       f_oem_mbn_list = os.sep.join([MCFG_IMG_CONFIGS_DIR,'oem_'+MCFG_TYPE+'.txt']) # oem whitelist (if available)
+       chipset_oem_mbn_list = os.sep.join([MCFG_IMG_CONFIGS_DIR,'oem_'+MCFG_TYPE+'_'+env.get("CHIPSET")+'.txt'])
+       alt_oem_mbn_list = os.sep.join([MCFG_IMG_CONFIGS_DIR,'oem_'+MCFG_TYPE+'_alt.txt'])
+       restof_oem_mbn_list = os.sep.join([MCFG_IMG_CONFIGS_DIR,'oem_'+MCFG_TYPE+'_all.txt'])
+       cust_oem_mbn_list= ARGUMENTS.get(MCFG_CUST_DIG_ARG,"EMPTY")
+
+       #------------------------------------------------------------------------------
+       # Create oem_*w.txt based on the custom list/chipset spcific list/chipset type.
+       #------------------------------------------------------------------------------ 
+       if cust_oem_mbn_list != "EMPTY":
+           try:
+               cust_oem_mbn_list = os.path.normpath(os.path.join(env.subst('${BUILD_ROOT}'),os.path.normpath(cust_oem_mbn_list).split("modem_proc"+os.sep)[1]))
+           except Exception as err:
+               raise Exception("Not able to process given digest source path '%s'.\n%s" % (cust_oem_mbn_list, err))
+           if  not os.path.isfile(cust_oem_mbn_list):
+               raise Exception("File not present '%s'" % cust_oem_mbn_list)
+           if not os.path.isfile(f_oem_mbn_list):
+               Execute(Copy(f_oem_mbn_list, cust_oem_mbn_list))	   
+       elif os.path.isfile(chipset_oem_mbn_list) and not os.path.isfile(f_oem_mbn_list):
+           Execute(Copy(f_oem_mbn_list, chipset_oem_mbn_list))
+       elif env.get('CHIPSET')[:3].lower() in ["mdm", "sdx"]:
+           if os.path.isfile(alt_oem_mbn_list) and not os.path.isfile(f_oem_mbn_list):
+               Execute(Copy(f_oem_mbn_list, alt_oem_mbn_list))
+       elif os.path.isfile(restof_oem_mbn_list) and not os.path.isfile(f_oem_mbn_list):
+           Execute(Copy(f_oem_mbn_list, restof_oem_mbn_list))
+       #-------------------------------------------------------
+	   
+       if cust_oem_mbn_list != "EMPTY":
+           print("Generating digest from custom list of MBNs")
+           env.PrintDebugInfo('mcfg_sw_img','Generating digest from custom list of MBNs')
+           dig_source = [target_all_sw_mbns, cust_oem_mbn_list]
+
+       elif os.path.isfile(f_oem_mbn_list):
+           env.PrintDebugInfo('mcfg_sw_img','Generating digest from OEM list of MBNs')
+           dig_source = [target_all_sw_mbns, f_oem_mbn_list]
+       else: 
+           env.PrintDebugInfo('mcfg_sw_img','Generating digest from all MCFG mbns in build')
+           dig_source = [target_all_sw_mbns] 
+
+       target_mcfg_sw_mbn_list = env.Command([f_qc_mbn_list, mbn_digest],
+                                             dig_source,
+                                             generate_list_digest)
+       mcfg_sw_units += [ target_mcfg_sw_mbn_list ]
+       # Copy master variant files to legacy location
+       if env.get('MCFG_MASTER_VARIANT') == currVariantName:
+           mcfg_sw_units += env.InstallFiles(MCFG_IMG_CONFIGS_DIR, target_mcfg_sw_mbn_list)
+   #=========================================================================
+   # Define targets needed for MCFG_SW_IMG 
+   #=========================================================================
+
+   mcfg_sw_units += [
+      install_mcfg_sw_elf,
+      install_mcfg_sw_mbn,
+      target_mcfg_sw_mbn,
+      target_all_sw_mbns,
+   ]
+
+# add aliases
+for alias in aliases:
+   env.Alias(alias, mcfg_sw_units)
+

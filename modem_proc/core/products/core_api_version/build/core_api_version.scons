@@ -1,0 +1,68 @@
+#===============================================================================
+#
+# CORE API Version # 
+#
+# GENERAL DESCRIPTION
+#  Generate CORE API version
+# Copyright (c) 2016 by QUALCOMM Technologies Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/products/core_api_version/build/core_api_version.scons#1 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 09/14/2016 tkuo    Avoid this scons file being build into static link User PD ELF.
+# 08/23/2016 tkuo    update to support User PD elf on checking CORE API version 
+# 07/27/2016 tkuo    Created to generate CORE API version
+#===============================================================================
+import os
+Import('env')
+env = env.Clone()
+#we invoke this scons for User PD and Dynamic Loading/Linking only.
+if ('USES_GEN_SHARED_OBJECT' not in env) or (not env.get('USES_USER_PD')):
+  Return()
+
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+#define build path for COREUESR.SO
+SRCPATH = "${BUILD_ROOT}/core/products/core_api_version/src"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0) 
+core_public_apis = [
+   'KERNEL',
+   ]
+env.RequirePublicApi(core_public_apis, area='core')
+
+env.Append(CPPPATH = ["${INC_ROOT}/core/api/products"])
+#define this flag to enable USERPD PROFILING MEASUREMENT 
+#env.Append(CPPDEFINES = ["USERPD_PROFILE_DEBUG"])
+env.PublishPrivateApi('PRODUCTS', ['${BUILD_ROOT}/core/api/' ] )
+
+PRODUCTS_PIC_SOURCES = [
+  '${BUILDPATH}/core_api_version.S',
+  '${BUILDPATH}/core_userpd.c',
+]
+# add CORE API version into COREUSER.SO and User PD ELF
+env.AddLibrary(
+    ['CORE_USER_PIC','MULTIMEDIA_USER_PD'],
+      '${BUILDPATH}/products',
+      PRODUCTS_PIC_SOURCES)
+env.LoadSoftwareUnits()
+#------------------------------------------------------------------------------- 
+# Create dummy init call to keep the core_api_version_note into PT_NOTE area.
+#-------------------------------------------------------------------------------
+if 'USES_RCINIT' in env:
+   env.AddRCInitFunc(
+    ['CORE_USER_PD'],
+    {
+     'sequence_group'             : 'RCINIT_GROUP_7', # required
+     'init_name'                  : 'coreapi_report_init',# required
+     'init_function'              : 'coreapi_report_init',# required
+    })

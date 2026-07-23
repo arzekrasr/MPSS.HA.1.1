@@ -1,0 +1,66 @@
+# --------------------------------------------------------------------------- #
+# $Header: //components/rel/dataipa.mpss/3.2/ipa/build/datamodem_ipa.api#1 $
+# --------------------------------------------------------------------------- #
+# Copyright (c) 2013 Qualcomm Technologies Incorporated.
+#
+# All Rights Reserved. Qualcomm Confidential and Proprietary
+# Export of this technology or software is regulated by the U.S. Government.
+# Diversion contrary to U.S. law prohibited.
+#
+# All ideas, data and information contained in or disclosed by
+# this document are confidential and proprietary information of
+# Qualcomm Technologies Incorporated and all rights therein are expressly reserved.
+# By accepting this material the recipient agrees that this material
+# and the information contained therein are held in confidence and in
+# trust and will not be used, copied, reproduced in whole or in part,
+# nor its contents revealed in any manner to others without the express
+# written permission of Qualcomm Technologies Incorporated.
+# --------------------------------------------------------------------------- #
+
+# --------------------------------------------------------------------------- #
+# Import SCons Environment                                                    #
+# --------------------------------------------------------------------------- #
+Import('env')
+
+# temp code to be REMOVED once CBSP releases a SDx55 core build
+if "USES_IPA_MOB_MSM_ID_55" in env:
+    env['MSM_ID'] = '55'
+
+
+# ------------------------------------------------------------------------------
+# Include Paths
+#-------------------------------------------------------------------------------
+env.PublishRestrictedApi('DATADRIVER_IPA', ["${INC_ROOT}/dataipa/ipa/inc"])
+env.PublishRestrictedApi('DATADRIVER_IPA', ["${INC_ROOT}/dataipa/ipa/src"])
+env.PublishRestrictedApi('DATADRIVER_IPA', ["${INC_ROOT}/dataipa/gsi/inc"])
+env.PublishRestrictedApi('DATADRIVER_IPA', ["${INC_ROOT}/dataipa/gsi/src"])
+env.PublishRestrictedApi('DATADRIVER_IPA', ["${INC_ROOT}/dataipa/gsi/osal/qurt"])
+
+# The following folders are managed by SVE team:
+#	emu/DEO
+#	emu/IPA
+#
+# Other folders are managed by Data IPA team
+	
+if 'MOB_DATAIPA' in env:	
+  if env['MSM_ID']  in ['24']:
+    IPA_VER = "v4_0_0"
+  if env['MSM_ID']  in ['55']:
+    IPA_VER = "v4_0_0"
+	# will soon be changed to IPA_VER = "v4_5_0"
+  env.PublishPublicApi('DATADRIVER_IPA_EMULATION', ["${INC_ROOT}/dataipa/emu/mgr"])
+  env.PublishPublicApi('DATADRIVER_IPA_EMULATION', ["${INC_ROOT}/dataipa/emu/DEO/common/src"])
+  env.PublishPublicApi('DATADRIVER_IPA_EMULATION', ["${INC_ROOT}/dataipa/emu/DEO/windows/common"])
+  env.PublishPublicApi('DATADRIVER_IPA_EMULATION', ["${INC_ROOT}/dataipa/emu/DEO/windows/COPSS"])
+  env.PublishPublicApi('DATADRIVER_IPA_EMULATION', ["${INC_ROOT}/dataipa/emu/DEO/windows/rpb/inc"])
+  env.PublishPublicApi('DATADRIVER_IPA_EMULATION', ["${INC_ROOT}/dataipa/emu/IPA/include"])
+  env.PublishPublicApi('DATADRIVER_IPA_EMULATION', ["${INC_ROOT}/dataipa/emu/IPA/flavor/" + IPA_VER])
+  env.PublishPublicApi('DATADRIVER_IPA_EMULATION', ["${INC_ROOT}/dataipa/emu/IPA/platform/windows/common"])
+  env.PublishPublicApi('DATADRIVER_IPA_EMULATION', ["${INC_ROOT}/dataipa/emu/IPA/platform/windows/VITests/COPSS"])
+  env.PublishPublicApi('DATADRIVER_IPA_EMULATION', ["${INC_ROOT}/dataipa/emu/IPA/platform/windows/VITests/" + IPA_VER])
+  env.PublishPublicApi('DATADRIVER_IPA_EMULATION', ["${INC_ROOT}/dataipa/emu/IPA/platform/windows/VITests/"+ IPA_VER + "/COPSS"])
+  env.PublishPublicApi('DATADRIVER_IPA_EMULATION_DSM', ["${INC_ROOT}/dataipa/emu/mgr"])
+  env.PublishPublicApi('DATADRIVER_IPA_EMULATION_DSM', ["${INC_ROOT}/dataipa/emu/DEO/common/src"])
+  env.PublishPublicApi('DATADRIVER_IPA_EMULATION_DSM', ["${INC_ROOT}/dataipa/emu/DEO/windows/common"])
+
+env.LoadAPIUnits()

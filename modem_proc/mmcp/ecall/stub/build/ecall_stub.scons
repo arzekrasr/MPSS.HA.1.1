@@ -1,0 +1,50 @@
+#===============================================================================
+#
+# ECALL_STUB Subsystem build script
+#
+# Copyright(c) 2015 Qualcomm Technologies INCORPORATED.
+# All rights reserved. 
+# Qualcomm Confidential and Proprietary 
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/mmcp.mpss/7.9.0/ecall/stub/build/ecall_stub.scons#1 $
+#  $DateTime: 2021/06/15 22:40:27 $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 06/11/15   DL      Initial revision
+#
+#===============================================================================
+
+#-------------------------------------------------------------------------------
+# Import and clone the SCons environment
+#-------------------------------------------------------------------------------
+Import('env')
+
+#-------------------------------------------------------------------------------
+# Verify that USES_ECALL_APP is not set, otherwise bail out now
+#-------------------------------------------------------------------------------
+if 'USES_ECALL_APP' in env:
+  Return()
+
+#-----------------------------------------
+# Setup source PATH
+#-----------------------------------------
+SRCPATH = "../src"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Generate the library and add to an image
+#-------------------------------------------------------------------------------
+ECALL_STUB_SOURCES = [
+  '${BUILDPATH}/ecall_stub.c',
+]
+
+# Ship our code as binary library and add it to the MODEM image
+env.AddLibrary(['MODEM_MODEM'], '${BUILDPATH}/ecall', ECALL_STUB_SOURCES)

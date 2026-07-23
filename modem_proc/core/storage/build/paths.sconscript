@@ -1,0 +1,88 @@
+#===============================================================================
+#
+# Storage INC PATHs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2014,2016 QUALCOMM Technologies, Inc.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header$
+#  $DateTime$
+#  $Author$
+#  $Change$
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 2018-03-13 eo      Expose fs restricted apis to be deprecated.
+# 2016-04-25 rp      Add support to enforce efs-quota.
+# 2014-05-27 dks     Add rfs, rfsa_client and tftp to include paths.
+# 2013-10-29 dks     Added flash_scrub and fds in include paths.
+# 2013-03-22 nr      Remove the storage zlib from the include paths.
+# 2012-07-19 wek     Add zlib to the include paths.
+# 2012-05-15 wek     Add efs_async_put to the include path.
+# 2010-04-29 rp      Removed efs1_compat folder and added fs_tar.
+# 2010-04-29 vj      Changed SDCC folders from drivers to core/storage.
+# 2010-03-09 rp      Changed EFS folders from services to core/storage.
+#
+#===============================================================================
+Import('env')
+
+#-------------------------------------------------------------------------------
+# Publish Public APIs
+# these are accecible internal or external to CoreBSP
+#-------------------------------------------------------------------------------
+env.PublishPublicApi('STORAGE', [
+   "${INC_ROOT}/core/api/storage",
+])
+
+#-------------------------------------------------------------------------------
+# Publish Restricted APIs
+# these are accecible only within CoreBSP
+#-------------------------------------------------------------------------------
+env.PublishRestrictedApi('STORAGE', [
+   "${INC_ROOT}/core/storage/flash/inc",
+   "${INC_ROOT}/core/storage/flash/src/dal",
+   "${INC_ROOT}/core/storage/flash/src/hal",
+   "${INC_ROOT}/core/storage/flash/tools/inc",
+   "${INC_ROOT}/core/storage/flash/tools/src/nand",
+   "${INC_ROOT}/core/storage/sdcc/src",
+   "${INC_ROOT}/core/storage/sdcc/src/hal",
+   "${INC_ROOT}/core/storage/sdcc/src/bsp",
+   "${INC_ROOT}/core/storage/sdioc/hal",
+   "${INC_ROOT}/core/storage/sdioc/dal/inc",
+   "${INC_ROOT}/core/storage/sdioc/sio",
+   "${INC_ROOT}/core/storage/efs/inc",
+   "${INC_ROOT}/core/storage/fs_tar/inc",
+   "${INC_ROOT}/core/storage/hfat/inc",
+   "${INC_ROOT}/core/storage/hotplug/inc",
+   "${INC_ROOT}/core/storage/efs_async_put/inc",
+   "${INC_ROOT}/core/storage/flash_scrub/inc",
+   "${INC_ROOT}/core/storage/flash_scrub/src",   
+   "${INC_ROOT}/core/storage/fds/inc",   
+   "${INC_ROOT}/core/storage/rfs/inc",
+   "${INC_ROOT}/core/storage/tftp/client/inc",
+   "${INC_ROOT}/core/storage/tftp/common/inc",
+   "${INC_ROOT}/core/storage/tftp/os/inc",
+   "${INC_ROOT}/core/storage/storage_diag/inc",
+   "${INC_ROOT}/core/storage/efs_qmi_put_get/common/inc",
+   "${INC_ROOT}/core/storage/fs_osal/inc",
+   "${INC_ROOT}/core/storage/efs_quota/inc",
+])
+
+#-------------------------------------------------------------------------------
+# Publish EFS deprecated APIs for external core subsystems which are calling  
+# these APIs.  This support can be removed after external core subsystems
+# complete their clean up.
+#-------------------------------------------------------------------------------
+env.PublishRestrictedApi('FS_DEPRECATED', [
+   "${INC_ROOT}/core/storage/efs/src",
+])

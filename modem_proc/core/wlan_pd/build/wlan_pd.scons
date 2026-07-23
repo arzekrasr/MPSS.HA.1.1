@@ -1,0 +1,98 @@
+#===============================================================================
+#
+# WLAN PD Products Source Code
+#
+# GENERAL DESCRIPTION
+#    Responsible for compiling the User PD source code to spawn the User PD
+#    and initialize Adrastea.
+#
+# Copyright (c) 2015,2021 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/wlan_pd/build/wlan_pd.scons#4 $
+#  $DateTime: 2021/06/30 23:30:24 $
+#  $Author: pwbldsvc $
+#  $Change: 31597327 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 2015/12/03 sm      Initial revision.
+# 2021/06/28 nizamudd update the condition check from Target to USES_WLAN_MPD
+#===============================================================================
+
+Import('env')
+env = env.Clone()
+
+#-------------------------------------------------------------------------------
+# Source Path.
+#-------------------------------------------------------------------------------
+SRCPATH = "${BUILD_ROOT}/core/wlan_pd/src/"
+HWPATH = "${BUILD_ROOT}/core/wlan_pd/hw/"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+# Publish the HWIO for WCSS_HM_A_PMM_PMM_DEC.
+env.PublishPrivateApi("PRODUCTS_HWIO_WCSS", [
+   HWPATH + "${CHIPSET}",
+])
+
+CBSP_APIS = [
+   'DAL',
+   'DEBUGTOOLS',
+   'WLAN_CORE',
+   'SERVICES',
+   'SYSTEMDRIVERS',
+   'POWER',
+   # needs to be last also contains wrong comdef.h
+   'KERNEL',
+   ]
+
+env.RequirePublicApi(CBSP_APIS)
+env.RequireRestrictedApi(CBSP_APIS)
+
+#-------------------------------------------------------------------------------
+# Add Libraries to Image.
+#-------------------------------------------------------------------------------
+# Defines the initialization sequence for Adrastea.
+WLAN_CORE_INIT_SRC = [
+      '${BUILDPATH}/wlan_core_init.c',
+   ]
+
+if 'USES_CNSS_CORE_TEST' in env:
+   WLAN_CORE_TEST_INIT_SRC = [
+         '${BUILDPATH}/wlan_core_test_init.c',
+         '${BUILDPATH}/hw/${CHIPSET}/wlan_core_rf_cmd.c',
+      ]
+
+# Add all source files to their respective libraries.
+if 'USES_WLAN_MPD' in env:
+   if 'USES_CNSS_CORE_TEST' in env:
+      env.AddBinaryLibrary('CORE_USER_PD', '${BUILDPATH}/wlan_core_test_init', WLAN_CORE_TEST_INIT_SRC)
+   else:
+      env.AddBinaryLibrary('CORE_USER_PD', '${BUILDPATH}/wlan_core_init', WLAN_CORE_INIT_SRC)
+
+   if 'USES_RCINIT' in env and 'USES_CNSS_CORE_TEST' in env:
+     env.AddRCInitFunc(
+        'CORE_USER_PD',
+        {
+            'sequence_group'              : 'RCINIT_GROUP_7',
+            'init_name'                   : 'cnss_test_init',
+            'init_function'               : 'cnss_core_test_init'
+        }
+     )
+# Pack-out wlan_pd files for all mdm external builds.
+IMAGE_SOURCES = ['SINGLE_IMAGE', 'CBSP_SINGLE_IMAGE', 'MODEM_IMAGE', 'CBSP_MODEM_IMAGE', 'QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE', 'CORE_QDSP6_SENSOR_SW', 'CORE_USER_PD']
+if 'USES_WLAN_MPD' in env:
+   FILES_TO_PACKOUT = env.FindFiles(['*.h', '*.c'], '${BUILD_ROOT}/core/wlan_pd/hw')
+   FILES_TO_PACKOUT += env.FindFiles(['*.h', '*.c'], '${BUILD_ROOT}/core/wlan_pd/src')
+   env.CleanPack(IMAGE_SOURCES, FILES_TO_PACKOUT) 
+else:
+   FILES_TO_PACKOUT = env.FindFiles(['*'], '${BUILD_ROOT}/core/wlan_pd')
+   env.CleanPack(['CORE_MODEM'], FILES_TO_PACKOUT) 

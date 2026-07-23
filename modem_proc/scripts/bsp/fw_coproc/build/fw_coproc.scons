@@ -1,0 +1,53 @@
+#===============================================================================
+#
+# Target-Level Build Script for Modem Coprocessor Image
+#
+# Copyright (c) 2014 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/scripts.mpss/2.1.3/bsp/fw_coproc/build/fw_coproc.scons#1 $
+#  $DateTime: 2019/04/24 01:57:11 $
+#  $Change: 18984643 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+#===============================================================================
+
+Import('env')
+
+# First alias is always the target, then the other possibilities
+aliases = ['fw_coproc', 'coproc', 'modem_coproc']
+
+# Init environment variables
+env.InitImageVars(
+   alias_list=aliases,
+   proc='qdsp6',
+   config='qdsp6_fw',
+   plat='qurt',
+   target='fw_coproc.${BUILD_ID}',
+   build_tags = ['CORE_QDSP6_SW', 'MODEM_MODEM'],
+   deprecated_build_tags = ['CBSP_QDSP6_SW_IMAGE'],
+   tools = ['${BUILD_ROOT}/tools/build/scons/scripts/link_path_builder.py']
+   )
+
+if not env.CheckAlias(alias_list=aliases):
+  Return()
+
+env.InitBuildConfig()
+
+#Dont proceed unless coproc in target
+if 'USES_FW_COPROC' not in env:
+  Return()
+
+if env.PathExists('${BUILD_ROOT}/fw/target/scons/build/bsp/modem_coproc_img/build/fw_coproc.py'):
+  env.Tool('fw_coproc', toolpath = ['${BUILD_ROOT}/fw/target/scons/build/bsp/modem_coproc_img/build'])
+else:
+  # ok - nothing to do here, use existing coproc artifact
+  env.Alias('fw_coproc', env.subst('${BUILD_ROOT}/fw_build/${SHORT_BUILDPATH}.ext/fw_coproc.image'))

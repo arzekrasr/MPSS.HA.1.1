@@ -1,0 +1,46 @@
+#===============================================================================
+# Copyright (c) 2013 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#===============================================================================
+Import('env')
+import os
+env = env.Clone()
+
+env.RequirePublicApi([
+   'LIBDL',
+  ])
+
+core_public_apis = [
+ 'DAL',
+ 'DEBUGTOOLS',
+ 'SERVICES',
+ 'KERNEL',
+ ]
+
+env.RequirePublicApi(core_public_apis, area='core')
+
+env.Append(CPPDEFINES='USER_PD_FILENAME=\\\"${USER_PD_STRIPPED}\\\"')
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "${BUILD_ROOT}/core/kernel/elf_loader/framework/src"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+
+FRAMEWORK_SOURCES =  [
+   '${BUILDPATH}/main.c',
+   '${BUILDPATH}/mem_utils.c',
+   ]
+
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+IMAGES = ['ELF_LOADER_IMG']
+env.AddObject(IMAGES, FRAMEWORK_SOURCES)
+
+#-------------------------------------------------------------------------------
+# Load Subunits (sys)
+#-------------------------------------------------------------------------------
+env.LoadSoftwareUnits()

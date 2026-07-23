@@ -1,0 +1,105 @@
+#===============================================================================
+#
+# secdbg auth Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2011 by QUALCOMM, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/securemsm/secdbg/build/SConscript#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+
+# 07/07/10   mm      Initial Version
+#===============================================================================#===============================================================================
+#
+# secboot auth Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2011 by QUALCOMM, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/securemsm/secdbg/build/SConscript#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+
+# 07/07/10   mm      Initial Version
+#===============================================================================
+Import('env')
+env = env.Clone()
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "${BUILD_ROOT}/core/securemsm/secdbg"
+
+env.Append(CPPPATH = "${COREBSP_ROOT}/securemsm/secdbg/inc")
+env.Append(CPPPATH = "${COREBSP_ROOT}/securemsm/secdbg/oem")
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_API = [
+   'SECUREMSM',
+   'SERVICES', 	
+   'SYSTEMDRIVERS',
+   'BOOT',
+   'BOOT_TOOLS',
+   # needs to be last also contains wrong comdef.h
+   'KERNEL',
+   'DAL',
+]
+
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_API)
+
+INC_PATH = [
+      "${BUILDPATH}/inc",
+]
+env.Append(CPPPATH = INC_PATH)
+
+#-------------------------------------------------------------------------------
+# Compiler, object, and linker definitions
+#-------------------------------------------------------------------------------
+
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+
+SECDEBUG_OEM_SOURCES = [
+	'${BUILDPATH}/oem/SecDbg_fuse.c',
+]
+	
+env.AddObject(['CORE_QDSP6_SW','MODEM_MODEM'], SECDEBUG_OEM_SOURCES)
+
+#-------------------------------------------------------------------------------
+# Add Libraries to MBA Image
+#-------------------------------------------------------------------------------

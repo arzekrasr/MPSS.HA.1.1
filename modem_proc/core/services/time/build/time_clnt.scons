@@ -1,0 +1,279 @@
+#===============================================================================
+#
+# Time Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2017 by Qualcomm Technologies, Inc.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/services/time/build/time_clnt.scons#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when         who     what, where, why
+# --------   ---     ---------------------------------------------------------\
+#05/20/14    abh     Added changes to support MultiPD on MPSS
+#05/01/14    abh     File Created
+#===============================================================================
+Import('env')
+env = env.Clone()
+env.Replace(HEXAGON_WARN = "-Werror -Wall")
+
+#------------------------------------------------------------------------------
+#------------------------------------------------------------------------------
+# Source PATH
+#------------------------------------------------------------------------------
+#------------------------------------------------------------------------------
+
+#-------------------------------------------------------------------------------
+
+SRCPATH = "${BUILD_ROOT}/core/services/time"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#------------------------------------------------------------------------------
+#------------------------------------------------------------------------------
+# External depends within CoreBSP
+#------------------------------------------------------------------------------
+#------------------------------------------------------------------------------
+
+#-------------------------------------------------------------------------------
+
+env.RequireExternalApi([
+   'CS',
+   'DSM',
+   'MODEM_1X',
+   'ONEX',
+   'MODEM_DATA',
+   'MODEM_FTM',
+   'MODEM_HDR',
+   'MODEM_PMIC',
+   'MODEM_RF',
+   'MODEM_SERVICES',    
+
+])
+
+MODEM_API = [
+   'HDR',
+   'ONEX',
+]
+env.RequirePublicApi(MODEM_API, 'modem')
+
+env.RequirePublicApi([
+   'RFA',
+],area='MODEM')
+
+
+#------------------------------------------------------------------------------
+#------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#------------------------------------------------------------------------------
+#------------------------------------------------------------------------------
+
+#-------------------------------------------------------------------------------
+
+env.RequirePublicApi([
+   'DAL',
+   'DEBUGTOOLS',
+   'MPROC',
+   'POWER',
+   'SERVICES',
+   'SYSTEMDRIVERS',
+   'STORAGE',
+   'MEMORY',
+   'KERNEL',
+], area='CORE')
+
+env.RequireRestrictedApi([
+   'SERVICES',
+   'MPROC',
+   'POWER',
+])
+
+#-------------------------------------------------------------------------------
+# Feature Definitions
+#-------------------------------------------------------------------------------
+ 	
+env.Append(CPPDEFINES=["FEATURE_TIME_QDSP6"])
+
+#------------------------------------------------------------------------------
+#------------------------------------------------------------------------------
+# Common Global Defines
+#------------------------------------------------------------------------------
+#------------------------------------------------------------------------------
+
+#-------------------------------------------------------------------------------
+
+if "USES_ATS_API_STUB" in env:
+   env.Append(CPPDEFINES=["ATS_API_STUB"])
+if "USES_FEATURE_NO_MPM" in env:
+   env.Append(CPPDEFINES=["FEATURE_NO_MPM"])
+
+#---------------------------------------
+# Time Client Sources
+#---------------------------------------
+
+TIME_COMMON_C_SOURCES = [
+   '${BUILDPATH}/src/time_jul.c',
+   '${BUILDPATH}/src/time_conv.c',
+   '${BUILDPATH}/src/timetick_sclk64.c',
+]
+
+TIME_CLNT_QDSP6_SOURCES = [
+   '${BUILDPATH}/src/time_client.c',
+   '${BUILDPATH}/src/time_genoff_client.c',
+]
+
+TIMER_CLNT_QDSP6_SOURCES = [
+   '${BUILDPATH}/src/timer_client.c', 
+]
+
+## For time_client_init
+TIME_CLIENT_RCINIT_IMAGE = []
+
+## For Client Timer Image
+TIMER_CLNT_USER_RCINIT_IMAGE = []
+
+## For Main Timer Image
+TIMER_CLNT_GUESTOS_RCINIT_IMAGE = []
+
+#-------------------------------------
+
+#------------------------------------------------------------------------------
+#------------------------------------------------------------------------------
+# Add Libraries to image
+#------------------------------------------------------------------------------
+#------------------------------------------------------------------------------
+
+#------------------------------------------------------------------------------
+
+#-------------------------------------------------------------------------------
+# Q6 Modem Image
+#-------------------------------------------------------------------------------
+## Compile Libraries
+env.AddLibrary(['QDSP6_SW_IMAGE','CBSP_QDSP6_SW_IMAGE'],'${BUILDPATH}/src/time_common', [TIME_COMMON_C_SOURCES])
+env.AddLibrary(['QDSP6_SW_IMAGE','CBSP_QDSP6_SW_IMAGE'],'${BUILDPATH}/src/timer_clnt_qdsp6', [TIMER_CLNT_QDSP6_SOURCES])
+
+## Add to RCINIT
+TIMER_CLNT_GUESTOS_RCINIT_IMAGE .extend(['QDSP6_SW_IMAGE','CBSP_QDSP6_SW_IMAGE'])
+
+#-------------------------------------------------------------------------------
+# WCNSS Image
+#-------------------------------------------------------------------------------
+## Compile Libraries
+env.AddLibrary(['WCN_IMAGE','CBSP_WCN_IMAGE','CORE_WCN'],'${BUILDPATH}/src/time_common', [TIME_COMMON_C_SOURCES])
+
+#-------------------------------------------------------------------------------
+# Rex/L4 Apps Image
+#-------------------------------------------------------------------------------
+## Compile Libraries
+env.AddLibrary(['APPS_IMAGE', 'CBSP_APPS_IMAGE'],'${BUILDPATH}/src/time_common', [TIME_COMMON_C_SOURCES])
+
+#-------------------------------------------------------------------------------
+# USER PD
+#-------------------------------------------------------------------------------
+USERPD_IMAGES = ['CORE_USER_PD']
+env.AddLibrary(USERPD_IMAGES, ('${BUILDPATH}/src/time_clnt'), TIME_CLNT_QDSP6_SOURCES)
+env.AddLibrary(USERPD_IMAGES, ('${BUILDPATH}/src/time_clnt_common'), TIME_COMMON_C_SOURCES)
+env.AddLibrary(USERPD_IMAGES, ('${BUILDPATH}/src/timer_clnt'), TIMER_CLNT_QDSP6_SOURCES)
+
+## Add to RCINIT
+TIMER_CLNT_USER_RCINIT_IMAGE.extend(USERPD_IMAGES)
+TIME_CLIENT_RCINIT_IMAGE.extend(USERPD_IMAGES)
+
+#------------------------------------------------------------------------------
+#------------------------------------------------------------------------------
+# RCINIT Initializations and Task Entries
+#------------------------------------------------------------------------------
+#------------------------------------------------------------------------------
+
+#-------------------------------------------------------------------------------
+
+if 'USES_RCINIT' in env:
+   env.AddRCInitFunc(           # Code Fragment in TMC: NO
+    TIME_CLIENT_RCINIT_IMAGE,          # define TMC_RCINIT_INIT_TIME_CLIENT_INIT
+    {
+     'sequence_group'             : 'RCINIT_GROUP_2',                   # required
+     'init_name'                  : 'time_genoff_client',               # required
+     'init_function'              : 'time_genoff_client_init',          # required
+    })
+
+if 'USES_RCINIT' in env:
+   env.AddRCInitFunc(           # Code Fragment in TMC: YES
+    TIMER_CLNT_GUESTOS_RCINIT_IMAGE ,         # define TMC_RCINIT_INIT_TIMER_TASK_INIT
+    {
+     'sequence_group'             : 'RCINIT_GROUP_0',                   # required
+     'init_name'                  : 'timer_init',                       # required
+     'init_function'              : 'timer_client_init',                # required
+     'dependencies'               : ['timer_qdi']
+    })
+
+if 'USES_RCINIT' in env:
+   env.AddRCInitFunc(           # Code Fragment in TMC: NO
+    TIMER_CLNT_USER_RCINIT_IMAGE,          # define TMC_RCINIT_INIT_TIMER_CLIENT_INIT
+    {
+     'sequence_group'             : 'RCINIT_GROUP_0',                   # required
+     'init_name'                  : 'timer_init',                       # required
+     'init_function'              : 'timer_client_init',                # required
+    })	
+
+#-------------------------------------------------------------------------------
+
+# Register dynamic threads
+if 'USES_RCINIT' in env:
+   env.AddRCInitTask(
+    TIMER_CLNT_USER_RCINIT_IMAGE,
+    {
+      'sequence_group'             : 'RCINIT_GROUP_7',
+      'thread_name'                : 'TIMER_CLIENT_1',
+      'thread_type'                : 'RCINIT_TASK_QURTTASK',
+      'thread_entry'               : 'RCINIT_NULL',
+      'stack_size_bytes'           : '4096',
+      'priority_amss_order'        : 'TIMER_SLAVE1_PRI_ORDER',
+
+    })
+
+   env.AddRCInitTask(
+    TIMER_CLNT_USER_RCINIT_IMAGE,
+    {
+      'sequence_group'             : 'RCINIT_GROUP_7',
+      'thread_name'                : 'TIMER_CLIENT_2',
+      'thread_type'                : 'RCINIT_TASK_QURTTASK',
+      'thread_entry'               : 'RCINIT_NULL',
+      'stack_size_bytes'           : '4096',
+      'priority_amss_order'        : 'TIMER_SLAVE1_PRI_ORDER',
+
+    })
+   env.AddRCInitTask(
+    TIME_CLIENT_RCINIT_IMAGE,
+    {
+      'sequence_group'             : 'RCINIT_GROUP_7',
+      'thread_name'                : 'TIME_CLIENT_1',
+      'thread_type'                : 'RCINIT_TASK_QURTTASK',
+      'thread_entry'               : 'RCINIT_NULL',
+      'stack_size_bytes'           : '4096',
+      'priority_amss_order'        : 'SHARED_DRIVER_PRI_ORDER',
+
+    })
+
+   env.AddRCInitTask(
+    TIME_CLIENT_RCINIT_IMAGE,
+    {
+      'sequence_group'             : 'RCINIT_GROUP_7',
+      'thread_name'                : 'TIME_CLIENT_2',
+      'thread_type'                : 'RCINIT_TASK_QURTTASK',
+      'thread_entry'               : 'RCINIT_NULL',
+      'stack_size_bytes'           : '4096',
+      'priority_amss_order'        : 'SHARED_DRIVER_PRI_ORDER',
+
+    })

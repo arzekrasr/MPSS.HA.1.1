@@ -1,0 +1,376 @@
+#===============================================================================
+#
+# Basic core_user_pic image script
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2014-2016, 2019 by QUALCOMM Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/bsp/core_user_pic/build/core_user_pic.scons#6 $
+#  $DateTime: 2021/04/19 04:36:35 $
+#  $Change: 30180540 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+#05/20/19    ashokk  Add support for Kamorta
+#02/24/16    tkuo    Add support to auto-generate core_glboal_symbols list for linker as external list.
+#12/02/15    clew/tkuo    enable coreuser.so 
+#===============================================================================
+import os
+Import('env')
+
+#------------------------------------------------------------------------------
+# Init image vars
+#------------------------------------------------------------------------------
+
+#------------------------------------------------------------------------------
+# Init aliases array.
+# first alias (0th element in array) is always unique name, there should
+# never be two images with the same unique name
+aliases = ['core_user_pic']
+build_tags = ['CORE_USER_PD','MULTIMEDIA_USER_PD','CORE_QDSP6_AUDIO_PD', 'CORE_QDSP6_WLAN_PD', 'CORE_USER_PIC','QMIMSGS_USER_PD']
+
+#include all of the required builder
+build_tools = ['buildspec_builder.py',
+                '${BUILD_ROOT}/core/bsp/build/scripts/dnt_builder.py',
+                '${BUILD_ROOT}/core/bsp/build/scripts/mbn_builder.py',
+                '${BUILD_ROOT}/core/bsp/build/scripts/cmm_builder.py',
+                '${BUILD_ROOT}/core/bsp/build/scripts/swe_builder.py',
+                '${BUILD_ROOT}/core/bsp/build/scripts/sharedlib_symbols.py',
+                '${BUILD_ROOT}/core/bsp/build/scripts/hexagon_strip_builder.py',
+                '${BUILD_ROOT}/core/bsp/build/scripts/expose_global_sym_builder.py',
+                '${BUILD_ROOT}/core/bsp/build/scripts/tms_builder_servreg.py',
+              ]
+
+#------------------------------------------------------------------------------
+# init environment variables
+env.InitImageVars(
+   alias_list=aliases,                                               # aliases
+   proc='qdsp6',                                                     # proc
+   config='qdsp6_sw',                                                # config type, proc_name
+   plat='qurt',
+   build_tags = build_tags,     #build_tags
+   tools = build_tools
+   )
+
+#------------------------------------------------------------------------------
+# Check if we need to load this script or just bail-out
+#------------------------------------------------------------------------------
+if not env.CheckAlias():
+   Return()
+
+#---------------------------------------------------------------------------
+# Include PWRDB to the build via USES_PWRDB flag
+#---------------------------------------------------------------------------
+env.AddUsesFlags('USES_PWRDB')
+
+#---------------------------------------------------------------------------
+# Load in CBSP uses and path variables
+#---------------------------------------------------------------------------
+env.LoadToolScript('build_utils', toolpath = ['${BUILD_ROOT}/build/scripts'])
+env.LoadToolScript('tbc_scripts', toolpath = ['${BUILD_ROOT}/scripts/bsp/build'])
+env.InitQURTBuildConfig()
+env.InitTargetVariation()
+env.InitBuildConfig()
+
+#------------------------------------------------------------------------------
+# Image_cfg.xml setup
+#------------------------------------------------------------------------------
+if 'USES_WLAN_MPD' in env :
+    env.Replace(USES_WLAN_PD = True)
+    env.Replace(IMAGE_CONFIG_XML = env.subst("${BUILD_ROOT}/config/${CHIPSET}/image_cfg_core_user_pic_wlan.xml"))
+else :
+    env.Replace(USES_AUDIO_PD = True)
+    env.Replace(IMAGE_CONFIG_XML = env.subst("${BUILD_ROOT}/config/${CHIPSET}/image_cfg_core_user_pic_audio.xml"))
+env.LoadToolScript('devcfg_builder', toolpath = ['${BUILD_ROOT}/core/kernel/devcfg/scripts'])
+env.Replace(USES_USER_PD = True)
+
+#For Test PD
+if 'USES_TEST_MPD' in env:
+   env.Append(CPPDEFINES=["ENABLE_CORETEST_DLL_API"])
+
+env.Decider('timestamp-newer')
+env.Append(USES_QDSS_SWE_MULTIPD = True)
+
+if 'USES_MODEM' not in env:
+    env.PublishPrivateApi('WCDMA', ['${BUILD_ROOT}/scripts/api', ])
+
+# For diag
+if 'USES_MPSS_MULTI_PD' in env:
+   env.Append(CPPDEFINES=["DIAG_USERPD_TEMP"])
+
+#if image wants to own "main": # image calls core_main to init cbsp
+env.Append(CPPDEFINES=["COREMAIN_EXCLUDE_MAIN"])
+
+#---------------------------------------------------------------------------
+# Set the image entry for relocatable images for MPSS.DPM.X.X builds.
+#---------------------------------------------------------------------------
+if env['MSM_ID'] in ['8x10', '8916', '8936', '8994']:
+   env.Replace(HEXAGON_IMAGE_ENTRY = '0xB0000000')
+env.AddUsesFlags('USES_RCINIT_PLAYBOOK') # MUST OCCUR BEFORE FIRST LoadAreaSoftwareUnits
+env.AddUsesFlags('USES_SERVICE_REGISTRY_PLAYBOOK')
+
+
+#---------------------------------------------------------------------------
+# Load in the tools scripts
+#---------------------------------------------------------------------------
+
+env.Replace(CONFIG_XML = env.FindConfigFiles('cust_config.xml')[0])
+
+env.LoadToolScript('hexagon', toolpath = ['${BUILD_ROOT}/tools/build/scons/scripts'])
+env.LoadToolScript('qdsp6_defs', toolpath = ['${BUILD_ROOT}/tools/build/scons/scripts'])
+env.LoadToolScript('sleep_lpr_builder', toolpath = ['${BUILD_ROOT}/core/bsp/build/scripts'])
+
+#Set FPIC on various file  flags
+env.Append(CFLAGS = ARGUMENTS.get('T_CFLAGS', '') + ' -fPIC  -fvisibility=hidden -fno-builtin ')
+env.Append(ASMFLAGS = '-fPIC')
+env.Append(ASFLAGS = ' -fPIC')
+
+# Add uses core pic for qurt build scons
+env.Replace(USES_CORE_PIC='yes')
+env.Replace(USES_QURT_PIC_LIBS='yes')
+env.Replace(USES_QURT_EXPOSED_API='yes')
+
+# Add qurt build config so qurt is compiled
+
+
+# Add user pd flag for qurt
+env['IMAGE_BUILD_TAGS'].append('USER_PD')
+
+env.Append(CPPDEFINES=['MODEM_FW_NUM_PRIO=75'])
+
+#---------------------------------------------------------------------------
+# Libs/Objs
+#---------------------------------------------------------------------------
+image_libs = []
+image_objs = []
+
+#---------------------------------------------------------------------------
+# Libraries Section
+#---------------------------------------------------------------------------
+
+# load au_name libs/objs build rules.
+
+# Move above core in order to grab PIC Objs
+if 'USES_RCINIT' in env:
+    # load QMI User PD
+    au_name_items = env.LoadAreaSoftwareUnits('qmimsgs')
+    image_libs.extend(au_name_items['LIBS'])
+    image_objs.extend(au_name_items['OBJS'])
+
+# load Core USER PD; this is where we start to call each scons to build their obj files and lib files
+au_name_items = env.LoadAreaSoftwareUnits('core')
+image_libs.extend(au_name_items['LIBS'])
+image_objs.extend(au_name_items['OBJS'])
+
+#change for compilation of testframework outside the core AU as a component in MPSS build 
+if env.PathExists('${BUILD_ROOT}/testframework') and 'USES_CBSP_TFW' in env:
+	au_name_items = env.LoadAreaSoftwareUnits('testframework')
+	image_libs.extend(au_name_items['LIBS'])
+	image_objs.extend(au_name_items['OBJS']) 
+
+image_units = [image_objs, image_libs]
+
+#Differentiate between ROOT PD builds--defined vs USER PD builds--not defined
+if 'USES_CORE_SO_ONLY' in env:
+    env.SaveSWEListBuilder(['${IMAGE_ROOT}/${SHORT_BUILDPATH}/sweevent_master_list.txt'],None)
+    env.SaveCoreSleepLPRListBuilder(['${IMAGE_ROOT}/${SHORT_BUILDPATH}/sleep_LPR_master_list.txt'], None)
+else:
+    env.SaveSWEListBuilder(['${IMAGE_ROOT}/${SHORT_BUILDPATH}/sweevent_list.txt'],None)
+    env.SaveCoreSleepLPRListBuilder(['${IMAGE_ROOT}/${SHORT_BUILDPATH}/sleep_LPR_list.txt'], None)
+
+#--- RCINIT Playbook Extension, Library Specific Details ------------------- BEG
+
+# ONLY WHEN DNT_BUILDER SCONS TOOL LOADED
+if 'USES_RCINIT' in env and 'USES_RCINIT_PLAYBOOK' in env:
+   RCINIT_PLAYLISTS =[]
+   #env.AddRcinitPlaylistParams(build_tags,image_units)
+   env.AddRcinitPlaybookParams(build_tags, image_units, image_objs, RCINIT_PLAYLISTS)
+#--- RCINIT Playbook Extension, Library Specific Details ------------------- END
+
+#--- SERVICE REGISTRY Playbook Extension, Library Specific Details ------------BEGIN
+SERVREG_PLAYLISTS = [ ] # NONE USED
+
+# FOR SCONS TOOL EMITTERS TO PLACE OUTPUT PROPERLY
+if not os.path.exists(env.RealPath('${SHORT_BUILDPATH}')):
+   if Execute(Mkdir(env.RealPath('${SHORT_BUILDPATH}'))):
+      raise
+
+# ONLY WHEN SERVREG_BUILDER SCONS TOOL LOADED
+if 'USES_SERVICE_REGISTRY' in env and 'USES_SERVICE_REGISTRY_PLAYBOOK' in env:
+
+   # NEVER POLLUTE ENV CONSTRUCTION ENVIRONMENT WHICH GETS INHERITED
+   playbook_servreg_env = env.Clone()
+
+   # PLAYLIST OUTPUT THIS LIBRARY
+   servreg_out_pl = playbook_servreg_env.RealPath('${SHORT_BUILDPATH}/servreg_playlist.pl')
+   playbook_servreg_env.AddServRegPlaylist(build_tags, servreg_out_pl)
+   playbook_servreg_env.Depends(build_tags, servreg_out_pl)
+   image_units.append(servreg_out_pl)
+
+#--- SERVICE REGISTRY Playbook Extension, Library Specific Details ------------END
+
+#------------------------------------------------------------------------------
+# Putting the image toghther
+#------------------------------------------------------------------------------
+
+if 'IMAGE_BUILD_LINK' in env:
+   #-------------------------------------------------------------------------
+   # Link image
+   #-------------------------------------------------------------------------
+
+   # Combine objects and libs from core into one list
+   image_pic = []
+   image_pic += image_objs
+   image_pic += image_libs
+
+   # Change Linkline for shared object to use Link Group and resolve cyclical dependencies
+   env.Replace(SHLINKOBJGRP= "--start-group $_LIBFLAGS_POSIX $SOURCES.posix --end-group ")
+   env.Replace(SHLINKCOM="${TEMPFILE('$SHLINK $SHLINKFLAGS $SHLINKOBJGRP " \
+      "$HEXAGON_OUTPUT_CMD $TARGET.posix')}")
+
+   env.Replace(CORE_USER_SO_FILE_NAME = 'CORE_USER')
+      
+   # Generate list file to include the path of obj files and lib files.  
+   # Lists all of the object files used to link the shared object together
+   os_lf = env.ListFileBuilder("${SHORT_BUILDPATH}/${CORE_USER_SO_FILE_NAME}_OS.txt", [image_pic], relative_path=None, posix=True)
+   
+   # add list file into image_units to create Scons dependency 
+   image_units += os_lf
+   # Define files which are needed, in order to generate core globle symbol file as external list to the linker. 
+   # Scons can find out dependencies from those definitions
+   env.Replace(CORE_GLOBAL_SYMBOLS_PATH_RAW = '${SHORT_BUILDPATH}/${CORE_USER_SO_FILE_NAME}_OS.txt.raw')
+   env.Replace(CORE_GLOBAL_SYMBOLS = '${SHORT_BUILDPATH}/core_global_symbols.lst')
+   env.Replace(CORE_GLOBAL_SYMBOLS_RAW = '${SHORT_BUILDPATH}/core_global_symbols.lst.raw')
+   env.Replace(CORE_GLOBAL_SYMBOLS_README = '${SHORT_BUILDPATH}/core_global_symbols_readme.txt')
+   env.Replace(CORE_GLOBAL_SYMBOLS_CSV = '${SHORT_BUILDPATH}/core_global_symbols.csv')
+   env.Replace(CORE_GLOBAL_SYMBOLS_RP = env.RealPath('${CORE_GLOBAL_SYMBOLS}',posix=True))
+   # Call into expose_global_sym builder to generate core_global_sym.lst file as exteranl list to the linker  
+   # Notes: temp files need to be added to [] only.
+   core_global_sym_lst = env.ExposeGlobalSym([
+      '${CORE_GLOBAL_SYMBOLS}',
+      '${CORE_GLOBAL_SYMBOLS_RAW}', '${CORE_GLOBAL_SYMBOLS_PATH_RAW}',
+      '${CORE_GLOBAL_SYMBOLS_README}', '${CORE_GLOBAL_SYMBOLS_CSV}'],
+      os_lf)
+  # Make sure we do the clean once -c is issued from build command.       
+   env.Clean(core_global_sym_lst, '${CORE_GLOBAL_SYMBOLS_RAW}')
+   env.Clean(core_global_sym_lst, '${CORE_GLOBAL_SYMBOLS_PATH_RAW}')
+   env.Clean(core_global_sym_lst, '${CORE_GLOBAL_SYMBOLS_README}')
+   env.Clean(core_global_sym_lst, '${CORE_GLOBAL_SYMBOLS_CSV}')
+
+   env.Replace(SHGARBGAGE_COLLECT = '--gc-sections ')
+   env.Replace(SHMAP_FILE = '${IMAGE_ROOT}/${SHORT_BUILDPATH}/${CORE_USER_SO_FILE_NAME}.map')
+   #include external list to the linker; it also tells Scons the dependency
+   env.Replace(SHLINKFLAGS='-m${Q6VERSION} -Bsymbolic -shared -fPIC -soname=${CORE_USER_SO_FILE_NAME}.so --extern-list=${CORE_GLOBAL_SYMBOLS_RP} -Map=${SHMAP_FILE} ${SHGARBGAGE_COLLECT} -T ${BUILD_ROOT}/core/bsp/core_user_pic/build/CORE_USER_PIC.lcs')
+  
+   # Add core_global_sym_lst into the dependency tree of Scons. 
+   image_units += core_global_sym_lst
+
+   # Scons should find out core_global_lst depends on os_lf and other temp files from SHLINKFLAGS
+   image_dso = env.SharedLibrary(
+         "${SHORT_BUILDPATH}/${CORE_USER_SO_FILE_NAME}",
+         image_pic,                       # sources (objects files must have at least 1)
+         SHLINKFLAGS=env['SHLINKFLAGS']
+      )
+
+   # Run ABI Checker for internal builds only... and skip the test if USES_NO_DEBUG
+   # is set on the env, since the tool requires DWARF debug information.
+   if env.IsBuildInternal() and not env.has_key('USES_NO_DEBUG'):
+       ABIDumperTool = \
+           "${BUILD_ROOT}/core/bsp/tools/abi-dumper/abi-dumper-hexagon_8_3.pl"
+       ABIDumperOptions = \
+           " -hexagon-path ${HEXAGON_ROOT}/${HEXAGON_RTOS_RELEASE}" \
+           " -loud" \
+           " -sort" \
+           " -vnum CurrentWorkspace" \
+           " -public-headers ${BUILD_ROOT}/core/api" \
+           " -ctags-path ${BUILD_ROOT}/core/bsp/tools/ctags" \
+           " $SOURCE" \
+           " -o $TARGET"
+       abidump = env.Command(
+           "${SHORT_BUILDPATH}/${CORE_USER_SO_FILE_NAME}_abi.dump",
+           image_dso, 
+           "perl " + ABIDumperTool + ABIDumperOptions)
+       
+       ABIComplianceTool = \
+           "${BUILD_ROOT}/core/bsp/tools/abi-compliance-checker/abi-compliance-checker.pl"
+       ABIComplianceOptions = \
+           " -always-success" \
+           " -l ${CORE_USER_SO_FILE_NAME}.so" \
+           " -old ${BUILD_ROOT}/core/bsp/tools/abi/CorePlatformAPI_v1.0.0.dump" \
+           " -new $SOURCE -report-path $TARGET"
+       abireport = env.Command(
+           "${SHORT_BUILDPATH}/${CORE_USER_SO_FILE_NAME}_abireport.html",
+           abidump,
+           "perl " + ABIComplianceTool + ABIComplianceOptions)
+       # Set the ABI Report as an AlwaysBuild() target. Even if the command 
+       # fails, the target (ABI Compliance Report) is still produced.
+       env.AlwaysBuild(abireport)
+       image_units += [abireport]
+
+  # We MUST tell Scons that core_global_sym_lst depends on image_so.
+   env.Depends(image_dso, core_global_sym_lst)
+  # Ensure we also clean all of the files if -c is issued from build command. 
+   env.Clean(image_dso, '${SHMAP_FILE}')
+   
+   # Create .isl
+   image_dso_isl = env.SharedLibGenerateSymbolFile("${SHORT_BUILDPATH}/${CORE_USER_SO_FILE_NAME}.isl", image_dso)
+
+   #Create .lst files - Passed to User PD
+   ext_lst = "${SHORT_BUILDPATH}/${CORE_USER_SO_FILE_NAME}_ext.lst"
+   sym_lst = "${SHORT_BUILDPATH}/${CORE_USER_SO_FILE_NAME}_sym.lst"
+   image_dso_lst = env.SharedLibGenerateLstFilesBldr([sym_lst, ext_lst], image_dso_isl)
+
+   #add the nodes in the image units
+   image_units += [
+      image_dso_isl,
+      image_dso_lst,
+   ]
+
+   #Creates a List File with the path to the shared object
+   dso_lf = env.ListFileBuilder("${SHORT_BUILDPATH}/${CORE_USER_SO_FILE_NAME}_DSO.txt", image_dso, LIBS=[], relative_path="${BUILD_ROOT}/build/ms", posix=True)
+
+ # Add os_lf dependency to image_dso file
+   image_units += [
+      image_dso,
+      dso_lf,
+   ]
+
+#Gating any unauthorized external reference to User PD  image
+   image_export_check = env.ScanExtToUserPDList(None,sym_lst)
+   image_units += [
+     image_export_check
+   ]
+
+if 'IMAGE_BUILD_POST_LINK' in env:
+   #-------------------------------------------------------------------------
+   # Post process image
+   #-------------------------------------------------------------------------
+
+   # this is where any aditional rules after linking are done.
+
+   #=========================================================================
+   # Define targets needed
+   #
+   install_target_so = env.InstallAs("${BUILD_MS_ROOT}/M${BUILD_ASIC}${BUILD_ID}${BUILD_VER}.so", image_dso)
+   filter_opt = env.get('FILTER_OPT')
+   if (filter_opt is None) or (env.FilterMatch(os.getcwd())):
+      if env.IsBuildInternal():
+         install_target_core_sym_lst = env.Install("${BUILD_MS_ROOT}/core_global_symbols/${SHORT_BUILDPATH}", core_global_sym_lst )
+         image_units += [
+             install_target_so,
+             install_target_core_sym_lst]
+      else:
+         image_units += [install_target_so]
+#=========================================================================
+# Finish up...
+env.BindAliasesToTargets(image_units)

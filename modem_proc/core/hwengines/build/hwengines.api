@@ -1,0 +1,42 @@
+#===============================================================================
+#
+# HWENGINES INC PATHs
+#
+# GENERAL DESCRIPTION
+#    HWENGINES INC PATHs
+#
+# Copyright (c) 2009, 2015, 2017 by Qualcomm Technologies, Inc.
+# All Rights Reserved.
+# Qualcomm Technologies Proprietary and Confidential.
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/hwengines/build/hwengines.api#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#
+#===============================================================================
+
+Import('env')
+
+#-------------------------------------------------------------------------------
+# Publish APIs
+#-------------------------------------------------------------------------------
+
+# Public APIs: these are accessible by anyone internal or external to CoreBSP
+env.PublishPublicApi('HWENGINES', [
+   "${INC_ROOT}/core/api/hwengines",
+])
+
+# Restricted APIs: these are accessible by anyone within CoreBSP
+env.PublishRestrictedApi('HWENGINES', [
+   "${INC_ROOT}/core/hwengines/api",
+])
+
+#-------------------------------------------------------------------------------
+# Search for additional APIs
+#-------------------------------------------------------------------------------
+
+env.LoadAPIUnits()
+

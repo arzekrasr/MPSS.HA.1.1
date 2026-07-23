@@ -1,0 +1,25 @@
+#===============================================================================
+#
+# Settings API Registration
+#
+# GENERAL DESCRIPTION
+#    Settings API Registration
+#
+# Copyright (c) 2017 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/settings/mproc/build/mproc.api#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#===============================================================================
+
+Import('env')
+
+# --------------------------------------------------------------------------- #
+# Search for additional APIs                                                  #
+# --------------------------------------------------------------------------- #
+env.LoadAPIUnits()

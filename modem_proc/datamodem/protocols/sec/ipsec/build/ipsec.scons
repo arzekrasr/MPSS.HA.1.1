@@ -1,0 +1,177 @@
+#===============================================================================
+#
+# ipsec Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+#   Copyright (c) 2013-2018 Qualcomm Technologies, Inc.  All Rights Reserved.
+#   Qualcomm Technologies Proprietary and Confidential.
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/data.mpss/3.5..2.1/protocols/sec/ipsec/build/ipsec.scons#1 $
+#  $DateTime: 2019/10/22 02:53:17 $
+#  $Author: pwbldsvc $
+#  $Change: 21036865 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 04/17/18   js      Added support file for cert retrieval from HLOS
+# 10/24/13   jk      Sec - Modified file(s) to be compatible with new SRC-Debug reference builds
+# 02/19/10   nk      IPSec CoreImage support
+#===============================================================================
+Import('env')
+env = env.Clone()
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "../src"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# External depends outside CoreBSP
+#-------------------------------------------------------------------------------
+env.RequireExternalApi([
+   'BREW',
+   'CS',
+   'DSM',
+   'MODEM_API',
+   'MULTIMEDIA',
+   'MULTIMEDIA_CORE',
+   'MULTIMEDIA_AUDIO',
+])
+
+MODEM_API = [
+   'DATA',
+   'HDR',
+   'DATACOMMON',
+   'DSM',
+   'MCS',
+   'GPS',
+   'IPSEC',
+]
+
+env.RequirePublicApi(MODEM_API, 'modem')
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_API = [
+   'DAL',
+   'DEBUGTOOLS',
+   'HAL',
+   'MPROC',
+   'SECUREMSM',
+   'SERVICES',
+   'STORAGE',
+   'SYSTEMDRIVERS',
+   'HWENGINES',
+   'POWER',
+
+   # needs to be last also contains wrong comdef.h
+   'KERNEL',
+]
+
+env.RequirePublicApi(CBSP_API, 'core')
+env.RequireRestrictedApi(CBSP_API)
+
+env.RequireRestrictedApi('IPSEC')
+env.RequireProtectedApi('SEC')
+#SME_PROTECTED_API = [
+#    'SME_DRMCOM', 'SME_DRMOMA', 'SME_SMECOM', 'SME_CHDLRCOM', 'SME_SMESQL', 'X509',
+#]
+#env.RequireProtectedApi(SME_PROTECTED_API)
+
+#-------------------------------------------------------------------------------
+# Compiler, object, and linker definitions
+#-------------------------------------------------------------------------------
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+
+#----------------------------------------------------------------------------
+# IP Security (IPSec)
+#----------------------------------------------------------------------------
+SEC_IPSEC_LIB_SOURCES = [
+	'${BUILDPATH}/secips.c', 
+	'${BUILDPATH}/secipsbmode.c', 
+	'${BUILDPATH}/secipspktdefs.c', 
+	'${BUILDPATH}/secipspkt.c', 
+	'${BUILDPATH}/secipssadb.c', 
+	'${BUILDPATH}/secipssp.c', 
+	'${BUILDPATH}/secipsspi.c', 
+	'${BUILDPATH}/secipsspdb.c', 
+	'${BUILDPATH}/secipssa.c', 
+	'${BUILDPATH}/secipsesp.c', 
+	'${BUILDPATH}/secipsah.c', 
+	'${BUILDPATH}/secipscrypto.c', 
+	'${BUILDPATH}/secipsdss.c', 
+	'${BUILDPATH}/secipsiface.c', 
+	'${BUILDPATH}/secipsutil.c', 
+	'${BUILDPATH}/secipstask.c', 
+	'${BUILDPATH}/secips_ikesainit.c', 
+	'${BUILDPATH}/secips_ikeauth.c', 
+	'${BUILDPATH}/secips_informational.c', 
+	'${BUILDPATH}/secips_childsa.c', 
+	'${BUILDPATH}/secips_svc.c',
+ 	'${BUILDPATH}/secips_sp.c',
+	'${BUILDPATH}/secips_dyncert.c', 
+]
+
+build_image_tags = [
+    'SINGLE_IMAGE', 'CBSP_SINGLE_IMAGE', 'MODEM_IMAGE', 'CBSP_MODEM_IMAGE',
+    'APPS_IMAGE', 'CBSP_APPS_IMAGE', 'QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE'
+    ]
+
+#--------------------------------------------------------------------------------
+# Ship code as binary library. Build using source code if pack_exception is 
+# True or if this in an internal build.
+#--------------------------------------------------------------------------------
+if env.has_key('USES_SEC'):
+    if env.has_key('USES_IPSEC'):
+        env.AddBinaryLibrary(build_image_tags, '${BUILDPATH}/sme_ipsec', 
+        SEC_IPSEC_LIB_SOURCES)
+
+#----------------------------------------------------------------------------
+# IxIPSec Interface
+#----------------------------------------------------------------------------
+IXIPSEC_CPP_SOURCES = [
+	'${BUILDPATH}/IxIPSecSP.cpp',
+	'${BUILDPATH}/IxIPSecSA.cpp',
+	'${BUILDPATH}/IxIPSecSPDB.cpp',
+	'${BUILDPATH}/IxIPSecSADB.cpp',
+]
+#--------------------------------------------------------------------------------
+# Ship code as binary library. Build using source code if pack_exception is 
+# True or if this in an internal build.
+#--------------------------------------------------------------------------------
+if env.has_key('USES_SEC'):
+    if env.has_key('USES_IPSEC'):
+        env.AddBinaryLibrary(build_image_tags, '${BUILDPATH}/sme_ixipsec', 
+            IXIPSEC_CPP_SOURCES)
+
+#-------------------------------------------------------------------------------
+# Setup RCINIT so we start ips tasks
+#------------------------------------------------------------------------------- 
+
+if 'USES_MODEM_RCINIT' in env:
+   RCINIT_IMG = ['MODEM_MODEM', 'CORE_QDSP6_SW']
+   env.AddRCInitTask(
+    RCINIT_IMG,
+    {
+      'sequence_group'             : 'RCINIT_GROUP_6',                  # required
+      'thread_name'                : 'secips',                          # required
+      'stack_size_bytes'           : '16384',
+      'priority_amss_order'        : 'SECIPS_PRI_ORDER',
+      'cpu_affinity'               : 'REX_ANY_CPU_AFFINITY_MASK',
+      'tcb_name'                   : 'secips_tcb',
+      'policy_optin'        : ['default', 'ftm', ],
+    })

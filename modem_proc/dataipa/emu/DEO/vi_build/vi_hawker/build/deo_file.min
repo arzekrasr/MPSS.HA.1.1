@@ -1,0 +1,103 @@
+###############################################################################
+# This is the deo_file.min specific to the VI-DEO driver.
+# It builds the VI DEO driver.
+# It will call deo_vi_build_file.min if exists and exit with error otherwise.
+#
+# Users should include this min file and not any other min file in deo.
+#
+# If the file has already been included from a vi-core, then the Build Guard
+# prevents the contents of the file, bracketed by the Build Guard, from
+# being included a second time.
+#
+# __DEO_FILE_MIN__ is a build guard:
+#  - Similar behaviour as infdef guard in c header file
+#  - Once it is declared, the file will not be re-included again
+#  - Save the path of the included file and print the actuall pass for 
+#    every other include of this min file
+#  
+# Makefile requires the following files:
+#  - deo_vi_build_file.min   - DEO VI common objects and paths
+#  - deo_common_file.min     - DEO common common objects and paths
+#
+# REVISION HISTORY:
+# -----------------------------------------------------------------------------
+# 02/19/2017 dbaum      Initial creation of deo_file.min
+#
+# =============================================================================
+# * Copyright (c) 2017 QUALCOMM Incorporated.
+# * All Rights Reserved.
+# * Qualcomm Confidential and Proprietary
+# =============================================================================
+m_THISFILE:= $(lastword $(MAKEFILE_LIST))
+m_THISDIR:= $(dir $(m_THISFILE))
+m_Basename:= $(shell basename $(m_THISDIR))
+m_FileName:= $(shell basename $(m_THISFILE))
+
+$(info --- Reading: $(m_THISFILE))
+$(info --- dir: $(m_THISDIR))
+$(info --- basename: $(m_Basename))
+$(info --- filename: $(m_FileName))
+
+#-------------------------------------------------------------------------------
+# Build Guard (Start)             __DEO_FILE_MIN__
+#
+# This prevents the CONTENTS of THIS file from being included a second time,
+# if already included from a VI Core similar to ifndef guard in c header file.
+#-------------------------------------------------------------------------------
+ifeq ($(__DEO_FILE_MIN__),)
+__DEO_FILE_MIN__:=$(m_THISFILE)
+
+#-------------------------------------------------------------------------------
+# Processor guard (Start) : build only for specific processors
+#     0 = Don't build it for current processor
+#     1 = Build it for current processor
+#-------------------------------------------------------------------------------
+DEO_PROCESSOR_GUARD:=0
+ifeq ($(COMPILING_APPS_PROC),1)
+   DEO_PROCESSOR_GUARD:=1
+endif
+
+ifeq ($(DEO_PROCESSOR_GUARD),1)
+
+# ===========================================================================
+#  Definitions
+# ===========================================================================
+DEO_TARGET_SRC_PATH:=$(m_THISDIR)../src
+DEO_VI_BUILD_FILE_MIN:=$(m_THISDIR)../../common/build/deo_vi_build_file.min
+
+$(info --- $(m_FileName): DEO_TARGET_SRC_PATH $(DEO_TARGET_SRC_PATH))
+$(info --- $(m_FileName): DEO_VI_BUILD_FILE_MIN $(DEO_VI_BUILD_FILE_MIN))
+
+# ===========================================================================
+#  DEO target objects, paths and user flags
+# ===========================================================================
+DEO_DRIVER_OBJS:= VVDRV_deo_interrupt_os.o
+DEO_DRIVER_PATHS:= $(DEO_TARGET_SRC_PATH)
+DEO_DRIVER_USERFLAGS:=
+
+# ===========================================================================
+# Include deo vi_common make file if it exists
+# ===========================================================================
+ifneq ("$(wildcard $(DEO_VI_BUILD_FILE_MIN))","")
+   $(info --- $(m_FileName): Calling DEO_VI_BUILD_FILE_MIN)
+   include $(DEO_VI_BUILD_FILE_MIN)
+else # DEO_VI_BUILD_FILE_MIN
+   $(error --- $(m_FileName) error: Could not find $(DEO_VI_BUILD_FILE_MIN))
+endif # DEO_VI_BUILD_FILE_MIN
+
+#-------------------------------------------------------------------------------
+# Processor Guard (End)          DEO_PROCESSOR_GUARD
+#-------------------------------------------------------------------------------
+else # DEO_PROCESSOR_GUARD
+$(info --- $(m_FileName): DEO_PROCESSOR_GUARD $(DEO_PROCESSOR_GUARD))
+$(info --- $(m_FileName): Current PROC is not supported)
+endif # DEO_PROCESSOR_GUARD
+
+#-------------------------------------------------------------------------------
+# Build Guard (End)              __DEO_FILE_MIN__
+#-------------------------------------------------------------------------------
+else # __DEO_FILE_MIN__
+$(info --- already included: $(__DEO_FILE_MIN__))
+endif # __DEO_FILE_MIN__
+
+$(info --- Exit: $(m_FileName))

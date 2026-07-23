@@ -1,0 +1,51 @@
+# -------------------------------------------------------------------------------- #
+# $Header: //components/rel/gnss8.mpss/11.1/gnss/sm/tm/fusion_csm/src/meas_data/build/smtm_fusioncsm_measdata.scons#1 $
+# $Date: 2019/10/24 $
+# -------------------------------------------------------------------------------- #
+#                 S M T M _ FUSION_CSM_MEASDATA . S C O N S
+#
+# DESCRIPTION
+#   SCons file for the GNSS SM TM Fusion CSM subsystem.
+#
+#
+# INITIALIZATION AND SEQUENCING REQUIREMENTS
+#   None.
+#
+#
+#  Copyright (c) 2016 Qualcomm Technologies, Inc.
+#  Qualcomm Technologies Confidential and Proprietary. All Rights Reserved. 
+#
+# All Rights Reserved. Qualcomm Confidential and Proprietary
+# Export of this technology or software is regulated by the U.S. Government.
+# Diversion contrary to U.S. law prohibited.
+#
+# All ideas, data and information contained in or disclosed by
+# this document are confidential and proprietary information of
+# Qualcomm Technologies Incorporated and all rights therein are expressly reserved.
+# By accepting this material the recipient agrees that this material
+# and the information contained therein are held in confidence and in
+# trust and will not be used, copied, reproduced in whole or in part,
+# nor its contents revealed in any manner to others without the express
+# written permission of Qualcomm Technologies Incorporated.
+# --------------------------------------------------------------------------------- #
+
+#--------------------------------------------------------------------------------
+# Import the SCons environment
+#--------------------------------------------------------------------------------
+Import('gps_env')
+from glob import glob
+from os.path import join, basename
+
+#--------------------------------------------------------------------------------
+# Build the files into a library
+#--------------------------------------------------------------------------------
+SRCPATH = '../src'
+gps_env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+LIB_TARGET = '${BUILDPATH}/' + 'smtm_fusioncsm_meas_data'
+IMAGES = ['MODEM_MODEM']
+
+BINARY_LIB_CPP_SOURCES = gps_env.GenerateCompileList(SRCPATH, '*.cpp')
+
+gps_env.AddGPSFullBinaryLibrary(IMAGES, 
+                     (LIB_TARGET + '_pvt'),
+                     BINARY_LIB_CPP_SOURCES)

@@ -1,0 +1,95 @@
+﻿#===============================================================================
+#
+# TMC Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2009 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/dataims.mpss/5.5/ps_media/media_service_qmi/build/media_service_qmi.scons#1 $
+#  $DateTime: 2021/06/30 03:57:39 $
+#  $Author: pwbldsvc $
+#  $Change: 31576690 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+#
+#===============================================================================
+Import('env')
+
+if 'USES_IMS_RTP' not in env:
+	Return()
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = '../src'
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Internal depends within IMS
+#-------------------------------------------------------------------------------
+
+#MODEM_PUBLIC_APIS = [
+#     'IMS',
+#    ]
+
+#-------------------------------------------------------------------------------
+# We need MODEM PUBLIC API's
+#-------------------------------------------------------------------------------
+#env.RequirePublicApi(MODEM_PUBLIC_APIS)
+	
+env.RequirePublicApi(['MS_EXT'], area='API')
+	
+IMS_API_PUB = [
+	'IMS_PS_MEDIA_RTP_CORE',
+        'IMS_PS_MEDIA_RTP_JITTER_BUFFER',
+        'IMS_PS_MEDIA_RTP_PROFILE',
+        'IMS_PS_MEDIA_SDP',
+        'IMS_PS_MEDIA_QDJ',
+        'IMS_PS_MEDIA_RTP_AUDIO',
+        'IMS_PS_MEDIA_RTP_SL_QC',
+        'IMS_PS_MEDIA_COMMON_INC',
+        'IMS_PS_MEDIA_MEDIA_SERVICE_QMI_API',
+        'IMS_PS_MEDIA_RTP_SL_API'
+]
+
+
+
+
+#env.RequirePrivateApi('IMS_QMI_INC')
+
+env.RequireProtectedApi(IMS_API_PUB)
+
+#MEDIA_SERVICE_SL_FLAGS = ['IMS_AMSS_STATIC_BUILD']
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+IMS_PS_MEDIA_MEDIA_SERVICE_QMI_SOURCES=[
+	'${BUILDPATH}/media_service_qmi.c',
+	'${BUILDPATH}/ms_util.c',
+	'${BUILDPATH}/ms_sim_util.c',
+	'${BUILDPATH}/ms_ds_app.c',
+	
+]
+
+#env.Append(CPPDEFINES = IMS_RTP_SL_FLAGS)
+
+#-------------------------------------------------------------------------------
+# Create the library with the specified name and path with the list of objects to be added to that library
+# and add the library to the Modem Image
+#-------------------------------------------------------------------------------
+
+env.AddBinaryLibrary(['MODEM_MODEM'], '${BUILDPATH}/media_service', [IMS_PS_MEDIA_MEDIA_SERVICE_QMI_SOURCES])
+

@@ -1,0 +1,170 @@
+#===============================================================================
+#
+#                             Edit History
+#
+# $Header$
+# when         who     what, where, why
+# ----------   ---     ---------------------------------------------------------
+# 2016/03/31   vph     Added 8998 ABT and NOC Error for CORE_QDSP6_WLAN_PD
+# 2016/02/04   bc      Added 8998 ABT
+# 2015/12/08   sds     Clean/Pack/target cleanup
+# 2015/10/12   sds     Added 8998 icbarb
+# 2015/06/18   tb      Added 9x55 ABT
+# 2015/06/08   jc      Add 9x55
+# 2015/01/15   tb      Added 8996 ABT
+# 2015/01/05   sds     Add 8996
+# 2014/09/04   sds     Add clk_regime dependency explicitly
+# 2014/06/24   jc      Added 9x45
+# 2013/06/11   jc      Added 8926
+# 2013/05/26   pm      Added 8084
+# 2013/05/24   jc      Added 8962
+# 2012/11/06   jc      Added 8x26 and 8x10
+# 2012/07/24   jc      Added APPS ThinUI image
+# 2012/06/25   jc      Added 9x25
+# 2012/05/31   av      Added ABT driver
+# 2012/04/02   dj      Move icbarb_init to RCINIT group 0
+# 2012/03/20   av      Added BOOT image
+# 2012/03/02   pm      Changes for WCNSS PRONTO
+# 2011/12/12   sds     Initial Creation
+#
+#===============================================================================
+#                    Copyright (c) 2011-2016 Qualcomm Technologies Incorporated.
+#                              All Rights Reserved.
+#                            QUALCOMM Proprietary/GTDR
+#===============================================================================
+Import('env')
+env = env.Clone()
+if env['MSM_ID'] in ['divar']:
+   env['MSM_ID'] = 'kamorta'
+
+#-------------------------------------------------------------------------------
+# Python library imports
+#-------------------------------------------------------------------------------
+import glob, os
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+BUILDPATH = '..'
+env.VariantDir('${BUILDPATH}', BUILDPATH, duplicate=0)
+SRCPATH = os.path.join( BUILDPATH, 'src' )
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_APIS = [
+  'HAL',
+  'POWER',
+  'RPM',
+  'DAL',
+  'SYSTEMDRIVERS',
+  'ICB_DEVCFG_INTERFACE',
+  'SERVICES',
+  'DEBUGTOOLS',
+  'SECUREMSM',
+  'MPROC',
+  'KERNEL',
+]
+
+env.RequirePublicApi(CBSP_APIS)
+env.RequireRestrictedApi(CBSP_APIS)
+
+#-------------------------------------------------------------------------------
+# Private depends within ICB
+#-------------------------------------------------------------------------------
+env.PublishPrivateApi('ICB_API', [os.path.join(SRCPATH, 'common'),
+                                  os.path.join(SRCPATH, env['MSM_ID'])])
+
+#-------------------------------------------------------------------------------
+# Pack out unused target files
+#-------------------------------------------------------------------------------
+# Remove target config files
+config_files = env.FindFiles( ['*'], '../config/' )
+used_config_files = env.FindFiles( ['*${MSM_ID}*'], '../config' )
+if env['MSM_ID'] in ['kamorta']:
+  AGATTI_CONFIG_FILES = env.FindFiles( ['*agatti*'], '../config' )
+  pack_config_files = list(set(config_files) - set(used_config_files) - set(AGATTI_CONFIG_FILES))
+else:
+  pack_config_files = list(set(config_files) - set(used_config_files))
+env.CleanPack(['CORE_MODEM'], pack_config_files)
+
+# Remove target devcfg files
+all_files = env.FindFiles( ['*'], '../src/' )
+src_files = env.FindFiles( ['*'], '../src/common/' )
+src_files.extend(env.FindFiles( ['*'], '../src/wcss' ))  # We will pack these out later if needed
+used_devcfg_files = env.FindFiles( ['*'], '../src/${MSM_ID}' )
+pack_devcfg_files = list(set(all_files) - set(src_files) - set(used_devcfg_files))
+env.CleanPack(['CORE_MODEM'], pack_devcfg_files)
+
+# Remove WLAN files from non-WLAN targets
+wlan_all_files = env.FindFiles( ['*'], '../src/wcss' )
+if env['MSM_ID'] not in ['845','670','6150','7150','nicobar','kamorta','divar']:
+  env.CleanPack(['CORE_MODEM'], wlan_all_files)
+else:
+  wlan_src_files = env.GlobFiles( '../src/wcss/*.[ch]' )
+  wlan_src_files = [os.path.abspath(file) for file in wlan_src_files]
+  wlan_used_devcfg_files = env.FindFiles( ['*'], '../src/wcss/${MSM_ID}' )
+  wlan_pack_files = list(set(wlan_all_files) - set(wlan_src_files) - set(wlan_used_devcfg_files))
+  env.CleanPack(['CORE_MODEM','CORE_QDSP6_WLAN_PD'], wlan_pack_files)
+
+#-------------------------------------------------------------------------------
+# Build products for RCINIT
+#-------------------------------------------------------------------------------
+if 'USES_RCINIT' in env and env['MSM_ID'] in ['845','24','670','6150','7150','nicobar','kamorta']:
+  RCINIT_IMG = ['CORE_MODEM']
+
+  RCINIT_INIT_ICBARB = {
+    'sequence_group' : 'RCINIT_GROUP_0', # required
+    'init_name'      : 'icbarb',         # required
+    'init_function'  : 'icbarb_init',    # required
+    'dependencies'   : ['npa','clk_regime','rpm'],    # opt [python list]
+  }
+  env.AddRCInitFunc( RCINIT_IMG, RCINIT_INIT_ICBARB )
+
+
+
+if 'USES_RCINIT' in env and env['MSM_ID'] in ['845','24','670','6150','7150','nicobar','kamorta']:
+  RCINIT_ABT_IMG = ['CORE_MODEM']
+
+  RCINIT_INIT_ABT = {
+    'sequence_group' : 'RCINIT_GROUP_0', # required
+    'init_name'      : 'abt',            # required
+    'init_function'  : 'ABT_Init',       # required
+    'dependencies'   : ['dalsys','clk_regime'],    # opt [python list]
+  }
+  env.AddRCInitFunc( RCINIT_ABT_IMG, RCINIT_INIT_ABT )
+
+#-------------------------------------------------------------------------------
+# Common Sources, but differentiate between core and mba
+#-------------------------------------------------------------------------------
+icb_src = []
+if env.GetUsesFlag('USES_MBA') is True:   
+  icb_src = ['${BUILDPATH}/src/common/icbcfg_query.c']
+else:
+#-------------------------------------------------------------------------------
+# Common Sources - core
+#-------------------------------------------------------------------------------
+  icb_src = glob.glob( os.path.join(SRCPATH, 'common', '*.c') )
+
+  # Prepend build path
+  icb_src = ['${BUILDPATH}' + filename[2:] for filename in icb_src]
+
+# Common Sources - WLAN
+#-------------------------------------------------------------------------------
+icb_wlan_src = ['${BUILDPATH}/src/wcss/ABTimeout.c',
+                '${BUILDPATH}/src/common/ABT_dal.c',
+                '${BUILDPATH}/src/common/ABT_qurt_interrupt.c',
+                '${BUILDPATH}/src/wcss/NOC_error_dal.c',
+                '${BUILDPATH}/src/wcss/NOC_error.c']
+
+
+
+#-------------------------------------------------------------------------------
+# Images 
+#-------------------------------------------------------------------------------
+env.AddLibrary( ['CORE_MODEM', 'MBA_CORE_SW'], '${BUILDPATH}/icb', icb_src )
+
+env.AddLibrary(
+   ['CORE_QDSP6_WLAN_PD'],
+   '${BUILDPATH}/icb', icb_wlan_src)
+

@@ -1,0 +1,96 @@
+#===============================================================================
+#
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2021 by QUALCOMM, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/securemsm/qdi_secchannel/build/SConscript#1 $
+#  $DateTime: 2021/05/09 12:36:56 $
+#  $Author: pwbldsvc $
+#  $Change: 30564452 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 03/04/21   pra      Created file
+#===============================================================================
+Import('env')
+env = env.Clone()
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "${BUILD_ROOT}/core/securemsm/qdi_secchannel/"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_API = [
+   'BOOT',
+   'DAL',
+   'DEBUGTOOLS',
+   'HAL',
+   'MPROC',
+   'SECUREMSM',
+   'SERVICES',
+   # needs to be last also contains wrong comdef.h
+   'KERNEL',
+]
+
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_API)
+
+#-------------------------------------------------------------------------------
+# Compiler, object, and linker definitions
+#-------------------------------------------------------------------------------
+
+# do not generate thumb code for inline assembler code
+env.Append(ARMCC_OPT = ' --arm')
+
+#----------------------------------------------------------------------------
+# Crypto Shared Library
+#----------------------------------------------------------------------------
+QDI_SOURCES = [
+    '${BUILDPATH}/src/qdi_secchannel_root_driver.c'
+]
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+if env.has_key('USES_SEC'):
+   env.AddBinaryLibrary(
+     ['SINGLE_IMAGE', 'CBSP_SINGLE_IMAGE',
+      'MODEM_IMAGE',  'CBSP_MODEM_IMAGE',
+      'APPS_IMAGE',   'CBSP_APPS_IMAGE',
+      'QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE'],
+      '${BUILDPATH}/qdi_secchannel_src',
+      QDI_SOURCES)
+
+SECCHANNEL_QDI_SOURCES = [
+	'${BUILDPATH}/src/qdi_secchannel_user.c',
+]
+
+env.AddLibrary(['CORE_USER_PD'], '${BUILDPATH}/build/secchannel_usr_pd/secchannel_usr_pd', SECCHANNEL_QDI_SOURCES)
+#-------------------------------------------------------------------------------
+# Setup RCINIT so we so we call necessary init functions
+#-------------------------------------------------------------------------------
+
+if 'USES_RCINIT' in env:
+   RCINIT_IMG = ['CORE_MODEM', 'CORE_QDSP6_SW']
+   env.AddRCInitFunc( RCINIT_IMG,
+    {
+      'sequence_group'             : 'RCINIT_GROUP_2',                  # required
+      'init_name'                  : 'secchannel_qdi_register',         # required
+      'init_function'              : 'secchannel_qdi_register',
+    })
+

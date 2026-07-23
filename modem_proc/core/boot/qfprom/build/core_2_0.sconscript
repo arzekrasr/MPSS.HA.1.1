@@ -1,0 +1,179 @@
+#===============================================================================
+#
+# QFPROM Driver , Diag Libs
+#
+# GENERAL DESCRIPTION
+#    QFPROM HAL build script
+#
+# Copyright 2016-2017, 2020 by QUALCOMM, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/boot/qfprom/build/core_2_0.sconscript#5 $
+#  $DateTime: 2021/05/04 20:51:14 $
+#  $Author: pwbldsvc $
+#  $Change: 30486376 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 04/28/2021 rakhi   Added Support for Divar
+# 01/16/20   rrawat  Added support for agatti
+# 03/28/18   aus     Added support for 640 and 7150
+# 10/12/17   aus     Added support for SDM670
+# 03/21/17   aus     Added support for SDM845
+# 01/10/16   wg      Added support for 8998
+# 12/17/12   kedara  Added src's to support qfprom_drivers in mpss.
+# 07/10/12   dh      Add qfprom_fuse_region.c
+# 11/08/11   plc     Initial Revision.
+#===============================================================================
+Import('env')
+env = env.Clone()
+env.LoadSoftwareUnits(level=1)
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "${BUILD_ROOT}/core/boot/qfprom/"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# External depends outside CoreBSP
+#-------------------------------------------------------------------------------
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_API = [
+   'BOOT',
+   'HAL',
+   'DAL',
+   'SERVICES',
+   'SYSTEMDRIVERS',
+   'PMIC',
+   'MPROC',
+   'POWER',
+   'DEBUGTOOLS',
+   'STORAGE',
+   # needs to be last also contains wrong comdef.h
+   'KERNEL',
+]
+
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_API)
+env.RequirePublicApi(['RFA'],area='modem')
+
+#-------------------------------------------------------------------------------
+# Source Code and LIBs
+#-------------------------------------------------------------------------------
+
+# Note: qfprom_fuse_region.c is image/target specific. On porting driver to
+# different images/targets, this src may need to be updated.
+
+if env['CHIPSET'] in ['sdm845', 'sdm670']:
+   env.Append(CPPDEFINES = [
+      "QFPROM_HWIO_REG_INCLUDE_H=\\\"qfprom_hwioreg_845.h\\\"",
+      "QFPROM_TARGET_INCLUDE_H=\\\"qfprom_target_845.h\\\"",
+   ])
+   QFPROM_FUSE_MAP_SOURCES = [
+      '${BUILDPATH}/hw/core_2_0/qfprom_fuse_region_845.c',
+   ]
+elif env['CHIPSET'] in ['msm8998']:
+   env.Append(CPPDEFINES = [
+      "QFPROM_HWIO_REG_INCLUDE_H=\\\"qfprom_hwioreg_v9.h\\\"",
+      "QFPROM_TARGET_INCLUDE_H=\\\"qfprom_target_v9.h\\\"",
+   ])
+   QFPROM_FUSE_MAP_SOURCES = [
+      '${BUILDPATH}/hw/core_2_0/qfprom_fuse_region_v9.c',
+   ]
+elif env['CHIPSET'] in ['sm6150']:
+   env.Append(CPPDEFINES = [
+      "QFPROM_HWIO_REG_INCLUDE_H=\\\"qfprom_hwioreg_6150.h\\\"",
+      "QFPROM_TARGET_INCLUDE_H=\\\"qfprom_target_6150.h\\\"",
+   ])
+   QFPROM_FUSE_MAP_SOURCES = [
+      '${BUILDPATH}/hw/core_2_0/qfprom_fuse_region_6150.c',
+   ]
+elif env['CHIPSET'] in ['nicobar']:
+   env.Append(CPPDEFINES = [
+      "QFPROM_HWIO_REG_INCLUDE_H=\\\"qfprom_hwioreg_nicobar.h\\\"",
+      "QFPROM_TARGET_INCLUDE_H=\\\"qfprom_target_nicobar.h\\\"",
+   ])
+   QFPROM_FUSE_MAP_SOURCES = [
+      '${BUILDPATH}/hw/core_2_0/qfprom_fuse_region_nicobar.c',
+	]  
+elif env['CHIPSET'] in ['kamorta']:
+   env.Append(CPPDEFINES = [
+      "QFPROM_HWIO_REG_INCLUDE_H=\\\"qfprom_hwioreg_kamorta.h\\\"",
+      "QFPROM_TARGET_INCLUDE_H=\\\"qfprom_target_kamorta.h\\\"",
+   ])
+   QFPROM_FUSE_MAP_SOURCES = [
+      '${BUILDPATH}/hw/core_2_0/qfprom_fuse_region_kamorta.c',	  
+   ]
+elif env['CHIPSET'] in ['agatti']:
+   env.Append(CPPDEFINES = [
+      "QFPROM_HWIO_REG_INCLUDE_H=\\\"qfprom_hwioreg_agatti.h\\\"",
+      "QFPROM_TARGET_INCLUDE_H=\\\"qfprom_target_agatti.h\\\"",
+   ])
+   QFPROM_FUSE_MAP_SOURCES = [
+      '${BUILDPATH}/hw/core_2_0/qfprom_fuse_region_agatti.c',	  
+   ]
+elif env['CHIPSET'] in ['divar']:
+   env.Append(CPPDEFINES = [
+      "QFPROM_HWIO_REG_INCLUDE_H=\\\"qfprom_hwioreg_divar.h\\\"",
+      "QFPROM_TARGET_INCLUDE_H=\\\"qfprom_target_divar.h\\\"",
+   ])
+   QFPROM_FUSE_MAP_SOURCES = [
+      '${BUILDPATH}/hw/core_2_0/qfprom_fuse_region_divar.c',	  
+   ]
+elif env['CHIPSET'] in ['sm7150']:
+   env.Append(CPPDEFINES = [
+      "QFPROM_HWIO_REG_INCLUDE_H=\\\"qfprom_hwioreg_7150.h\\\"",
+      "QFPROM_TARGET_INCLUDE_H=\\\"qfprom_target_7150.h\\\"",
+   ])
+   QFPROM_FUSE_MAP_SOURCES = [
+      '${BUILDPATH}/hw/core_2_0/qfprom_fuse_region_7150.c',
+   ] 
+else:
+   env.Append(CPPDEFINES = [
+      "QFPROM_HWIO_REG_INCLUDE_H=\\\"qfprom_hwioreg.h\\\"",
+      "QFPROM_TARGET_INCLUDE_H=\\\"qfprom_target.h\\\"",
+   ])
+   QFPROM_FUSE_MAP_SOURCES = [
+      '${BUILDPATH}/hw/core_2_0/qfprom_fuse_region.c',
+   ]
+   
+QFPROM_SOURCES = [
+   '${BUILDPATH}/hw/core_2_0/qfprom_target.c',
+   '${BUILDPATH}/src/qfprom.c',
+ ]
+
+QFPROM_MPSS_SOURCES = [
+   '${BUILDPATH}/hw/core_2_0/qfprom_mpss.c',
+ ]
+
+QFPROM_TZ_SOURCES = [
+   '${BUILDPATH}/hw/core_2_0/qfprom_tz.c',
+]
+
+QFPROM_HAL_SOURCES = [
+   '${BUILDPATH}/hw/core_2_0/HALqfprom.c'
+]
+
+QFPROM_TEST_SOURCES = [
+   '${BUILDPATH}/src/qfprom_test.c',
+ ]
+
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+
+env.AddLibrary(['CORE_QDSP6_SW'], '${BUILDPATH}/qfprom', QFPROM_SOURCES + QFPROM_FUSE_MAP_SOURCES + QFPROM_HAL_SOURCES + QFPROM_TEST_SOURCES + QFPROM_MPSS_SOURCES)
+
+env.AddLibrary(['TZOS_IMAGE'], '${BUILDPATH}/qfprom_tz', QFPROM_SOURCES + QFPROM_HAL_SOURCES + QFPROM_TZ_SOURCES)

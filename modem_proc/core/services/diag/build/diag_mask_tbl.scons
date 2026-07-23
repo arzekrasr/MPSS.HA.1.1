@@ -1,0 +1,115 @@
+#===============================================================================
+#
+# Diag Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2011, 2014-2017 by QUALCOMM Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: $
+#  $DateTime: 2010/02/25 18:33:40 $
+#  $Author: sgownipa $
+#  $Change: 1194317 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 08/30/17   sa	     Changed flag to treat warning as errors.
+# 12/05/16   rs      Added Flag to treat all compiler warnings as errors
+# 12/02/16   rs      removed compilation error introduced in Diag code due to smd references
+# 08/12/15   xy      Verified DIAG uimage APIs in island mode
+#===============================================================================
+Import('env')
+env = env.Clone()
+
+env.PrintInfo("diag_mask_tbl.scons") 
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+
+SRCPATH = "${BUILD_ROOT}/core/services/diag"
+
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+env.Append(CPPDEFINES=['MSG_BT_SSID_DFLT=MSG_SSID_DIAG']) 
+env.Append(CPPDEFINES=['FEATURE_ALIGNED_QWORD'])
+env.Append(CPPDEFINES=['MEMHEAP_ASSERT_NONE'])
+env.Append(CPPDEFINES=['DIAG_MP'])
+env.Append(CPPDEFINES=['DIAG_SMD_SUPPORT'])
+
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_API = [
+   'BOOT',
+   'BUSES',
+   'DAL',
+   'DEBUGTOOLS',
+   'HAL',
+   'HWENGINES',
+   'MPROC',
+   'POWER',
+   'SERVICES',
+   'STORAGE',
+   'SYSTEMDRIVERS',
+   'WIREDCONNECTIVITY',
+   # needs to be last also contains wrong comdef.h
+   'KERNEL',   
+]
+
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_API)
+
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+DIAG_MASK_TBL_IMGS = [
+   'MODEM_IMAGE', 'CBSP_MODEM_IMAGE', 
+   'APPS_IMAGE', 'CBSP_APPS_IMAGE',
+   'QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE', 
+   'SINGLE_IMAGE', 'CBSP_SINGLE_IMAGE', 
+   'WCN_IMAGE', 'CORE_USER_PD']
+
+DIAG_MASK_TBL_SOURCES = [
+    '${BUILDPATH}/diag_mask_tbl/src/msg_arrays_i.c',
+   ]
+
+DIAG_MASK_TBL_MICRO_SHARED_SOURCES = [
+    '${BUILDPATH}/diag_mask_tbl/src/log_arrays_i.c', 
+   ]
+   
+if 'USES_ISLAND' in env:
+    diag_mask_tbl_uimage_lib = env.AddLibrary(DIAG_MASK_TBL_IMGS, '${BUILDPATH}/diag/udiag_mask_tbl', DIAG_MASK_TBL_MICRO_SHARED_SOURCES)
+    diag_mask_tbl_lib = env.AddLibrary(DIAG_MASK_TBL_IMGS, '${BUILDPATH}/diag/diag_mask_tbl', DIAG_MASK_TBL_SOURCES)
+    env.AddIslandLibrary(DIAG_MASK_TBL_IMGS, diag_mask_tbl_uimage_lib )
+else:
+    diag_mask_tbl_lib = env.AddLibrary(DIAG_MASK_TBL_IMGS, '${BUILDPATH}/diag/diag_mask_tbl', DIAG_MASK_TBL_SOURCES+DIAG_MASK_TBL_MICRO_SHARED_SOURCES)
+
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+
+   
+if 'USES_SENSOR_PD' in env:
+  env.AddLibsToImage(['CORE_QDSP6_SENSOR_SW'],diag_mask_tbl_lib)
+  
+if ('USES_AUDIO_PD' in env) or ('USES_WLAN_PD' in env):
+  env.AddLibsToImage(['CORE_USER_PD'],diag_mask_tbl_lib)
+
+
+#--------------------------------------------------------------------------------
+# Enable this to treat compiler warnings as errors
+#--------------------------------------------------------------------------------
+env.Replace(HEXAGON_WARN = "-Werror -Wall")

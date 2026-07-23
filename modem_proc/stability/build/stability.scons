@@ -1,0 +1,91 @@
+#===============================================================================
+#
+# stability Scons
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2014 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/stability.mpss/2.4/build/stability.scons#1 $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+
+# 04/17/17         Initial version.
+#===============================================================================
+Import('env')
+
+# Enable warnings -> errors for all, except LLVM toolchain (8.x.x) during migration
+import os
+
+if os.environ.get('HEXAGON_RTOS_RELEASE').startswith('8'):
+    env = env.Clone(HEXAGONCC_WARN = "${HEXAGONCC_WARN} -Werror -Wno-absolute-value -Wno-comment -Wno-duplicate-decl-specifier -Wno-implicit-function-declaration -Wno-pointer-bool-conversion -Wno-tautological-pointer-compare -Wno-unknown-warning-option")
+    env = env.Clone(HEXAGONCXX_WARN = "${HEXAGONCCXX_WARN} -Werror -Wno-absolute-value -Wno-comment -Wno-duplicate-decl-specifier -Wno-implicit-function-declaration -Wno-pointer-bool-conversion -Wno-tautological-pointer-compare -Wno-unknown-warning-option")
+else:
+    env = env.Clone(HEXAGONCC_WARN = "${HEXAGONCC_WARN} -Werror")
+    env = env.Clone(HEXAGONCXX_WARN = "${HEXAGONCCXX_WARN} -Werror")
+   
+if env['PRODUCT_LINE'].startswith("MPSS.AT"):
+    env.Append(HEXAGON_WARN = ' -Wno-error-high -Wno-error-medium -Wno-error-low ')   
+   
+env.Replace(STABILITY_ROOT = '${INC_ROOT}/stability')
+
+
+env.RequirePublicApi([
+        'KERNEL',
+        ],
+        area='CORE')
+
+env.RequirePublicApi([
+        'OSYS',
+        ],
+        area='UTILS')
+
+env.RequirePublicApi([
+        'SERVICES',
+        'DAL',
+        'MEMORY',
+        'DEBUGTOOLS',
+        'PRODUCTS',
+        ],
+        area='CORE')
+
+env.RequirePublicApi([
+        'MPROC',
+        ],
+        area='CORE')
+env.RequirePublicApi([
+        'STORAGE',
+        ],
+        area='CORE')
+
+env.RequirePublicApi([
+        'QSH_API',
+        ],
+        area='UTILS')
+env.RequirePublicApi([
+        'QSH_PUBLIC',
+        ],
+        area='UTILS')
+env.RequirePublicApi([
+        'MCS',
+        ],
+        area='MCS')
+        
+env.RequirePublicApi(['MMCP','PUBLIC'],area='MMCP')
+env.RequirePublicApi(['QSH','PUBLIC'],area='UTILS')
+#----------------------------------------------------.---------------------------
+# Continue loading software units
+#-------------------------------------------------------------------------------
+env.LoadSoftwareUnits()
+

@@ -1,0 +1,62 @@
+#===============================================================================
+#
+# PERF CALLBACK Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2015 by QUALCOMM Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header:
+#  $DateTime: 
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 10/26/15   rr     Initial revision
+#===============================================================================
+
+Import('env')
+env = env.Clone()
+#-------------------------------------------------------------------------------
+# Internal definition
+#-------------------------------------------------------------------------------
+SRCPATH = "${BUILD_ROOT}/perf/callbacks/src"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+env.RequirePublicApi(['PERF'], area='PERF')
+#-------------------------------------------------------------------------------
+# External dependencies
+#-------------------------------------------------------------------------------
+CBSP_API = [ 'KERNEL' , 'SERVICES', 'DEBUGTOOLS' ]
+env.RequirePublicApi(CBSP_API, area='CORE')
+
+#-------------------------------------------------------------------------------
+# Sources
+#-------------------------------------------------------------------------------
+PERF_CB_SOURCES = [
+    '${BUILDPATH}/perf_err_cb.c',
+]
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+env.AddLibrary(['CORE_QDSP6_SW'], '${BUILDPATH}/callbacks', PERF_CB_SOURCES)
+
+RCINIT_IMG = ['CORE_QDSP6_SW']
+env.AddRCInitFunc(         # Code Fragment in TMC: YES
+    RCINIT_IMG,               # define TMC_RCINIT_INIT_TIMER_TASK_INIT
+    {
+     'sequence_group'             : 'RCINIT_GROUP_0',              # required
+      'init_name'                  : 'perf_pre_STM',              # required
+      'init_function'              : 'perf_pre_STM_init',             # required
+    })
+
+
+	

@@ -1,0 +1,55 @@
+#===============================================================================
+#
+# System Cache Settings Registrations
+#
+# GENERAL DESCRIPTION
+#    System Cache Settings Registrations
+#
+# Copyright (c) 2017 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/settings/kernel/systemcache/build/systemcache.scons#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 02/23/17   jlg     Initial version; moving Device Configuration settings to core/settings directory
+#
+#===============================================================================
+Import('env')
+env = env.Clone()
+
+#-------------------------------------------------------------------------------
+# Required APIs
+#-------------------------------------------------------------------------------
+env.RequirePublicApi(['KERNEL', 'SERVICES', 'SYSTEMDRIVERS'])
+
+#-------------------------------------------------------------------------------
+# DEVCFG
+#-------------------------------------------------------------------------------
+if 'USES_DEVCFG' in env:
+   DEVCFG_IMG = ['DAL_DEVCFG_IMG']
+   env.AddDevCfgInfo(DEVCFG_IMG,
+   {
+      '845_xml' : ['../config/sdm845/systemcachedata.xml'],
+   })
+   env.AddDevCfgInfo(DEVCFG_IMG,
+   {
+      '670_xml' : ['../config/sdm845/systemcachedata.xml'],
+      '6150_xml' : ['../config/sm6150/systemcachedata.xml'],
+      '7150_xml' : ['../config/sm7150/systemcachedata.xml'],
+   })
+
+#-------------------------------------------------------------------------------
+# Load sub scripts
+#-------------------------------------------------------------------------------
+env.LoadSoftwareUnits()

@@ -1,0 +1,38 @@
+/*
+#====*====*====*====*====*====*====*====*====*====*====*====*====*====*====*
+#
+#                     SCATTER LOADING DESCRIPTION FILE
+#
+#  Copyright (c) 2013 by QUALCOMM Incorporated. All Rights Reserved.
+#
+#  GENERAL DESCRIPTION
+#
+#  The scatter loading description file is used to define the IPA uC memory 
+#  map.
+#
+#*====*====*====*====*====*====*====*====*====*====*====*====*====*====*====*/
+
+#include "ipa_uc_mem_layout.h"
+
+UC_IRAM_LOAD IRAM_START_ADDR IRAM_SIZE             
+{
+  IRAM_EXEC IRAM_START_ADDR IRAM_SIZE              
+  {
+    * (+RO) 
+  }
+}
+
+UC_DRAM_LOAD DRAM_START_ADDR NOCOMPRESS DRAM_TOTAL_SIZE
+{
+  DRAM_EXEC DRAM_START_ADDR DRAM_AVAILABLE_SIZE
+  {
+    * (InRoot$$Sections)
+    *armlib*
+    * (.slow_code)
+    * (+RW)
+    * (+ZI)
+  }
+
+  ARM_LIB_STACK STACK_START_ADDR EMPTY STACK_SIZE { }
+}
+

@@ -1,0 +1,1072 @@
+#===============================================================================
+#
+# GPR Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2018-2021, 2022 Qualcomm Technologies, Inc.
+# All Rights Reserved.  
+# Confidential and Proprietary - Qualcomm Technologies, Inc
+#-------------------------------------------------------------------------------
+#                      EDIT HISTORY FOR FILE
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ----------------------------------------------------------
+# 04/02/14    mh     Enabling the USE_INIT_IPC_HACK flag.
+#===============================================================================
+Import('env')
+
+env.Append(CFLAGS = ' -Werror ')
+env.Append(CFLAGS = ' -Wunused ')
+env.Append(CFLAGS = ' -Wno-strict-prototypes')
+env.Append(CPPFLAGS = ' -Werror ')
+env.Append(CPPFLAGS = ' -Wunused ')
+
+#This flag should be passed tools greater than alpha2 and 8.6
+#if os.environ.get('HEXAGON_RTOS_RELEASE').startswith('8.6') and os.environ.get('HEXAGON_RTOS_RELEASE') != '8.6-alpha2':
+#env.Append(CFLAGS=' -Wno-unused-but-set-variable ')
+
+import fnmatch
+def island_nonisland(env, source,target=[]):
+	island_list = fnmatch.filter(source,"*_island.cpp")
+	island_list += fnmatch.filter(source,"*_island.c")
+	island_list += fnmatch.filter(source,"*_island.S")
+	island_list += fnmatch.filter(source,"*_island.s")
+	island_list = set(island_list)
+	non_island_list = set(source) - set(island_list)
+	#non_island_list = source
+	non_island_list = list(non_island_list)
+	island_list = list(island_list)
+	#import pdb;pdb.set_trace()
+	return ([non_island_list]+[island_list])
+
+env.AddMethod(island_nonisland, 'IslandFilter')
+
+if 'CSMD_COSIM' in env:
+  env.Append(CFLAGS = '-DCSMD_COSIM ')
+  env.Append(CPPFLAGS = '-DCSMD_COSIM ')
+
+if 'USES_SPF_SATELLITE' in env:
+  env.Append(CFLAGS = '-DSATELLITE ')
+  env.Append(CPPFLAGS = '-DSATELLITE ')
+
+#Check if we are in modem or adsp
+build_root = env.subst('${BUILD_ROOT}')
+get_gpr_mode = build_root.split('/')[-1]
+if get_gpr_mode == 'dsp_proc':
+  get_gpr_mode = env.get('TARGET_IMAGE', None).lower()
+
+if "USES_GPDSP0_IMG" in env:
+    env.Append(CPPDEFINES="USES_GPDSP0_IMG")
+if "USES_GPDSP1_IMG" in env:
+    env.Append(CPPDEFINES="USES_GPDSP1_IMG")
+    
+env.Replace(AVS_PROC_MODE = get_gpr_mode)
+#import pdb;pdb.set_trace()
+if get_gpr_mode == 'adsp_proc':
+   print("GPR is in adsp mode")
+   env.Append(CFLAGS = '-Dadsp_proc ')
+elif get_gpr_mode == 'cdsp_proc':
+   print("GPR is in cdsp mode")
+   env.Append(CFLAGS = '-Dcdsp_proc ')
+elif get_gpr_mode == 'modem_proc':
+   print("GPR is in modem mode")
+   env.Append(CFLAGS = '-Dmodem_proc ')
+   env.Append(CFLAGS = '-Dassert=ASSERT')
+elif get_gpr_mode == 'slpi_proc':
+   print("GPR is in sdsp mode")
+   env.Append(CFLAGS = '-Dslpi_proc ')
+elif get_gpr_mode == 'audioss_proc':
+   print("GPR is in audioss mode")
+   env.Append(CFLAGS = '-Daudioss_proc ')
+   env.Append(CFLAGS=' -Wno-null-character  ')
+   env.Append(CCFLAGS = ' -Wno-null-character  ')
+elif get_gpr_mode == 'gpdsp_proc':
+   print("GPR is in gdsp mode")
+   env.Append(CFLAGS = '-Dgdsp_proc ')
+   env.Append(CFLAGS = '-Dassert=ASSERT')
+   if "USES_GPDSP0_IMG" in env:
+      env.Append(CPPDEFINES="USES_GPDSP0_IMG")
+      print("GPR is in gdsp_0 mode")
+   if "USES_GPDSP1_IMG" in env:
+      env.Append(CPPDEFINES="USES_GPDSP1_IMG")
+      print("GPR is in gdsp_1 mode")
+else:
+   print("GPR is in unknown mode")
+   sys.exit(-1)
+env.Replace(GPR_MODE = get_gpr_mode)
+print(env.get('GPR_MODE'))
+
+if 'USES_AVS_TEST' in env:
+    env.Append(CFLAGS = ' -DSIM -DSIM_DEFINED ')
+    env.Append(CPPFLAGS = ' -DSIM -DSIM_DEFINED ')
+
+
+chipset_name = env.get('CHIPSET')
+
+
+# get all the required paths for gpr logging and add them to gpr_log_paths
+gpr_log_paths = []
+
+# we are assuming that audioss is on the waipio branch
+# Please note that filmore was removed here, because the core label is not high enough so the log codes would not compile
+if (chipset_name in ["kailua"]):
+   env.Append(CFLAGS = '-DGPR_DIAG_LOG_CODES ')
+   # diag is a subset of log history buffer
+   gpr_log_paths.append('ext/logging/src/gpr_log_diag.c')
+else:
+   gpr_log_paths.append('ext/logging/stub_src/gpr_log_diag_stub.c')
+
+
+if env.get('GPR_MODE') == 'adsp_proc':
+   gpr_log_paths.append('ext/logging/src/gpr_log_adsp.c')
+
+elif env.get('GPR_MODE') == 'audioss_proc':
+   # logging is disabled in AudioSS
+   gpr_log_paths.append('ext/logging/stub_src/gpr_log_stub.c')
+else:
+   gpr_log_paths.append('ext/logging/src/gpr_log_generic.c')
+
+
+
+
+## Compile GPR in island only for required targets
+## Currently GPR is NOT compiled in island for,
+##  1. Rennell
+if 'USES_AUDIO_IN_ISLAND' in env:
+       if env.get('CHIPSET') != "rennell":
+         env.AddUsesFlags(['USES_GPR_ISLAND'])
+
+if 'USES_GPR_ISLAND' in env and 'USES_AVS_TEST' in env:
+   env.Append(CPPFLAGS = '-DISLAND_TEST')
+
+if env.get('GPR_MODE') == 'modem_proc' :
+    print("Scons in modem mode")
+    env = env.Clone(HEXAGONCC_WARN = "${HEXAGONCC_WARN} -Werror") 
+    env = env.Clone(HEXAGONCXX_WARN = "${HEXAGONCCXX_WARN} -Werror")
+
+    #TODO: Following flag needs to be enabled when RCINIT changes are ready
+    # env.Append(CFLAGS = '-DUSE_INIT_IPC_HACK')
+
+    if env.PathExists('${BUILD_ROOT}/gpr'):
+       env.Replace(GPR_ROOT = '${BUILD_ROOT}/gpr')
+    else:    
+       env.Replace(GPR_ROOT = '${INC_ROOT}/multimedia/gpr')
+
+
+    env.PublishPublicApi('GPR',[
+            '${GPR_ROOT}/api',
+            '${GPR_ROOT}/core/inc',
+            '${GPR_ROOT}/ext/logging/inc',
+            '${GPR_ROOT}/platform/qurt/osal/api',
+            '${GPR_ROOT}/datalinks/gpr_csmd/inc',
+            '${GPR_ROOT}/datalinks/gpr_glink/inc',
+            '${GPR_ROOT}/datalinks/gpr_qsocket/inc',
+            '${GPR_ROOT}/datalinks/gpr_multi_pd/inc',
+            ])
+
+    env.PublishProtectedApi('GPR',[
+            '${GPR_ROOT}/api',
+            '${GPR_ROOT}/core/inc',
+            '${GPR_ROOT}/ext/logging/inc',
+            '${GPR_ROOT}/platform/qurt/osal/api',
+            '${GPR_ROOT}/platform/qurt/osal/src/logging/inc',
+            '${GPR_ROOT}/datalinks/gpr_csmd/inc',
+            '${GPR_ROOT}/datalinks/gpr_glink/inc',
+            '${GPR_ROOT}/datalinks/gpr_qsocket/inc',
+            '${GPR_ROOT}/datalinks/gpr_multi_pd/inc',
+            '${GPR_ROOT}/ext/dynamic_allocation/inc',
+            ])
+
+    env.PublishPrivateApi('GPR_GLINK', [
+            '${GPR_ROOT}/datalinks/gpr_glink/src',
+            ])    
+    
+    env.RequireProtectedApi(['GPR'])
+
+    env.RequirePublicApi([
+            'KERNEL',
+            ],
+            area='CORE')
+
+    env.RequirePublicApi([
+            'GPR',
+            ],
+            area='GPR')
+
+    env.RequirePublicApi([
+            'DAL',
+            ],
+            area='CORE')
+
+    env.RequirePublicApi([
+            'SERVICES',
+            'SYSTEMDRIVERS',
+            'DEBUGTOOLS',
+            'MPROC',
+            ],
+            area='CORE')
+
+    #-------------------------------------------------------------------------------
+    # Setup source PATH
+    #-------------------------------------------------------------------------------
+    SRCPATH = ".."
+    KDRV_LIBNAME = 'gpr_kdrv'
+    UDRV_LIBNAME = 'gpr_udrv'
+
+    env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+    env.Append(CPPDEFINES="SESSION_ARRAY_SIZE=200")
+
+    GPR_KDRV_SOURCES =  [
+       'core/src/*.c',
+       'core/src/hash_based/*.c',
+       'platform/qurt/osal/src/*.c',
+       'platform/qurt/osal/src/heap/default/*.c',
+       #'platform/qurt/osal/src/logging/target/*.c', # pick target osal
+       #'datalinks/gpr_csmd/src/*.c',
+       #'datalinks/gpr_csmd/src/*.cpp',
+       'datalinks/gpr_glink/src/*.c',
+       'datalinks/gpr_glink/src/*.cpp',
+       'datalinks/gpr_glink/src/target/glink_info_all/*.c',
+       'datalinks/gpr_qsocket/src/*.cpp',
+       'datalinks/gpr_qsocket/src/*.c',
+       'datalinks/gpr_multi_pd/q6/src/gpr_mpd_kernel.c',
+       'platform/qurt/gpr/gpr_init_adsp_kernel_wrapper.c',
+       'ext/dynamic_allocation/src/*.c',
+    ] + gpr_log_paths
+
+    GPR_ADSP_MDSP_SAME_SOURCES =  [
+       'core/src/*.c',
+       'core/src/hash_based/*.c',
+       'platform/qurt/osal/src/*.c',
+       'platform/qurt/osal/src/heap/default/*.c',
+       #'platform/qurt/osal/src/logging/target/*.c', # pick target osal
+       #'datalinks/gpr_csmd/src/*.c',
+       #'datalinks/gpr_csmd/src/*.cpp',
+       'datalinks/gpr_glink/src/*.c',
+       'datalinks/gpr_glink/src/*.cpp',
+       'datalinks/gpr_glink/src/target/glink_info_all/*.c',
+       'datalinks/gpr_qsocket/src/*.cpp',
+       'datalinks/gpr_qsocket/src/*.c',
+       'datalinks/gpr_multi_pd/q6/src/gpr_mpd_kernel.c',
+       'platform/qurt/gpr/gpr_init_adsp_mdsp_spd_wrapper.c',
+       'ext/dynamic_allocation/src/*.c',
+    ] + gpr_log_paths
+
+    GPR_UDRV_SOURCES =  [
+       'core/src/*.c',
+       'core/src/hash_based/*.c',
+       'platform/qurt/osal/src/*.c',
+       'platform/qurt/osal/src/heap/default/*.c',
+       #'platform/qurt/osal/src/logging/target/*.c', # pick target osal
+       'datalinks/gpr_multi_pd/q6/src/gpr_mpd_user.c',
+       'platform/qurt/gpr/gpr_init_adsp_user_wrapper.c',
+       'ext/dynamic_allocation/src/*.c',
+    ] + gpr_log_paths
+
+    if 'CSMD_COSIM' not in env:
+        GPR_SPD_SOURCES =  [
+           'core/src/*.c',
+           'core/src/hash_based/*.c',
+           'platform/qurt/osal/src/*.c',
+           'platform/qurt/osal/src/heap/default/*.c',
+           #'platform/qurt/osal/src/logging/target/*.c', # pick target osal
+           'datalinks/gpr_glink/src/*.c',
+           'datalinks/gpr_glink/src/*.cpp',
+           'datalinks/gpr_glink/src/target/glink_info_all/*.c',
+           'datalinks/gpr_qsocket/src/*.cpp',
+           'datalinks/gpr_qsocket/src/*.c',
+           'platform/qurt/gpr/gpr_init_mdsp_spd_wrapper.c',
+           'ext/dynamic_allocation/src/*.c',
+        ] + gpr_log_paths
+    else:    
+        GPR_SPD_SOURCES =  [
+           'core/src/*.c',
+           'core/src/hash_based/*.c',
+           'platform/qurt/osal/src/*.c',
+           'platform/qurt/osal/src/heap/default/*.c',
+           #'platform/qurt/osal/src/logging/target/*.c', # pick target osal
+           'datalinks/gpr_csmd/src/*.c',
+           'datalinks/gpr_csmd/src/*.cpp',
+           'datalinks/gpr_glink/src/*.c',
+           'datalinks/gpr_glink/src/*.cpp',
+           'datalinks/gpr_glink/src/target/glink_info_all/*.c',
+           'datalinks/gpr_qsocket/src/*.cpp',
+           'datalinks/gpr_qsocket/src/*.c',
+           'platform/qurt/gpr/gpr_init_mdsp_spd_wrapper.c',
+           'ext/dynamic_allocation/src/*.c',
+        ] + gpr_log_paths
+
+    #-------------------------------------------------------------------------------
+    # Add Libraries / Objects to respective image
+    #-------------------------------------------------------------------------------
+    #USE when audio is treated as MDF
+    if "USES_AUDIO_MDF" in env:
+       print("MODEM IN MDF MODE")
+       gpr_sources = env.GlobSourceFiles(GPR_SPD_SOURCES, SRCPATH,posix=True)
+       env.Append(CFLAGS = ' -DGPR_SPD')
+       env.AddLibrary(['GPR_ADSP_ROOT'], '${BUILDPATH}/'+KDRV_LIBNAME, gpr_sources)
+       #env.AddOEMLibrary(['GPR_ADSP_ROOT'], env.get('QDSP6_RELEASE_DIR')+'/Tools/target/hexagon/lib/'+env.get('Q6VERSION')+'/libhexagon.a')
+       env.AddRCInitFunc(
+           ['GPR_ADSP_ROOT'],
+           {
+           'sequence_group'             : 'RCINIT_GROUP_2',                # required
+           'init_name'                  : 'gpr_kdrv',                      # required
+           'init_function'              : 'gpr_init',                      # required
+           'dependencies'               : []
+           })
+    #Use when audio and modem are on same processors..
+    elif 'USES_MPSS_MULTI_PD' in env and 'USES_NO_AUDIO_ON_Q6' not in env:
+       
+       gpr_sources = env.GlobSourceFiles(GPR_UDRV_SOURCES, SRCPATH,posix=True)
+       
+       if 'GPR_ADSP_USER' in env:
+        env.Append(CFLAGS = '-DGPR_USER_PD_FEATURE -DGPR_UPD')
+
+       if 'USES_RCINIT' in env:
+         env.AddRCInitFunc(
+         ['GPR_ADSP_USER'],
+         {
+          'sequence_group'             : 'RCINIT_GROUP_2',                # required
+          'init_name'                  : 'gpr_udrv',                      # required
+          'init_function'              : 'gpr_init',                      # required
+         })
+      
+       env.AddLibrary(['GPR_ADSP_USER'], '${BUILDPATH}/'+UDRV_LIBNAME, gpr_sources)
+       #env.AddOEMLibrary(['GPR_ADSP_USER'], env.get('QDSP6_RELEASE_DIR')+'/Tools/target/hexagon/lib/'+env.get('Q6VERSION')+'/libhexagon.a')
+   
+       gpr_sources = env.GlobSourceFiles(GPR_ADSP_MDSP_SAME_SOURCES, SRCPATH,posix=True)
+       env.AddLibrary(['GPR_ADSP_ROOT'], '${BUILDPATH}/'+KDRV_LIBNAME, gpr_sources)
+       #env.AddOEMLibrary(['GPR_ADSP_ROOT','MULTIMEDIA_ROOT_PD'], env.get('QDSP6_RELEASE_DIR')+'/Tools/target/hexagon/lib/'+env.get('Q6VERSION')+'/libhexagon.a')
+       
+       
+       if 'GPR_ADSP_ROOT' in env:
+        env.Append(CFLAGS = '-DGPR_RPD ')
+
+       env.AddRCInitFunc(           
+           ['GPR_ADSP_ROOT'],           
+           {
+            'sequence_group'             : 'RCINIT_GROUP_2',                # required
+            'init_name'                  : 'gpr_kdrv',                      # required
+            'init_function'              : 'gpr_init',                      # required
+            'dependencies'               : [ ]
+           })
+
+       
+
+    #For all cases, treat MDSP & audio on seperate processors..
+    else:
+       gpr_sources = env.GlobSourceFiles(GPR_SPD_SOURCES, SRCPATH,posix=True)
+       env.Append(CFLAGS = ' -DGPR_SPD')
+       env.AddLibrary(['GPR_ADSP_ROOT'], '${BUILDPATH}/'+KDRV_LIBNAME, gpr_sources)
+       #env.AddOEMLibrary(['GPR_ADSP_ROOT'], env.get('QDSP6_RELEASE_DIR')+'/Tools/target/hexagon/lib/'+env.get('Q6VERSION')+'/libhexagon.a')
+       env.AddRCInitFunc(
+           ['GPR_ADSP_ROOT'],
+           {
+           'sequence_group'             : 'RCINIT_GROUP_2',                # required
+           'init_name'                  : 'gpr_kdrv',                      # required
+           'init_function'              : 'gpr_init',                      # required
+           'dependencies'               : []
+           })
+
+
+elif env.get('GPR_MODE') == 'adsp_proc' or env.get('GPR_MODE') == 'cdsp_proc' or env.get('GPR_MODE') == 'audioss_proc':
+    print("Scons in adsp/cdsp/audioss mode")
+    env = env.Clone(HEXAGONCC_WARN = "${HEXAGONCC_WARN} -Werror")
+    env = env.Clone(HEXAGONCXX_WARN = "${HEXAGONCCXX_WARN} -Werror")
+    #-------------------------------------------------------------------------------
+    # CoreBSP dependencies
+    #-------------------------------------------------------------------------------
+    core_public_apis = [
+       'DEBUGTOOLS',
+       'KERNEL',
+       'SERVICES',
+       'MPROC',
+       'DAL',
+       'SYSTEMDRIVERS',
+
+       # needs to be last also contains wrong comdef.h
+       'KERNEL',   
+       ]
+
+    env.RequirePublicApi(core_public_apis, area='core')
+
+    if env.get('GPR_MODE') == 'audioss_proc':
+      env.RequirePublicApi('FreeRTOSAPI', area='core')
+      env.RequirePublicApi('FreeRTOSXtensaAPI', area='core')
+
+    GPR_ROOT = '${BUILD_ROOT}/gpr'
+    print(GPR_ROOT)
+    env.PublishProtectedApi('GPR',[
+            '${GPR_ROOT}/api',
+            '${GPR_ROOT}/core/inc',
+            '${GPR_ROOT}/ext/logging/inc',
+            '${GPR_ROOT}/platform/qurt/osal/api',
+            '${GPR_ROOT}/platform/qurt/osal/src/logging/inc',
+            '${GPR_ROOT}/datalinks/gpr_csmd/inc',
+            '${GPR_ROOT}/datalinks/gpr_glink/inc',
+            '${GPR_ROOT}/datalinks/gpr_qsocket/inc',
+            '${GPR_ROOT}/datalinks/gpr_multi_pd/inc',
+            '${GPR_ROOT}/ext/dynamic_allocation/inc',
+            ])
+            
+    env.PublishPrivateApi('GPR_GLINK', [
+            '${GPR_ROOT}/datalinks/gpr_glink/src',
+            ])
+
+    env.RequireProtectedApi(['GPR'])
+    env.RequirePublicApi(['GPR'], area='gpr')
+    env.RequirePublicApi(['POSAL'], area='avs_spf')
+    env.RequirePublicApi(['POSAL'], area='avs')
+
+    #-------------------------------------------------------------------------------
+    # CoreBSP dependencies
+    #-------------------------------------------------------------------------------
+    core_public_apis = [
+       'DEBUGTOOLS',
+       'KERNEL',
+       'SERVICES',
+       'MPROC',
+       'DAL',
+       'SYSTEMDRIVERS',
+
+       # needs to be last also contains wrong comdef.h
+       'KERNEL',
+       ]
+
+    env.RequirePublicApi(core_public_apis, area='core')
+
+    #-------------------------------------------------------------------------------
+    # Setup source PATH
+    #-------------------------------------------------------------------------------
+    KDRV_LIBNAME = 'gpr_kdrv'
+    UDRV_LIBNAME = 'gpr_udrv'
+    SDRV_LIBNAME = 'gpr_sdrv'
+    #import pdb;pdb.set_trace();
+    env.VariantDir('${BUILDPATH}', GPR_ROOT, duplicate=0)
+    
+    if env.get('CHIPSET') == 'qcc5100' :
+        # Commented this to enable gpr_deinit in SIM
+        if 'USES_AVS_TEST' not in env:
+            env.Append(CPPFLAGS='-DDISABLE_DEINIT')
+        env.Append(CPPDEFINES="SESSION_ARRAY_SIZE=20")
+    else:
+        env.Append(CPPDEFINES="SESSION_ARRAY_SIZE=200")
+
+    
+    if 'USES_AVS_TEST' in env:
+       #import pdb;pdb.set_trace();
+       if 'CSMD_COSIM' not in env:
+           GPR_KDRV_SOURCES =  [
+               'core/src/*.c',
+               'core/src/hash_based/*.c',
+               'platform/qurt/osal/src/*.c',
+               'platform/qurt/osal/src/heap/default/*.c',
+               'platform/qurt/osal/src/logging/cosim_rootpd/*.c', # pick cosim
+               'datalinks/gpr_multi_pd/q6/src/gpr_mpd_kernel.c',
+               'platform/qurt/gpr/gpr_init_adsp_kernel_wrapper.c',
+               'ext/dynamic_allocation/src/*.c',
+            ] + gpr_log_paths
+           GPR_UDRV_SOURCES =  [
+               'core/src/*.c',
+               'core/src/hash_based/*.c',
+               'platform/qurt/osal/src/*.c',
+               'platform/qurt/osal/src/heap/adsp_userpd/*.c',
+               'datalinks/gpr_multi_pd/q6/src/gpr_mpd_user.c',
+               'platform/qurt/gpr/gpr_init_adsp_user_wrapper.c',
+               'ext/dynamic_allocation/src/*.c',
+               'platform/qurt/osal/src/logging/cosim_userpd/*.c', # pick userpd cosim
+            ] + gpr_log_paths     
+       else:     
+           GPR_KDRV_SOURCES =  [
+               'core/src/*.c',
+               'core/src/hash_based/*.c',
+               'platform/qurt/osal/src/*.c',
+               'platform/qurt/osal/src/heap/default/*.c',
+               'platform/qurt/osal/src/logging/cosim_rootpd/*.c', # pick cosim
+               'datalinks/gpr_csmd/src/*.cpp',
+               'datalinks/gpr_csmd/src/*.c',
+               'datalinks/gpr_multi_pd/q6/src/gpr_mpd_kernel.c',
+               'platform/qurt/gpr/gpr_init_adsp_kernel_wrapper.c',
+               'ext/dynamic_allocation/src/*.c',
+            ] + gpr_log_paths
+
+           GPR_UDRV_SOURCES =  [
+               'core/src/*.c',
+               'core/src/hash_based/*.c',
+               'platform/qurt/osal/src/*.c',
+               'platform/qurt/osal/src/heap/adsp_userpd/*.c',
+               'datalinks/gpr_csmd/src/*.cpp',
+               'datalinks/gpr_csmd/src/*.c',
+               'datalinks/gpr_multi_pd/q6/src/gpr_mpd_user.c',
+               'platform/qurt/gpr/gpr_init_adsp_user_wrapper.c',
+               'ext/dynamic_allocation/src/*.c',
+               'platform/qurt/osal/src/logging/cosim_userpd/*.c', # pick userpd cosim
+            ] + gpr_log_paths
+       if env.get('CHIPSET') == 'qcc5100' :
+            GPR_SPD_SOURCES =  [
+             'core/src/*.c',
+             'core/src/array_based/*.c',
+             'platform/qurt/osal/src/logging/audioss_cosim_rootpd/*.c',
+             'platform/qurt/osal/src/ar_osal_file_io.c',
+             'platform/qurt/osal/src/heap/default/*.c',
+             'platform/qurt/osal/src/ar_osal_mem_op.c',
+	     'platform/qurt/osal/src/ar_osal_mem_op_island.c',
+             'platform/qurt/osal/src/ar_osal_mutex.c',
+	     'platform/qurt/osal/src/ar_osal_mutex_island.c',
+             'platform/qurt/osal/stub_src/ar_osal_servreg_stub.c',
+             'platform/qurt/osal/src/ar_osal_string.c',
+             'datalinks/gpr_glink/src/*.c',
+             'datalinks/gpr_glink/src/*.cpp',
+             'datalinks/gpr_glink/src/target/glink_info_adsp_apps/*.c',
+             'platform/qurt/gpr/gpr_init_adsp_spd_audioss_wrapper.c',
+             'ext/logging/stub_src/gpr_log_stub.c',
+             'ext/dynamic_allocation/stub_src/*.c',
+          ]
+       else:
+          if 'CSMD_COSIM' not in env:
+              GPR_SPD_SOURCES =  [
+               'core/src/*.c',
+               'core/src/hash_based/*.c',
+               'platform/qurt/osal/src/*.c',
+               'platform/qurt/osal/src/heap/default/*.c',
+               'platform/qurt/osal/src/logging/cosim_rootpd/*.c', # pick cosim
+               'datalinks/gpr_glink/src/*.c',
+               'datalinks/gpr_glink/src/*.cpp',
+               'datalinks/gpr_qsocket/src/*.cpp',
+               'datalinks/gpr_qsocket/src/*.c',
+               'datalinks/gpr_glink/src/target/glink_info_all/*.c',
+               'platform/qurt/gpr/gpr_init_adsp_spd_wrapper.c',
+               'ext/dynamic_allocation/src/*.c',
+            ] + gpr_log_paths
+          else:
+              GPR_SPD_SOURCES =  [
+               'core/src/*.c',
+               'core/src/hash_based/*.c',
+               'platform/qurt/osal/src/*.c',
+               'platform/qurt/osal/src/heap/default/*.c',
+               'platform/qurt/osal/src/logging/cosim_rootpd/*.c', # pick cosim
+               'datalinks/gpr_glink/src/*.c',
+               'datalinks/gpr_glink/src/*.cpp',
+               'datalinks/gpr_qsocket/src/*.cpp',
+               'datalinks/gpr_qsocket/src/*.c',
+               'datalinks/gpr_csmd/src/*.c',
+               'datalinks/gpr_csmd/src/*.cpp',
+               'datalinks/gpr_glink/src/target/glink_info_all/*.c',
+               'platform/qurt/gpr/gpr_init_adsp_spd_wrapper.c',
+               'ext/dynamic_allocation/src/*.c',
+            ] + gpr_log_paths
+
+       GPR_UDRV_ISLAND_SOURCES = [
+           'platform/qurt/osal/src/logging/cosim_userpd/*.c', # pick cosim
+           ]
+
+    else:
+       GPR_KDRV_SOURCES =  [
+           'core/src/*.c',
+           'core/src/hash_based/*.c',
+           'platform/qurt/osal/src/*.c',
+           'platform/qurt/osal/src/heap/default/*.c',
+           'platform/qurt/osal/src/logging/target/*.c', # pick cosim
+           'datalinks/gpr_glink/src/*.c',
+           'datalinks/gpr_glink/src/*.cpp',
+           'datalinks/gpr_glink/src/target/glink_info_all/*.c',
+           'datalinks/gpr_qsocket/src/*.c',
+           'datalinks/gpr_qsocket/src/*.cpp',
+           'datalinks/gpr_multi_pd/q6/src/gpr_mpd_kernel.c',
+           'platform/qurt/gpr/gpr_init_adsp_kernel_wrapper.c',
+           'ext/dynamic_allocation/src/*.c',
+        ] + gpr_log_paths
+
+       GPR_UDRV_SOURCES =  [
+           'core/src/*.c',
+           'core/src/hash_based/*.c',
+           'platform/qurt/osal/src/*.c',
+           'platform/qurt/osal/src/heap/adsp_userpd/*.c',
+           #'datalinks/gpr_csmd/src/*.cpp',
+           #'datalinks/gpr_csmd/src/*.c',
+           'datalinks/gpr_multi_pd/q6/src/gpr_mpd_user.c',
+           'platform/qurt/gpr/gpr_init_adsp_user_wrapper.c',
+           'ext/dynamic_allocation/src/*.c',
+           'platform/qurt/osal/src/logging/target/*.c', # pick target
+        ] + gpr_log_paths
+       if env.get('CHIPSET') == 'qcc5100' :
+             GPR_SPD_SOURCES =  [
+                 'core/src/*.c',
+                 'core/src/array_based/*.c',
+				 'platform/qurt/osal/src/logging/target/*.c',
+                 'platform/qurt/osal/src/ar_osal_file_io.c',
+                 'platform/qurt/osal/src/heap/default/*.c',
+                 'platform/qurt/osal/src/ar_osal_mem_op.c',
+				 'platform/qurt/osal/src/ar_osal_mem_op_island.c',
+                 'platform/qurt/osal/src/ar_osal_mutex.c',
+				 'platform/qurt/osal/src/ar_osal_mutex_island.c',
+                 'platform/qurt/osal/stub_src/ar_osal_servreg_stub.c',
+                 'platform/qurt/osal/src/ar_osal_string.c',
+                 'datalinks/gpr_glink/src/*.c',
+                 'datalinks/gpr_glink/src/*.cpp',
+                 'datalinks/gpr_glink/src/target/glink_info_adsp_apps/*.c',
+                 'platform/qurt/gpr/gpr_init_adsp_spd_audioss_wrapper.c',
+                 'ext/logging/stub_src/gpr_log_stub.c',
+                 'ext/dynamic_allocation/stub_src/*.c',
+              ]
+       else:
+          GPR_SPD_SOURCES =  [
+           'core/src/*.c',
+           'core/src/hash_based/*.c',
+           'platform/qurt/osal/src/*.c',
+           'platform/qurt/osal/src/heap/default/*.c',
+           'platform/qurt/osal/src/logging/target/*.c', # pick cosim
+           'datalinks/gpr_glink/src/*.c',
+           'datalinks/gpr_glink/src/*.cpp',
+           'datalinks/gpr_glink/src/target/glink_info_all/*.c',
+           'datalinks/gpr_qsocket/src/*.cpp',
+           'datalinks/gpr_qsocket/src/*.c',
+           #'datalinks/gpr_csmd/src/*.c',
+           #'datalinks/gpr_csmd/src/*.cpp',
+           'platform/qurt/gpr/gpr_init_adsp_spd_wrapper.c',
+           'ext/dynamic_allocation/src/*.c',
+        ] + gpr_log_paths
+   
+    #-------------------------------------------------------------------------------
+    # Add Libraries / Objects to respective image
+    #-------------------------------------------------------------------------------
+    if 'AUDIO_IN_USERPD' in env:
+      gpr_sources = env.GlobSourceFiles(GPR_UDRV_SOURCES, GPR_ROOT,posix=True)
+      #import pdb;pdb.set_trace();
+      if 'GPR_ADSP_USER' in env:
+        env.Append(CFLAGS = '-DGPR_USER_PD_FEATURE -DGPR_UPD')
+
+      build_tags = ['GPR_ADSP_USER']
+      if 'USES_GPR_ISLAND' in env:
+         print ("Compiling GPR in island")
+         non_island_sources,island_sources = env.IslandFilter(gpr_sources)
+         env.AddLibrary(build_tags, '${BUILDPATH}/'+UDRV_LIBNAME, non_island_sources)
+         get_island_lib = env.AddLibrary(build_tags, '${BUILDPATH}/'+UDRV_LIBNAME+'_island', [island_sources])
+         if 'USES_MEMSEG' in env:
+            env.TagLibraryForMemorySegment(build_tags, 'va', get_island_lib)
+         elif 'USES_ISLAND' in env:
+            env.AddIslandLibrary(build_tags, get_island_lib)
+      else:
+         print ("Compiling GPR in non-island")
+         env.AddLibrary(['GPR_ADSP_USER'], '${BUILDPATH}/'+UDRV_LIBNAME, gpr_sources)
+
+      env.AddOEMLibrary(['GPR_ADSP_USER'], env.get('QDSP6_RELEASE_DIR')+'/Tools/target/hexagon/lib/'+env.get('Q6VERSION')+'/libhexagon.a')
+
+      if 'GPR_ADSP_ROOT' in env:
+        env.Append(CFLAGS = '-DGPR_RPD ')
+      gpr_sources = env.GlobSourceFiles(GPR_KDRV_SOURCES, GPR_ROOT,posix=True)
+      env.AddLibrary(['GPR_ADSP_ROOT'], '${BUILDPATH}/'+KDRV_LIBNAME, gpr_sources)
+      env.AddOEMLibrary(['GPR_ADSP_ROOT'], env.get('QDSP6_RELEASE_DIR')+'/Tools/target/hexagon/lib/'+env.get('Q6VERSION')+'/libhexagon.a')
+      if 'USES_RCINIT' in env:
+        env.AddRCInitFunc(
+        ['GPR_ADSP_ROOT'],
+        {
+          'sequence_group'             : 'RCINIT_GROUP_2',                # required
+          'init_name'                  : 'gpr_kdrv',                      # required
+          'init_function'              : 'gpr_init',                      # required
+          'dependencies'               : ['smd']
+        })
+    elif 'AUDIO_IN_ROOTPD' in env:
+      if 'GPR_ADSP_ROOT' in env:
+        env.Append(CFLAGS = '-DGPR_RPD ')
+      gpr_sources = env.GlobSourceFiles(GPR_SPD_SOURCES, GPR_ROOT, posix=True)
+      env.AddLibrary(['GPR_ADSP_ROOT'], '${BUILDPATH}/'+SDRV_LIBNAME, gpr_sources)
+      env.AddOEMLibrary(['GPR_ADSP_ROOT'], env.get('QDSP6_RELEASE_DIR')+'/Tools/target/hexagon/lib/'+env.get('Q6VERSION')+'/libhexagon.a')
+      if 'USES_RCINIT' in env:
+        env.AddRCInitFunc(
+        ['GPR_ADSP_ROOT'],
+        {
+          'sequence_group'             : 'RCINIT_GROUP_2',                # required
+          'init_name'                  : 'gpr_kdrv',                      # required
+          'init_function'              : 'gpr_init',                      # required
+          'dependencies'               : []
+        })
+    else:
+      env.Append(CFLAGS = ' -DGPR_SPD ')
+      gpr_sources = env.GlobSourceFiles(GPR_SPD_SOURCES, GPR_ROOT, posix=True)
+      env.AddLibrary(['AVS_ADSP'], '${BUILDPATH}/'+KDRV_LIBNAME, gpr_sources)
+      if env.get('GPR_MODE') != 'audioss_proc':
+        env.AddOEMLibrary(['AVS_ADSP'], env.get('QDSP6_RELEASE_DIR')+'/Tools/target/hexagon/lib/'+env.get('Q6VERSION')+'/libhexagon.a')
+      if 'USES_RCINIT' in env:
+        env.AddRCInitFunc(
+          ['GPR_ADSP_ROOT'],
+          {
+          'sequence_group'             : 'RCINIT_GROUP_2',                # required
+          'init_name'                  : 'gpr_kdrv',                      # required
+          'init_function'              : 'gpr_init',                      # required
+          'dependencies'               : ['smd']
+          })
+
+    #-------------------------------------------------------------------------------
+    # Device CFG data
+    #-------------------------------------------------------------------------------
+    """
+    LIBNAME_DEVCFG = 'gpr_devcfg'
+
+    if 'USES_DEVCFG' in env:
+        DEVCFG_IMG = ['DAL_DEVCFG_IMG']
+        env.AddDevCfgInfo(DEVCFG_IMG,
+        {
+          'soc_xml'    : ['${GPR_ROOT}/devcfg/config/gpr_8974.xml',
+                          '${GPR_ROOT}/devcfg/src/gpr_devcfg.c']
+        })
+    """
+elif env.get('GPR_MODE') == 'slpi_proc':
+    print("Scons in sdsp mode")
+    env = env.Clone(HEXAGONCC_WARN = "${HEXAGONCC_WARN} -Werror")
+    env = env.Clone(HEXAGONCXX_WARN = "${HEXAGONCCXX_WARN} -Werror")
+    #-------------------------------------------------------------------------------
+    # CoreBSP dependencies
+    #-------------------------------------------------------------------------------
+    core_public_apis = [
+       'DEBUGTOOLS',
+       'KERNEL',
+       'SERVICES',
+       'MPROC',
+       'DAL',
+       'SYSTEMDRIVERS',
+
+       # needs to be last also contains wrong comdef.h
+       'KERNEL',   
+       ]
+
+    env.RequirePublicApi(core_public_apis, area='core')
+
+    GPR_ROOT = '${BUILD_ROOT}/gpr'
+    print(GPR_ROOT)
+    env.PublishProtectedApi('GPR',[
+            '${GPR_ROOT}/api',
+            '${GPR_ROOT}/core/inc',
+            '${GPR_ROOT}/ext/logging/inc',
+            '${GPR_ROOT}/platform/qurt/osal/api',
+            '${GPR_ROOT}/platform/qurt/osal/src/logging/inc',
+            '${GPR_ROOT}/datalinks/gpr_csmd/inc',
+            '${GPR_ROOT}/datalinks/gpr_glink/inc',
+            '${GPR_ROOT}/datalinks/gpr_qsocket/inc',
+            '${GPR_ROOT}/datalinks/gpr_multi_pd/inc',
+            '${GPR_ROOT}/ext/dynamic_allocation/inc',
+            ])
+            
+    env.PublishPrivateApi('GPR_GLINK', [
+            '${GPR_ROOT}/datalinks/gpr_glink/src',
+            ])            
+
+    env.RequireProtectedApi(['GPR'])
+    env.RequirePublicApi(['GPR'], area='gpr')
+
+    #-------------------------------------------------------------------------------
+    # CoreBSP dependencies
+    #-------------------------------------------------------------------------------
+    core_public_apis = [
+       'DEBUGTOOLS',
+       'KERNEL',
+       'SERVICES',
+       'MPROC',
+       'DAL',
+       'SYSTEMDRIVERS',
+
+       # needs to be last also contains wrong comdef.h
+       'KERNEL',
+       ]
+
+    env.RequirePublicApi(core_public_apis, area='core')
+
+    #-------------------------------------------------------------------------------
+    # Setup source PATH
+    #-------------------------------------------------------------------------------
+    KDRV_LIBNAME = 'gpr_kdrv'
+    UDRV_LIBNAME = 'gpr_udrv'
+    SDRV_LIBNAME = 'gpr_sdrv'
+    #import pdb;pdb.set_trace();
+    env.VariantDir('${BUILDPATH}', GPR_ROOT, duplicate=0)
+    env.Append(CPPDEFINES="SESSION_ARRAY_SIZE=200")
+
+    
+    GPR_KDRV_SOURCES =  [
+        'core/src/*.c',
+        'core/src/hash_based/*.c',
+        'platform/qurt/osal/src/*.c',
+        'platform/qurt/osal/src/heap/default/*.c',
+        'platform/qurt/osal/src/logging/target/*.c', # pick cosim
+        'datalinks/gpr_glink/src/*.c',
+        'datalinks/gpr_glink/src/*.cpp',
+        'datalinks/gpr_glink/src/target/glink_info_all/*.c',
+        'datalinks/gpr_multi_pd/q6/src/gpr_mpd_kernel.c',
+        'platform/qurt/gpr/gpr_init_sdsp_kernel_wrapper.c',
+        'ext/logging/stub_src/gpr_log_stub.c',
+        'ext/dynamic_allocation/src/*.c',
+        ]
+
+    GPR_UDRV_SOURCES =  [
+        'core/src/*.c',
+        'core/src/hash_based/*.c',
+        'platform/qurt/osal/src/*.c',
+        'platform/qurt/osal/src/heap/default/*.c',
+        'datalinks/gpr_multi_pd/q6/src/gpr_mpd_user.c',
+        'platform/qurt/gpr/gpr_init_sdsp_user_wrapper.c',
+        'ext/logging/stub_src/gpr_log_stub.c',
+        'ext/dynamic_allocation/src/*.c',
+        ]
+
+    GPR_SPD_SOURCES =  [
+        'core/src/*.c',
+        'core/src/hash_based/*.c',
+        'platform/qurt/osal/src/*.c',
+        'platform/qurt/osal/src/heap/default/*.c',
+        'platform/qurt/osal/src/logging/target/*.c', # pick cosim
+        'datalinks/gpr_glink/src/*.c',
+        'ext/logging/stub_src/gpr_log_stub.c',
+           'datalinks/gpr_glink/src/*.cpp',
+           'datalinks/gpr_glink/src/target/glink_info_all/*.c',
+           'platform/qurt/gpr/gpr_init_adsp_spd_wrapper.c',
+        'ext/dynamic_allocation/src/*.c',
+        ]
+
+    #-------------------------------------------------------------------------------
+    # Add Libraries / Objects to respective image
+    #-------------------------------------------------------------------------------
+    if 'AUDIO_IN_USERPD' in env:
+      
+      gpr_sources = env.GlobSourceFiles(GPR_UDRV_SOURCES, GPR_ROOT,posix=True)
+      #import pdb;pdb.set_trace();
+      if 'GPR_ADSP_USER' in env:
+        env.Append(CFLAGS = '-DGPR_USER_PD_FEATURE -DGPR_UPD')
+
+      
+      env.AddLibrary(['GPR_ADSP_USER'], '${BUILDPATH}/'+UDRV_LIBNAME, gpr_sources)
+      env.AddOEMLibrary(['GPR_ADSP_USER'], env.get('QDSP6_RELEASE_DIR')+'/Tools/target/hexagon/lib/'+env.get('Q6VERSION')+'/libhexagon.a')
+      if 'USES_RCINIT' in env:
+        env.AddRCInitFunc(
+        ['GPR_ADSP_USER'],
+        {
+          'sequence_group'             : 'RCINIT_GROUP_2',                # required
+          'init_name'                  : 'gpr_udrv',                      # required
+          'init_function'              : 'gpr_init',                      # required
+        })
+
+      if 'GPR_ADSP_ROOT' in env:
+        env.Append(CFLAGS = '-DGPR_RPD ')
+      gpr_sources = env.GlobSourceFiles(GPR_KDRV_SOURCES, GPR_ROOT,posix=True)
+      env.AddLibrary(['GPR_ADSP_ROOT'], '${BUILDPATH}/'+KDRV_LIBNAME, gpr_sources)
+      env.AddOEMLibrary(['GPR_ADSP_ROOT'], env.get('QDSP6_RELEASE_DIR')+'/Tools/target/hexagon/lib/'+env.get('Q6VERSION')+'/libhexagon.a')
+      if 'USES_RCINIT' in env:
+        env.AddRCInitFunc(
+        ['GPR_ADSP_ROOT'],
+        {
+          'sequence_group'             : 'RCINIT_GROUP_2',                # required
+          'init_name'                  : 'gpr_kdrv',                      # required
+          'init_function'              : 'gpr_init',                      # required
+          'dependencies'               : ['smd']
+        })
+    elif 'AUDIO_IN_ROOTPD' in env:
+      if 'GPR_ADSP_ROOT' in env:
+        env.Append(CFLAGS = '-DGPR_RPD ')
+      gpr_sources = env.GlobSourceFiles(GPR_SPD_SOURCES, GPR_ROOT, posix=True)
+      env.AddLibrary(['GPR_ADSP_ROOT'], '${BUILDPATH}/'+SDRV_LIBNAME, gpr_sources)
+      env.AddOEMLibrary(['GPR_ADSP_ROOT'], env.get('QDSP6_RELEASE_DIR')+'/Tools/target/hexagon/lib/'+env.get('Q6VERSION')+'/libhexagon.a')
+      if 'USES_RCINIT' in env:
+        env.AddRCInitFunc(
+        ['GPR_ADSP_ROOT'],
+        {
+          'sequence_group'             : 'RCINIT_GROUP_2',                # required
+          'init_name'                  : 'gpr_kdrv',                      # required
+          'init_function'              : 'gpr_init',                      # required
+          'dependencies'               : []
+        })
+    else:
+      env.Append(CFLAGS = ' -DGPR_SPD ')
+      gpr_sources = env.GlobSourceFiles(GPR_SPD_SOURCES, GPR_ROOT, posix=True)
+      env.AddLibrary(['AVS_ADSP'], '${BUILDPATH}/'+KDRV_LIBNAME, gpr_sources)
+      env.AddOEMLibrary(['AVS_ADSP'], env.get('QDSP6_RELEASE_DIR')+'/Tools/target/hexagon/lib/'+env.get('Q6VERSION')+'/libhexagon.a')
+      if 'USES_RCINIT' in env:
+        env.AddRCInitFunc(
+          ['GPR_ADSP_ROOT'],
+          {
+          'sequence_group'             : 'RCINIT_GROUP_2',                # required
+          'init_name'                  : 'gpr_kdrv',                      # required
+          'init_function'              : 'gpr_init',                      # required
+          'dependencies'               : ['smd']
+          })
+
+elif env.get('GPR_MODE') == 'gpdsp_proc':
+    print("Scons in gdsp mode")
+    env = env.Clone(HEXAGONCC_WARN = "${HEXAGONCC_WARN} -Werror")
+    env = env.Clone(HEXAGONCXX_WARN = "${HEXAGONCCXX_WARN} -Werror")
+    #-------------------------------------------------------------------------------
+    # CoreBSP dependencies
+    #-------------------------------------------------------------------------------
+    core_public_apis = [
+       'DEBUGTOOLS',
+       'KERNEL',
+       'SERVICES',
+       'MPROC',
+       'DAL',
+       'SYSTEMDRIVERS',
+
+       # needs to be last also contains wrong comdef.h
+       'KERNEL',   
+       ]
+
+    env.RequirePublicApi(core_public_apis, area='core')
+
+    GPR_ROOT = '${BUILD_ROOT}/gpr'
+    print(GPR_ROOT)
+    env.PublishProtectedApi('GPR',[
+            '${GPR_ROOT}/api',
+            '${GPR_ROOT}/core/inc',
+            '${GPR_ROOT}/ext/logging/inc',
+            '${GPR_ROOT}/platform/qurt/osal/api',
+            '${GPR_ROOT}/platform/qurt/osal/src/logging/inc',
+            '${GPR_ROOT}/datalinks/gpr_csmd/inc',
+            '${GPR_ROOT}/datalinks/gpr_glink/inc',
+            '${GPR_ROOT}/datalinks/gpr_qsocket/inc',
+            '${GPR_ROOT}/datalinks/gpr_multi_pd/inc',
+            '${GPR_ROOT}/ext/dynamic_allocation/inc',
+            ])
+            
+    env.PublishPrivateApi('GPR_GLINK', [
+            '${GPR_ROOT}/datalinks/gpr_glink/src',
+            ])
+
+    env.RequireProtectedApi(['GPR'])
+    env.RequirePublicApi(['GPR'], area='gpr')
+    env.RequirePublicApi(['POSAL'], area='avs_spf')
+    env.RequirePublicApi(['POSAL'], area='avs')
+    
+    if "USES_GPDSP0_IMG" in env:
+        gpr_rpd_cfg = ["platform/qurt/gpr/gpr_init_gdsp0_kernel_wrapper.c"]
+        gpr_upd_cfg = ["platform/qurt/gpr/gpr_init_gdsp0_user_wrapper.c"]
+        gpr_spd_cfg = ["platform/qurt/gpr/gpr_init_gdsp0_spd_wrapper.c"]
+    elif "USES_GPDSP1_IMG" in env:
+        gpr_rpd_cfg = ["platform/qurt/gpr/gpr_init_gdsp1_kernel_wrapper.c"]
+        gpr_upd_cfg = ["platform/qurt/gpr/gpr_init_gdsp1_user_wrapper.c"]
+        gpr_spd_cfg = ["platform/qurt/gpr/gpr_init_gdsp1_spd_wrapper.c"]
+
+    #-------------------------------------------------------------------------------
+    # Setup source PATH
+    #-------------------------------------------------------------------------------
+    KDRV_LIBNAME = 'gpr_kdrv'
+    UDRV_LIBNAME = 'gpr_udrv'
+    SDRV_LIBNAME = 'gpr_sdrv'
+    #import pdb;pdb.set_trace();
+    env.VariantDir('${BUILDPATH}', GPR_ROOT, duplicate=0)
+    
+    env.Append(CPPDEFINES="SESSION_ARRAY_SIZE=200")
+
+    GPR_KDRV_SOURCES =  [
+       'core/src/*.c',
+       'core/src/hash_based/*.c',
+       'platform/qurt/osal/src/*.c',
+       'platform/qurt/osal/src/heap/default/*.c',
+       'platform/qurt/osal/src/logging/target/*.c', # pick cosim
+       'datalinks/gpr_glink/src/*.c',
+       'datalinks/gpr_glink/src/*.cpp',
+       'datalinks/gpr_glink/src/target/glink_info_all/*.c',
+       'datalinks/gpr_qsocket/src/*.c',
+       'datalinks/gpr_qsocket/src/*.cpp',
+       'datalinks/gpr_multi_pd/q6/src/gpr_mpd_kernel.c',
+       'ext/dynamic_allocation/src/*.c',
+    ] + gpr_log_paths + gpr_rpd_cfg
+
+    GPR_UDRV_SOURCES =  [
+       'core/src/*.c',
+       'core/src/hash_based/*.c',
+       'platform/qurt/osal/src/*.c',
+       'platform/qurt/osal/src/heap/adsp_userpd/*.c',
+       #'datalinks/gpr_csmd/src/*.cpp',
+       #'datalinks/gpr_csmd/src/*.c',
+       'datalinks/gpr_multi_pd/q6/src/gpr_mpd_user.c',
+       'ext/dynamic_allocation/src/*.c',
+       'platform/qurt/osal/src/logging/target/*.c', # pick target
+    ] + gpr_log_paths + gpr_upd_cfg
+   
+    GPR_SPD_SOURCES =  [
+       'core/src/*.c',
+       'core/src/hash_based/*.c',
+       'platform/qurt/osal/src/*.c',
+       'platform/qurt/osal/src/heap/default/*.c',
+       'platform/qurt/osal/src/logging/target/*.c', # pick cosim
+       'datalinks/gpr_glink/src/*.c',
+       'datalinks/gpr_glink/src/*.cpp',
+       'datalinks/gpr_glink/src/target/glink_info_all/*.c',
+       'datalinks/gpr_qsocket/src/*.cpp',
+       'datalinks/gpr_qsocket/src/*.c',
+       #'datalinks/gpr_csmd/src/*.c',
+       #'datalinks/gpr_csmd/src/*.cpp',
+       'ext/dynamic_allocation/src/*.c',
+    ] + gpr_log_paths + gpr_spd_cfg
+   
+    #-------------------------------------------------------------------------------
+    # Add Libraries / Objects to respective image
+    #-------------------------------------------------------------------------------
+    if 'AUDIO_IN_USERPD' in env:
+      gpr_sources = env.GlobSourceFiles(GPR_UDRV_SOURCES, GPR_ROOT,posix=True)
+      #import pdb;pdb.set_trace();
+      if 'GPR_ADSP_USER' in env:
+        env.Append(CFLAGS = '-DGPR_USER_PD_FEATURE -DGPR_UPD')
+
+      build_tags = ['GPR_ADSP_USER']
+      if 'USES_GPR_ISLAND' in env:
+         print ("Compiling GPR in island")
+         non_island_sources,island_sources = env.IslandFilter(gpr_sources)
+         env.AddLibrary(build_tags, '${BUILDPATH}/'+UDRV_LIBNAME, non_island_sources)
+         get_island_lib = env.AddLibrary(build_tags, '${BUILDPATH}/'+UDRV_LIBNAME+'_island', [island_sources])
+         if 'USES_MEMSEG' in env:
+            env.TagLibraryForMemorySegment(build_tags, 'va', get_island_lib)
+         elif 'USES_ISLAND' in env:
+            env.AddIslandLibrary(build_tags, get_island_lib)
+      else:
+         print ("Compiling GPR in non-island")
+         env.AddLibrary(['GPR_ADSP_USER'], '${BUILDPATH}/'+UDRV_LIBNAME, gpr_sources)
+
+      env.AddOEMLibrary(['GPR_ADSP_USER'], env.get('QDSP6_RELEASE_DIR')+'/Tools/target/hexagon/lib/'+env.get('Q6VERSION')+'/libhexagon.a')
+
+      if 'GPR_ADSP_ROOT' in env:
+        env.Append(CFLAGS = '-DGPR_RPD ')
+      gpr_sources = env.GlobSourceFiles(GPR_KDRV_SOURCES, GPR_ROOT,posix=True)
+      env.AddLibrary(['GPR_ADSP_ROOT'], '${BUILDPATH}/'+KDRV_LIBNAME, gpr_sources)
+      env.AddOEMLibrary(['GPR_ADSP_ROOT'], env.get('QDSP6_RELEASE_DIR')+'/Tools/target/hexagon/lib/'+env.get('Q6VERSION')+'/libhexagon.a')
+      if 'USES_RCINIT' in env:
+        env.AddRCInitFunc(
+        ['GPR_ADSP_ROOT'],
+        {
+          'sequence_group'             : 'RCINIT_GROUP_2',                # required
+          'init_name'                  : 'gpr_kdrv',                      # required
+          'init_function'              : 'gpr_init',                      # required
+          'dependencies'               : ['smd']
+        })
+    elif 'AUDIO_IN_ROOTPD' in env:
+      if 'GPR_ADSP_ROOT' in env:
+        env.Append(CFLAGS = '-DGPR_RPD ')
+      gpr_sources = env.GlobSourceFiles(GPR_SPD_SOURCES, GPR_ROOT, posix=True)
+      env.AddLibrary(['GPR_ADSP_ROOT'], '${BUILDPATH}/'+SDRV_LIBNAME, gpr_sources)
+      env.AddOEMLibrary(['GPR_ADSP_ROOT'], env.get('QDSP6_RELEASE_DIR')+'/Tools/target/hexagon/lib/'+env.get('Q6VERSION')+'/libhexagon.a')
+      if 'USES_RCINIT' in env:
+        env.AddRCInitFunc(
+        ['GPR_ADSP_ROOT'],
+        {
+          'sequence_group'             : 'RCINIT_GROUP_2',                # required
+          'init_name'                  : 'gpr_kdrv',                      # required
+          'init_function'              : 'gpr_init',                      # required
+          'dependencies'               : []
+        })
+    else:
+      env.Append(CFLAGS = ' -DGPR_SPD ')
+      gpr_sources = env.GlobSourceFiles(GPR_SPD_SOURCES, GPR_ROOT, posix=True)
+      env.AddLibrary(['AVS_ADSP'], '${BUILDPATH}/'+KDRV_LIBNAME, gpr_sources)
+      if env.get('GPR_MODE') != 'audioss_proc':
+        env.AddOEMLibrary(['AVS_ADSP'], env.get('QDSP6_RELEASE_DIR')+'/Tools/target/hexagon/lib/'+env.get('Q6VERSION')+'/libhexagon.a')
+      if 'USES_RCINIT' in env:
+        env.AddRCInitFunc(
+          ['GPR_ADSP_ROOT'],
+          {
+          'sequence_group'             : 'RCINIT_GROUP_2',                # required
+          'init_name'                  : 'gpr_kdrv',                      # required
+          'init_function'              : 'gpr_init',                      # required
+          'dependencies'               : ['smd']
+          })
+

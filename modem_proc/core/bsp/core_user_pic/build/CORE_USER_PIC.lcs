@@ -1,0 +1,133 @@
+OUTPUT_FORMAT("elf32-littlehexagon", "elf32-littlehexagon",
+	      "elf32-littlehexagon")
+SECTIONS
+{
+  _coreuser_base_address = .;
+  /* Dynamic Symbol Table section */
+  .dynsym         :  { *(.dynsym) }
+
+  /* Dynamic string table section */
+  .dynstr         :  { *(.dynstr) }
+
+  /* SysV hash section */
+  .hash           :  { *(.hash) }
+
+  /* GNU hash section */
+  .gnu.hash       :  { *(.gnu.hash) }
+
+  /* Dynamic relocations for data */
+  .rela.dyn       :  { *(.rela.dyn) }
+
+  /* Dynamic relocations for PLT */
+  .rela.plt       :  { *(.rela.plt) }
+
+  /* Initializer */
+  .init           :
+  {
+    KEEP (*(.init))
+  }
+
+  /* Procedure Linkage table */
+  .plt            :  { *(.plt) }
+
+  /* Text section */
+  .text           :
+  {
+    *(.text*)
+  }
+
+  /* Finalizer section */
+  .fini           :
+  {
+    KEEP (*(.fini))
+  }
+
+  /* Standard symbols for Text */
+  PROVIDE (__etext = .);
+  PROVIDE (_etext = .);
+  PROVIDE (etext = .);
+
+  /* Read Only Data */
+  .rodata         : { *(.rodata*) }
+  fatal.fmt.rodata. : { *(fatal.fmt.rodata fatal.fmt.rodata. fatal.fmt.rodata.*) }
+  .fatal.file.rodata. : { *(fatal.file.rodata fatal.file.rodata. fatal.file.rodata.*) }
+  QSR_STR.fmt.rodata : { *(QSR_STR.fmt.rodata QSR_STR.fmt.rodata. QSR_STR.fmt.rodata.*) }
+
+  /* EH Frame Information */
+  .eh_frame_hdr   :  { *(.eh_frame_hdr) }
+  .eh_frame       :  ONLY_IF_RO { KEEP (*(.eh_frame)) }
+
+   /* TLS */
+  .tdata	  :  { 
+  _TLS_START_ = .; 
+  *(.tdata*) }
+  _TLS_DATA_END_ = .;
+  .tbss		  :  { *(.tbss*)  }
+  _TLS_END_  = .;
+
+  . = ALIGN(4K);
+  _coreuser_rw_start = .;
+   /* Dynamic Sections */
+  .dynamic        :  { *(.dynamic) }
+
+  /* Constructors and Destructors */
+  .init_array     :  { KEEP (*(.init_array)) }
+  .fini_array     :  { KEEP (*(.fini_array.*)) }
+  .ctors          : { KEEP (*(.ctors)) }
+  .dtors          : { KEEP (*(.dtors)) }
+
+   /* GOT section */
+  .got            :  { *(.got) }
+
+  /* GOT slots for PLT section  */
+  .got.plt        :  { *(.got.plt) }
+
+  .data.rel.ro    :  { *(.data.rel.ro*) }
+
+  .data           :
+  {
+    *(.data .data.*)
+  }
+  fatal.struct.rodata : { *(fatal.struct.rodata fatal.struct.rodata. fatal.struct.rodata.*) }
+  .qsr.rodata.QSR_LEGACY : { *(qsr.rodata.QSR_LEGACY .qsr.rodata.QSR_LEGACY. .qsr.rodata.QSR_LEGACY.*) }
+
+  _edata = .; PROVIDE (edata = .);
+  /* Small data start. */
+  . = ALIGN(4K);
+  .sdata          :
+  {
+    PROVIDE (_SDA_BASE_ = .);
+    *(.sdata .sdata.*)
+  }
+  . = ALIGN (64);
+  /* BSS */
+  __bss_start = .;
+  .bss            :
+  {
+   *(.bss*)
+   *(COMMON)
+  }
+  . = ALIGN (64);
+  _end = .;
+  _coreuser_rw_end = .;
+
+  /* Non alloc sections */
+  PROVIDE (end = .);
+  .comment       0 :  { *(.comment) }
+  /* GNU DWARF 1 extensions */
+  .debug_srcinfo  0 :  { *(.debug_srcinfo) }
+  .debug_sfnames  0 :  { *(.debug_sfnames) }
+  /* DWARF 1.1 and DWARF 2 */
+  .debug_aranges  0 :  { *(.debug_aranges) }
+  .debug_pubnames 0 :  { *(.debug_pubnames) }
+  /* DWARF 2 */
+  .debug_info     0 :  { *(.debug_info .gnu.linkonce.wi.*) }
+  .debug_abbrev   0 :  { *(.debug_abbrev) }
+  .debug_line     0 :  { *(.debug_line) }
+  .debug_frame    0 :  { *(.debug_frame) }
+  .debug_str      0 :  { *(.debug_str) }
+  .debug_loc      0 :  { *(.debug_loc) }
+  /* DWARF 3 */
+  .debug_pubtypes 0 :  { *(.debug_pubtypes) }
+  .debug_ranges   0 :  { *(.debug_ranges) }
+}

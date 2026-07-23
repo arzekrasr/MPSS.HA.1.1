@@ -1,0 +1,37 @@
+#===============================================================================
+#
+#===============================================================================
+#
+# Audio PD Shell APIs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2009 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/kernel/elf_loader/build/elf_loader.api#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#                      EDIT HISTORY FOR FILE
+#                      
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#  
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+#
+#===============================================================================
+Import('env')
+#-------------------------------------------------------------------------------
+# Publish Restricted APIs
+# these are accessible only within CoreBSP
+#-------------------------------------------------------------------------------
+env.PublishRestrictedApi('ELF_LOADER', [
+	"${INC_ROOT}/core/kernel/elf_loader/root_init/inc",
+])
+env.LoadAPIUnits()

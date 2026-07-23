@@ -1,0 +1,40 @@
+#===============================================================================
+#
+# Hardware Engines Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009, 2015 Qualcomm Technologies, Inc.
+# All Rights Reserved.
+# Qualcomm Technologies Proprietary and Confidential.
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/hwengines/build/hwengines.scons#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#
+#===============================================================================
+
+Import('env')
+
+env = env.Clone()
+
+#-------------------------------------------------------------------------------
+# Convert warnings to errors in all hardware engines components
+#-------------------------------------------------------------------------------
+
+env.Append(CFLAGS = "-Werror -Wall ")
+
+# -Wno-unused-function is due to DALConfig issue
+if env.CheckAlias('devcfg_img'):
+   env.Append(CFLAGS = "-Wno-unused-function ")
+
+#-------------------------------------------------------------------------------
+# Load sub scripts
+#-------------------------------------------------------------------------------
+
+env.LoadSoftwareUnits()
+

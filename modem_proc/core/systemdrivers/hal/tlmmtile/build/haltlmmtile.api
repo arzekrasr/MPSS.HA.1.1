@@ -1,0 +1,47 @@
+
+#===============================================================================
+#
+# BusyWait INC PATHs
+#
+# GENERAL DESCRIPTION
+#    System Drivers INC PATHs
+#
+# Copyright (c) 2011 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/systemdrivers/hal/tlmmtile/build/haltlmmtile.api#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#===============================================================================
+
+Import('env')
+import os
+
+#-------------------------------------------------------------------------------
+# Publish Restricted APIs
+# These are accessible just inside CoreBSP
+#-------------------------------------------------------------------------------
+
+env.PublishRestrictedApi('HALTLMMTILE', [
+  "${INC_ROOT}/core/systemdrivers/hal/tlmmtile/inc",
+  "${INC_ROOT}/core/systemdrivers/hal/tlmmtile/src",
+])
+
+if 'CHIPSET' in env:
+
+    image_path = os.path.join(env['INC_ROOT'],'core','systemdrivers','hal','tlmmtile','image','mpss','hw',env['CHIPSET'])
+
+    if os.path.exists(image_path):
+        env.PublishRestrictedApi('HALTLMMTILE', [
+          "${INC_ROOT}/core/systemdrivers/hal/tlmmtile/image/mpss/hw/${CHIPSET}/kernel",
+          "${INC_ROOT}/core/systemdrivers/hal/tlmmtile/image/mpss/hw/${CHIPSET}/user",
+        ])
+    else:
+        env.PublishRestrictedApi('HALTLMMTILE', [
+          "${INC_ROOT}/core/systemdrivers/hal/tlmmtile/image/stub",
+        ])
+

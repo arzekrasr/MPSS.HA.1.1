@@ -1,0 +1,80 @@
+                        #
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2017-2019 by QUALCOMM Technology Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  #                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 3/23/18    pcr       updated scons to support multiple parallel build flavours
+# 3/14/17    wjz       edited for device configure changes.
+# 3/3/2017   wjz       Initial version.
+#===============================================================================
+import os
+Import('env')
+env = env.Clone()
+
+SUPPORTED_TARGETS = ['nicobar','kamorta','divar']
+
+env.Append(CFLAGS = "-Werror ")
+
+# The LLVM compiler added in several dozen -Wunused-function warnings with entries
+# in device configuration.  We will suppress these warnings for the devcfg_img
+# SCons image only.
+env.Append(CFLAGS = ' -Wno-unused-function')
+
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "${BUILD_ROOT}/core/settings/hwengines/bam/config/${MSM_ID}"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_API = [
+   'HAL',
+   'HWENGINES',
+   'SERVICES',
+   'SYSTEMDRIVERS',
+   'DAL',   
+   'KERNEL',
+   'POWER',
+   'DEBUGTOOLS',
+]
+
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_API)
+
+env.PublishPrivateApi('HWENGINES_BAM_SETTINGS', [
+   "${INC_ROOT}/core/settings/hwengines/bam/interface",
+   "${INC_ROOT}/core/settings/hwengines/bam/config",
+])
+
+
+#-------------------------------------------------------------------------------
+# DEVCFG - BAM XML
+#-------------------------------------------------------------------------------
+if ('USES_DEVCFG' in env) and not (env.has_key('BUILD_TOOL_CHAIN') or env.has_key('BUILD_BOOT_CHAIN')):
+   if env['MSM_ID'] in SUPPORTED_TARGETS:
+      if env['MSM_ID'] in ['kamorta']:
+         devcfg_name = 'soc_xml'
+      else:
+         devcfg_name = env['MSM_ID'] + '_xml'
+      DEVCFG_IMG = ['DAL_DEVCFG_IMG']
+      env.AddDevCfgInfo(DEVCFG_IMG,
+      {
+          devcfg_name : ['${BUILD_ROOT}/core/settings/hwengines/bam/config/${MSM_ID}/bam_config.xml',
+                        '${BUILDPATH}/bamconfig_props.c'],  
+      })

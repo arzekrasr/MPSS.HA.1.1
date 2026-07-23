@@ -1,0 +1,1854 @@
+
+/local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/img/ipa_uc.elf:	file format ELF32-iu
+
+Disassembly of section .vectors:
+_reset:
+       0:        2c 00 04 8f 	w_j  0x90 <0x90:_boot>
+
+_vector_table:
+       4:        2c 00 68 3f 	w_j  0xd06 <0xD06:iu_exception>
+       8:        2c 00 68 3f 	w_j  0xd06 <0xD06:iu_exception>
+       c:        2c 00 04 4f 	w_j  0x88
+      10:        2c 00 07 bf 	w_j  0xf6 <0xF6:_irq_2>
+      14:        2c 00 04 4f 	w_j  0x88
+      18:        2c 00 04 4f 	w_j  0x88
+      1c:        2c 00 07 0f 	w_j  0xe0 <0xE0:_irq_5>
+      20:        2c 00 08 6f 	w_j  0x10c <0x10C:_irq_6>
+      24:        2c 00 09 1f 	w_j  0x122 <0x122:_irq_7>
+      28:        2c 00 04 4f 	w_j  0x88
+      2c:        2c 00 04 4f 	w_j  0x88
+      30:        2c 00 04 4f 	w_j  0x88
+      34:        2c 00 04 4f 	w_j  0x88
+      38:        2c 00 04 4f 	w_j  0x88
+      3c:        2c 00 09 cf 	w_j  0x138 <0x138:_irq_13>
+      40:        2c 00 0a 7f 	w_j  0x14e <0x14E:_irq_14>
+      44:        2c 00 0b 2f 	w_j  0x164 <0x164:_irq_15>
+      48:        2c 00 0b df 	w_j  0x17a <0x17A:_irq_16>
+      4c:        2c 00 0c 9f 	w_j  0x192 <0x192:_irq_17>
+      50:        2c 00 0d 5f 	w_j  0x1aa <0x1AA:_irq_18>
+      54:        2c 00 0e 1f 	w_j  0x1c2 <0x1C2:_irq_19>
+      58:        2c 00 0e df 	w_j  0x1da <0x1DA:_irq_20>
+      5c:        2c 00 04 4f 	w_j  0x88
+      60:        2c 00 04 4f 	w_j  0x88
+      64:        2c 00 04 4f 	w_j  0x88
+      68:        2c 00 04 4f 	w_j  0x88
+      6c:        2c 00 04 4f 	w_j  0x88
+      70:        2c 00 04 4f 	w_j  0x88
+      74:        2c 00 04 4f 	w_j  0x88
+      78:        2c 00 04 4f 	w_j  0x88
+      7c:        2c 00 04 4f 	w_j  0x88
+      80:        2c 00 04 4f 	w_j  0x88
+      84:        2c 00 04 4f 	w_j  0x88
+
+_unhandled_irq:
+      88:              fe 20 	r_trap  0x2
+      8a:              fe f0 	r_trap  0xf
+      8c:              fe f0 	r_trap  0xf
+      8e:              fe f0 	r_trap  0xf
+Disassembly of section .boot:
+_boot:
+      90:        02 25 20 ef 	w_movzi  R14, 0x1290
+      94:        02 00 08 0f 	w_movzi  R0, 0x4
+      98:        b7 a0 0c 0f 	w_movts  VT_BASE, R0
+      9c:        02 21 30 0f 	w_movzi  R0, 0x1098
+      a0:        b2 40 04 ef 	w_sub  R2, R14, R0
+      a4:              72 20 	r_srli  R2, 0x2
+      a6:  fe f0 03 fd e0 1e 	e_movzi  R1, 0xfef0fef0
+      ac:        2e 00 6f 0f 	w_jal  0xde0 <0xDE0:__iu_memset_words>
+      b0:        02 25 20 0f 	w_movzi  R0, 0x1290
+      b4:        02 2a f0 2f 	w_movzi  R2, 0x1578
+      b8:              00 2d 	r_subar  R2, R0
+      ba:              72 20 	r_srli  R2, 0x2
+      bc:              00 1b 	r_movsi  R1, 0x0
+      be:        2e 00 6f 0f 	w_jal  0xde0 <0xDE0:__iu_memset_words>
+      c2:        2e 00 36 0f 	w_jal  0x6c0 <0x6C0:main>
+      c6:              fe 20 	r_trap  0x2
+      c8:              fe f0 	r_trap  0xf
+      ca:              fe f0 	r_trap  0xf
+      cc:              fe f0 	r_trap  0xf
+      ce:              fe f0 	r_trap  0xf
+      d0:              fe f0 	r_trap  0xf
+      d2:              fe f0 	r_trap  0xf
+      d4:              fe f0 	r_trap  0xf
+      d6:              fe f0 	r_trap  0xf
+      d8:              fe f0 	r_trap  0xf
+      da:              fe f0 	r_trap  0xf
+      dc:              fe f0 	r_trap  0xf
+      de:              fe f0 	r_trap  0xf
+Disassembly of section .text:
+_irq_5:
+      e0:        83 1d 80 ef 	w_stwm  R0, 0x8, R14, 0xffffffd8, 0x1, 0x1
+      e4:              d8 ec 	r_addai  R14, 0xffffffd8
+      e6:        2e 00 2a af 	w_jal  0x554 <0x554:ipa3Int_Handler>
+      ea:        b9 a0 02 0f 	w_clrintli  0x20
+      ee:              28 ec 	r_addai  R14, 0x28
+      f0:        81 1d 80 ef 	w_ldwm  R0, 0x8, R14, 0xffffffd8, 0x1, 0x1
+      f4:              f2 00 	r_iret  
+
+_irq_2:
+      f6:        83 1d 80 ef 	w_stwm  R0, 0x8, R14, 0xffffffd8, 0x1, 0x1
+      fa:              d8 ec 	r_addai  R14, 0xffffffd8
+      fc:        2e 00 0f 9f 	w_jal  0x1f2 <0x1F2:ipa0Int_Handler>
+     100:        b9 a0 00 4f 	w_clrintli  0x4
+     104:              28 ec 	r_addai  R14, 0x28
+     106:        81 1d 80 ef 	w_ldwm  R0, 0x8, R14, 0xffffffd8, 0x1, 0x1
+     10a:              f2 00 	r_iret  
+
+_irq_6:
+     10c:        83 1d 80 ef 	w_stwm  R0, 0x8, R14, 0xffffffd8, 0x1, 0x1
+     110:              d8 ec 	r_addai  R14, 0xffffffd8
+     112:        2e 00 44 7f 	w_jal  0x88e <0x88E:qmbReadInt_Handler>
+     116:        b9 a0 04 0f 	w_clrintli  0x40
+     11a:              28 ec 	r_addai  R14, 0x28
+     11c:        81 1d 80 ef 	w_ldwm  R0, 0x8, R14, 0xffffffd8, 0x1, 0x1
+     120:              f2 00 	r_iret  
+
+_irq_7:
+     122:        83 1d 80 ef 	w_stwm  R0, 0x8, R14, 0xffffffd8, 0x1, 0x1
+     126:              d8 ec 	r_addai  R14, 0xffffffd8
+     128:        2e 00 47 9f 	w_jal  0x8f2 <0x8F2:qmbWriteInt_Handler>
+     12c:        b9 a0 08 0f 	w_clrintli  0x80
+     130:              28 ec 	r_addai  R14, 0x28
+     132:        81 1d 80 ef 	w_ldwm  R0, 0x8, R14, 0xffffffd8, 0x1, 0x1
+     136:              f2 00 	r_iret  
+
+_irq_13:
+     138:        83 1d 80 ef 	w_stwm  R0, 0x8, R14, 0xffffffd8, 0x1, 0x1
+     13c:              d8 ec 	r_addai  R14, 0xffffffd8
+     13e:        2e 00 1e 3f 	w_jal  0x3c6 <0x3C6:ucMailbox_0_Int_Handler>
+     142:        b9 a2 00 0f 	w_clrintli  0x2000
+     146:              28 ec 	r_addai  R14, 0x28
+     148:        81 1d 80 ef 	w_ldwm  R0, 0x8, R14, 0xffffffd8, 0x1, 0x1
+     14c:              f2 00 	r_iret  
+
+_irq_14:
+     14e:        83 1d 80 ef 	w_stwm  R0, 0x8, R14, 0xffffffd8, 0x1, 0x1
+     152:              d8 ec 	r_addai  R14, 0xffffffd8
+     154:        2e 00 22 7f 	w_jal  0x44e <0x44E:ucMailbox_1_Int_Handler>
+     158:        b9 a4 00 0f 	w_clrintli  0x4000
+     15c:              28 ec 	r_addai  R14, 0x28
+     15e:        81 1d 80 ef 	w_ldwm  R0, 0x8, R14, 0xffffffd8, 0x1, 0x1
+     162:              f2 00 	r_iret  
+
+_irq_15:
+     164:        83 1d 80 ef 	w_stwm  R0, 0x8, R14, 0xffffffd8, 0x1, 0x1
+     168:              d8 ec 	r_addai  R14, 0xffffffd8
+     16a:        2e 00 22 df 	w_jal  0x45a <0x45A:ucMailbox_2_Int_Handler>
+     16e:        b9 a8 00 0f 	w_clrintli  0x8000
+     172:              28 ec 	r_addai  R14, 0x28
+     174:        81 1d 80 ef 	w_ldwm  R0, 0x8, R14, 0xffffffd8, 0x1, 0x1
+     178:              f2 00 	r_iret  
+
+_irq_16:
+     17a:        83 1d 80 ef 	w_stwm  R0, 0x8, R14, 0xffffffd8, 0x1, 0x1
+     17e:              d8 ec 	r_addai  R14, 0xffffffd8
+     180:        2e 00 22 ef 	w_jal  0x45c <0x45C:ucMailbox_3_Int_Handler>
+     184:  00 01 b9 a0 00 0e 	e_clrintli  0x10000
+     18a:              28 ec 	r_addai  R14, 0x28
+     18c:        81 1d 80 ef 	w_ldwm  R0, 0x8, R14, 0xffffffd8, 0x1, 0x1
+     190:              f2 00 	r_iret  
+
+_irq_17:
+     192:        83 1d 80 ef 	w_stwm  R0, 0x8, R14, 0xffffffd8, 0x1, 0x1
+     196:              d8 ec 	r_addai  R14, 0xffffffd8
+     198:        2e 00 1e 2f 	w_jal  0x3c4 <0x3C4:ucMailboxInt_Handler>
+     19c:  00 02 b9 a0 00 0e 	e_clrintli  0x20000
+     1a2:              28 ec 	r_addai  R14, 0x28
+     1a4:        81 1d 80 ef 	w_ldwm  R0, 0x8, R14, 0xffffffd8, 0x1, 0x1
+     1a8:              f2 00 	r_iret  
+
+_irq_18:
+     1aa:        83 1d 80 ef 	w_stwm  R0, 0x8, R14, 0xffffffd8, 0x1, 0x1
+     1ae:              d8 ec 	r_addai  R14, 0xffffffd8
+     1b0:        2e 00 1e 2f 	w_jal  0x3c4 <0x3C4:ucMailboxInt_Handler>
+     1b4:  00 04 b9 a0 00 0e 	e_clrintli  0x40000
+     1ba:              28 ec 	r_addai  R14, 0x28
+     1bc:        81 1d 80 ef 	w_ldwm  R0, 0x8, R14, 0xffffffd8, 0x1, 0x1
+     1c0:              f2 00 	r_iret  
+
+_irq_19:
+     1c2:        83 1d 80 ef 	w_stwm  R0, 0x8, R14, 0xffffffd8, 0x1, 0x1
+     1c6:              d8 ec 	r_addai  R14, 0xffffffd8
+     1c8:        2e 00 1e 2f 	w_jal  0x3c4 <0x3C4:ucMailboxInt_Handler>
+     1cc:  00 08 b9 a0 00 0e 	e_clrintli  0x80000
+     1d2:              28 ec 	r_addai  R14, 0x28
+     1d4:        81 1d 80 ef 	w_ldwm  R0, 0x8, R14, 0xffffffd8, 0x1, 0x1
+     1d8:              f2 00 	r_iret  
+
+_irq_20:
+     1da:        83 1d 80 ef 	w_stwm  R0, 0x8, R14, 0xffffffd8, 0x1, 0x1
+     1de:              d8 ec 	r_addai  R14, 0xffffffd8
+     1e0:        2e 00 1e 2f 	w_jal  0x3c4 <0x3C4:ucMailboxInt_Handler>
+     1e4:  00 10 b9 a0 00 0e 	e_clrintli  0x100000
+     1ea:              28 ec 	r_addai  R14, 0x28
+     1ec:        81 1d 80 ef 	w_ldwm  R0, 0x8, R14, 0xffffffd8, 0x1, 0x1
+     1f0:              f2 00 	r_iret  
+
+ipa0Int_Handler:
+{
+     1f2:              f0 ec 	r_addai  R14, 0xfffffff0
+notif_t newNotif = {IMPLICIT_CLNT,CPU_COMM,0,0};
+     1f4:              f3 e6 	r_stw  R15, R14, 0xc
+     1f6:        02 20 00 1f 	w_movzi  R1, 0x1000
+     1fa:              22 13 	r_ldw  R2, R1, 0x8
+     1fc:              00 e1 	r_addi  R0, R14, 0x0
+     1fe:              22 06 	r_stw  R2, R0, 0x8
+     200:              11 13 	r_ldw  R1, R1, 0x4
+     202:              11 06 	r_stw  R1, R0, 0x4
+     204:        18 20 00 1f 	w_ldwa  R1, 0x1000
+     208:              10 06 	r_stw  R1, R0, 0x0
+HWIO_OUTI(IPA_UC_IPA_INT_CLR_n, 0 ,1);
+     20a:              01 1b 	r_movsi  R1, 0x1
+     20c:  25 87 1a 06 10 1e 	e_stwa  R1, 0x25870308
+notif_t newNotif = {IMPLICIT_CLNT,CPU_COMM,0,0};
+     212:              0c 1b 	r_movsi  R1, 0xc
+HWIO_OUTI(IPA_IRQ_CLR_EE_n, HAL_EE_UC, 
+     214:  25 84 1a c0 20 1e 	e_stwa  R1, 0x25846010
+     21a:              00 1b 	r_movsi  R1, 0x0
+NOTIF_Push(&newNotif, FALSE);
+     21c:        2e 00 3a af 	w_jal  0x754 <0x754:NOTIF_Push>
+}
+     220:              3f e3 	r_ldw  R15, R14, 0xc
+     222:              10 ec 	r_addai  R14, 0x10
+     224:              f4 f0 	r_jr  R15
+
+CPU_COMM_Init:
+{
+     226:              f8 ec 	r_addai  R14, 0xfffffff8
+uint32_t offsetInBytes = HWIO_INF(IPA_SHARED_MEM_SIZE, SHARED_MEM_BADDR);
+     228:              f1 e6 	r_stw  R15, R14, 0x4
+     22a:  25 84 18 00 a8 0e 	e_ldwa  R0, 0x25840054
+     230:        b3 24 00 0f 	w_srli  R0, R0, 0x10
+gCpuCommDb.pSharedMem = (IpaHwSharedMemeMapping_t*)(HWIO_ADDRI(IPA_SRAM_DIRECT_ACCESS_n, 0) + offsetInBytes);
+     234:  25 84 30 e0 00 0e 	e_addai  R0, 0x25847000
+     23a:        02 25 68 1f 	w_movzi  R1, 0x12b4
+     23e:              06 16 	r_stw  R0, R1, 0x18
+HWIO_OUTI(IPA_UC_IPA_INT_EN_n, 0 ,1);
+     240:              01 0b 	r_movsi  R0, 0x1
+     242:  25 87 1a 06 08 0e 	e_stwa  R0, 0x25870304
+NVIC_EnableIrq(NVIC_DRV_IPA_0_IRQ);
+     248:              02 0b 	r_movsi  R0, 0x2
+     24a:        2e 00 27 ff 	w_jal  0x4fe <0x4FE:NVIC_EnableIrq>
+}
+     24e:              1f e3 	r_ldw  R15, R14, 0x4
+     250:              08 ec 	r_addai  R14, 0x8
+     252:              f4 f0 	r_jr  R15
+
+CPU_COMM_SRAM_Init:
+{
+     254:              f0 ec 	r_addai  R14, 0xfffffff0
+memset((void*)gCpuCommDb.pSharedMem, 0, sizeof(IpaHwSharedMemeMapping_t));
+     256:        82 48 50 ef 	w_stwm  R8, 0x2, R14, 0x4, 0x0, 0x1
+     25a:        02 25 68 9f 	w_movzi  R9, 0x12b4
+     25e:              60 93 	r_ldw  R0, R9, 0x18
+     260:              00 8b 	r_movsi  R8, 0x0
+     262:              28 2b 	r_movsi  R2, 0x28
+     264:              01 81 	r_addi  R1, R8, 0x0
+     266:        2e 00 6e 6f 	w_jal  0xdcc <0xDCC:memset>
+out_dword((uint32_t)&(gCpuCommDb.pSharedMem->uCFwVersion), (uint8_t)UC_FIRMWARE_VERSION);
+     26a:              60 93 	r_ldw  R0, R9, 0x18
+gCpuCommDb.pSharedMem->firstErrorAddress = IPA_HW_FIRST_ERROR_ADDRESS_RESET_VALUE;
+     26c:  7e ed 03 7d 5e 1e 	e_movzi  R1, 0x7eedbeaf
+     272:              17 06 	r_stw  R1, R0, 0x1c
+out_dword((uint32_t)&(gCpuCommDb.pSharedMem->uCFwVersion), (uint8_t)UC_FIRMWARE_VERSION);
+     274:              01 1b 	r_movsi  R1, 0x1
+     276:              19 06 	r_stw  R1, R0, 0x24
+iu_debug_info[0].opcode = 
+     278:        02 20 70 0f 	w_movzi  R0, 0x1038
+iu_debug_info[0].value =    (uint32) _iu_debug_scratch;
+     27c:        02 19 e0 1f 	w_movzi  R1, 0xcf0
+     280:              11 06 	r_stw  R1, R0, 0x4
+iu_debug_info[1].opcode = 
+     282:  49 55 02 04 08 1e 	e_movzi  R1, 0x49550204
+     288:              12 06 	r_stw  R1, R0, 0x8
+iu_debug_info[1].value = (uint32) &iu_core_regs.debug;
+     28a:        02 25 a0 1f 	w_movzi  R1, 0x12d0
+     28e:        48 29 04 1f 	w_addi  R2, R1, 0xa4
+     292:              23 06 	r_stw  R2, R0, 0xc
+iu_debug_info[2].opcode = 
+     294:  49 55 02 06 52 2e 	e_movzi  R2, 0x49550329
+     29a:              24 06 	r_stw  R2, R0, 0x10
+iu_debug_info[2].value = (uint32) &iu_core_regs.GPR;
+     29c:              15 06 	r_stw  R1, R0, 0x14
+iu_debug_info[3].opcode = 
+     29e:  49 55 03 fe 08 1e 	e_movzi  R1, 0x4955ff04
+     2a4:              16 06 	r_stw  R1, R0, 0x18
+iu_debug_info[3].value = 0;  
+     2a6:              87 06 	r_stw  R8, R0, 0x1c
+iu_debug_info[0].opcode = 
+     2a8:  49 55 02 08 08 0e 	e_movzi  R0, 0x49550404
+     2ae:        1a 20 70 0f 	w_stwa  R0, 0x1038
+}
+     2b2:        80 48 50 ef 	w_ldwm  R8, 0x2, R14, 0x4, 0x0, 0x1
+     2b6:              10 ec 	r_addai  R14, 0x10
+     2b8:              f4 f0 	r_jr  R15
+
+CPU_COMM_WriteEvent:
+{
+     2ba:        02 25 68 2f 	w_movzi  R2, 0x12b4
+out_dword(&gCpuCommDb.pSharedMem->eventParams, params);
+     2be:              62 23 	r_ldw  R2, R2, 0x18
+     2c0:              16 26 	r_stw  R1, R2, 0x18
+out_dword((uint32_t)&(gCpuCommDb.pSharedMem->eventOp), (uint8_t)opcode);
+     2c2:              05 26 	r_stw  R0, R2, 0x14
+HWIO_OUT(IPA_SET_UC_IRQ_ALL_EES, 1 << HWIO_SHFT(IPA_SET_UC_IRQ_ALL_EES, SET_UC_IRQ_0));
+     2c4:              01 0b 	r_movsi  R0, 0x1
+     2c6:  25 84 1a a0 b0 0e 	e_stwa  R0, 0x25845058
+}
+     2cc:              f4 f0 	r_jr  R15
+
+CPU_COMM_WriteResponse:
+{
+     2ce:        02 25 68 3f 	w_movzi  R3, 0x12b4
+out_dword(&gCpuCommDb.pSharedMem->responseParams, params);
+     2d2:              63 33 	r_ldw  R3, R3, 0x18
+     2d4:              14 36 	r_stw  R1, R3, 0x10
+out_dword((uint32_t)&(gCpuCommDb.pSharedMem->responseOp), (uint8_t)opcode);
+     2d6:              03 36 	r_stw  R0, R3, 0xc
+if (TRUE == sendIrq)
+     2d8:        6e 01 82 2f 	w_brnei  R2, 0x1, . +0xc <0x2E4:CPU_COMM_WriteResponse+0x16>
+HWIO_OUT(IPA_SET_UC_IRQ_ALL_EES, 1 << HWIO_SHFT(IPA_SET_UC_IRQ_ALL_EES, SET_UC_IRQ_1));
+     2dc:              02 0b 	r_movsi  R0, 0x2
+     2de:  25 84 1a a0 b0 0e 	e_stwa  R0, 0x25845058
+}
+     2e4:              f4 f0 	r_jr  R15
+
+CPU_COMM_ProcessNotification:
+{
+     2e6:              f8 ec 	r_addai  R14, 0xfffffff8
+uint8_t cmdOp= in_dword(&gCpuCommDb.pSharedMem->cmdOp);
+     2e8:              f1 e6 	r_stw  R15, R14, 0x4
+     2ea:        02 25 68 1f 	w_movzi  R1, 0x12b4
+     2ee:              61 13 	r_ldw  R1, R1, 0x18
+     2f0:              01 13 	r_ldw  R1, R1, 0x0
+curNotif->payload = (uint8_t)cmdOp;
+     2f2:        88 40 04 1f 	w_extu  R2, R1, 0x8, 0x0
+     2f6:              22 06 	r_stw  R2, R0, 0x8
+switch (IPA_UC_FEATURE_DETECT(cmdOp))
+     2f8:        0a 01 c0 1f 	w_andai  R1, 0xe0
+     2fc:              04 1a 	r_beq  R1, . +0x8 <0x304:CPU_COMM_ProcessNotification+0x1E>
+DEBUG_SW_BREAK();
+     2fe:        2e 00 38 df 	w_jal  0x71a <0x71A:DEBUG_SW_BREAK>
+     302:              00 39 	r_b  . +0x6 <0x308:CPU_COMM_ProcessNotification+0x22>
+CPU_COMM_ProcessCommand(curNotif);
+     304:        2e 00 18 7f 	w_jal  0x30e <0x30E:CPU_COMM_ProcessCommand>
+}
+     308:              1f e3 	r_ldw  R15, R14, 0x4
+     30a:              08 ec 	r_addai  R14, 0x8
+     30c:              f4 f0 	r_jr  R15
+
+CPU_COMM_ProcessCommand:
+{
+     30e:              f8 ec 	r_addai  R14, 0xfffffff8
+response.params.originalCmdOp = curNotif->payload;
+     310:        82 28 10 ef 	w_stwm  R8, 0x1, R14, 0x0, 0x0, 0x1
+     314:              20 03 	r_ldw  R0, R0, 0x8
+     316:        88 40 10 0f 	w_extu  R8, R0, 0x8, 0x0
+if (IPA_CPU_2_HW_CMD_UPDATE_FLAGS == curNotif->payload)
+     31a:              d4 0d 	r_compi  R0, 0x4
+     31c:              8c 29 	r_bccr  LE, . +0x18 <0x334:CPU_COMM_ProcessCommand+0x26>
+     31e:              01 01 	r_addi  R1, R0, 0x0
+     320:              fb 1c 	r_addai  R1, 0xfffffffb
+     322:              f2 1d 	r_compui  R1, 0x2
+     324:              94 19 	r_bccr  GE, . +0x28 <0x34C:CPU_COMM_ProcessCommand+0x3E>
+out_dword(&gCpuCommDb.pSharedMem->responseParams, params);
+     326:        02 25 68 0f 	w_movzi  R0, 0x12b4
+     32a:              60 03 	r_ldw  R0, R0, 0x18
+     32c:              84 06 	r_stw  R8, R0, 0x10
+out_dword((uint32_t)&(gCpuCommDb.pSharedMem->responseOp), (uint8_t)opcode);
+     32e:              02 1b 	r_movsi  R1, 0x2
+     330:              13 06 	r_stw  R1, R0, 0xc
+     332:              02 c9 	r_b  . +0x58 <0x38A:CPU_COMM_ProcessCommand+0x7C>
+     334:        6a 06 42 0f 	w_breqi  R0, 0x1, . +0x32 <0x366:CPU_COMM_ProcessCommand+0x58>
+     338:        6e 07 88 0f 	w_brnei  R0, 0x4, . +0x3c <0x374:CPU_COMM_ProcessCommand+0x66>
+NOTIF_HandleSystemError(IPA_HW_ERROR_NONE, IPA_HW_FIRST_ERROR_ADDRESS_RESET_VALUE, 0);
+     33c:  7e ed 03 7d 5e 1e 	e_movzi  R1, 0x7eedbeaf
+     342:              00 0b 	r_movsi  R0, 0x0
+     344:              02 01 	r_addi  R2, R0, 0x0
+     346:        2e 00 37 6f 	w_jal  0x6ec <0x6EC:NOTIF_HandleSystemError>
+     34a:              01 79 	r_b  . +0x2e <0x378:CPU_COMM_ProcessCommand+0x6A>
+     34c:        6e 05 18 0f 	w_brnei  R0, 0xc, . +0x28 <0x374:CPU_COMM_ProcessCommand+0x66>
+gSharedAddress_CMD12.cmdParams_hi =  gCpuCommDb.pSharedMem->cmdParams_hi;
+     350:        02 25 68 0f 	w_movzi  R0, 0x12b4
+     354:              60 03 	r_ldw  R0, R0, 0x18
+     356:              21 03 	r_ldw  R1, R0, 0x8
+     358:        02 20 60 2f 	w_movzi  R2, 0x1030
+     35c:              11 26 	r_stw  R1, R2, 0x4
+gSharedAddress_CMD12.cmdParams_lo = gCpuCommDb.pSharedMem->cmdParams_lo;
+     35e:              10 03 	r_ldw  R0, R0, 0x4
+     360:        1a 20 60 0f 	w_stwa  R0, 0x1030
+     364:              00 a9 	r_b  . +0x14 <0x378:CPU_COMM_ProcessCommand+0x6A>
+gUserFlags = gCpuCommDb.pSharedMem->cmdParams_lo;
+     366:        02 25 68 0f 	w_movzi  R0, 0x12b4
+     36a:              60 03 	r_ldw  R0, R0, 0x18
+     36c:              10 03 	r_ldw  R0, R0, 0x4
+     36e:        1a 2a e8 0f 	w_stwa  R0, 0x1574
+     372:              00 39 	r_b  . +0x6 <0x378:CPU_COMM_ProcessCommand+0x6A>
+response.params.status = IPA_HW_INVALID_OPCODE;
+     374:        0c 08 00 8f 	w_orai  R8, 0x400
+out_dword(&gCpuCommDb.pSharedMem->responseParams, params);
+     378:        02 25 68 0f 	w_movzi  R0, 0x12b4
+     37c:              60 03 	r_ldw  R0, R0, 0x18
+     37e:              84 06 	r_stw  R8, R0, 0x10
+out_dword((uint32_t)&(gCpuCommDb.pSharedMem->responseOp), (uint8_t)opcode);
+     380:              02 1b 	r_movsi  R1, 0x2
+     382:              13 06 	r_stw  R1, R0, 0xc
+HWIO_OUT(IPA_SET_UC_IRQ_ALL_EES, 1 << HWIO_SHFT(IPA_SET_UC_IRQ_ALL_EES, SET_UC_IRQ_1));
+     384:  25 84 1a a0 b0 1e 	e_stwa  R1, 0x25845058
+}
+     38a:        80 28 10 ef 	w_ldwm  R8, 0x1, R14, 0x0, 0x0, 0x1
+     38e:              08 ec 	r_addai  R14, 0x8
+     390:              f4 f0 	r_jr  R15
+
+CPU_COMM_SetUcState:
+{
+     392:        02 25 68 3f 	w_movzi  R3, 0x12b4
+out_dword((uint32_t)&(gCpuCommDb.pSharedMem->hwState), (uint8_t)state);
+     396:              63 33 	r_ldw  R3, R3, 0x18
+     398:              08 36 	r_stw  R0, R3, 0x20
+if(IPA_HW_FIRST_ERROR_ADDRESS_RESET_VALUE == gCpuCommDb.pSharedMem->firstErrorAddress)
+     39a:              70 33 	r_ldw  R0, R3, 0x1c
+     39c:  7e ed ab 7d 5e 0e 	e_compi  R0, 0x7eedbeaf
+     3a2:              84 09 	r_bccr  NE, . +0x8 <0x3AA:CPU_COMM_SetUcState+0x18>
+gCpuCommDb.pSharedMem->firstErrorAddress = (address & 0x7FFFFFFF) | (isRead << 31);
+     3a4:        8c 0f c2 2f 	w_insb  R1, R2, 0x1, 0x1f
+     3a8:              17 36 	r_stw  R1, R3, 0x1c
+}
+     3aa:              f4 f0 	r_jr  R15
+
+DEBUG_SendDbgEvent:
+{
+     3ac:              f8 ec 	r_addai  R14, 0xfffffff8
+CPU_COMM_WriteEvent(IPA_HW_2_CPU_EVENT_LOG_INFO, 
+     3ae:              f1 e6 	r_stw  R15, R14, 0x4
+     3b0:              02 0b 	r_movsi  R0, 0x2
+     3b2:  00 04 02 e1 00 1e 	e_movzi  R1, 0x47080
+     3b8:        2e 00 15 df 	w_jal  0x2ba <0x2BA:CPU_COMM_WriteEvent>
+}
+     3bc:              1f e3 	r_ldw  R15, R14, 0x4
+     3be:              08 ec 	r_addai  R14, 0x8
+     3c0:              f4 f0 	r_jr  R15
+
+DOORBELL_Init:
+{
+     3c2:              f4 f0 	r_jr  R15
+
+ucMailboxInt_Handler:
+{
+     3c4:              f4 f0 	r_jr  R15
+
+ucMailbox_0_Int_Handler:
+{
+     3c6:              e8 ec 	r_addai  R14, 0xffffffe8
+uint32_t sttsRegVal = HWIO_INI(IPA_UC_MBOX_INT_STTS_n, 0);
+     3c8:        82 48 d0 ef 	w_stwm  R8, 0x2, R14, 0xc, 0x0, 0x1
+     3cc:  25 87 18 04 00 0e 	e_ldwa  R0, 0x25870200
+notif_t newNotif = {IMPLICIT_CLNT,MBOX_0_DB,0,0};
+     3d2:        02 20 18 1f 	w_movzi  R1, 0x100c
+     3d6:              22 13 	r_ldw  R2, R1, 0x8
+     3d8:              08 e1 	r_addi  R8, R14, 0x0
+     3da:              22 86 	r_stw  R2, R8, 0x8
+     3dc:              11 13 	r_ldw  R1, R1, 0x4
+     3de:              11 86 	r_stw  R1, R8, 0x4
+     3e0:        18 20 18 1f 	w_ldwa  R1, 0x100c
+     3e4:              10 86 	r_stw  R1, R8, 0x0
+sttsRegVal &= HWIO_INI(IPA_UC_MBOX_INT_EN_n,0);
+     3e6:  25 87 18 04 08 1e 	e_ldwa  R1, 0x25870204
+     3ec:              31 0d 	r_andar  R0, R1
+     3ee:        88 80 00 0f 	w_extu  R0, R0, 0x10, 0x0
+if(sttsRegVal)
+     3f2:              2a 0a 	r_beq  R0, . +0x54 <0x446:ucMailbox_0_Int_Handler+0x80>
+mailboxToServe = SERVICES_RoundRobinArbiter(sttsRegVal, gDoorbellDb.nextMailboxToServe[MBOX_GROUP_0]);
+     3f4:        18 25 20 1f 	w_ldwa  R1, 0x1290
+     3f8:        2e 00 64 bf 	w_jal  0xc96 <0xC96:SERVICES_RoundRobinArbiter>
+     3fc:              09 01 	r_addi  R9, R0, 0x0
+newNotif.id = (uint8_t)((mailboxToServe)); //Pass the mailbox number in the notification
+     3fe:        88 40 00 9f 	w_extu  R0, R9, 0x8, 0x0
+     402:              01 86 	r_stw  R0, R8, 0x4
+     404:              00 1b 	r_movsi  R1, 0x0
+NOTIF_Push(&newNotif, FALSE);
+     406:              00 81 	r_addi  R0, R8, 0x0
+     408:        2e 00 3a af 	w_jal  0x754 <0x754:NOTIF_Push>
+gDoorbellDb.nextMailboxToServe[MBOX_GROUP_0] = mailboxToServe + 1; //no need to take care for wrap around - next interrupt will lead to case B
+     40c:              10 91 	r_addi  R0, R9, 0x1
+     40e:        1a 25 20 0f 	w_stwa  R0, 0x1290
+     412:              01 0b 	r_movsi  R0, 0x1
+HWIO_OUTI(IPA_UC_MBOX_INT_CLR_n, 0, 1 << mailboxToServe);
+     414:              a9 0d 	r_sll  R0, R9
+DOORBELL_DisableInt(MBOX_GROUP_0, (uint32_t)newNotif.id);
+     416:              11 83 	r_ldw  R1, R8, 0x4
+val = HWIO_INI(IPA_UC_MBOX_INT_EN_n, mboxGroup);
+     418:  25 87 18 04 08 2e 	e_ldwa  R2, 0x25870204
+     41e:        b6 00 44 2f 	w_bclr  R2, R2, R1
+HWIO_OUTI(IPA_UC_MBOX_INT_EN_n, mboxGroup, (val & ~(1 << mailboxToDisable)));
+     422:        88 80 04 2f 	w_extu  R2, R2, 0x10, 0x0
+     426:  25 87 1a 04 08 2e 	e_stwa  R2, 0x25870204
+HWIO_OUTI(IPA_UC_MBOX_INT_CLR_n, 0, 1 << mailboxToServe);
+     42c:  25 87 1a 04 10 0e 	e_stwa  R0, 0x25870208
+val = HWIO_INI(IPA_UC_MBOX_INT_EN_n, mboxGroup);
+     432:  25 87 18 04 08 0e 	e_ldwa  R0, 0x25870204
+     438:        88 80 00 0f 	w_extu  R0, R0, 0x10, 0x0
+HWIO_OUTI(IPA_UC_MBOX_INT_EN_n, mboxGroup, (val | (1 << mailboxToEnable)));
+     43c:        b6 40 40 0f 	w_bset  R0, R0, R1
+     440:  25 87 1a 04 08 0e 	e_stwa  R0, 0x25870204
+}
+     446:        80 48 d0 ef 	w_ldwm  R8, 0x2, R14, 0xc, 0x0, 0x1
+     44a:              18 ec 	r_addai  R14, 0x18
+     44c:              f4 f0 	r_jr  R15
+
+ucMailbox_1_Int_Handler:
+{
+     44e:        18 25 58 0f 	w_ldwa  R0, 0x12ac
+ucMailbox_1_Int_Handler_entered++;
+     452:              01 0c 	r_addai  R0, 0x1
+     454:        1a 25 58 0f 	w_stwa  R0, 0x12ac
+}
+     458:              f4 f0 	r_jr  R15
+
+ucMailbox_2_Int_Handler:
+{
+     45a:              f4 f0 	r_jr  R15
+
+ucMailbox_3_Int_Handler:
+{
+     45c:              f4 f0 	r_jr  R15
+
+fifo_init:
+{     
+     45e:              00 4b 	r_movsi  R4, 0x0
+fifo_obj->count = fifo_obj->ri = fifo_obj->wi = 0;
+     460:              42 07 	r_sth  R4, R0, 0x4
+     462:              46 08 	r_stb  R4, R0, 0x6
+fifo_obj->element_size = elem_size;
+     464:              17 08 	r_stb  R1, R0, 0x7
+fifo_obj->fifo_size = fifo_size;
+     466:              28 08 	r_stb  R2, R0, 0x8
+fifo_obj->fifo_base_addr = base_addr;
+     468:              30 06 	r_stw  R3, R0, 0x0
+}
+     46a:              f4 f0 	r_jr  R15
+
+fifo_push_element:
+{
+     46c:              00 2b 	r_movsi  R2, 0x0
+if( fifo_obj->count == (fifo_obj->fifo_size - 1 )) 
+     46e:              64 05 	r_ldub  R4, R0, 0x6
+     470:              83 05 	r_ldub  R3, R0, 0x8
+     472:              f5 31 	r_addi  R5, R3, 0xffffffff
+     474:        68 09 c8 5f 	w_breq  R5, R4, . +0x4e <0x4C2:fifo_push_element+0x56>
+(fifo_obj->element_size * fifo_obj->wi);
+     478:              54 05 	r_ldub  R4, R0, 0x5
+     47a:              75 05 	r_ldub  R5, R0, 0x7
+for(i=0; i < fifo_obj->element_size;i++)
+     47c:              13 5a 	r_beq  R5, . +0x26 <0x4A2:fifo_push_element+0x36>
+curr_ptr = (uint8_t*)fifo_obj->fifo_base_addr + 
+     47e:              03 03 	r_ldw  R3, R0, 0x0
+     480:        b1 a1 46 4f 	w_macuu  R3, R4.L, R5.L
+*curr_ptr = (*(uint8_t*)new_elem);
+     484:              04 15 	r_ldub  R4, R1, 0x0
+     486:              40 38 	r_stb  R4, R3, 0x0
+curr_ptr++;
+     488:              01 3c 	r_addai  R3, 0x1
+new_elem = (uint8_t*)new_elem + 1;
+     48a:              01 1c 	r_addai  R1, 0x1
+for(i=0; i < fifo_obj->element_size;i++)
+     48c:              01 2c 	r_addai  R2, 0x1
+     48e:        88 40 08 2f 	w_extu  R4, R2, 0x8, 0x0
+     492:              75 05 	r_ldub  R5, R0, 0x7
+     494:              e5 4d 	r_compu  R4, R5
+     496:              f7 59 	r_bccr  LT, . +0xffffffee <0x484:fifo_push_element+0x18>
+if( fifo_obj->count == (fifo_obj->fifo_size - 1 )) 
+     498:        48 02 02 0f 	w_addi  R1, R0, 0x8
+     49c:              03 15 	r_ldub  R3, R1, 0x0
+(fifo_obj->element_size * fifo_obj->wi);
+     49e:              51 01 	r_addi  R1, R0, 0x5
+     4a0:              04 15 	r_ldub  R4, R1, 0x0
+fifo_obj->wi = ( fifo_obj->wi+1);
+     4a2:              01 4c 	r_addai  R4, 0x1
+fifo_obj->wi = fifo_obj->wi - fifo_obj->fifo_size;
+     4a4:        b2 40 c2 4f 	w_sub  R1, R4, R3
+if(fifo_obj->wi >= fifo_obj->fifo_size)
+     4a8:        88 40 04 4f 	w_extu  R2, R4, 0x8, 0x0
+     4ac:        50 3f ca 4f 	w_andi  R5, R4, 0xff
+     4b0:              e3 2d 	r_compu  R2, R3
+     4b2:        8e 28 42 4f 	w_select  R1, LT, R4, R1
+     4b6:              15 08 	r_stb  R1, R0, 0x5
+if( fifo_obj->count == (fifo_obj->fifo_size - 1 )) 
+     4b8:              61 01 	r_addi  R1, R0, 0x6
+fifo_obj->count++;
+     4ba:              01 15 	r_ldub  R1, R1, 0x0
+     4bc:              01 1c 	r_addai  R1, 0x1
+     4be:              16 08 	r_stb  R1, R0, 0x6
+     4c0:              01 2b 	r_movsi  R2, 0x1
+}
+     4c2:              00 21 	r_addi  R0, R2, 0x0
+     4c4:              f4 f0 	r_jr  R15
+
+fifo_pop_element:
+{
+     4c6:              63 05 	r_ldub  R3, R0, 0x6
+if(0 == fifo_obj->count)
+     4c8:              18 3a 	r_beq  R3, . +0x30 <0x4F8:fifo_pop_element+0x32>
+(fifo_obj->ri) * (fifo_obj->element_size>>2);
+     4ca:              72 05 	r_ldub  R2, R0, 0x7
+     4cc:        88 30 84 2f 	w_extu  R2, R2, 0x6, 0x2
+     4d0:              44 05 	r_ldub  R4, R0, 0x4
+     4d2:        b1 01 04 2f 	w_multhss  R2, R2.L, R4.L
+res = fifo_obj->fifo_base_addr + 
+     4d6:              92 20 	r_slli  R2, 0x2
+     4d8:              05 03 	r_ldw  R5, R0, 0x0
+     4da:              22 52 	r_add  R2, R5, R2
+if( !peek )
+     4dc:              8f 1a 	r_bne  R1, . +0x1e <0x4FA:fifo_pop_element+0x34>
+fifo_obj->ri = (fifo_obj->ri + 1);
+     4de:              01 4c 	r_addai  R4, 0x1
+     4e0:              44 08 	r_stb  R4, R0, 0x4
+if(fifo_obj->ri >= fifo_obj->fifo_size)
+     4e2:              81 05 	r_ldub  R1, R0, 0x8
+     4e4:        88 40 0a 4f 	w_extu  R5, R4, 0x8, 0x0
+     4e8:              e1 5d 	r_compu  R5, R1
+     4ea:              83 59 	r_bccr  LT, . +0x6 <0x4F0:fifo_pop_element+0x2A>
+fifo_obj->ri = fifo_obj->ri - fifo_obj->fifo_size;
+     4ec:              11 4d 	r_nsubar  R1, R4
+     4ee:              14 08 	r_stb  R1, R0, 0x4
+fifo_obj->count = fifo_obj->count - 1;
+     4f0:        30 01 fe 3f 	w_addai  R3, 0xff
+     4f4:              36 08 	r_stb  R3, R0, 0x6
+     4f6:              00 29 	r_b  . +0x4 <0x4FA:fifo_pop_element+0x34>
+     4f8:              00 2b 	r_movsi  R2, 0x0
+}
+     4fa:              00 21 	r_addi  R0, R2, 0x0
+     4fc:              f4 f0 	r_jr  R15
+
+NVIC_EnableIrq:
+{
+     4fe:              fb 10 	r_dir  R1
+__asm__ volatile ("movfs %[Rd], S%[spr]" : [Rd]"=r"(Rd) : [spr]"i"(spr));
+     500:        b7 80 04 3f 	w_movfs  R2, IRQ_EN
+irq_en |= mask;
+     504:        b6 40 00 2f 	w_bset  R0, R2, R0
+__asm__ volatile ("movts S%[spr], %[Ra]" : : [spr]"i"(spr), [Ra]"r"(Ra));
+     508:        b7 a0 06 0f 	w_movts  IRQ_EN, R0
+__asm__ volatile ("ei %[Ra]" : : [Ra]"r"(Ra));
+     50c:              f9 10 	r_eir  R1
+}
+     50e:              f4 f0 	r_jr  R15
+
+NVIC_DisableIrq:
+{
+     510:              fb 10 	r_dir  R1
+__asm__ volatile ("movfs %[Rd], S%[spr]" : [Rd]"=r"(Rd) : [spr]"i"(spr));
+     512:        b7 80 04 3f 	w_movfs  R2, IRQ_EN
+irq_en &= ~mask;
+     516:        b6 00 00 2f 	w_bclr  R0, R2, R0
+__asm__ volatile ("movts S%[spr], %[Ra]" : : [spr]"i"(spr), [Ra]"r"(Ra));
+     51a:        b7 a0 06 0f 	w_movts  IRQ_EN, R0
+__asm__ volatile ("ei %[Ra]" : : [Ra]"r"(Ra));
+     51e:              f9 10 	r_eir  R1
+}
+     520:              f4 f0 	r_jr  R15
+
+NVIC_ClearIrq:
+{
+     522:              01 1b 	r_movsi  R1, 0x1
+iu_irq_clear_pending(1UL << irqn);
+     524:        b3 80 00 1f 	w_sll  R0, R1, R0
+__asm__ volatile ("clrint %[Ra]" : : [Ra]"r"(Ra));
+     528:        b9 60 00 0f 	w_clrint  R0
+}
+     52c:              f4 f0 	r_jr  R15
+
+IPA_Init:
+{
+     52e:              f8 ec 	r_addai  R14, 0xfffffff8
+HWIO_OUTI(IPA_UC_IPA_INT_CLR_n, 3, 0xF);
+     530:              f1 e6 	r_stw  R15, R14, 0x4
+     532:              0f 0b 	r_movsi  R0, 0xf
+     534:  25 87 1a 06 70 0e 	e_stwa  R0, 0x25870338
+NVIC_ClearIrq(NVIC_DRV_IPA_2_IRQ);
+     53a:              04 0b 	r_movsi  R0, 0x4
+     53c:        2e 00 29 1f 	w_jal  0x522 <0x522:NVIC_ClearIrq>
+HWIO_OUTI(IPA_UC_IPA_INT_EN_n, 3 , POWER_COLLAPSE_REQ_INT_VECTOR);
+     540:              0c 0b 	r_movsi  R0, 0xc
+     542:  25 87 1a 06 68 0e 	e_stwa  R0, 0x25870334
+NVIC_EnableIrq(NVIC_DRV_IPA_3_IRQ);
+     548:              05 0b 	r_movsi  R0, 0x5
+     54a:        2e 00 27 ff 	w_jal  0x4fe <0x4FE:NVIC_EnableIrq>
+}
+     54e:              1f e3 	r_ldw  R15, R14, 0x4
+     550:              08 ec 	r_addai  R14, 0x8
+     552:              f4 f0 	r_jr  R15
+
+ipa3Int_Handler:
+{
+     554:  25 87 18 06 60 1e 	e_ldwa  R1, 0x25870330
+powerStatus = HWIO_INI(IPA_UC_IPA_INT_STTS_n, 3);
+     55a:        88 20 00 1f 	w_extu  R0, R1, 0x4, 0x0
+if (HAL_IPA_PC_REQ_MASK == (powerStatus & HAL_IPA_PC_REQ_MASK))
+     55e:        62 0b 44 1f 	w_bbsi  R1, 0x2, . +0x5a <0x5B8:ipa3Int_Handler+0x64>
+else if (HAL_IPA_RESTORE_REQ_MASK == (powerStatus & HAL_IPA_RESTORE_REQ_MASK))
+     562:        66 16 c6 1f 	w_bbci  R1, 0x3, . +0xb6 <0x618:ipa3Int_Handler+0xC4>
+out_dword(UC_PC_EXT_PPB_PC_RESTORE_WR, SET_IPA_RESTORE_ACK_MASK);
+     566:              04 1b 	r_movsi  R1, 0x4
+     568:  e0 04 1a 00 30 1e 	e_stwa  R1, 0xe0040018
+ppb_pc_restore_rd  = in_dword(UC_PC_EXT_PPB_PC_RESTORE_RD);
+     56e:  e0 04 18 00 38 1e 	e_ldwa  R1, 0xe004001c
+     574:        1a 27 28 1f 	w_stwa  R1, 0x1394
+qsb_max_writes.value=HWIO_IPA_QSB_MAX_WRITES_IN;
+     578:  25 84 18 00 e8 1e 	e_ldwa  R1, 0x25840074
+qsb_max_writes.def.gen_qmb_1_max_writes = 0x7;
+     57e:        88 20 02 1f 	w_extu  R1, R1, 0x4, 0x0
+     582:        0c 00 e0 1f 	w_orai  R1, 0x70
+HWIO_IPA_QSB_MAX_WRITES_OUT(qsb_max_writes.value);
+     586:  25 84 1a 00 e8 1e 	e_stwa  R1, 0x25840074
+ipa_power_collapse_marker = PC_RESTORE_CONTEXT_STATUS_SUCCESS;
+     58c:  ca fe 03 95 fc 1e 	e_movzi  R1, 0xcafecafe
+     592:        1a 20 b0 1f 	w_stwa  R1, 0x1058
+num_pc_restore++;
+     596:        18 20 e8 1f 	w_ldwa  R1, 0x1074
+     59a:              01 1c 	r_addai  R1, 0x1
+     59c:        1a 20 e8 1f 	w_stwa  R1, 0x1074
+HWIO_IPA_TESTBUS_SEL_OUT( test_bus_sel.value );
+     5a0:  00 0c 02 c6 c2 1e 	e_movzi  R1, 0xc6361
+     5a6:  25 84 1a 44 10 1e 	e_stwa  R1, 0x25842208
+     5ac:        02 20 d8 1f 	w_movzi  R1, 0x106c
+     5b0:  25 84 02 44 08 2e 	e_movzi  R2, 0x25842204
+     5b6:              02 f9 	r_b  . +0x5e <0x614:ipa3Int_Handler+0xC0>
+ipa_power_collapse_marker = POWER_COLLAPSE_WAKEUP_IND_SIG;
+     5b8:  fa de 03 f5 bc 1e 	e_movzi  R1, 0xfadefade
+     5be:        1a 20 b0 1f 	w_stwa  R1, 0x1058
+num_pc_start++;
+     5c2:        18 20 c8 1f 	w_ldwa  R1, 0x1064
+     5c6:              01 1c 	r_addai  R1, 0x1
+     5c8:        1a 20 c8 1f 	w_stwa  R1, 0x1064
+ipa_state_chk.value = HWIO_IPA_STATE_IN;
+     5cc:  f0 fd 03 ff ee 1e 	e_movzi  R1, 0xf0fdfff7
+     5d2:  25 84 18 01 50 2e 	e_ldwa  R2, 0x258400a8
+     5d8:              32 1d 	r_andar  R1, R2
+     5da:        1a 20 d0 1f 	w_stwa  R1, 0x1068
+HWIO_IPA_TESTBUS_SEL_OUT( test_bus_sel.value );
+     5de:  00 0c 02 c6 c2 1e 	e_movzi  R1, 0xc6361
+     5e4:  25 84 1a 44 10 1e 	e_stwa  R1, 0x25842208
+debug_bus_val = HWIO_IPA_DEBUG_DATA_IN;
+     5ea:  25 84 18 44 08 1e 	e_ldwa  R1, 0x25842204
+     5f0:        1a 20 d8 1f 	w_stwa  R1, 0x106c
+debug_qmb.value = HWIO_IPA_QSB_MAX_WRITES_IN;
+     5f4:  25 84 18 00 e8 1e 	e_ldwa  R1, 0x25840074
+     5fa:        88 40 02 1f 	w_extu  R1, R1, 0x8, 0x0
+     5fe:        1a 20 e0 1f 	w_stwa  R1, 0x1070
+num_pc_start++;
+     602:              01 1b 	r_movsi  R1, 0x1
+out_dword(UC_PC_EXT_PPB_PC_RESTORE_WR, SET_IPA_PC_ACK_MASK);
+     604:  e0 04 1a 00 30 1e 	e_stwa  R1, 0xe0040018
+     60a:        02 27 28 1f 	w_movzi  R1, 0x1394
+     60e:  e0 04 02 00 38 2e 	e_movzi  R2, 0xe004001c
+     614:              02 23 	r_ldw  R2, R2, 0x0
+     616:              20 16 	r_stw  R2, R1, 0x0
+HWIO_OUTI(IPA_UC_IPA_INT_CLR_n, 3, powerStatus);
+     618:  25 87 1a 06 70 0e 	e_stwa  R0, 0x25870338
+}
+     61e:              f4 f0 	r_jr  R15
+
+initCode:
+{
+     620:              f8 ec 	r_addai  R14, 0xfffffff8
+out_dword(HWIO_IPA_UC_BASE_ADDR_ADDR, IPA_ACTUAL_WRAPPER_BASE);
+     622:              f1 e6 	r_stw  R15, R14, 0x4
+     624:  05 80 02 00 00 0e 	e_movzi  R0, 0x5800000
+     62a:  25 87 1a 00 10 0e 	e_stwa  R0, 0x25870008
+HWIO_INF(IPA_SHARED_MEM_SIZE, SHARED_MEM_BADDR) +
+     630:  25 84 18 00 a8 0e 	e_ldwa  R0, 0x25840054
+     636:        b3 24 00 0f 	w_srli  R0, R0, 0x10
+     63a:  25 84 30 e0 28 0e 	e_addai  R0, 0x25847014
+gIpaSramEventOpcode_Addr =  (HWIO_ADDRI(IPA_SRAM_DIRECT_ACCESS_n, 0)+
+     640:        1a 25 60 0f 	w_stwa  R0, 0x12b0
+QMB_Init();
+     644:        2e 00 59 2f 	w_jal  0xb24 <0xB24:QMB_Init>
+NOTIF_Init();
+     648:        2e 00 39 5f 	w_jal  0x72a <0x72A:NOTIF_Init>
+CPU_COMM_Init();
+     64c:        2e 00 11 3f 	w_jal  0x226 <0x226:CPU_COMM_Init>
+if(ipa_power_collapse_marker == 0xDEADDEAD)
+     650:        18 20 b0 0f 	w_ldwa  R0, 0x1058
+     654:  de ad ab bd 5a 0e 	e_compi  R0, 0xdeaddead
+     65a:              85 09 	r_bccr  NE, . +0xa <0x664:initCode+0x44>
+CPU_COMM_SRAM_Init();
+     65c:        2e 00 12 af 	w_jal  0x254 <0x254:CPU_COMM_SRAM_Init>
+if(ipa_power_collapse_marker != POWER_COLLAPSE_WAKEUP_IND_SIG)
+     660:        18 20 b0 0f 	w_ldwa  R0, 0x1058
+     664:  fa de ab f5 bc 0e 	e_compi  R0, 0xfadefade
+     66a:              86 39 	r_bccr  EQ, . +0xc <0x676:initCode+0x56>
+CPU_COMM_WriteResponse((uint8_t)IPA_HW_2_CPU_RESPONSE_INIT_COMPLETED, 0,1);
+     66c:              00 1b 	r_movsi  R1, 0x0
+     66e:              01 0b 	r_movsi  R0, 0x1
+     670:              02 01 	r_addi  R2, R0, 0x0
+     672:        2e 00 16 7f 	w_jal  0x2ce <0x2CE:CPU_COMM_WriteResponse>
+DOORBELL_Init();
+     676:        2e 00 1e 1f 	w_jal  0x3c2 <0x3C2:DOORBELL_Init>
+IPA_Init();
+     67a:        2e 00 29 7f 	w_jal  0x52e <0x52E:IPA_Init>
+     67e:  25 84 02 e1 00 0e 	e_movzi  R0, 0x25847080
+MemClear(IPA_HW_SRAM_DEBUG_EVENT_ADDR, IPA_HW_DBG_EVT_PAYLOAD_SIZE_BYTES + IPA_HW_STATS_INFO_SIZE_BYTES);
+     684:              60 1b 	r_movsi  R1, 0x60
+     686:        2e 00 65 5f 	w_jal  0xcaa <0xCAA:MemClear>
+gDbgEvtLog.featureMask =  (
+     68a:              01 0b 	r_movsi  R0, 0x1
+     68c:  25 84 1a e1 00 0e 	e_stwa  R0, 0x25847080
+gDbgEvtLog.statsInfo.baseAddrOffset = statsBaseAddr - IPA_WRAPPER_BASE;
+     692:  00 04 02 e1 a0 0e 	e_movzi  R0, 0x470d0
+     698:  25 84 1a e1 10 0e 	e_stwa  R0, 0x25847088
+gDbgEvtLog.statsInfo.featureInfo[IPA_HW_FEATURE_COMMON].params.size   = sizeof(IpaHwStatsCommonInfoData_t);
+     69e:  00 10 02 00 00 0e 	e_movzi  R0, 0x100000
+     6a4:  25 84 1a e1 18 0e 	e_stwa  R0, 0x2584708c
+if(ipa_power_collapse_marker == 0xDEADDEAD) // Only send on cold boot
+     6aa:        18 20 b0 0f 	w_ldwa  R0, 0x1058
+     6ae:  de ad ab bd 5a 0e 	e_compi  R0, 0xdeaddead
+     6b4:              83 09 	r_bccr  NE, . +0x6 <0x6BA:initCode+0x9A>
+DEBUG_SendDbgEvent(); 
+     6b6:        2e 00 1d 6f 	w_jal  0x3ac <0x3AC:DEBUG_SendDbgEvent>
+}
+     6ba:              1f e3 	r_ldw  R15, R14, 0x4
+     6bc:              08 ec 	r_addai  R14, 0x8
+     6be:              f4 f0 	r_jr  R15
+
+main:
+{
+     6c0:              f8 ec 	r_addai  R14, 0xfffffff8
+initCode();
+     6c2:              f1 e6 	r_stw  R15, R14, 0x4
+     6c4:        2e 00 31 0f 	w_jal  0x620 <0x620:initCode>
+NOTIF_Process(); 
+     6c8:        2e 00 3e 1f 	w_jal  0x7c2 <0x7C2:NOTIF_Process>
+NOTIF_Wait();
+     6cc:        2e 00 3d 6f 	w_jal  0x7ac <0x7AC:NOTIF_Wait>
+while(1)
+     6d0:              7f c9 	r_b  . +0xfffffff8 <0x6C8:main+0x8>
+
+assert_ex:
+{
+     6d2:              f8 ec 	r_addai  R14, 0xfffffff8
+if(expr == 0)
+     6d4:              f1 e6 	r_stw  R15, R14, 0x4
+     6d6:              04 0a 	r_beq  R0, . +0x8 <0x6DE:assert_ex+0xC>
+}
+     6d8:              1f e3 	r_ldw  R15, R14, 0x4
+     6da:              08 ec 	r_addai  R14, 0x8
+     6dc:              f4 f0 	r_jr  R15
+NOTIF_HandleSystemError(IPA_HW_FATAL_SYSTEM_ERROR, IPA_HW_FIRST_ERROR_ADDRESS_RESET_VALUE, 0);
+     6de:              03 0b 	r_movsi  R0, 0x3
+     6e0:  7e ed 03 7d 5e 1e 	e_movzi  R1, 0x7eedbeaf
+     6e6:              00 2b 	r_movsi  R2, 0x0
+     6e8:        2e 00 37 6f 	w_jal  0x6ec <0x6EC:NOTIF_HandleSystemError>
+
+NOTIF_HandleSystemError:
+{
+     6ec:              f8 ec 	r_addai  R14, 0xfffffff8
+     6ee:        82 28 10 ef 	w_stwm  R8, 0x1, R14, 0x0, 0x0, 0x1
+     6f2:              08 01 	r_addi  R8, R0, 0x0
+gIPAuCErrorCode = errorType;
+     6f4:        1e 27 30 8f 	w_stba  R8, 0x1398
+CPU_COMM_SetUcState(errorType, errorAddress, (uint8_t)isReadError);
+     6f8:        88 40 04 2f 	w_extu  R2, R2, 0x8, 0x0
+     6fc:        2e 00 1c 9f 	w_jal  0x392 <0x392:CPU_COMM_SetUcState>
+if(gCpuCommDb.pSharedMem != 0)
+     700:        02 25 68 0f 	w_movzi  R0, 0x12b4
+     704:              60 03 	r_ldw  R0, R0, 0x18
+     706:              06 0a 	r_beq  R0, . +0xc <0x712:NOTIF_HandleSystemError+0x26>
+out_dword(&gCpuCommDb.pSharedMem->eventParams, eventParams.raw32b);
+     708:              86 06 	r_stw  R8, R0, 0x18
+CPU_COMM_WriteEvent((uint8_t)IPA_HW_2_CPU_EVENT_ERROR, eventParams.raw32b);
+     70a:              01 0b 	r_movsi  R0, 0x1
+     70c:              01 81 	r_addi  R1, R8, 0x0
+     70e:        2e 00 15 df 	w_jal  0x2ba <0x2BA:CPU_COMM_WriteEvent>
+ASSERT(0); 
+     712:              ff 0b 	r_movsi  R0, 0xffffffff
+     714:        00 02 02 1f 	w_movsi  R1, 0x101
+     718:              fe 10 	r_trap  0x1
+
+DEBUG_SW_BREAK:
+{
+     71a:              f8 ec 	r_addai  R14, 0xfffffff8
+assert_ex(FALSE);
+     71c:              f1 e6 	r_stw  R15, R14, 0x4
+     71e:              00 0b 	r_movsi  R0, 0x0
+     720:        2e 00 36 9f 	w_jal  0x6d2 <0x6D2:assert_ex>
+}
+     724:              1f e3 	r_ldw  R15, R14, 0x4
+     726:              08 ec 	r_addai  R14, 0x8
+     728:              f4 f0 	r_jr  R15
+
+NOTIF_Init:
+{
+     72a:              f8 ec 	r_addai  R14, 0xfffffff8
+fifo_init(&notif_q_data,
+     72c:              f1 e6 	r_stw  R15, R14, 0x4
+     72e:        02 28 28 0f 	w_movzi  R0, 0x1414
+     732:              0c 1b 	r_movsi  R1, 0xc
+     734:              0a 2b 	r_movsi  R2, 0xa
+     736:        02 27 38 3f 	w_movzi  R3, 0x139c
+     73a:        2e 00 22 ff 	w_jal  0x45e <0x45E:fifo_init>
+pTime = gCompileTime;
+     73e:        02 21 18 0f 	w_movzi  R0, 0x108c
+     742:        1a 28 48 0f 	w_stwa  R0, 0x1424
+pDate = gCompileDate;
+     746:        02 21 00 0f 	w_movzi  R0, 0x1080
+     74a:        1a 28 40 0f 	w_stwa  R0, 0x1420
+}
+     74e:              1f e3 	r_ldw  R15, R14, 0x4
+     750:              08 ec 	r_addai  R14, 0x8
+     752:              f4 f0 	r_jr  R15
+
+NOTIF_Push:
+{
+     754:              f0 ec 	r_addai  R14, 0xfffffff0
+     756:        82 48 50 ef 	w_stwm  R8, 0x2, R14, 0x4, 0x0, 0x1
+     75a:              08 11 	r_addi  R8, R1, 0x0
+     75c:              09 01 	r_addi  R9, R0, 0x0
+if(blockInterrupts)
+     75e:              02 8a 	r_beq  R8, . +0x4 <0x762:NOTIF_Push+0xE>
+NVIC_DisableInterrupts();
+     760:              fa 00 	r_di  
+     762:              10 93 	r_ldw  R0, R9, 0x4
+if( (newNotif->type == UNDEFINED) ||
+     764:              11 95 	r_ldub  R1, R9, 0x1
+     766:              04 1a 	r_beq  R1, . +0x8 <0x76E:NOTIF_Push+0x1A>
+     768:        a8 00 64 0f 	w_compui  R0, 0x32
+     76c:              90 59 	r_bccr  LT, . +0x20 <0x78C:NOTIF_Push+0x38>
+iu_core_regs.client = (uint32_t)newNotif->client;
+     76e:              02 95 	r_ldub  R2, R9, 0x0
+     770:        02 25 a0 3f 	w_movzi  R3, 0x12d0
+iu_core_regs.type = (uint32_t)newNotif->type;
+     774:        7a 0b 82 3f 	w_stw  R1, R3, 0xb8
+iu_core_regs.client = (uint32_t)newNotif->client;
+     778:        7a 0b 44 3f 	w_stw  R2, R3, 0xb4
+iu_core_regs.payload = newNotif->payload;
+     77c:              21 93 	r_ldw  R1, R9, 0x8
+iu_core_regs.id = newNotif->id;
+     77e:        7a 0b c0 3f 	w_stw  R0, R3, 0xbc
+iu_core_regs.payload = newNotif->payload;
+     782:        7a 0c 02 3f 	w_stw  R1, R3, 0xc0
+     786:              00 0b 	r_movsi  R0, 0x0
+assert_ex(0);
+     788:        2e 00 36 9f 	w_jal  0x6d2 <0x6D2:assert_ex>
+res = fifo_push_element(&notif_q_data,(void*)newNotif);
+     78c:        02 28 28 0f 	w_movzi  R0, 0x1414
+     790:              01 91 	r_addi  R1, R9, 0x0
+     792:        2e 00 23 6f 	w_jal  0x46c <0x46C:fifo_push_element>
+if(FALSE == res)
+     796:              07 0a 	r_beq  R0, . +0xe <0x7A4:NOTIF_Push+0x50>
+if(blockInterrupts)
+     798:              02 8a 	r_beq  R8, . +0x4 <0x79C:NOTIF_Push+0x48>
+NVIC_EnableInterrupts();
+     79a:              f8 00 	r_ei  
+}
+     79c:        80 48 50 ef 	w_ldwm  R8, 0x2, R14, 0x4, 0x0, 0x1
+     7a0:              10 ec 	r_addai  R14, 0x10
+     7a2:              f4 f0 	r_jr  R15
+DEBUG_SW_BREAK();
+     7a4:        2e 00 38 df 	w_jal  0x71a <0x71A:DEBUG_SW_BREAK>
+if(blockInterrupts)
+     7a8:              7a 8a 	r_beq  R8, . +0xfffffff4 <0x79C:NOTIF_Push+0x48>
+     7aa:              7f 89 	r_b  . +0xfffffff0 <0x79A:NOTIF_Push+0x46>
+
+NOTIF_Wait:
+{
+     7ac:              f8 ec 	r_addai  R14, 0xfffffff8
+iu_core_wait(&notif_q_data.count, 0);//works on a byte - ldb
+     7ae:              f1 e6 	r_stw  R15, R14, 0x4
+     7b0:        02 28 28 0f 	w_movzi  R0, 0x1414
+     7b4:              06 0c 	r_addai  R0, 0x6
+     7b6:              00 1b 	r_movsi  R1, 0x0
+     7b8:        2e 00 6c ef 	w_jal  0xd9c <0xD9C:iu_core_wait>
+}
+     7bc:              1f e3 	r_ldw  R15, R14, 0x4
+     7be:              08 ec 	r_addai  R14, 0x8
+     7c0:              f4 f0 	r_jr  R15
+
+NOTIF_Process:
+{
+     7c2:              e0 ec 	r_addai  R14, 0xffffffe0
+NVIC_DisableInterrupts();
+     7c4:        82 c8 50 ef 	w_stwm  R8, 0x6, R14, 0x4, 0x0, 0x1
+     7c8:              fa 00 	r_di  
+pCurNotif =(notif_t* ) fifo_pop_element(&notif_q_data, FALSE);
+     7ca:        02 28 28 0f 	w_movzi  R0, 0x1414
+     7ce:              00 8b 	r_movsi  R8, 0x0
+     7d0:              01 81 	r_addi  R1, R8, 0x0
+     7d2:        2e 00 26 3f 	w_jal  0x4c6 <0x4C6:fifo_pop_element>
+     7d6:              0a 01 	r_addi  R10, R0, 0x0
+NVIC_EnableInterrupts();
+     7d8:              f8 00 	r_ei  
+if(pCurNotif) //switch/case is ordered according to frequentness
+     7da:        24 00 ac af 	w_beq  R10, . +0xac <0x886:NOTIF_Process+0xC4>
+     7de:        02 25 a0 bf 	w_movzi  R11, 0x12d0
+     7e2:        03 ff fe cf 	w_movzi  R12, 0xffff
+     7e6:              01 db 	r_movsi  R13, 0x1
+     7e8:        02 28 28 9f 	w_movzi  R9, 0x1414
+     7ec:              11 a3 	r_ldw  R1, R10, 0x4
+if( (pCurNotif->type == UNDEFINED) ||
+     7ee:              10 a5 	r_ldub  R0, R10, 0x1
+     7f0:              04 0a 	r_beq  R0, . +0x8 <0x7F8:NOTIF_Process+0x36>
+     7f2:        a8 00 64 1f 	w_compui  R1, 0x32
+     7f6:              90 59 	r_bccr  LT, . +0x20 <0x816:NOTIF_Process+0x54>
+iu_core_regs.client = pCurNotif->client;
+     7f8:              02 a5 	r_ldub  R2, R10, 0x0
+iu_core_regs.type = pCurNotif->type;
+     7fa:        7a 0b 80 bf 	w_stw  R0, R11, 0xb8
+iu_core_regs.client = pCurNotif->client;
+     7fe:        7a 0b 44 bf 	w_stw  R2, R11, 0xb4
+iu_core_regs.payload = pCurNotif->payload;
+     802:              20 a3 	r_ldw  R0, R10, 0x8
+iu_core_regs.id = pCurNotif->id;          
+     804:        7a 0b c2 bf 	w_stw  R1, R11, 0xbc
+iu_core_regs.payload = pCurNotif->payload;
+     808:        7a 0c 00 bf 	w_stw  R0, R11, 0xc0
+assert_ex(0);
+     80c:              00 81 	r_addi  R0, R8, 0x0
+     80e:        2e 00 36 9f 	w_jal  0x6d2 <0x6D2:assert_ex>
+if( (pCurNotif->type == UNDEFINED) ||
+     812:              10 a1 	r_addi  R0, R10, 0x1
+     814:              00 05 	r_ldub  R0, R0, 0x0
+HWIO_OUTI(IPA_UC_TIMER_CTRL_n,3,IPA_UC_CPU_PROFILING_TIMER_START_VAL);
+     816:  25 87 1a 0a 60 ce 	e_stwa  R12, 0x25870530
+switch(pCurNotif->type)
+     81c:        6a 02 02 0f 	w_breqi  R0, 0x1, . +0x10 <0x82C:NOTIF_Process+0x6A>
+     820:        6e 02 84 0f 	w_brnei  R0, 0x2, . +0x14 <0x834:NOTIF_Process+0x72>
+CPU_COMM_ProcessNotification(pCurNotif);
+     824:              00 a1 	r_addi  R0, R10, 0x0
+     826:        2e 00 17 3f 	w_jal  0x2e6 <0x2E6:CPU_COMM_ProcessNotification>
+     82a:              00 89 	r_b  . +0x10 <0x83A:NOTIF_Process+0x78>
+QMB_ProcessNotification(pCurNotif);
+     82c:              00 a1 	r_addi  R0, R10, 0x0
+     82e:        2e 00 4a 6f 	w_jal  0x94c <0x94C:QMB_ProcessNotification>
+     832:              00 49 	r_b  . +0x8 <0x83A:NOTIF_Process+0x78>
+assert_ex(0);
+     834:              00 81 	r_addi  R0, R8, 0x0
+     836:        2e 00 36 9f 	w_jal  0x6d2 <0x6D2:assert_ex>
+remaining_count = HWIO_INI(IPA_UC_TIMER_STATUS_n,2);
+     83a:  25 87 18 0a 50 0e 	e_ldwa  R0, 0x25870528
+HWIO_OUTI(IPA_UC_TIMER_CTRL_n,3,IPA_UC_CPU_PROFILING_TIMER_RESET_VAL);
+     840:  25 87 1a 0a 60 8e 	e_stwa  R8, 0x25870530
+remaining_count = HWIO_INI(IPA_UC_TIMER_STATUS_n,2);
+     846:        b2 e0 00 0f 	w_not  R0, R0
+gIpaStats.commonStats.hw_usage_time += (IPA_UC_CPU_PROFILING_TIMER_START_VAL - remaining_count);
+     84a:        88 80 00 0f 	w_extu  R0, R0, 0x10, 0x0
+     84e:  25 84 18 e1 a0 1e 	e_ldwa  R1, 0x258470d0
+     854:              02 12 	r_add  R2, R1, R0
+     856:        b4 60 42 2f 	w_sltu  R1, R2, R1
+     85a:              e0 2d 	r_compu  R2, R0
+     85c:        8e 28 40 df 	w_select  R0, LT, R13, R1
+     860:  25 84 18 e1 a8 1e 	e_ldwa  R1, 0x258470d4
+     866:  25 84 1a e1 a0 2e 	e_stwa  R2, 0x258470d0
+     86c:              00 12 	r_add  R0, R1, R0
+     86e:  25 84 1a e1 a8 0e 	e_stwa  R0, 0x258470d4
+NVIC_DisableInterrupts();
+     874:              fa 00 	r_di  
+pCurNotif =(notif_t* ) fifo_pop_element(&notif_q_data, FALSE);
+     876:              00 91 	r_addi  R0, R9, 0x0
+     878:              01 81 	r_addi  R1, R8, 0x0
+     87a:        2e 00 26 3f 	w_jal  0x4c6 <0x4C6:fifo_pop_element>
+     87e:              0a 01 	r_addi  R10, R0, 0x0
+NVIC_EnableInterrupts();
+     880:              f8 00 	r_ei  
+if(pCurNotif) //switch/case is ordered according to frequentness
+     882:        27 ff 6a af 	w_bne  R10, . +0xffffff6a <0x7EC:NOTIF_Process+0x2A>
+}
+     886:        80 c8 50 ef 	w_ldwm  R8, 0x6, R14, 0x4, 0x0, 0x1
+     88a:              20 ec 	r_addai  R14, 0x20
+     88c:              f4 f0 	r_jr  R15
+
+qmbReadInt_Handler:
+{
+     88e:              d8 ec 	r_addai  R14, 0xffffffd8
+notif_t newNotif = { IMPLICIT_CLNT, QMB_DONE, QMB_OPERATION_READ, 0 };
+     890:        82 c8 d0 ef 	w_stwm  R8, 0x6, R14, 0xc, 0x0, 0x1
+     894:        02 20 30 0f 	w_movzi  R0, 0x1018
+     898:              21 03 	r_ldw  R1, R0, 0x8
+     89a:              08 e1 	r_addi  R8, R14, 0x0
+     89c:              12 86 	r_stw  R1, R8, 0x8
+     89e:              10 03 	r_ldw  R0, R0, 0x4
+     8a0:              01 86 	r_stw  R0, R8, 0x4
+     8a2:        18 20 30 0f 	w_ldwa  R0, 0x1018
+     8a6:              00 86 	r_stw  R0, R8, 0x0
+completedRegVal = HWIO_IN(IPA_UC_QMB_COMPLETED_RD_FIFO);
+     8a8:  25 87 18 02 30 de 	e_ldwa  R13, 0x25870118
+if (0 == (completedRegVal & HWIO_FMSK(IPA_UC_QMB_COMPLETED_RD_FIFO, VALID)))
+     8ae:        66 07 98 df 	w_bbci  R13, 0xc, . +0x3c <0x8EA:qmbReadInt_Handler+0x5C>
+     8b2:        00 02 00 cf 	w_movsi  R12, 0x100
+     8b6:              00 9b 	r_movsi  R9, 0x0
+     8b8:              02 ab 	r_movsi  R10, 0x2
+     8ba:              01 bb 	r_movsi  R11, 0x1
+if (completedRegVal & HWIO_FMSK(IPA_UC_QMB_COMPLETED_RD_FIFO, ERROR))
+     8bc:        66 02 50 df 	w_bbci  R13, 0x8, . +0x12 <0x8CE:qmbReadInt_Handler+0x40>
+completedRegVal = HWIO_IN(IPA_UC_QMB_COMPLETED_RD_FIFO);
+     8c0:              01 d1 	r_addi  R1, R13, 0x0
+     8c2:        0a 22 7e 1f 	w_andai  R1, 0x113f
+NOTIF_HandleSystemError((uint8_t)IPA_HW_DMA_ERROR, completedRegVal, 1);
+     8c6:              00 a1 	r_addi  R0, R10, 0x0
+     8c8:              02 b1 	r_addi  R2, R11, 0x0
+     8ca:        2e 00 37 6f 	w_jal  0x6ec <0x6EC:NOTIF_HandleSystemError>
+newNotif.client = IMPLICIT_CLNT;
+     8ce:              c0 87 	r_sth  R12, R8, 0x0
+newNotif.payload = (uint8_t)completedRegVal;
+     8d0:        88 30 00 df 	w_extu  R0, R13, 0x6, 0x0
+     8d4:              02 86 	r_stw  R0, R8, 0x8
+newNotif.id = QMB_OPERATION_READ;
+     8d6:              91 86 	r_stw  R9, R8, 0x4
+NOTIF_Push(&newNotif, FALSE);
+     8d8:              00 81 	r_addi  R0, R8, 0x0
+     8da:              01 91 	r_addi  R1, R9, 0x0
+     8dc:        2e 00 3a af 	w_jal  0x754 <0x754:NOTIF_Push>
+completedRegVal = HWIO_IN(IPA_UC_QMB_COMPLETED_RD_FIFO);
+     8e0:  25 87 18 02 30 de 	e_ldwa  R13, 0x25870118
+if (0 == (completedRegVal & HWIO_FMSK(IPA_UC_QMB_COMPLETED_RD_FIFO, VALID)))
+     8e6:        63 fa d8 df 	w_bbsi  R13, 0xc, . +0xffffffd6 <0x8BC:qmbReadInt_Handler+0x2E>
+}
+     8ea:        80 c8 d0 ef 	w_ldwm  R8, 0x6, R14, 0xc, 0x0, 0x1
+     8ee:              28 ec 	r_addai  R14, 0x28
+     8f0:              f4 f0 	r_jr  R15
+
+qmbWriteInt_Handler:
+{
+     8f2:              e0 ec 	r_addai  R14, 0xffffffe0
+notif_t newNotif = { IMPLICIT_CLNT, QMB_DONE, QMB_OPERATION_WRITE, 0 };
+     8f4:        82 88 d0 ef 	w_stwm  R8, 0x4, R14, 0xc, 0x0, 0x1
+     8f8:        02 20 48 0f 	w_movzi  R0, 0x1024
+     8fc:              21 03 	r_ldw  R1, R0, 0x8
+     8fe:              08 e1 	r_addi  R8, R14, 0x0
+     900:              12 86 	r_stw  R1, R8, 0x8
+     902:              10 03 	r_ldw  R0, R0, 0x4
+     904:              01 86 	r_stw  R0, R8, 0x4
+     906:        18 20 48 0f 	w_ldwa  R0, 0x1024
+     90a:              00 86 	r_stw  R0, R8, 0x0
+completedRegVal = HWIO_IN(IPA_UC_QMB_COMPLETED_WR_FIFO);
+     90c:  25 87 18 02 40 be 	e_ldwa  R11, 0x25870120
+if (0 == (completedRegVal & HWIO_FMSK(IPA_UC_QMB_COMPLETED_WR_FIFO, VALID)))
+     912:        66 06 58 bf 	w_bbci  R11, 0xc, . +0x32 <0x944:qmbWriteInt_Handler+0x52>
+     916:              00 9b 	r_movsi  R9, 0x0
+     918:              02 ab 	r_movsi  R10, 0x2
+if (completedRegVal & HWIO_FMSK(IPA_UC_QMB_COMPLETED_WR_FIFO, ERROR))
+     91a:        66 02 50 bf 	w_bbci  R11, 0x8, . +0x12 <0x92C:qmbWriteInt_Handler+0x3A>
+completedRegVal = HWIO_IN(IPA_UC_QMB_COMPLETED_WR_FIFO);
+     91e:              01 b1 	r_addi  R1, R11, 0x0
+     920:        0a 22 7e 1f 	w_andai  R1, 0x113f
+NOTIF_HandleSystemError((uint8_t)IPA_HW_DMA_ERROR, completedRegVal, 0);
+     924:              00 a1 	r_addi  R0, R10, 0x0
+     926:              02 91 	r_addi  R2, R9, 0x0
+     928:        2e 00 37 6f 	w_jal  0x6ec <0x6EC:NOTIF_HandleSystemError>
+newNotif.payload = (uint8_t)completedRegVal;
+     92c:        88 30 00 bf 	w_extu  R0, R11, 0x6, 0x0
+     930:              02 86 	r_stw  R0, R8, 0x8
+NOTIF_Push(&newNotif, FALSE);
+     932:              00 81 	r_addi  R0, R8, 0x0
+     934:              01 91 	r_addi  R1, R9, 0x0
+     936:        2e 00 3a af 	w_jal  0x754 <0x754:NOTIF_Push>
+completedRegVal = HWIO_IN(IPA_UC_QMB_COMPLETED_WR_FIFO);
+     93a:  25 87 18 02 40 be 	e_ldwa  R11, 0x25870120
+if (0 == (completedRegVal & HWIO_FMSK(IPA_UC_QMB_COMPLETED_WR_FIFO, VALID)))
+     940:        63 fb 58 bf 	w_bbsi  R11, 0xc, . +0xffffffda <0x91A:qmbWriteInt_Handler+0x28>
+}
+     944:        80 88 d0 ef 	w_ldwm  R8, 0x4, R14, 0xc, 0x0, 0x1
+     948:              20 ec 	r_addai  R14, 0x20
+     94a:              f4 f0 	r_jr  R15
+
+QMB_ProcessNotification:
+{
+     94c:              b4 ec 	r_addai  R14, 0xffffffb4
+     94e:        82 8b b0 ef 	w_stwm  R24, 0x4, R14, 0x38, 0x0, 0x1
+     952:        83 01 a0 ef 	w_stwm  R16, 0x8, R14, 0x18, 0x0, 0x0
+     956:        82 c0 10 ef 	w_stwm  R8, 0x6, R14, 0x0, 0x0, 0x0
+     95a:              fc ec 	r_addai  R14, 0xfffffffc
+     95c:              08 01 	r_addi  R8, R0, 0x0
+completedRegVal = curNotif->payload;
+     95e:              2a 83 	r_ldw  R10, R8, 0x8
+     960:        50 40 00 af 	w_andi  R0, R10, 0x100
+if (QMB_OPERATION_READ == curNotif->id)
+     964:              11 83 	r_ldw  R1, R8, 0x4
+     966:              08 0a 	r_beq  R0, . +0x10 <0x976:QMB_ProcessNotification+0x2A>
+     968:              02 0b 	r_movsi  R0, 0x2
+     96a:  7e ed 03 7d 5e 1e 	e_movzi  R1, 0x7eedbeaf
+     970:              00 2b 	r_movsi  R2, 0x0
+     972:        2e 00 37 6f 	w_jal  0x6ec <0x6EC:NOTIF_HandleSystemError>
+pActiveTransferList = &gQmbDb.activeList[curNotif->id];
+     976:              10 83 	r_ldw  R0, R8, 0x4
+     978:              31 cb 	r_movsi  R12, 0x31
+     97a:        b1 4b 02 0f 	w_multhuu  R1, R0.L, R12.H
+     97e:        b1 b3 02 0f 	w_macuu  R1, R0.H, R12.L
+     982:        b3 a4 02 1f 	w_slli  R1, R1, 0x10
+     986:        b1 a3 02 0f 	w_macuu  R1, R0.L, R12.L
+     98a:        02 28 50 9f 	w_movzi  R9, 0x1428
+     98e:              11 92 	r_add  R1, R9, R1
+for (i = 0; i < list->activeCount; i++)
+     990:        48 0c 16 1f 	w_addi  R11, R1, 0x30
+     994:        76 0c 0a 1f 	w_ldub  R5, R1, 0x30
+     998:              2b 5a 	r_beq  R5, . +0x56 <0x9EE:QMB_ProcessNotification+0xA2>
+     99a:        88 30 00 af 	w_extu  R0, R10, 0x6, 0x0
+     99e:              00 2b 	r_movsi  R2, 0x0
+     9a0:              01 3b 	r_movsi  R3, 0x1
+     9a2:              04 11 	r_addi  R4, R1, 0x0
+     9a4:              07 31 	r_addi  R7, R3, 0x0
+     9a6:              0a 21 	r_addi  R10, R2, 0x0
+     9a8:              06 21 	r_addi  R6, R2, 0x0
+if (FALSE == foundMatch)
+     9aa:        66 03 00 7f 	w_bbci  R7, 0x0, . +0x18 <0x9C2:QMB_ProcessNotification+0x76>
+if (list->transfers[i].tid == tid)
+     9ae:              27 45 	r_ldub  R7, R4, 0x2
+     9b0:        6c 05 80 7f 	w_brne  R7, R0, . +0x2c <0x9DC:QMB_ProcessNotification+0x90>
+param->client = list->transfers[i].param.client;
+     9b4:        76 00 2e 4f 	w_ldub  R23, R4, 0x0
+param->id      = list->transfers[i].param.id;
+     9b8:              17 41 	r_addi  R7, R4, 0x1
+     9ba:        76 00 2c 7f 	w_ldub  R22, R7, 0x0
+     9be:              0a 31 	r_addi  R10, R3, 0x0
+     9c0:              00 f9 	r_b  . +0x1e <0x9DE:QMB_ProcessNotification+0x92>
+list->transfers[i - 1] = list->transfers[i];
+     9c2:              05 45 	r_ldub  R5, R4, 0x0
+     9c4:        7f ff 4a 4f 	w_stb  R5, R4, 0xfffffffd
+     9c8:              25 41 	r_addi  R5, R4, 0x2
+     9ca:              05 55 	r_ldub  R5, R5, 0x0
+     9cc:        7f ff ca 4f 	w_stb  R5, R4, 0xffffffff
+     9d0:              15 41 	r_addi  R5, R4, 0x1
+     9d2:              05 55 	r_ldub  R5, R5, 0x0
+     9d4:        7f ff 8a 4f 	w_stb  R5, R4, 0xfffffffe
+     9d8:              05 b5 	r_ldub  R5, R11, 0x0
+     9da:              00 29 	r_b  . +0x4 <0x9DE:QMB_ProcessNotification+0x92>
+     9dc:              0a 21 	r_addi  R10, R2, 0x0
+for (i = 0; i < list->activeCount; i++)
+     9de:              03 4c 	r_addai  R4, 0x3
+     9e0:        90 00 0e af 	w_sequi  R7, R10, 0x0
+     9e4:              01 6c 	r_addai  R6, 0x1
+     9e6:              e5 6d 	r_compu  R6, R5
+     9e8:              e1 59 	r_bccr  LT, . +0xffffffc2 <0x9AA:QMB_ProcessNotification+0x5E>
+if (FALSE == foundMatch)
+     9ea:              87 aa 	r_bne  R10, . +0xe <0x9F8:QMB_ProcessNotification+0xAC>
+     9ec:              00 19 	r_b  . +0x2 <0x9EE:QMB_ProcessNotification+0xA2>
+NOTIF_HandleSystemError(IPA_HW_DMA_ERROR, (uint32_t) list , 0);
+     9ee:              02 0b 	r_movsi  R0, 0x2
+     9f0:              00 ab 	r_movsi  R10, 0x0
+     9f2:              02 a1 	r_addi  R2, R10, 0x0
+     9f4:        2e 00 37 6f 	w_jal  0x6ec <0x6EC:NOTIF_HandleSystemError>
+assert_ex(TRUE == foundMatch);
+     9f8:        90 00 40 af 	w_sequi  R0, R10, 0x1
+     9fc:        2e 00 36 9f 	w_jal  0x6d2 <0x6D2:assert_ex>
+list->activeCount--; //decrease element count
+     a00:              00 b5 	r_ldub  R0, R11, 0x0
+     a02:              ff 0c 	r_addai  R0, 0xffffffff
+     a04:              00 b8 	r_stb  R0, R11, 0x0
+qmb_processTransfersInQueue((QMB_OPERATION)(curNotif->id));
+     a06:              4d 85 	r_ldub  R13, R8, 0x4
+while ((pElem = (qmbTransferElem_t *)fifo_pop_element(&pendingQ->queue_data, TRUE)))
+     a08:              6c 0b 	r_movsi  R0, 0x6c
+     a0a:              0a 91 	r_addi  R10, R9, 0x0
+     a0c:        b1 a0 14 df 	w_macuu  R10, R13.L, R0.L
+     a10:        30 01 88 af 	w_addai  R10, 0xc4
+     a14:              01 bb 	r_movsi  R11, 0x1
+     a16:              00 a1 	r_addi  R0, R10, 0x0
+     a18:              01 b1 	r_addi  R1, R11, 0x0
+     a1a:        2e 00 26 3f 	w_jal  0x4c6 <0x4C6:fifo_pop_element>
+     a1e:        48 00 28 0f 	w_addi  R20, R0, 0x0
+     a22:        24 00 e3 4f 	w_beq  R20, . +0xe2 <0xB04:QMB_ProcessNotification+0x1B8>
+gQmbDb.numQMBMaxOsHit[op]++;
+     a26:        02 00 08 0f 	w_movzi  R0, 0x4
+     a2a:        48 00 30 9f 	w_addi  R24, R9, 0x0
+     a2e:        b1 a0 30 df 	w_macuu  R24, R13.L, R0.L
+     a32:        30 02 79 8f 	w_addai  R24, 0x13c
+pActiveList = &gQmbDb.activeList[op];
+     a36:        b1 a3 12 df 	w_macuu  R9, R13.L, R12.L
+     a3a:        90 00 18 df 	w_sequi  R12, R13, 0x0
+     a3e:        48 0c 32 9f 	w_addi  R25, R9, 0x30
+     a42:              41 d0 	r_andai  R13, 0x1
+     a44:        8c f0 9a 0f 	w_insb  R13, R0, 0x1e, 0x2
+     a48:        00 00 17 0f 	w_movsi  R16, 0xb
+     a4c:        00 00 01 1f 	w_movsi  R17, 0x0
+     a50:        00 00 07 af 	w_movsi  R26, 0x3
+     a54:        00 07 d1 2f 	w_movsi  R18, 0x3e8
+     a58:        00 00 05 3f 	w_movsi  R19, 0x2
+ucQmbPendingTidRegVal = qmb_configTransfer(pElem->systemAddress, pElem->localAddress, pElem->length, ucQmbTrigerRegVal);
+     a5c:        76 02 05 4f 	w_ldub  R2, R20, 0x8
+     a60:        72 00 83 4f 	w_lduh  R1, R20, 0x4
+     a64:        78 00 01 4f 	w_ldw  R0, R20, 0x0
+     a68:              03 d1 	r_addi  R3, R13, 0x0
+     a6a:        2e 00 62 df 	w_jal  0xc5a <0xC5A:qmb_configTransfer>
+     a6e:        48 00 2a 0f 	w_addi  R21, R0, 0x0
+if (ucQmbPendingTidRegVal & HWIO_FMSK(IPA_UC_QMB_PENDING_TID, ERROR_SECURITY))
+     a72:        66 02 69 5f 	w_bbci  R21, 0x14, . +0x12 <0xA84:QMB_ProcessNotification+0x138>
+NOTIF_HandleSystemError((uint8_t)IPA_HW_DMA_ERROR, pElem->systemAddress, (QMB_OPERATION_READ == op));
+     a76:        78 00 03 4f 	w_ldw  R1, R20, 0x0
+     a7a:        48 00 01 3f 	w_addi  R0, R19, 0x0
+     a7e:              02 c1 	r_addi  R2, R12, 0x0
+     a80:        2e 00 37 6f 	w_jal  0x6ec <0x6EC:NOTIF_HandleSystemError>
+if (ucQmbPendingTidRegVal &
+     a84:        48 00 01 5f 	w_addi  R0, R21, 0x0
+     a88:  00 01 0a 20 00 0e 	e_andai  R0, 0x11000
+     a8e:              0e 0a 	r_beq  R0, . +0x1c <0xAAA:QMB_ProcessNotification+0x15E>
+gQmbDb.numQMBMaxOsHit[op]++;
+     a90:        78 00 01 8f 	w_ldw  R0, R24, 0x0
+     a94:              01 0c 	r_addai  R0, 0x1
+     a96:        7a 00 01 8f 	w_stw  R0, R24, 0x0
+return list->activeCount;
+     a9a:        76 00 01 9f 	w_ldub  R0, R25, 0x0
+if (0 == qmb_GetActiveListCount(pActiveList))
+     a9e:              b3 0a 	r_bne  R0, . +0x66 <0xB04:QMB_ProcessNotification+0x1B8>
+uCBusySpin(1000);
+     aa0:        48 00 01 2f 	w_addi  R0, R18, 0x0
+     aa4:        2e 00 66 1f 	w_jal  0xcc2 <0xCC2:uCBusySpin>
+     aa8:              02 69 	r_b  . +0x4c <0xAF4:QMB_ProcessNotification+0x1A8>
+qmb_insertTransferToActiveList(pActiveList, pElem->param, (ucQmbPendingTidRegVal & HWIO_FMSK(IPA_UC_QMB_PENDING_TID, TID) >> HWIO_SHFT(IPA_UC_QMB_PENDING_TID, TID)));
+     aaa:        88 30 2b 5f 	w_extu  R21, R21, 0x6, 0x0
+     aae:        72 00 e9 4f 	w_lduh  R20, R20, 0x6
+     ab2:        88 42 37 4f 	w_extu  R27, R20, 0x8, 0x8
+if (QMB_MAX_ACTIVE_TRANSFERS_IN_LIST == list->activeCount)
+     ab6:        76 00 01 9f 	w_ldub  R0, R25, 0x0
+     aba:        aa 00 20 0f 	w_compi  R0, 0x10
+     abe:              8a 09 	r_bccr  NE, . +0x14 <0xAD2:QMB_ProcessNotification+0x186>
+NOTIF_HandleSystemError(IPA_HW_INVALID_QUEUE_OVERFLOW, (uint32_t) list , 0);
+     ac0:        48 00 01 0f 	w_addi  R0, R16, 0x0
+     ac4:              01 91 	r_addi  R1, R9, 0x0
+     ac6:        48 00 05 1f 	w_addi  R2, R17, 0x0
+     aca:        2e 00 37 6f 	w_jal  0x6ec <0x6EC:NOTIF_HandleSystemError>
+     ace:        76 00 01 9f 	w_ldub  R0, R25, 0x0
+list->transfers[list->activeCount].param.client = param.client;
+     ad2:              01 91 	r_addi  R1, R9, 0x0
+     ad4:        b1 a6 82 0f 	w_macuu  R1, R0.L, R26.L
+list->transfers[list->activeCount].tid = tid;
+     ad8:        7e 00 aa 1f 	w_stb  R21, R1, 0x2
+list->transfers[list->activeCount].param.id = param.id;
+     adc:        7e 00 76 1f 	w_stb  R27, R1, 0x1
+list->transfers[list->activeCount].param.client = param.client;
+     ae0:        7e 00 28 1f 	w_stb  R20, R1, 0x0
+list->activeCount++; //increase element count in active list
+     ae4:              01 0c 	r_addai  R0, 0x1
+     ae6:        7e 00 01 9f 	w_stb  R0, R25, 0x0
+(void)(fifo_pop_element(&pendingQ->queue_data, FALSE));
+     aea:              00 a1 	r_addi  R0, R10, 0x0
+     aec:        48 00 03 1f 	w_addi  R1, R17, 0x0
+     af0:        2e 00 26 3f 	w_jal  0x4c6 <0x4C6:fifo_pop_element>
+while ((pElem = (qmbTransferElem_t *)fifo_pop_element(&pendingQ->queue_data, TRUE)))
+     af4:              00 a1 	r_addi  R0, R10, 0x0
+     af6:              01 b1 	r_addi  R1, R11, 0x0
+     af8:        2e 00 26 3f 	w_jal  0x4c6 <0x4C6:fifo_pop_element>
+     afc:        48 00 28 0f 	w_addi  R20, R0, 0x0
+     b00:        27 ff 5d 4f 	w_bne  R20, . +0xffffff5c <0xA5C:QMB_ProcessNotification+0x110>
+curNotif->client = params.client;
+     b04:        7e 00 2e 8f 	w_stb  R23, R8, 0x0
+curNotif->id = params.id;
+     b08:        88 40 01 6f 	w_extu  R0, R22, 0x8, 0x0
+curNotif->payload = curNotif->id;
+     b0c:              11 83 	r_ldw  R1, R8, 0x4
+curNotif->id = params.id;
+     b0e:              01 86 	r_stw  R0, R8, 0x4
+curNotif->payload = curNotif->id;
+     b10:              12 86 	r_stw  R1, R8, 0x8
+}
+     b12:              04 ec 	r_addai  R14, 0x4
+     b14:        80 8b b0 ef 	w_ldwm  R24, 0x4, R14, 0x38, 0x0, 0x1
+     b18:        81 01 a0 ef 	w_ldwm  R16, 0x8, R14, 0x18, 0x0, 0x0
+     b1c:        80 c0 10 ef 	w_ldwm  R8, 0x6, R14, 0x0, 0x0, 0x0
+     b20:              4c ec 	r_addai  R14, 0x4c
+     b22:              f4 f0 	r_jr  R15
+
+QMB_Init:
+{
+     b24:              d8 ec 	r_addai  R14, 0xffffffd8
+HWIO_IPA_UC_QMB_MISC_OUTM(HWIO_IPA_UC_QMB_MISC_USER_BMSK, 0x129);
+     b26:        82 49 e0 ef 	w_stwm  R16, 0x2, R14, 0x1c, 0x0, 0x1
+     b2a:        82 c0 50 ef 	w_stwm  R8, 0x6, R14, 0x4, 0x0, 0x0
+     b2e:  f1 13 02 60 00 9e 	e_movzi  R9, 0xf1133000
+     b34:  25 87 18 02 50 0e 	e_ldwa  R0, 0x25870128
+     b3a:              39 0d 	r_andar  R0, R9
+     b3c:        0c 02 52 0f 	w_orai  R0, 0x129
+     b40:  25 87 1a 02 50 0e 	e_stwa  R0, 0x25870128
+QMB_TransferBlocking(0x0, (uint32_t) & gVmidmtReadOut, sizeof(gVmidmtReadOut), QMB_OPERATION_READ);
+     b46:        02 2a e0 1f 	w_movzi  R1, 0x1570
+     b4a:              04 2b 	r_movsi  R2, 0x4
+     b4c:              00 8b 	r_movsi  R8, 0x0
+     b4e:              00 81 	r_addi  R0, R8, 0x0
+     b50:              03 81 	r_addi  R3, R8, 0x0
+     b52:        2e 00 5e ff 	w_jal  0xbde <0xBDE:QMB_TransferBlocking>
+gReqdUCVmid = (gVmidmtReadOut >> 8) & 0x1F;
+     b56:        18 2a e0 0f 	w_ldwa  R0, 0x1570
+     b5a:        88 2a 00 0f 	w_extu  R0, R0, 0x5, 0x8
+     b5e:        1a 2a d8 0f 	w_stwa  R0, 0x156c
+HWIO_IPA_UC_QMB_MISC_OUTM(HWIO_IPA_UC_QMB_MISC_USER_BMSK, QMB_SID);
+     b62:  25 87 18 02 50 0e 	e_ldwa  R0, 0x25870128
+     b68:              39 0d 	r_andar  R0, R9
+     b6a:        0c 00 50 0f 	w_orai  R0, 0x28
+     b6e:  25 87 1a 02 50 0e 	e_stwa  R0, 0x25870128
+     b74:              06 9b 	r_movsi  R9, 0x6
+NVIC_DisableIrq(NVIC_DRV_QMB_READ_IRQ);
+     b76:              00 91 	r_addi  R0, R9, 0x0
+     b78:        2e 00 28 8f 	w_jal  0x510 <0x510:NVIC_DisableIrq>
+     b7c:              07 ab 	r_movsi  R10, 0x7
+NVIC_DisableIrq(NVIC_DRV_QMB_WRITE_IRQ);
+     b7e:              00 a1 	r_addi  R0, R10, 0x0
+     b80:        2e 00 28 8f 	w_jal  0x510 <0x510:NVIC_DisableIrq>
+NVIC_ClearIrq(NVIC_DRV_QMB_READ_IRQ);
+     b84:              00 91 	r_addi  R0, R9, 0x0
+     b86:        2e 00 29 1f 	w_jal  0x522 <0x522:NVIC_ClearIrq>
+NVIC_ClearIrq(NVIC_DRV_QMB_WRITE_IRQ);
+     b8a:              00 a1 	r_addi  R0, R10, 0x0
+     b8c:        2e 00 29 1f 	w_jal  0x522 <0x522:NVIC_ClearIrq>
+     b90:        02 28 51 0f 	w_movzi  R16, 0x1428
+     b94:        48 00 17 0f 	w_addi  R11, R16, 0x0
+     b98:        30 01 88 bf 	w_addai  R11, 0xc4
+     b9c:              0c cb 	r_movsi  R12, 0xc
+     b9e:              08 db 	r_movsi  R13, 0x8
+     ba0:        48 00 22 8f 	w_addi  R17, R8, 0x0
+fifo_init(&gQmbDb.pendingQueue[i].queue_data,
+     ba4:        49 e8 06 bf 	w_addi  R3, R11, 0xffffffa0
+     ba8:              00 b1 	r_addi  R0, R11, 0x0
+     baa:              01 c1 	r_addi  R1, R12, 0x0
+     bac:              02 d1 	r_addi  R2, R13, 0x0
+     bae:        2e 00 22 ff 	w_jal  0x45e <0x45E:fifo_init>
+gQmbDb.activeList[i].activeCount = 0;
+     bb2:        b2 04 41 0f 	w_add  R0, R16, R17
+     bb6:        7e 0c 10 0f 	w_stb  R8, R0, 0x30
+for (i = 0; i < QMB_NUM_QUEUES; i++)
+     bba:              6c bc 	r_addai  R11, 0x6c
+     bbc:        30 00 63 1f 	w_addai  R17, 0x31
+     bc0:        aa 00 c5 1f 	w_compi  R17, 0x62
+     bc4:              f0 09 	r_bccr  NE, . +0xffffffe0 <0xBA4:QMB_Init+0x80>
+NVIC_EnableIrq(NVIC_DRV_QMB_READ_IRQ);
+     bc6:              00 91 	r_addi  R0, R9, 0x0
+     bc8:        2e 00 27 ff 	w_jal  0x4fe <0x4FE:NVIC_EnableIrq>
+NVIC_EnableIrq(NVIC_DRV_QMB_WRITE_IRQ);
+     bcc:              00 a1 	r_addi  R0, R10, 0x0
+     bce:        2e 00 27 ff 	w_jal  0x4fe <0x4FE:NVIC_EnableIrq>
+}
+     bd2:        80 49 e0 ef 	w_ldwm  R16, 0x2, R14, 0x1c, 0x0, 0x1
+     bd6:        80 c0 50 ef 	w_ldwm  R8, 0x6, R14, 0x4, 0x0, 0x0
+     bda:              28 ec 	r_addai  R14, 0x28
+     bdc:              f4 f0 	r_jr  R15
+
+QMB_TransferBlocking:
+{
+     bde:              d0 ec 	r_addai  R14, 0xffffffd0
+     be0:        82 89 e0 ef 	w_stwm  R16, 0x4, R14, 0x1c, 0x0, 0x1
+     be4:        82 c0 50 ef 	w_stwm  R8, 0x6, R14, 0x4, 0x0, 0x0
+     be8:              08 21 	r_addi  R8, R2, 0x0
+     bea:              09 11 	r_addi  R9, R1, 0x0
+     bec:              0a 01 	r_addi  R10, R0, 0x0
+while (currentOffset < length)
+     bee:              30 8a 	r_beq  R8, . +0x60 <0xC4E:QMB_TransferBlocking+0x70>
+ucQmbTrigerRegVal = ((HAL_QMB_POSTING_RESP_COMPLETE << HWIO_SHFT(IPA_UC_QMB_TRIGGER, POSTING)) & HWIO_FMSK(IPA_UC_QMB_TRIGGER, POSTING)) | ((operation << HWIO_SHFT(IPA_UC_QMB_TRIGGER, DIRECTION)) & HWIO_FMSK(IPA_UC_QMB_TRIGGER, DIRECTION));
+     bf0:        88 08 16 3f 	w_extu  R11, R3, 0x1, 0x0
+     bf4:        0c 00 60 bf 	w_orai  R11, 0x30
+     bf8:        00 00 01 0f 	w_movsi  R16, 0x0
+     bfc:        00 00 f1 1f 	w_movsi  R17, 0x78
+     c00:  00 10 02 02 01 2e 	e_movzi  R18, 0x100100
+     c06:              02 cb 	r_movsi  R12, 0x2
+     c08:              01 db 	r_movsi  R13, 0x1
+currentLength = QMB_ADDRESS_BOUNDARY_LIMIT_IN_BYTES - ((systemAddress + currentOffset) & QMB_ADDRESS_BOUNDARY_LIMIT_BYTE_MASK); //calculate the distance from 1K QMB boundary limit
+     c0a:        b2 02 81 0f 	w_add  R0, R16, R10
+     c0e:        88 50 02 0f 	w_extu  R1, R0, 0xa, 0x0
+     c12:        32 08 00 1f 	w_nsubai  R1, 0x400
+__asm__ ("minu %[Rd], %[Ra], %[Rb]" : [Rd]"=r"(Rd) : [Ra]"r"(Ra), [Rb]"r"(Rb));
+     c16:        b5 a4 42 1f 	w_minu  R1, R1, R17
+currentLength = IU_R_minu_RR(currentLength, (length - currentOffset)); //read the rest of transfer
+     c1a:        b2 44 04 8f 	w_sub  R2, R8, R16
+__asm__ ("minu %[Rd], %[Ra], %[Rb]" : [Rd]"=r"(Rd) : [Ra]"r"(Ra), [Rb]"r"(Rb));
+     c1e:        b5 a0 a6 1f 	w_minu  R19, R1, R2
+ucQmbPendingTidRegVal = qmb_configTransfer(systemAddress + currentOffset, (uint16_t)(localAddress + currentOffset), (uint8_t)currentLength, ucQmbTrigerRegVal);
+     c22:        b2 02 43 0f 	w_add  R1, R16, R9
+     c26:        88 80 02 1f 	w_extu  R1, R1, 0x10, 0x0
+     c2a:        88 40 05 3f 	w_extu  R2, R19, 0x8, 0x0
+     c2e:              03 b1 	r_addi  R3, R11, 0x0
+     c30:        2e 00 62 df 	w_jal  0xc5a <0xC5A:qmb_configTransfer>
+if (ucQmbPendingTidRegVal & (HWIO_FMSK(IPA_UC_QMB_PENDING_TID, ERROR_BUS) | HWIO_FMSK(IPA_UC_QMB_PENDING_TID, ERROR_SECURITY)))
+     c34:        b2 84 80 0f 	w_and  R0, R0, R18
+     c38:              06 0a 	r_beq  R0, . +0xc <0xC44:QMB_TransferBlocking+0x66>
+NOTIF_HandleSystemError((uint8_t)IPA_HW_DMA_ERROR, systemAddress, TRUE);
+     c3a:              00 c1 	r_addi  R0, R12, 0x0
+     c3c:              01 a1 	r_addi  R1, R10, 0x0
+     c3e:              02 d1 	r_addi  R2, R13, 0x0
+     c40:        2e 00 37 6f 	w_jal  0x6ec <0x6EC:NOTIF_HandleSystemError>
+currentOffset += currentLength;
+     c44:        b2 04 21 3f 	w_add  R16, R19, R16
+while (currentOffset < length)
+     c48:        b5 62 01 0f 	w_compu  R16, R8
+     c4c:              df 59 	r_bccr  LT, . +0xffffffbe <0xC0A:QMB_TransferBlocking+0x2C>
+}
+     c4e:        80 89 e0 ef 	w_ldwm  R16, 0x4, R14, 0x1c, 0x0, 0x1
+     c52:        80 c0 50 ef 	w_ldwm  R8, 0x6, R14, 0x4, 0x0, 0x0
+     c56:              30 ec 	r_addai  R14, 0x30
+     c58:              f4 f0 	r_jr  R15
+
+qmb_configTransfer:
+{
+     c5a:  25 87 1a 02 00 0e 	e_stwa  R0, 0x25870100
+HWIO_OUTF(IPA_UC_QMB_LOCAL_ADDR, ADDR, (IPA_UC_IRAM_OFFSET_INTERNAL | localAddress));
+     c60:  25 87 18 02 10 0e 	e_ldwa  R0, 0x25870108
+     c66:  00 01 0c 00 00 1e 	e_orai  R1, 0x10000
+     c6c:  25 87 1a 02 10 1e 	e_stwa  R1, 0x25870108
+HWIO_OUT(IPA_UC_QMB_LENGTH, (length - 1));
+     c72:              ff 2c 	r_addai  R2, 0xffffffff
+     c74:  25 87 1a 02 18 2e 	e_stwa  R2, 0x2587010c
+HWIO_OUT(IPA_UC_QMB_TRIGGER, ucQmbTrigerRegVal);
+     c7a:  25 87 1a 02 20 3e 	e_stwa  R3, 0x25870110
+pendingTIDRead = HWIO_IN(IPA_UC_QMB_PENDING_TID); //Might contain stale TID.
+     c80:  25 87 18 02 28 0e 	e_ldwa  R0, 0x25870114
+pendingTIDRead = HWIO_IN(IPA_UC_QMB_PENDING_TID); //Considered correct TID.
+     c86:  00 11 02 22 7e 0e 	e_movzi  R0, 0x11113f
+     c8c:  25 87 18 02 28 1e 	e_ldwa  R1, 0x25870114
+     c92:              31 0d 	r_andar  R0, R1
+return pendingTIDRead;
+     c94:              f4 f0 	r_jr  R15
+
+SERVICES_RoundRobinArbiter:
+{
+     c96:        b3 00 44 0f 	w_srl  R2, R0, R1
+if(shiftedRequest)
+     c9a:              05 2a 	r_beq  R2, . +0xa <0xCA4:SERVICES_RoundRobinArbiter+0xE>
+__asm__ volatile ("ctz %[Rd], %[request]" : [Rd]"=r"(Rd) : [request]"r"(request));
+     c9c:        b6 e0 00 2f 	w_ctz  R0, R2
+return highestPrioBit + SERVICES_CntTrailingZero(shiftedRequest);
+     ca0:              10 02 	r_add  R0, R0, R1
+}
+     ca2:              f4 f0 	r_jr  R15
+__asm__ volatile ("ctz %[Rd], %[request]" : [Rd]"=r"(Rd) : [request]"r"(request));
+     ca4:        b6 e0 00 0f 	w_ctz  R0, R0
+}
+     ca8:              f4 f0 	r_jr  R15
+
+MemClear:
+{
+     caa:              f8 ec 	r_addai  R14, 0xfffffff8
+     cac:              f1 e6 	r_stw  R15, R14, 0x4
+     cae:              02 11 	r_addi  R2, R1, 0x0
+NVIC_DisableInterrupts();
+     cb0:              fa 00 	r_di  
+for (loopCnt=0; loopCnt<numBytes; loopCnt++) 
+     cb2:              04 2a 	r_beq  R2, . +0x8 <0xCBA:MemClear+0x10>
+ptr[loopCnt]=(uint8_t)0;
+     cb4:              00 1b 	r_movsi  R1, 0x0
+     cb6:        2e 00 6e 6f 	w_jal  0xdcc <0xDCC:memset>
+NVIC_EnableInterrupts();
+     cba:              f8 00 	r_ei  
+}
+     cbc:              1f e3 	r_ldw  R15, R14, 0x4
+     cbe:              08 ec 	r_addai  R14, 0x8
+     cc0:              f4 f0 	r_jr  R15
+
+uCBusySpin:
+{
+     cc2:              04 0a 	r_beq  R0, . +0x8 <0xCCA:uCBusySpin+0x8>
+__asm__ volatile ("nop");
+     cc4:              fc 00 	r_nop  
+for(i=0; i<numNOPs; i++) 
+     cc6:              ff 0c 	r_addai  R0, 0xffffffff
+     cc8:              fe 0a 	r_bne  R0, . +0xfffffffc <0xCC4:uCBusySpin+0x2>
+}
+     cca:              f4 f0 	r_jr  R15
+     ccc:              f0 fe  <unknown>
+     cce:              f0 fe  <unknown>
+
+iu_debug:
+     cd0:        02 26 e8 2f 	w_movzi  R2, 0x1374
+     cd4:        b7 80 00 1f 	w_movfs  R0, CSR
+     cd8:        88 2d 00 0f 	w_extu  R0, R0, 0x5, 0x14
+     cdc:        b6 67 c0 0f 	w_bseti  R0, R0, 0x1f
+     ce0:              01 26 	r_stw  R0, R2, 0x4
+     ce2:              10 23 	r_ldw  R0, R2, 0x4
+     ce4:              ff 0a 	r_bne  R0, . +0xfffffffe <0xCE2:iu_debug+0x12>
+     ce6:              20 23 	r_ldw  R0, R2, 0x8
+     ce8:              31 23 	r_ldw  R1, R2, 0xc
+     cea:              fc 00 	r_nop  
+     cec:        ba e0 00 0f 	w_nop  
+
+_iu_debug_scratch:
+     cf0:              fc 00 	r_nop  
+     cf2:              fc 00 	r_nop  
+     cf4:              fc 00 	r_nop  
+     cf6:              fc 00 	r_nop  
+     cf8:              fc 00 	r_nop  
+     cfa:              fc 00 	r_nop  
+     cfc:              fc 00 	r_nop  
+     cfe:              fc 00 	r_nop  
+     d00:              02 26 	r_stw  R0, R2, 0x8
+     d02:              13 26 	r_stw  R1, R2, 0xc
+     d04:              7e 69 	r_b  . +0xffffffcc <0xCD0:iu_debug>
+
+iu_exception:
+     d06:        bf f7 00 1f 	p_syscalli  0x1
+
+_iu_exception_breakpoint:
+     d0a:        1a 26 21 0f 	w_stwa  R16, 0x1310
+     d0e:        02 26 21 0f 	w_movzi  R16, 0x1310
+     d12:        83 f0 63 0f 	w_stwm  R17, 0xf, R16, 0x4, 0x1, 0x0
+     d16:        83 ec 01 0f 	w_stwm  R0, 0xf, R16, 0xffffffc0, 0x0, 0x1
+     d1a:        b7 80 22 1f 	w_movfs  R17, CSR
+     d1e:        b7 80 24 2f 	w_movfs  R18, IRQ_PEND
+     d22:        b7 80 26 3f 	w_movfs  R19, IRQ_EN
+     d26:        b7 80 28 4f 	w_movfs  R20, MI_RETPC
+     d2a:        b7 80 2a 5f 	w_movfs  R21, EXC_NMI_RETPC
+     d2e:        b7 80 2c 6f 	w_movfs  R22, VT_BASE
+     d32:        b7 80 2e 7f 	w_movfs  R23, WP_START_ADDR
+     d36:        b7 80 30 8f 	w_movfs  R24, WP_END_ADDR
+     d3a:  25 87 18 00 49 8e 	e_ldwa  R24, 0x25870024
+     d40:        30 00 81 0f 	w_addai  R16, 0x40
+     d44:        83 00 63 0f 	w_stwm  R17, 0x8, R16, 0x4, 0x0, 0x0
+     d48:              01 0b 	r_movsi  R0, 0x1
+     d4a:        18 25 60 1f 	w_ldwa  R1, 0x12b0
+     d4e:        7a 00 00 1f 	w_stw  R0, R1, 0x0
+     d52:              01 0b 	r_movsi  R0, 0x1
+     d54:  25 84 1a a0 b0 0e 	e_stwa  R0, 0x25845058
+     d5a:        b9 a0 00 1f 	w_clrintli  0x1
+     d5e:        2e 00 66 8f 	w_jal  0xcd0 <0xCD0:iu_debug>
+     d62:        81 00 63 0f 	w_ldwm  R17, 0x8, R16, 0x4, 0x0, 0x0
+     d66:        b7 a0 11 8f 	w_movts  WP_END_ADDR, R24
+     d6a:        b7 a0 0f 7f 	w_movts  WP_START_ADDR, R23
+     d6e:        b7 a0 0d 6f 	w_movts  VT_BASE, R22
+     d72:        b7 a0 0b 5f 	w_movts  EXC_NMI_RETPC, R21
+     d76:        b7 a0 09 4f 	w_movts  MI_RETPC, R20
+     d7a:        b7 a0 07 3f 	w_movts  IRQ_EN, R19
+     d7e:        b7 a0 03 1f 	w_movts  CSR, R17
+     d82:        88 0c 01 1f 	w_extu  R0, R17, 0x1, 0x10
+     d86:              fa 00 	r_di  
+     d88:              f9 00 	r_eir  R0
+     d8a:        31 ff 81 0f 	w_addai  R16, 0xffffffc0
+     d8e:        81 ec 01 0f 	w_ldwm  R0, 0xf, R16, 0xffffffc0, 0x0, 0x1
+     d92:        81 f0 63 0f 	w_ldwm  R17, 0xf, R16, 0x4, 0x1, 0x0
+     d96:        78 00 21 0f 	w_ldw  R16, R16, 0x0
+     d9a:              f2 00 	r_iret  
+
+iu_core_wait:
+     d9c:              fa 00 	r_di  
+     d9e:        74 00 00 0f 	w_ldb  R0, R0, 0x0
+     da2:        6c 01 c2 0f 	w_brne  R0, R1, . +0xe <0xDB0:iu_core_wait+0x14>
+     da6:        ba 40 00 0f 	w_syncr  0x0
+     daa:        ba 00 00 0f 	w_wait  
+     dae:              f4 f0 	r_jr  R15
+     db0:              f8 00 	r_ei  
+     db2:              f4 f0 	r_jr  R15
+     db4:              f0 fe  <unknown>
+     db6:              f0 fe  <unknown>
+     db8:              f0 fe  <unknown>
+     dba:              f0 fe  <unknown>
+     dbc:              f0 fe  <unknown>
+     dbe:              f0 fe  <unknown>
+     dc0:        ba e0 00 0f 	w_nop  
+     dc4:        ba e0 00 0f 	w_nop  
+     dc8:        ba e0 00 0f 	w_nop  
+
+memset:
+     dcc:              03 01 	r_addi  R3, R0, 0x0
+     dce:        b2 a0 88 0f 	w_or  R4, R0, R2
+     dd2:              43 40 	r_andai  R4, 0x3
+     dd4:              98 4a 	r_bne  R4, . +0x30 <0xE04:__iu_memset_words+0x24>
+
+__iu_memset_aligned:
+     dd6:              72 20 	r_srli  R2, 0x2
+     dd8:        8c 42 02 1f 	w_insb  R1, R1, 0x8, 0x8
+     ddc:        8c 84 02 1f 	w_insb  R1, R1, 0x10, 0x10
+
+__iu_memset_words:
+     de0:        b3 20 ce 2f 	w_srli  R7, R2, 0x3
+     de4:        24 00 16 7f 	w_beq  R7, . +0x16 <0xDFA:__iu_memset_words+0x1A>
+     de8:        b3 a1 4a 7f 	w_slli  R5, R7, 0x5
+     dec:        b2 00 0a 5f 	w_add  R5, R5, R0
+     df0:        85 00 02 0f 	w_memset  R1, 0x8, R0
+     df4:              20 0c 	r_addai  R0, 0x20
+     df6:        6d ff 4a 0f 	w_brne  R0, R5, . +0xfffffffa <0xDF0:__iu_memset_words+0x10>
+     dfa:              47 20 	r_andai  R2, 0x7
+     dfc:        86 00 82 0f 	w_memsetr  R1, R2, R0
+     e00:              00 31 	r_addi  R0, R3, 0x0
+     e02:              f4 f0 	r_jr  R15
+     e04:              25 02 	r_add  R5, R0, R2
+     e06:        5c 00 c8 2f 	w_minui  R4, R2, 0x3
+     e0a:        b3 a0 cc 4f 	w_slli  R6, R4, 0x3
+     e0e:  00 00 32 1c 60 6e 	e_nsubai  R6, 0xe30
+     e14:              f4 60 	r_jr  R6
+     e16:              fc 00 	r_nop  
+     e18:        7e 00 82 0f 	w_stb  R1, R0, 0x2
+     e1c:        7f ff 42 5f 	w_stb  R1, R5, 0xfffffffd
+     e20:        7e 00 42 0f 	w_stb  R1, R0, 0x1
+     e24:        7f ff 82 5f 	w_stb  R1, R5, 0xfffffffe
+     e28:        7e 00 02 0f 	w_stb  R1, R0, 0x0
+     e2c:        7f ff c2 5f 	w_stb  R1, R5, 0xffffffff
+     e30:        69 fa 48 2f 	w_breq  R2, R4, . +0xffffffd2 <0xE02:__iu_memset_words+0x22>
+     e34:              03 0c 	r_addai  R0, 0x3
+     e36:              4c 00 	r_andai  R0, 0xfffffffc
+     e38:        b2 40 04 5f 	w_sub  R2, R5, R0
+     e3c:              7c d9 	r_b  . +0xffffff9a <0xDD6:__iu_memset_aligned>
+     e3e:              fe f0 	r_trap  0xf
+     e40:              fe f0 	r_trap  0xf
+     e42:              fe f0 	r_trap  0xf
+     e44:              fe f0 	r_trap  0xf
+     e46:              fe f0 	r_trap  0xf
+     e48:              fe f0 	r_trap  0xf
+     e4a:              fe f0 	r_trap  0xf
+     e4c:              fe f0 	r_trap  0xf
+     e4e:              fe f0 	r_trap  0xf
+SYMBOL TABLE:
+00000000         *UND*		 00000000 
+00000000 l    d  .debug_str		 00000000 .debug_str
+00000000 l    d  .debug_loc		 00000000 .debug_loc
+00000000 l    d  .debug_abbrev		 00000000 .debug_abbrev
+00000000 l    d  .debug_info		 00000000 .debug_info
+00000000 l    d  .debug_ranges		 00000000 .debug_ranges
+00000000 l    d  .debug_macinfo		 00000000 .debug_macinfo
+00000000 l    d  .debug_pubnames		 00000000 .debug_pubnames
+00000000 l    d  .debug_pubtypes		 00000000 .debug_pubtypes
+00000000 l    d  .comment		 00000000 .comment
+00000000 l    d  .debug_line		 00000000 .debug_line
+00000000 l    d  .debug_frame		 00000000 .debug_frame
+00000000 l    d  .vectors		 00000000 .vectors
+00000090 l    d  .boot		 00000000 .boot
+000000e0 l    d  .text		 00000000 .text
+00001000 l    d  .rodata		 00000000 .rodata
+00001030 l    d  .data		 00000000 .data
+00001290 l    d  .bss		 00000000 .bss
+00000000 l    df *ABS*		 00000000 iu_custom_vectors.S
+00000000 l    df *ABS*		 00000000 ./src/cpu_comm.c
+00000000 l    df *ABS*		 00000000 ./src/debug_logging.c
+00000000 l    df *ABS*		 00000000 ./src/doorbell.c
+00000000 l    df *ABS*		 00000000 ./src/fifo.c
+00000000 l    df *ABS*		 00000000 ./src/interrupts.c
+00000000 l    df *ABS*		 00000000 ./src/ipa.c
+00000000 l    df *ABS*		 00000000 ./src/ipa_hwp_unit_test.c
+00000000 l    df *ABS*		 00000000 ./src/main.c
+00000000 l    df *ABS*		 00000000 ./src/notif_mgr.c
+00000000 l    df *ABS*		 00000000 ./src/qmb.c
+00000000 l    df *ABS*		 00000000 ./src/services.c
+00000000 l    df *ABS*		 00000000 iu_boot.S
+00000000 l    df *ABS*		 00000000 iu_debug.S
+00000000 l    df *ABS*		 00000000 iu_error.S
+00000000 l    df *ABS*		 00000000 iu_vectors.S
+00000000 l    df *ABS*		 00000000 iu_wait.S
+00000000 l    df *ABS*		 00000000 /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/core/src/iu_smem.c
+00000000 l    df *ABS*		 00000000 memset.S
+00000088         .vectors		 00000000 _unhandled_irq
+00000c5a l     F .text		 0000003c qmb_configTransfer
+00000d0a         .text		 00000000 _iu_exception_breakpoint
+00001000 l       .rodata		 0000000c ipa0Int_Handler.newNotif
+0000100c l       .rodata		 0000000c ucMailbox_0_Int_Handler.newNotif
+00001018 l       .rodata		 0000000c qmbReadInt_Handler.newNotif
+00001024 l       .rodata		 0000000c qmbWriteInt_Handler.newNotif
+00000000         .vectors		 00000004 _reset
+00000000         *ABS*		 00000000 __unrecognized_start__
+00000000         *ABS*		 00000000 __unrecognized_end__
+00000004         .vectors		 00000086 _vector_table
+00000088  w      .vectors		 00000000 _irq_8
+00000088  w      .vectors		 00000000 _irq_4
+00000088  w      .vectors		 00000000 _irq_9
+00000088  w      .vectors		 00000000 _irq_1
+00000088  w      .vectors		 00000000 _irq_10
+00000088  w      .vectors		 00000000 _irq_11
+00000088  w      .vectors		 00000000 _irq_12
+00000088  w      .vectors		 00000000 _irq_22
+00000088  w      .vectors		 00000000 _irq_23
+00000088  w      .vectors		 00000000 _irq_21
+00000088  w      .vectors		 00000000 _irq_27
+00000088  w      .vectors		 00000000 _irq_26
+00000088  w      .vectors		 00000000 _irq_28
+00000088  w      .vectors		 00000000 _irq_24
+00000088  w      .vectors		 00000000 _irq_25
+00000088  w      .vectors		 00000000 _irq_29
+00000088  w      .vectors		 00000000 _irq_30
+00000088  w      .vectors		 00000000 _irq_31
+00000088  w      .vectors		 00000000 _irq_3
+00000090         .boot		 00000038 _boot
+000000e0         .text		 00000016 _irq_5
+000000f6         .text		 00000016 _irq_2
+0000010c         .text		 00000016 _irq_6
+00000122         .text		 00000016 _irq_7
+00000138         .text		 00000016 _irq_13
+0000014e         .text		 00000016 _irq_14
+00000164         .text		 00000016 _irq_15
+0000017a         .text		 00000018 _irq_16
+00000192         .text		 00000018 _irq_17
+000001aa         .text		 00000018 _irq_18
+000001c2         .text		 00000018 _irq_19
+000001da         .text		 00000018 _irq_20
+000001f2 g     F .text		 00000034 ipa0Int_Handler
+000001f8         *ABS*		 00000000 STACK_SIZE
+00000226 g     F .text		 0000002e CPU_COMM_Init
+00000254 g     F .text		 00000066 CPU_COMM_SRAM_Init
+000002ba g     F .text		 00000014 CPU_COMM_WriteEvent
+000002ce g     F .text		 00000018 CPU_COMM_WriteResponse
+000002e6 g     F .text		 00000028 CPU_COMM_ProcessNotification
+0000030e g     F .text		 00000084 CPU_COMM_ProcessCommand
+00000392 g     F .text		 0000001a CPU_COMM_SetUcState
+000003ac g     F .text		 00000016 DEBUG_SendDbgEvent
+000003c2 g     F .text		 00000002 DOORBELL_Init
+000003c4 g     F .text		 00000002 ucMailboxInt_Handler
+000003c6 g     F .text		 00000088 ucMailbox_0_Int_Handler
+0000044e g     F .text		 0000000c ucMailbox_1_Int_Handler
+0000045a g     F .text		 00000002 ucMailbox_2_Int_Handler
+0000045c g     F .text		 00000002 ucMailbox_3_Int_Handler
+0000045e g     F .text		 0000000e fifo_init
+0000046c g     F .text		 0000005a fifo_push_element
+000004c6 g     F .text		 00000038 fifo_pop_element
+000004fe g     F .text		 00000012 NVIC_EnableIrq
+00000510 g     F .text		 00000012 NVIC_DisableIrq
+00000522 g     F .text		 0000000c NVIC_ClearIrq
+0000052e g     F .text		 00000026 IPA_Init
+00000554 g     F .text		 000000cc ipa3Int_Handler
+00000580         *ABS*		 00000000 __dram_size
+00000620 g     F .text		 000000a0 initCode
+000006c0 g     F .text		 00000012 main
+000006d2 g     F .text		 0000001a assert_ex
+000006ec g     F .text		 0000002e NOTIF_HandleSystemError
+0000071a g     F .text		 00000010 DEBUG_SW_BREAK
+0000072a g     F .text		 0000002a NOTIF_Init
+00000754 g     F .text		 00000058 NOTIF_Push
+000007ac g     F .text		 00000016 NOTIF_Wait
+000007c2 g     F .text		 000000cc NOTIF_Process
+0000088e g     F .text		 00000064 qmbReadInt_Handler
+000008f2 g     F .text		 0000005a qmbWriteInt_Handler
+0000094c g     F .text		 000001d8 QMB_ProcessNotification
+00000b24 g     F .text		 000000ba QMB_Init
+00000bde g     F .text		 0000007c QMB_TransferBlocking
+00000c96 g     F .text		 00000014 SERVICES_RoundRobinArbiter
+00000caa g     F .text		 00000018 MemClear
+00000cc2 g     F .text		 0000000a uCBusySpin
+00000cd0 g     F .text		 00000036 iu_debug
+00000cf0         .text		 00000000 _iu_debug_scratch
+00000d06         .text		 00000096 iu_exception
+00000d9c         .text		 00000018 iu_core_wait
+00000dcc g     F .text		 00000072 memset
+00000dd6         .text		 00000000 __iu_memset_aligned
+00000de0         .text		 00000000 __iu_memset_words
+00000e00         *ABS*		 00000000 DRAM_SIZE
+00000e50         *ABS*		 00000000 _etext
+00000e50         *ABS*		 00000000 __iram_size
+00001000         *ABS*		 00000000 IRAM_SIZE
+00001000         *ABS*		 00000000 DRAM_START_ADDR
+00001030 g       .data		 00000008 gSharedAddress_CMD12
+00001038 g       .data		 00000020 iu_debug_info
+00001058 g       .data		 00000004 ipa_power_collapse_marker
+0000105c g       .data		 00000004 ipa_state_rx_active
+00001060 g       .data		 00000004 ipa_state_tx0
+00001064 g       .data		 00000004 num_pc_start
+00001068 g       .data		 00000004 ipa_state_chk
+0000106c g       .data		 00000004 debug_bus_val
+00001070 g       .data		 00000004 debug_qmb
+00001074 g       .data		 00000004 num_pc_restore
+00001078 g       .data		 00000004 pc_cookie
+0000107c g       .data		 00000004 reg_read_check_cookie
+00001080 g       .data		 0000000c gCompileDate
+0000108c g       .data		 0000000c gCompileTime
+00001098         .stack		 00000000 _stack
+00001098         .stack		 00000000 __stack_start
+00001290         *ABS*		 00000000 __stack_end
+00001290         *ABS*		 00000000 _reset_stack_ptr
+00001290         *ABS*		 00000000 _edata
+00001290 g       .bss		 0000001c gDoorbellDb
+00001290         .bss		 00000000 __bss_start
+000012ac g       .bss		 00000004 ucMailbox_1_Int_Handler_entered
+000012b0 g       .bss		 00000004 gIpaSramEventOpcode_Addr
+000012b4 g       .bss		 0000001c gCpuCommDb
+000012d0 g       .bss		 000000c4 iu_core_regs
+00001394 g       .bss		 00000004 ppb_pc_restore_rd
+00001398 g       .bss		 00000001 gIPAuCErrorCode
+0000139c g       .bss		 00000078 notif_q
+00001414 g       .bss		 0000000c notif_q_data
+00001420 g       .bss		 00000004 pDate
+00001424 g       .bss		 00000004 pTime
+00001428 g       .bss		 00000144 gQmbDb
+0000156c g       .bss		 00000004 gReqdUCVmid
+00001570 g       .bss		 00000004 gVmidmtReadOut
+00001574 g       .bss		 00000004 gUserFlags
+00001578         *ABS*		 00000000 __bss_end
+00001579         *ABS*		 00000000 __end
+00001580         *ABS*		 00000000 _end

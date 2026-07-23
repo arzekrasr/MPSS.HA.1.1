@@ -1,0 +1,58 @@
+#===============================================================================
+#
+# Clock MBA CORE Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2012-2014 Qualcomm Technologies Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/systemdrivers/clock/image/mba/hw/stub/build/clock_mba.scons#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#
+#===============================================================================
+
+Import('env')
+env = env.Clone()
+
+env.Append(CPPPATH = "${COREBSP_ROOT}/systemdrivers/clock/hw/${CHIPSET}/mba/src")
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+
+MBA_CLOCK_SRC = "../"
+
+env.VariantDir('${BUILDPATH}', MBA_CLOCK_SRC, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# External depends within CoreBSP
+#-------------------------------------------------------------------------------
+
+env.RequireExternalApi([
+])
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+
+MBA_CLOCK_SOURCES = ['${BUILDPATH}/ClockMBA.c']
+
+mba_clock_objs = env.Object(MBA_CLOCK_SOURCES)
+
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+
+env.AddLibrary(['MBA_CORE_SW'], '${BUILDPATH}/clock_mba', MBA_CLOCK_SOURCES)
+

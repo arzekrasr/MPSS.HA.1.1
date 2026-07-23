@@ -1,0 +1,879 @@
+# -------------------------------------------------------------------------------- #
+#                              G P S . S C O N S
+#
+# DESCRIPTION                                                                      
+#   SCons file for the whole GNSS subsystem. Defines the existence of GNSS subsystem.
+#                                                                                  
+#                                                                                  
+# INITIALIZATION AND SEQUENCING REQUIREMENTS                                       
+#   None.                                                                      
+#                                                                                  
+#
+# Copyright (c) 2010 - 2012 Qualcomm Technologies Incorporated.
+# Qualcomm Confidential and Proprietary. All Rights Reserved.
+# Copyright (c) 2013 - 2015 Qualcomm Atheros, Inc.
+# Qualcomm Atheros Confidential and Proprietary. All Rights Reserved. 
+# Copyright (c) 2013 - 2019 Qualcomm Technologies, Inc. 
+# Qualcomm Confidential and Proprietary. All Rights Reserved.
+# All Rights Reserved. Qualcomm Confidential and Proprietary                       
+# Export of this technology or software is regulated by the U.S. Government.       
+# Diversion contrary to U.S. law prohibited.
+#
+# All ideas, data and information contained in or disclosed by
+# this document are confidential and proprietary information of
+# QUALCOMM TECHNOLOGIES, INCORPORATED and all rights therein are expressly reserved.
+# By accepting this material the recipient agrees that this material
+# and the information contained therein are held in confidence and in
+# trust and will not be used, copied, reproduced in whole or in part,
+# nor its contents revealed in any manner to others without the express
+# written permission of QUALCOMM TECHNOLOGIES, INCORPORATED.
+#
+# $Header: //components/rel/gnss8.mpss/11.1/build/gps.scons#18 $
+# $DateTime: 2022/05/19 23:29:08 $
+# --------------------------------------------------------------------------------- #
+
+import os
+import string
+
+#--------------------------------------------------------------------------------
+# Import the SCons environment
+#--------------------------------------------------------------------------------
+Import('env')
+gps_env = env.Clone()
+Export('gps_env')
+
+if gps_env.PathExists('${BUILD_ROOT}/gps'):
+    gps_env.Replace(GPS_ROOT = '${INC_ROOT}/gps')
+else:    
+    gps_env.Replace(GPS_ROOT = '${INC_ROOT}/modem/gps')
+
+
+#-------------------------------------------------------------------------------
+# Necessary Public and Restricted API's
+#-------------------------------------------------------------------------------
+gps_public_api_list = [
+  #Format: (<api_area>, <api_name>),
+  ('API',         'COMMON'),
+  ('API',         'LOC'),
+  ('API',         'PDS'),
+  ('API',         'PDS_EXT'),
+  ('API',         'SNS_COMMON'),
+  ('API',         'SNS_SAM_QMD'),
+  ('API',         'SNS_SAM_AMD'),
+  ('API',         'SNS_SAM_RMD'),
+  ('API',         'SNS_SAM_DB'),
+  ('API',         'SNS_SAM_PED'),
+  ('API',         'SNS_SAM_SMD'),
+  ('API',         'SNS_SMGR_API'),
+  ('API',         'SNS_TIME_API'),
+  ('API',         'SNS_SAM_IOD'),
+  ('API',         'SNS_SAM_IOD_AUTOCAL'),
+  ('AVS',         'MVS'),
+  ('CORE',        'BUSES'),
+  ('CORE',        'DAL'),
+  ('CORE',        'DEBUGTOOLS'),
+  ('CORE',        'DEBUGTRACE'),
+  ('CORE',        'HWENGINES'),
+  ('CORE',        'KERNEL'),
+  ('CORE',        'MEMORY'),
+  ('CORE',        'MPROC'),
+  ('CORE',        'POWER'),
+  ('CORE',        'SECUREMSM'),
+  ('CORE',        'SERVICES'),
+  ('CORE',        'STORAGE'),
+  ('CORE',        'SYSTEMDRIVERS'),
+  ('CORE',        'TDSCDMA'),
+  ('CORE',        'WCDMA'),
+  ('CORE',        'WIREDCONNECTIVITY'),
+  ('DATAMODEM',   'PUBLIC'),
+  ('DATAMODEM',   'DATAMODEM'),
+  ('FW',          'C2K'),
+  ('FW',          'GERAN'),
+  ('FW',          'LTE'),
+  ('FW',          'RF'),
+  ('FW',          'WCDMA'),
+  ('FW_C2K',      'FW_C2K'),
+  ('FW_CCS',      'FW_CCS'),
+  ('FW_COMMON',   'FW_COMMON'),
+  ('FW_GERAN',    'FW_GERAN'),
+  ('FW_WCDMA',    'FW_WCDMA'),
+  ('GERAN',       'GERAN'),
+  ('GPS',         'GERA'),
+  ('GPS',         'GPS'),
+  ('GPS',         'GTS'),
+  ('GPS',         'LDM'),
+  ('GPS',         'TECH_SEL'),
+  ('HDR',         'HDR'),
+  ('HDR',         'PUBLIC'),
+  ('LTE',         'LTE'),
+  ('NR5G',        'NR5G'),
+  ('MCFG',        'MCFG'),
+  ('MCFG_FWK',    'MCFG'),
+  ('MCFG_FWK',    'PUBLIC'),
+  ('MCS',         'MCS'),
+  ('MMCP',        'MMCP'),
+  ('MMCP',        'PUBLIC'),
+  ('MPOWER',      'MPOWER'),
+  ('MULTIMEDIA',  'AUDIO'),
+  ('MULTIMEDIA',  'MVS'),
+  ('ONEX',        'PUBLIC'),
+  ('ONEX',        'ONEX'),
+  ('PERF',        'PERF'),
+  ('QMIMSGS',     'BIT'),
+  ('QMIMSGS',     'COMMON'),
+  ('QMIMSGS',     'LOC'),
+  ('QMIMSGS',     'PDS'),
+  ('QMIMSGS',     'PDS_EXT'),
+  ('QMIMSGS',     'SLIM'),
+  ('QMIMSGS',     'SNS_CLIENT_API'),
+  ('QMIMSGS',     'SNS_COMMON'),
+  ('QMIMSGS',     'SNS_SAM_QMD'),
+  ('QMIMSGS',     'SNS_SAM_AMD'),
+  ('QMIMSGS',     'SNS_SAM_RMD'),
+  ('QMIMSGS',     'SNS_SAM_DB'),
+  ('QMIMSGS',     'SNS_SAM_PED'),
+  ('QMIMSGS',     'SNS_SAM_SMD'),
+  ('QMIMSGS',     'SNS_SMGR_API'),
+  ('QMIMSGS',     'SNS_TIME_API'),
+  ('QMIMSGS',     'SNS_SAM_IOD'),
+  ('QMIMSGS',     'SNS_SAM_IOD_AUTOCAL'),
+  ('RFA',         'CDMA'),
+  ('RF',         'CDMA'),
+  ('RFA',         'COMMON'),
+  ('RF',         'COMMON'),
+  ('RFA',         'GNSS'),
+  ('RF',         'GNSS'),
+  ('RFA',         'GSM'),
+  ('RF',         'GSM'),
+  ('RFA',         'LM'),
+  ('RF',         'LM'),
+  ('RFA',         'LTE'),
+  ('RF',          'LTE'),
+  ('L2_FW',       'L2_FW'),
+  ('DATAIPA',    'DATAMODEM'),
+  ('CORE',  'WIREDCONNECTIVITY'), 
+  ('RFA',         'MEAS'),
+  ('RF',         'MEAS'),
+  ('RFA',         'WCDMA'),
+  ('RF',         'WCDMA'),
+  ('RFLM',        'RFLM'),
+  ('RF',        'RFLM'),
+  ('RFMODEM',     'RFLM'),
+  ('RF',     'RFLM'),
+  ('RFMODEM',     'QLNK'),
+  ('RF',     'QLNK'),
+  ('RFMODEM',     'DM'),
+  ('RF',     'DM'),
+  ('RFMODEM',     'DTR'),
+  ('RF',     'DTR'),
+  ('RF',     'RFMODEM'),
+  ('SEC',         'SSL'),
+  ('TDSCDMA',     'TDSCDMA'),
+  ('UTILS',       'A2'),
+  ('UTILS',       'UTILS'),
+  ('UTILS',       'OSYS'),
+  ('UTILS',       'PUBLIC'),
+  ('UTILS',       'QSH'),
+  ('UTILS',       'RTPERSRC'),
+  ('UTILS',       'RTSRC'),
+  ('UTILS',       'RTXSRC'),
+  ('UIM',         'PUBLIC'),
+  ('UIM',         'UIM'),
+  ('WCDMA',       'PUBLIC'),
+  ('WCDMA',       'WCDMA'),
+  ('PERF',       'CLADEHEAP'),  
+  ('RFTECH_GNSS', 'RFTECH_GNSS'),
+  ('RF', 'RFTECH_GNSS'),
+  ('RFDEVICE_INTERFACE', 'RFDEVICE_INTERFACE'),
+  ('RF', 'RFDEVICE_INTERFACE'),
+  ('SSC',         'SSC'),
+]
+
+if gps_env['PRODUCT_LINE'].startswith('MPSS.AT'):
+    rfmodem_variant = 'RFMODEM_ATLAS'
+    gps_env.PrintInfo("Nav HW Gen9 Target: RFMODEM_ATLAS")
+elif gps_env['PRODUCT_LINE'].startswith('MPSS.HE'):
+    rfmodem_variant = 'RFMODEM_HERCULES'
+    gps_env.PrintInfo("Nav HW Gen9 Target: RFMODEM_HERCULES")
+elif gps_env['PRODUCT_LINE'].startswith('MPSS.HI'):
+    rfmodem_variant = 'RFMODEM_HIMALAYA'
+    gps_env.PrintInfo("Nav HW Gen9 Target: RFMODEM_HIMALAYA")
+elif gps_env['PRODUCT_LINE'].startswith('MPSS.CE'):
+    rfmodem_variant = 'RFMODEM_CERBERUS'
+    gps_env.PrintInfo("Nav HW Gen9 Target: RFMODEM_CERBERUS")
+elif gps_env['PRODUCT_LINE'].startswith('MPSS.HA'):
+    rfmodem_variant = 'RFMODEM_HABANERO'
+    gps_env.PrintInfo("Nav HW Gen9 Target: RFMODEM_HABANERO")
+else:
+    gps_env.PrintInfo("Target unknown to GPS.  Request GPS team to add necessary support")
+
+gps_public_api_list = gps_public_api_list + [(rfmodem_variant, 'RFLM'),
+                                             (rfmodem_variant, 'QLNK'),
+                                             (rfmodem_variant, 'DM'),
+                                             (rfmodem_variant, 'RFMODEM'),
+                                             (rfmodem_variant, 'DTR')]
+
+if 'USES_GNSS_SA' in env:
+    gps_public_api_list.append(('STUBS',         'STUBS'))
+
+for api_area,api_name in gps_public_api_list:
+  gps_env.RequirePublicApi([api_name], area=api_area)
+        
+# Determine the NavHW Generation
+# USES_FEATURE_GNSS_NAVHW_GEN9 moved to gps/gnss/mgp/me/build/gnss_mgp_me.api
+gps_env.Append(CPPDEFINES = " FEATURE_GNSS_NAVHW_GEN9")
+
+if 'USES_FEATURE_GNSS_NAVHW_GEN9_VTV1' in gps_env:
+    gps_env.Append(CPPDEFINES = " FEATURE_GNSS_NAVHW_GEN9_VTV1")
+
+# Require these for all components within the SU as they all have compile time
+# variation.  In the future this can be pushed down to the component .scons
+# files only for components that have compile time variation.
+#--------------------------------------------------------------------------------
+# Publish Protected Include Paths for just GPS
+#--------------------------------------------------------------------------------
+gps_env.PublishProtectedApi('GPS_COMMON', ['${GPS_ROOT}/cust/inc',
+                                       '${GPS_ROOT}/variation/inc',
+                                       '${GPS_ROOT}/gnss/common/inc',
+                                       '${GPS_ROOT}/gnss/diag/src',
+                                       '${GPS_ROOT}/gnss/inc',
+                                       '${GPS_ROOT}/gnss/os_api/inc',
+                                       '${GPS_ROOT}/gnss/ppm/inc',
+                                       '${GPS_ROOT}/gnss/ppm/src',
+                                      ])
+        
+if 'USES_ENABLE_CGPS_LBS_TASK' in gps_env:
+    gps_env.PublishProtectedApi('GPS_COMMON', ['${GPS_ROOT}/gnss/lbs/inc'])
+else:  # LocMW
+    gps_env.PublishProtectedApi('GPS_COMMON', ['${GPS_ROOT}/gnss/loc_mw/inc',
+                                           '${GPS_ROOT}/gnss/loc_mw/src',
+                                          ])    
+
+gps_env.PublishProtectedApi('GPS_MGP', ['${GPS_ROOT}/gnss/mgp/inc',
+                                    '${GPS_ROOT}/gnss/mgp/common/inc',
+                                   ])
+
+gps_env.PublishProtectedApi('GPS_MGPME', ['${GPS_ROOT}/gnss/mgp/me/'+gps_env['GPS_ME_FOLDER']+'/common/inc',
+                                          '${GPS_ROOT}/gnss/mgp/me/'+gps_env['GPS_ME_FOLDER']+'/gpsfft/inc',
+                                          '${GPS_ROOT}/gnss/mgp/me/'+gps_env['GPS_ME_FOLDER']+'/gpsfft/src/common/src',
+                                          '${GPS_ROOT}/gnss/mgp/me/'+gps_env['GPS_ME_FOLDER']+'/inc',
+                                          '${GPS_ROOT}/gnss/mgp/me/'+gps_env['GPS_ME_FOLDER']+'/mc/inc',
+                                          '${GPS_ROOT}/gnss/mgp/me/'+gps_env['GPS_ME_FOLDER']+'/mc/src',
+                                          '${GPS_ROOT}/gnss/mgp/me/'+gps_env['GPS_ME_FOLDER']+'/pgi/inc',
+                                          '${GPS_ROOT}/gnss/mgp/me/'+gps_env['GPS_ME_FOLDER']+'/pgi/src',
+                                          '${GPS_ROOT}/gnss/mgp/me/'+gps_env['GPS_ME_FOLDER']+'/pp/inc',
+                                          '${GPS_ROOT}/gnss/mgp/me/'+gps_env['GPS_ME_FOLDER']+'/pp/src',
+                                         ])
+                                         
+if 'USES_FEATURE_GNSS_NAVBB_HT_VTV1_HW' in gps_env: 
+    gps_env.PublishProtectedApi('GPS_MGPME', ['${GPS_ROOT}/gnss/mgp/me/'+gps_env['GPS_ME_FOLDER']+'/cc/inc',
+                                              '${GPS_ROOT}/gnss/mgp/me/'+gps_env['GPS_ME_FOLDER']+'/cc/inc/VT',
+                                              '${GPS_ROOT}/gnss/mgp/me/'+gps_env['GPS_ME_FOLDER']+'/cc/src'])
+elif 'USES_FEATURE_GNSS_NAVBB_VTV2_HW' in gps_env:
+    gps_env.PublishProtectedApi('GPS_MGPME', ['${GPS_ROOT}/gnss/mgp/me/'+gps_env['GPS_ME_FOLDER']+'/cc/VTv2/inc',
+                                              '${GPS_ROOT}/gnss/mgp/me/'+gps_env['GPS_ME_FOLDER']+'/cc/VTv2/src'])
+elif 'USES_FEATURE_GNSS_NAVBB_VTV2_1_HW' in gps_env:
+    gps_env.PublishProtectedApi('GPS_MGPME', ['${GPS_ROOT}/gnss/mgp/me/'+gps_env['GPS_ME_FOLDER']+'/cc/VTv2_1/inc',
+                                              '${GPS_ROOT}/gnss/mgp/me/'+gps_env['GPS_ME_FOLDER']+'/cc/VTv2_1/src'])
+elif 'USES_FEATURE_GNSS_NAVBB_VTV4L_HW' in gps_env:
+    gps_env.PublishProtectedApi('GPS_MGPME', ['${GPS_ROOT}/gnss/mgp/me/'+gps_env['GPS_ME_FOLDER']+'/cc/VTv4L/inc',
+                                              '${GPS_ROOT}/gnss/mgp/me/'+gps_env['GPS_ME_FOLDER']+'/cc/VTv4L/src'])                                              
+                                              
+else:  # USES_FEATURE_GNSS_NAVBB_VTV4_HW
+    gps_env.PublishProtectedApi('GPS_MGPME', ['${GPS_ROOT}/gnss/mgp/me/'+gps_env['GPS_ME_FOLDER']+'/cc/VTv4/inc',
+                                              '${GPS_ROOT}/gnss/mgp/me/'+gps_env['GPS_ME_FOLDER']+'/cc/VTv4/src'])
+
+gps_env.PrintInfo("Nav HW "+gps_env['GPS_ME_FOLDER']+" Target")
+gps_env.PublishProtectedApi('GPS_MGPME', ['${GPS_ROOT}/gnss/mgp/me/'+gps_env['GPS_ME_FOLDER']+'/navrx/inc'])
+gps_env.PublishPrivateApi('MGP', ['${GPS_ROOT}/gnss/mgp/me/'+gps_env['GPS_ME_FOLDER']+'/navrx/inc'])
+                                         
+gps_env.PublishProtectedApi('GPS_PDCOMMS', ['${GPS_ROOT}/gnss/pd_comms/pd_comms_tcp/inc',
+                                        '${GPS_ROOT}/gnss/pd_comms/pd_comms_wms/inc',
+                                        '${GPS_ROOT}/gnss/pd_comms/pd_comms_wms/src',
+                                        '${GPS_ROOT}/gnss/pd_comms/pd_comms_tcp/src',
+                                        '${GPS_ROOT}/gnss/pd_comms/inc',
+                                       ])
+
+gps_env.PublishProtectedApi('GPS_SENSORS', ['${GPS_ROOT}/gnss/samlite/inc',
+                                        '${GPS_ROOT}/gnss/sdp/inc',
+                                        '${GPS_ROOT}/gnss/sdp/src',
+                                        '${GPS_ROOT}/gnss/slim/common/client/inc',
+                                        '${GPS_ROOT}/gnss/slim/common/core/inc',
+                                        '${GPS_ROOT}/gnss/slim/mpss/inc',
+                                       ])
+                                       
+gps_env.PublishProtectedApi('GPS_SMCOMMON', ['${GPS_ROOT}/gnss/sm/common/inc',
+                                         '${GPS_ROOT}/gnss/sm/common/src',
+                                         '${GPS_ROOT}/gnss/sm/gm/inc',
+                                         '${GPS_ROOT}/gnss/sm/gm/src',
+                                         '${GPS_ROOT}/gnss/sm/inc',
+                                         '${GPS_ROOT}/gnss/sm/lm/inc',
+                                         '${GPS_ROOT}/gnss/sm/lm/src',
+                                         '${GPS_ROOT}/gnss/sm/prot',
+                                         '${GPS_ROOT}/gnss/sm/oem/inc',
+                                        ])
+                                        
+gps_env.PublishProtectedApi('GPS_SMTM_1X', ['${GPS_ROOT}/gnss/sm/tm/1x_cp/inc',
+                                        '${GPS_ROOT}/gnss/sm/tm/1x_cp/src',
+                                        '${GPS_ROOT}/gnss/sm/tm/1x_up/inc',
+                                        '${GPS_ROOT}/gnss/sm/tm/1x_up/jgps/inc',
+                                        '${GPS_ROOT}/gnss/sm/tm/1x_up/prot',
+                                        '${GPS_ROOT}/gnss/sm/tm/1x_up/src',
+                                        '${GPS_ROOT}/gnss/sm/tm/1x_up/vx/inc',
+                                        '${GPS_ROOT}/gnss/sm/tm/1x_up/vx/src',
+                                       ])
+gps_env.PublishProtectedApi('GPS_SMTM_COMMON', ['${GPS_ROOT}/gnss/sm/tm/gfc_qmi/inc',
+                                            '${GPS_ROOT}/gnss/sm/tm/gfc_qmi/src',
+                                            '${GPS_ROOT}/gnss/sm/tm/inc',
+                                            '${GPS_ROOT}/gnss/sm/tm/is801/inc',
+                                            '${GPS_ROOT}/gnss/sm/tm/pdapi/inc',
+                                            '${GPS_ROOT}/gnss/sm/tm/prot',
+                                            '${GPS_ROOT}/gnss/sm/tm/src',
+                                           ])
+
+gps_env.PublishProtectedApi('GPS_SMTM_LPP', ['${GPS_ROOT}/gnss/sm/tm/lpp_common/inc',
+                                         '${GPS_ROOT}/gnss/sm/tm/lpp_cp/inc',
+                                         '${GPS_ROOT}/gnss/sm/tm/lpp_up/inc',
+                                        ])
+
+gps_env.PublishProtectedApi('GPS_SMTM_UMTS', ['${GPS_ROOT}/gnss/sm/tm/umts_common/inc',
+                                          '${GPS_ROOT}/gnss/sm/tm/umts_cp/inc',
+                                          '${GPS_ROOT}/gnss/sm/tm/umts_cp/gsm/inc',
+                                          '${GPS_ROOT}/gnss/sm/tm/umts_cp/gsm/src',
+                                          '${GPS_ROOT}/gnss/sm/tm/umts_cp/prot',
+                                          '${GPS_ROOT}/gnss/sm/tm/umts_cp/wcdma/inc',
+                                          '${GPS_ROOT}/gnss/sm/tm/umts_cp/wcdma/src',
+                                          '${GPS_ROOT}/gnss/sm/tm/umts_cp/ss/inc',
+                                          '${GPS_ROOT}/gnss/sm/tm/umts_up/supl/inc',
+                                          '${GPS_ROOT}/gnss/sm/tm/umts_up/inc',
+                                         ])
+                                         
+
+gps_env.AddUsesFlags('USES_FEATURE_GNSS_TDP_20')      # SCons level
+gps_env.Append(CPPDEFINES = " FEATURE_GNSS_TDP_20")   # TDP 2.0 specific modem code
+gps_env.PublishProtectedApi('GPS_TDP', ['${GPS_ROOT}/gnss/tle/2_0/src/xta/inc',
+                                      '${GPS_ROOT}/gnss/tle/2_0/src/common/inc',
+                                      '${GPS_ROOT}/gnss/tle/2_0/src/hal/inc',
+                                      '${GPS_ROOT}/gnss/tle/2_0/src/dbm/inc',
+                                      '${GPS_ROOT}/gnss/tle/2_0/src/ptm/inc',
+                                      '${GPS_ROOT}/gnss/tle/2_0/src/test/inc',
+                                      '${GPS_ROOT}/gnss/tle/2_0/src/wwan/inc',
+                                      '${GPS_ROOT}/gnss/tle/2_0/inc',
+                                      '${GPS_ROOT}/gnss/gdt/2_0/inc',
+                                     ])
+
+#--------------------------------------------------------------------------------
+# Require Protected Include Paths for just GPS
+#--------------------------------------------------------------------------------
+gps_env.RequireProtectedApi(['GPS_COMMON',
+                         'GPS_MGP',
+                         'GPS_MGPME',
+                         'GPS_PDCOMMS',
+                         'GPS_SMCOMMON',
+                         'GPS_SENSORS',
+                         'GPS_SMTM_1X',
+                         'GPS_SMTM_COMMON',
+                         'GPS_SMTM_LPP',
+                         'GPS_SMTM_UMTS',
+                         'GPS_TDP',
+                        ])
+
+#### SCONSCOP PHASE2 CLEANUP ################################################
+#Start public VIOLATIONS
+gps_env.PublishPrivateApi('VIOLATIONS',[
+        '${INC_ROOT}/utils/osys',  
+        ])
+gps_env.RequirePrivateApi(['VIOLATIONS'])
+#############################################################################
+
+# Workaround for C++ compile failures due to inline C functions
+gps_env.Append(CFLAGS="-D_NO_CPP_INLINES ")
+
+#--------------------------------------------------------------------------------
+# for MCS MSG Router
+#--------------------------------------------------------------------------------
+if 'USES_MSGR' in gps_env:
+  gps_env.AddUMID('${BUILDPATH}/gps.umid', ['../api/gnss_api.h'])
+
+#--------------------------------------------------------------------------------
+# Use the CleanPack tool to remove non-shipped files
+#--------------------------------------------------------------------------------
+gps_env.CleanPack('CLEANPACK_TARGET', gps_env.FindFiles('*', '../gnss_tools/internal'))
+gps_env.CleanPack('CLEANPACK_TARGET', gps_env.FindFiles('*', '../gnss_tools/stability_scripts'))
+gps_env.CleanPack('CLEANPACK_TARGET', gps_env.FindFiles('*', '../pack'))
+
+# Remove all min files from being shipped.  
+gps_env.CleanPack('CLEANPACK_TARGET', gps_env.FindFiles('*.min', '..'))
+
+# Load cleanpack script to remove private files etc. from customer builds:
+if os.path.exists('gps_cleanpack.py'):
+    gps_env.LoadToolScript('gps_cleanpack.py')
+    
+#--------------------------------------------------------------------------------
+# Enable High and Medium Warnings to Error
+#--------------------------------------------------------------------------------
+# Disable Deprecated API warning to error.  Deprecated API warning is displayed
+gps_env.Append(HEXAGON_WARN = ' -Werror -Wno-error=deprecated-declarations')
+gps_env.Append(HEXAGONCC_WARN = ' -Werror -Wno-error=deprecated-declarations -Wno-typedef-redefinition -Wno-enum-compare -Wno-c++11-narrowing -Wno-gnu-folding-constant')
+gps_env.Append(HEXAGONCXX_WARN = ' -Werror -Wno-error=deprecated-declarations -Wno-typedef-redefinition -Wno-enum-compare -Wno-c++11-narrowing -Wno-gnu-folding-constant')
+gps_env.Append(HEXAGONCC_WARN = ' -Wno-strict-prototypes')
+gps_env.Append(HEXAGONCXX_WARN = ' -Wno-strict-prototypes')
+
+if os.environ.get('HEXAGON_RTOS_RELEASE').startswith('8.5'):
+    gps_env.Append(HEXAGONCC_WARN = ' -Wno-implicit-int-float-conversion')
+    gps_env.Append(HEXAGONCXX_WARN = ' -Wno-implicit-int-float-conversion')
+
+#-------------------------------------------------------------------------------
+# Inject WLE flag after determining if WLE is enabled on this target and 
+# verifying that it is an MSM target
+#-------------------------------------------------------------------------------
+if 'USES_FEATURE_CGPS_WLE_ENABLED' in gps_env and gps_env['CHIPSET'].startswith(  ('msm', 'sdm') ):
+    gps_env.PrintInfo("WLE supported")
+    gps_env.AddUsesFlags('USES_FEATURE_CGPS_WLE')    # SCons level
+    gps_env.Append(CPPDEFINES = " FEATURE_CGPS_WLE")  # Modem level
+else:
+    gps_env.PrintInfo("WLE not supported")
+
+#-------------------------------------------------------------------------------
+# Inject Legacy CXM flag as the following targets have older interface
+#-------------------------------------------------------------------------------
+if gps_env['PRODUCT_LINE'].startswith('MPSS.JO') or \
+   gps_env['PRODUCT_LINE'].startswith('MPSS.BO'):
+    gps_env.Append(CPPDEFINES = " FEATURE_CGPS_GIT_LEGACY_CXM")  # Modem level
+
+#-------------------------------------------------------------------------------- 
+# Force include for comdef.h type overrides. 
+# MPSS-specific headers with build configurations
+#-------------------------------------------------------------------------------
+gps_env.Append(CCFLAGS = " -include ${GPS_ROOT}/gnss/inc/loc_types.h ") 
+
+#-------------------------------------------------------------------------------
+# Enable GAL for all targets
+#-------------------------------------------------------------------------------
+gps_env.PrintInfo("SBAS supported")
+gps_env.AddUsesFlags('USES_GNSS_SBAS')
+
+gps_env.PrintInfo("GAL supported")
+gps_env.AddUsesFlags('USES_GNSS_GAL')
+
+gps_env.PrintInfo("GAL E1C supported")
+gps_env.AddUsesFlags('USES_GNSS_GAL_E1C')
+
+gps_env.PrintInfo("NavIC USES_GNSS_NAVIC defined")
+gps_env.AddUsesFlags('USES_GNSS_NAVIC')
+
+#-------------------------------------------------------------------------------
+# Print information if GTS is enabled on this target
+#-------------------------------------------------------------------------------
+if 'USES_FEATURE_LOC_GTS_SUPPORT' in gps_env :
+    gps_env.PrintInfo("GTS supported")
+else:
+    gps_env.PrintInfo("GTS not supported")
+
+if 'USES_FEATURE_LOC_GTS_TTR_SUPPORT' in gps_env :
+    gps_env.PrintInfo("GTS TTR supported")
+else:
+    gps_env.PrintInfo("GTS TTR not supported")
+   
+#-------------------------------------------------------------------------------
+# Inject Dynamic Memory flags for targets that enable it and
+# only for MSM targets which have APSS to provide the necessary memory and 
+# never for RUMI builds
+#-------------------------------------------------------------------------------
+if 'USES_FEATURE_GNSS_DYNAMIC_HEAP_MEM_ENABLED' in gps_env and \
+   gps_env['CHIPSET'].startswith( ('msm', 'sdm') ) and  \
+   not string.count(gps_env['BUILD_ID'].lower(), 'rumi'):
+    gps_env.PrintInfo("Dynamic Memory Enabled")
+    gps_env.Append(CPPDEFINES = " FEATURE_GNSS_DYNAMIC_SP_MEM_ALLOCATION ")  # Modem level
+    gps_env.Append(CPPDEFINES = " FEATURE_GNSS_HLOS_HEAP_DYN_MEM ")  # Modem level
+else:
+    gps_env.PrintInfo("Dynamic Memory Disabled")
+
+#-------------------------------------------------------------------------------
+# If a DTF build is being generated, enable GPS DTF features
+#-------------------------------------------------------------------------------
+if string.count(gps_env['BUILD_ID'].upper(), 'DTF'):
+   gps_env.PrintInfo("FEATURE_GNSS_DTF and FEATURE_GNSS_QSH Enabled")
+   gps_env.Append(CPPDEFINES = " FEATURE_GNSS_DTF ")
+   gps_env.Append(CPPDEFINES = " FEATURE_GNSS_QSH ")
+   gps_env.AddUsesFlags('USES_GNSS_DTF')
+
+#-------------------------------------------------------------------------------
+# Enable the proper HW flags for certain targets
+# See gnss_mgpme_navbb.api for the chipsets that correspond to each HW variant
+#-------------------------------------------------------------------------------
+if 'USES_FEATURE_GNSS_NAVBB_VTV4_HW' in gps_env: 
+    gps_env.Append(CPPDEFINES = "FEATURE_GNSS_HW_GEN9VTV4 ")
+    gps_env.Append(CPPDEFINES = "FEATURE_GNSS_HW_GEN9VTV2 ")
+    gps_env.Append(CPPDEFINES = " FEATURE_GNSS_VT ")
+    gps_env.AddUsesFlags('USES_GNSS_VTV4')
+    gps_env.AddUsesFlags('USES_GNSS_VTV2')
+    gps_env.AddUsesFlags('USES_GNSS_VT')
+    gps_env.PrintInfo("GNSS VTv4 HW") 
+elif 'USES_FEATURE_GNSS_NAVBB_VTV4L_HW' in gps_env: 
+    gps_env.Append(CPPDEFINES = "FEATURE_GNSS_HW_GEN9VTV4L ")
+    gps_env.Append(CPPDEFINES = "FEATURE_GNSS_HW_GEN9VTV2 ")
+    gps_env.Append(CPPDEFINES = " FEATURE_GNSS_VT ")
+    gps_env.AddUsesFlags('USES_GNSS_VTV4L')
+    gps_env.AddUsesFlags('USES_GNSS_VTV2')
+    gps_env.AddUsesFlags('USES_GNSS_VT')
+    gps_env.PrintInfo("GNSS VTv4L HW") 
+elif 'USES_FEATURE_GNSS_NAVBB_VTV2_1_HW' in gps_env: 
+    gps_env.Append(CPPDEFINES = "FEATURE_GNSS_HW_GEN9VTV2_1 ")  # Modem Level
+    gps_env.Append(CPPDEFINES = "FEATURE_GNSS_HW_GEN9VTV2 ")  # Modem Level
+    gps_env.Append(CPPDEFINES = " FEATURE_GNSS_VT ")  # Modem Level
+    gps_env.AddUsesFlags('USES_GNSS_VTV2_1')    # SCons level
+    gps_env.AddUsesFlags('USES_GNSS_VTV2')    # SCons level
+    gps_env.AddUsesFlags('USES_GNSS_VT')    # SCons level
+    gps_env.PrintInfo("GNSS VTv2.1 HW") 
+elif 'USES_FEATURE_GNSS_NAVBB_VTV2_HW' in gps_env: 
+    gps_env.Append(CPPDEFINES = "FEATURE_GNSS_HW_GEN9VTV2 ")  # Modem Level
+    gps_env.Append(CPPDEFINES = " FEATURE_GNSS_VT ")  # Modem Level
+    gps_env.AddUsesFlags('USES_GNSS_VTV2')    # SCons level
+    gps_env.AddUsesFlags('USES_GNSS_VT')    # SCons level
+    gps_env.PrintInfo("GNSS VTv2 HW") 
+elif 'USES_FEATURE_GNSS_NAVBB_HT_VTV1_HW' in gps_env: 
+    gps_env.Append(CPPDEFINES = " FEATURE_GNSS_VT ")  # Modem Level
+    gps_env.AddUsesFlags('USES_GNSS_VT')    # SCons level
+    gps_env.PrintInfo("GNSS VT HW") 
+else:
+    env.PrintError("GPS Gen9 Engine HW is not properly defined")
+    env.PrintError("  Ping gps.int for support")
+    exit(-200)
+
+#-------------------------------------------------------------------------------
+# Enable BUP only for certain targets and all VT targets.  
+# It will be enabled for all targets after further validation
+#-------------------------------------------------------------------------------
+if gps_env['CHIPSET'].startswith(( "msm8998")) or 'USES_GNSS_VT' in gps_env:
+    gps_env.Append(CPPDEFINES = " FEATURE_GNSS_BUP ")  # Modem level
+    gps_env.PrintInfo("BUP Enabled")
+
+#-------------------------------------------------------------------------------
+# Enable Sensor Memory Optimizations based on global flags
+#-------------------------------------------------------------------------------
+if 'USES_GNSS_LOWMEM' in gps_env or \
+   'USES_FEATURE_GNSS_DISABLE_SENSOR_ASSISTANCE' in gps_env:
+    gps_env.AddUsesFlags('USES_FEATURE_GNSS_REDUCED_MEMORY_SENSOR')    # SCons level
+    gps_env.Append(CPPDEFINES = " FEATURE_GNSS_REDUCED_MEMORY_SENSOR ")  # Modem level
+
+#-------------------------------------------------------------------------------
+# NHz Enablement has been moved to custcgps.h
+#-------------------------------------------------------------------------------
+    
+#-------------------------------------------------------------------------------
+# Enable LPPe Protocol Feature for all targets except for APQ
+#-------------------------------------------------------------------------------
+if 'USES_GNSS_SA' not in gps_env:
+    gps_env.Append(CPPDEFINES = " FEATURE_GNSS_LPPE")  # Modem level
+    gps_env.AddUsesFlags('USES_FEATURE_GNSS_LPPE')    # SCons level
+    gps_env.PrintInfo("GNSS LPPe Enabled")
+else:
+    gps_env.PrintInfo("GNSS LPPe disabled")
+
+#-------------------------------------------------------------------------------
+# Enable QZSS with Qualified Enablement for all targets
+#-------------------------------------------------------------------------------
+gps_env.AddUsesFlags('USES_GNSS_QZSS')    # SCons level
+gps_env.PrintInfo("  QZSS Qualified Enabled") 
+
+#-------------------------------------------------------------------------------
+# Enable C Language Analyzer
+#-------------------------------------------------------------------------------
+gps_env.AddUsesFlags('USES_FEATURE_GNSS_CLANG_WARNINGS')
+if 'USES_FEATURE_GNSS_CLANG_WARNINGS' in gps_env: 
+    # Enables scanning and puts all of the HTML logs into the /sa directory
+    SA_LOG_DIRECTORY = '${GPS_ROOT}/sa'
+    gps_env.Append( CCFLAGS = ' --compile-and-analyze ' + SA_LOG_DIRECTORY )
+    gps_env.CleanPack( 'CLEANPACK_TARGET', gps_env.FindFiles('*', SA_LOG_DIRECTORY))
+
+    # Disable some checkers until they can be addressed
+    gps_env.Append( CCFLAGS = ' -Xanalyzer -analyzer-disable-checker=core.uninitialized.Branch ')
+    gps_env.Append( CCFLAGS = ' -Xanalyzer -analyzer-disable-checker=core.uninitialized.Assign ')
+    gps_env.Append( CCFLAGS = ' -Xanalyzer -analyzer-disable-checker=core.uninitialized.ArraySubscript ')
+    gps_env.Append( CCFLAGS = ' -Xanalyzer -analyzer-disable-checker=core.NullDereference ')
+    gps_env.Append( CCFLAGS = ' -Xanalyzer -analyzer-disable-checker=core.DivideZero ')
+    gps_env.Append( CCFLAGS = ' -Xanalyzer -analyzer-disable-checker=core.uninitialized.UndefReturn ')
+    gps_env.Append( CCFLAGS = ' -Xanalyzer -analyzer-disable-checker=core.UndefinedBinaryOperatorResult ')
+    gps_env.Append( CCFLAGS = ' -Xanalyzer -analyzer-disable-checker=core.CallAndMessage ')
+    gps_env.Append( CCFLAGS = ' -Xanalyzer -analyzer-disable-checker=deadcode.DeadStores ')
+    gps_env.Append( CCFLAGS = ' -Xanalyzer -analyzer-disable-checker=alpha.core.FixedAddr ')
+    gps_env.Append( CCFLAGS = ' -Xanalyzer -analyzer-disable-checker=core.UndefinedBinaryOperatorResult ')
+    gps_env.Append( CCFLAGS = ' -Xanalyzer -analyzer-disable-checker=core.CallAndMessage ')  
+    gps_env.Append( CCFLAGS = ' -Xanalyzer -analyzer-disable-checker=cplusplus.NewDeleteLeaks ')  
+    gps_env.Append( CCFLAGS = ' -Xanalyzer -analyzer-disable-checker=unix.cstring.NullArg ')  
+    gps_env.Append( CCFLAGS = ' -Xanalyzer -analyzer-disable-checker=unix.MismatchedDeallocator ')  
+    gps_env.Append( CCFLAGS = ' -Xanalyzer -analyzer-disable-checker=unix.Malloc ')  
+    
+    # Change the clang_sa_warning to errors
+    gps_env.Append( CCFLAGS = ' --analyzer-Werror ')
+    
+    # Ignore unused command line arguments
+    gps_env.Append( CCFLAGS = ' -Wno-error=unused-command-line-argument ')
+    
+    gps_env.PrintInfo( "Enable CLang output to " + SA_LOG_DIRECTORY)
+
+#--------------------------------------------------------------------------------
+# If Island mode is supported, add the necessary compile flags
+#--------------------------------------------------------------------------------
+if 'USES_ISLAND_FEATURE' in gps_env and \
+   not gps_env['PRODUCT_LINE'].startswith('MPSS.HA'):  # Enables Island code compilation except for HA targets
+    gps_env.PrintInfo( "uImage Feature Enabled")
+    gps_env.Append(CPPDEFINES = " FEATURE_GNSS_UIMAGE_SUPPORT ")  # Modem Level
+    gps_env.AddUsesFlags('USES_GNSS_ISLAND_COMPILE')  # Scons Level - Compile
+    gps_env.Append(CPPDEFINES = " FEATURE_CC_USES_UTIMER ")
+    
+    # Enables Island code linking if not a test build and not v1.0 HW
+    if 'USES_ISLAND' in gps_env:
+        gps_env.PrintInfo( "uImage Linking Enabled")
+        gps_env.AddUsesFlags('USES_GNSS_ISLAND_LINK')  # Scons Level - Link
+        gps_env.Append(CPPDEFINES = " FEATURE_GNSS_UIMAGE_LINK_SUPPORT ")
+        
+        #-------------------------------------------------------------------------------
+        # use of multi island
+        #-------------------------------------------------------------------------------
+        # Legacy targets do not support Multi Island
+        if not gps_env['CHIPSET'].startswith( ('sdm660',
+                                               'sdm845',
+                                               'mdm9665',
+                                               'sdm670',
+                                               'sm6150',
+                                               'sm7150',
+                                               'rennell',
+                                               'nicobar',
+                                               'kamorta',
+                                               'aminiaq',
+                                               'divar',
+                                               'qtang2',
+                                              )): 
+            gps_env.Append(CPPDEFINES = " FEATURE_GNSS_MULTI_ISLAND")  # Modem Level
+            gps_env.PrintInfo(" Multi-island is supported")
+        
+        #--------------------------------------------------------------------------------
+        # HW island feature support
+        #--------------------------------------------------------------------------------
+        if not gps_env['CHIPSET'].startswith( ('sdm660',
+                                               'sdm845',
+                                               'mdm9665',
+                                               'sdm670',
+                                               'sdx24',
+                                               'sm6150',
+                                               'sm7150',
+                                               'rennell',
+                                               'nicobar',
+                                               'kamorta',
+                                               'aminiaq',
+                                               'divar',
+                                               'qtang2',
+                                             ) ):
+            gps_env.Append(CPPDEFINES = " FEATURE_GNSS_HW_ISLAND")  # Modem Level
+            gps_env.PrintInfo(" GNSS HW-island is supported")
+        else:
+            gps_env.PrintInfo(" GNSS HW-island is NOT supported")
+
+
+#--------------------------------------------------------------------------------
+# If Gen9, add to signal buffer until Dynamic Memory is enabled
+#--------------------------------------------------------------------------------
+if 'USES_FEATURE_GNSS_NAVHW_GEN9' in gps_env or \
+   'USES_FEATURE_GNSS_NAVHW_GEN9_VTV1' in gps_env:
+    gps_env.Append(CPPDEFINES = " FEATURE_GNSS_EXTENDED_SIG_PROC_MEMORY ")  # Modem Level
+    gps_env.Append(CPPDEFINES = " FEATURE_GNSS_LEAN_BUILD_DIRECT_MODE ")  # Modem Level
+    gps_env.PrintInfo("Extended Signal Buffer Memory Enabled")
+
+#-------------------------------------------------------------------------------
+# Enable HW controlled Baseband Power up/Power down sequence for certain targets
+#-------------------------------------------------------------------------------
+if gps_env['CHIPSET'].startswith( ('sdm660', 'sdm845', 'mdm9665', 'sdm670','sm6150', 'sm7150') ): 
+    gps_env.Append(CPPDEFINES = " FEATURE_GNSS_BB_HW_SEQUENCE ")  # Modem Level
+    gps_env.PrintInfo("GNSS BB HW Power Sequence Enabled") 
+
+#-------------------------------------------------------------------------------
+# ATC Specific Feature flag enablement to use for resource voting
+#-------------------------------------------------------------------------------
+if 'USES_MODEM_COMPACT' in env and \
+   gps_env['CHIPSET'].startswith( 'mdm9x55' ): 
+    gps_env.Append(CPPDEFINES = " FEATURE_MODEM_ATC_PRESI ")  # Modem Level
+    gps_env.PrintInfo(" Enabled FEATURE_MODEM_ATC_PRESI Flag ")
+
+if 'USES_MODEM_COMPACT' in env and \
+   gps_env['CHIPSET'].startswith( 'sdm660' ): 
+    gps_env.Append(CPPDEFINES = " FEATURE_MODEM_ATC_SDM660 ")  # Modem Level
+
+#-------------------------------------------------------------------------------
+# Disable ESR Mitigation for all targets.
+#-------------------------------------------------------------------------------
+#gps_env.Append(CPPDEFINES = " FEATURE_GNSS_ESR_MITIGATION ")  # Modem Level
+#if gps_env['CHIPSET'].startswith( ('sdm660', 'sdm670') ): 
+#    gps_env.Append(CPPDEFINES = " FEATURE_GNSS_ESR_MITIGATION_NV_ENABLED_DEFAULT ") # Modem Level
+#    gps_env.PrintInfo("Enabled ESR Mitigation by Default")
+
+#-------------------------------------------------------------------------------
+# Disable WiFi-GNSS Indication for certain HW
+#-------------------------------------------------------------------------------
+if gps_env['CHIPSET'].startswith( 'sdm660' ): 
+    gps_env.Append(CPPDEFINES = " FEATURE_GNSS_WIFI_INDICATION_NOT_NEEDED ")  # Modem Level
+    gps_env.PrintInfo(" WiFi-GNSS Indication not needed on this HW ")
+
+#-------------------------------------------------------------------------------
+# Enable Fusion CSM for all targets
+#-------------------------------------------------------------------------------
+#gps_env.PrintInfo(" Enabled Fusion CSM Support")
+#gps_env.AddUsesFlags('USES_FEATURE_GNSS_FUSION_CSM')      # SCons Level
+#gps_env.Append(CPPDEFINES = " FEATURE_GNSS_FUSION_CSM ")  # Modem Level
+
+#-------------------------------------------------------------------------------
+# Enable 1 Million Correlators for certain HW.
+#-------------------------------------------------------------------------------
+if gps_env['CHIPSET'].startswith( ('sdm845',
+                                   'sdx24',
+                                   'sdx55',
+                                   'sdm855',
+                                   'sm8150',
+                                   'sdm1000',
+                                   'saipan',
+                                   'chitwan',
+                                   'bitra',
+                                  )): 
+    gps_env.Append(CPPDEFINES = " FEATURE_GNSS_GEN9_ME_VT_MAX_ACQ_CONFIG ")  # Modem Level
+    gps_env.PrintInfo(" 1 Million Correlators Enabled ")
+
+#-------------------------------------------------------------------------------
+# Add a flag used by and requested by RF software
+#-------------------------------------------------------------------------------
+if gps_env['PRODUCT_LINE'].startswith(("MPSS.HE")):
+    gps_env.Append(CPPDEFINES = " FEATURE_RFA_HERCULES_MODEM ")
+
+#-------------------------------------------------------------------------------
+# Enable Optimistic Position Uncertainty
+#-------------------------------------------------------------------------------
+gps_env.Append(CPPDEFINES = " FEATURE_GNSS_OPTIMISTIC_PUNC ")
+gps_env.PrintInfo(" Optimistic PUNC Enabled ")
+
+#-------------------------------------------------------------------------------
+# Enable XTRA Dynamic Url Selection
+#-------------------------------------------------------------------------------
+gps_env.AddUsesFlags('USES_FEATURE_XTRA3_DYN_URL_SELECTION')  
+gps_env.Append(CPPDEFINES = " FEATURE_XTRA3_DYN_URL_SELECTION ") 
+gps_env.PrintInfo(" Enabled XTRA3 Dynamic Url Selection Feature")
+
+#-------------------------------------------------------------------------------
+# MultiBand Support is enabled by default for all targets except Nicobar, Talos and Moorea.
+# Multiband support is enabled only for 3k variant on Habanero modem
+#-------------------------------------------------------------------------------
+if gps_env['CHIPSET'].startswith( ('nicobar', 'sm6150', 'sm7150', )) or \
+        not('USES_RF_HAS_WTR3925' in env ):
+    gps_env.PrintInfo("MultiBand Support disabled")
+else:
+    gps_env.AddUsesFlags('USES_FEATURE_GNSS_MULTIBAND')      # SCons Level
+    gps_env.Append(CPPDEFINES = " FEATURE_GNSS_MULTIBAND ")  # Modem Level
+    gps_env.PrintInfo(" Enabled MultiBand Support")
+
+  
+#-------------------------------------------------------------------------------
+# Support for external modules to use GPS PPS/DrSync hardware is available 
+# only on HE 1.5
+#-------------------------------------------------------------------------------
+if 'USES_FEATURE_TCXOMGR_PPS_CAL_SUPPORT' in env and \
+  gps_env['PRODUCT_LINE'].startswith(("MPSS.HE.1.5")):
+    gps_env.AddUsesFlags('USES_FEATURE_GNSS_PPS_PULSE_EXTERNAL') # SCons Level
+    gps_env.Append(CPPDEFINES = " FEATURE_GNSS_PPS_PULSE_EXTERNAL ")  # Modem Level
+    gps_env.PrintInfo("Enabled PPS pulse External Support")
+else:
+    gps_env.PrintInfo("Disabled PPS pulse External Support")
+
+#-------------------------------------------------------------------------------
+# See if the ssc folder is available on this modem
+#-------------------------------------------------------------------------------
+if gps_env.PathExists( "${GPS_ROOT}/../ssc"):
+    gps_env.AddUsesFlags('USES_FEATURE_SSC_API_AVAILABLE') # SCons Level
+    gps_env.PrintInfo("  SSC folder found.  Removing GPS instance of SSC API")
+
+#-------------------------------------------------------------------------------
+# Indicate which modem has GPS for proper power-voting
+#-------------------------------------------------------------------------------
+env.AddServRegService(['MODEM_MODEM'],
+                       {
+                          'provider' : 'gps',
+                          'service'  : 'gps_service',
+                       })
+
+#--------------------------------------------------------------------------------
+# Enable OTFSA for Nicobar targets
+#--------------------------------------------------------------------------------
+if gps_env['CHIPSET'].startswith( ('nicobar') ): 
+    gps_env.Append(CPPDEFINES = "FEATURE_GNSS_MC_UIMAGE_VTV1_OTFSA")  # Modem Level
+
+
+#-------------------------------------------------------------------------------
+# Enable 5G blanking only for Fusion Targets
+#-------------------------------------------------------------------------------
+if 'fusion' in gps_env['BUILD_ID']: 
+    gps_env.AddUsesFlags('USES_GNSS_5G_BLANKING')    # SCons level
+    gps_env.Append(CPPDEFINES = " FEATURE_GNSS_5G_BLANKING ")  # Modem Level
+    gps_env.PrintInfo("  5G Blanking is enabled for Fusion Builds") 
+
+#-------------------------------------------------------------------------------
+# Enable NAVIC Constellation
+#-------------------------------------------------------------------------------
+# gps_env.Append(CPPDEFINES = " FEATURE_GNSS_NAVIC_ENABLE_TEST_MODE ")
+# gps_env.PrintInfo(" NAVIC Constellation Enabled ")
+
+#-------------------------------------------------------------------------------
+# Enable Automotive features on SDX24 HE.2.0 only and
+# Allow command line enablement of Automotive Configuration
+#-------------------------------------------------------------------------------
+if 'USES_FEATURE_GNSS_FORCE_AUTOMOTIVE_CONFIG' in env or \
+   ( gps_env['PRODUCT_LINE'].startswith(("MPSS.HE.2.0")) and \
+     gps_env['CHIPSET'].startswith(('sdx24')) ):
+    gps_env.Append(CPPDEFINES = " FEATURE_AUTOMOTIVE_SP ")  # Modem Level
+    gps_env.PrintInfo("  Automotive features are enabled") 
+
+#-------------------------------------------------------------------------------
+# For certain customers, enable Premium SAP configuration as default which
+# will match their configuration
+#-------------------------------------------------------------------------------
+#gps_env.Append(CPPDEFINES = " FEATURE_GNSS_PREMIUM_SAP_DEFAULT ")  # Modem Level
+#gps_env.PrintInfo("  Enable Default Premium SAP Configuration") 
+
+
+#-------------------------------------------------------------------------------
+# Enable remote qtimer sync for fusion targets
+#-------------------------------------------------------------------------------
+if 'rmtefs' in gps_env['BUILD_ID'] and \
+   'USES_PDS_EXT' not in gps_env: 
+    gps_env.Append(CPPDEFINES = " FUSION_REMOTE_QTIMER_SYNC ")  # Modem Level
+    gps_env.PrintInfo("  Fusion remote qtimer sync enabled") 
+
+#--------------------------------------------------------------------------------
+# Bring Up Flag for targets that are actively in Bringup and need specific workarounds
+#--------------------------------------------------------------------------------
+if gps_env['CHIPSET'].startswith(( 'rennell',
+                                 )):
+    gps_env.Append(CPPDEFINES = " FEATURE_GNSS_BRINGUP_WORKAROUNDS ")
+    gps_env.PrintInfo("!!!!!Bring up Workarounds in effect for this target!!!!!")
+
+#--------------------------------------------------------------------------------
+# Navic to be enabled by default on Saipan and Rennell only
+# Navic to be enabled by default for 3k variant only incase of kamorta
+#--------------------------------------------------------------------------------
+if gps_env['CHIPSET'].startswith(( 'rennell', 'saipan',)) or \
+    ('USES_RF_HAS_WTR3925' in env ):
+    gps_env.Append(CPPDEFINES = " FEATURE_GNSS_ENABLE_NAVIC_BY_DEFAULT ")
+    gps_env.PrintInfo("Navic enabled by default")
+
+#--------------------------------------------------------------------------------
+# PMIC RTC based GPS time propagation is disabled for all Targets
+#--------------------------------------------------------------------------------
+gps_env.PrintInfo("  PMIC RTC GPS Time propagation is disabled")
+
+#--------------------------------------------------------------------------------
+# Allow Global QWES flag to enable GPS QWES code
+#--------------------------------------------------------------------------------
+#if 'USES_QWES_FEATURE_ENABLE' in gps_env: 
+if False:
+    gps_env.Append(CPPDEFINES = " FEATURE_GNSS_QWES_FEATURE_ENABLED ")
+    gps_env.PrintInfo("GPS QWES enabled")
+
+
+gps_env.LoadSoftwareUnits()

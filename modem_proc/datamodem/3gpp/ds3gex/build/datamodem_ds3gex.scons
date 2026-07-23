@@ -1,0 +1,193 @@
+#===============================================================================
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2018 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/data.mpss/3.5..2.1/3gpp/ds3gex/build/datamodem_ds3gex.scons#2 $
+#  $DateTime: 2019/10/22 02:53:17 $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 10/04/16   js     Initial revision
+#===============================================================================
+Import('env')
+
+from glob import glob
+from os.path import join, basename
+
+#turn off debug if requested  
+if ARGUMENTS.get('DEBUG_OFF','no') == 'yes':
+    env.Replace(ARM_DBG = "")
+    env.Replace(HEXAGON_DBG = "")
+    env.Replace(GCC_DBG = "")
+
+
+#turn on debug if requested
+if ARGUMENTS.get('DEBUG_ON','no') == 'yes':
+    env.Replace(ARM_DBG = "-g --dwarf2") 
+    env.Replace(HEXAGON_DBG = "-g")  
+    env.Replace(GCC_DBG = "-g")
+	
+
+env.RequirePublicApi(['MPOWER'], area='MPOWER')
+#-------------------------------------------------------------------------------
+# Necessary Core Public API's
+#-------------------------------------------------------------------------------
+CORE_PUBLIC_APIS = [
+    'DEBUGTOOLS',
+    'SERVICES',
+    'SYSTEMDRIVERS',
+    'WIREDCONNECTIVITY',
+    'STORAGE',
+    'SECUREMSM',
+    'BUSES',
+    'POWER',
+    'DAL',
+
+    # needs to be last also contains wrong comdef.h
+    'KERNEL',
+    ]
+
+env.RequirePublicApi(CORE_PUBLIC_APIS, area='core')
+
+env.RequirePublicApi('NAS', area='API')
+
+#-------------------------------------------------------------------------------
+
+#-------------------------------------------------------------------------------
+# Necessary Modem Public API's
+#-------------------------------------------------------------------------------
+MODEM_PUBLIC_APIS = [
+    'MMODE',
+    'DATAMODEM',
+    'UIM',
+    'MCS',
+    'ONEX',
+    'DATA',
+    'HDR',
+    'WMS',
+    'PBM',
+    'GERAN',
+    'NAS',
+    'UTILS',
+    'WCDMA',
+    'RFA',
+    'CNE',
+    'ECALL',
+    ]
+
+env.RequirePublicApi(MODEM_PUBLIC_APIS)
+
+segment_load_public_api_list = [
+       ('MCFG',                'MCFG'),
+       ('GPS',                 'GPS'),
+       ('RFA',                 'CDMA'),
+       ('RF',                  'CDMA'),
+       ('RFA',                 'MEAS'),
+       ('RF',                  'MEAS'),
+       ('FW',                  'GERAN'),
+       ('RFA',                 'LM'),
+       ('RF',                  'LM'),
+       ('RFA',                 'GSM'),
+       ('RF',                  'GSM'),
+       ('RFA',                 'GNSS'),
+       ('RF',                  'GNSS'),
+       ('RFA',                 'LTE'),
+       ('RF',                  'LTE'),
+       ('FW',                  'RF'),
+       ('FW',                  'COMMON'),
+       ]
+
+for api_area,api_name in segment_load_public_api_list:
+    env.RequirePublicApi([api_name], area=api_area)
+
+#-------------------------------------------------------------------------------
+# Necessary Modem Restricted API's
+#-------------------------------------------------------------------------------
+MODEM_RESTRICTED_APIS = [
+    'MODEM_DATA',
+    'MODEM_DATACOMMON',
+    'MODEM_DATAMODEM',
+    'DATAMODEM',
+    'MCS',
+    'ONEX',
+    'NAS',
+    'HDR',
+    'MMODE',
+    'RFA',
+    'GERAN',
+    'UIM',
+    'WCDMA',
+    'MDSP',
+    'UTILS',
+    'LTE',
+    'CNE',
+    ]
+
+env.RequireRestrictedApi(MODEM_RESTRICTED_APIS)
+
+#-------------------------------------------------------------------------------
+#  OffTarget/QTF
+#-------------------------------------------------------------------------------
+if 'USES_MOB' in env:
+  env.RequireRestrictedApi(['DATAMODEM_QTF_OFT'])
+
+#-------------------------------------------------------------------------------
+# Setup source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = ".."
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Generate the library and add to an image
+#-------------------------------------------------------------------------------
+#code shipped as binary library
+LIB_DATA_DS3GEX_FILES = [
+                          '${BUILDPATH}/src/ds3g_generic_config.c',
+                          '${BUILDPATH}/src/ds3g_pco_mgr.c',
+                          '${BUILDPATH}/src/ds3g_xml_parser.c',
+                          '${BUILDPATH}/src/ds3gcommonutil.c',
+                          '${BUILDPATH}/src/ds3gdevmgr.c',
+                          '${BUILDPATH}/src/ds3gdiagmgr.c',
+                          '${BUILDPATH}/src/ds3geventmgr.c',
+                          '${BUILDPATH}/src/ds3gflowmgr.c',
+                          '${BUILDPATH}/src/ds3gmsgr.c',
+                          '${BUILDPATH}/src/ds3gstats.c',
+                          '${BUILDPATH}/src/ds3gstkproc.c',
+                          '${BUILDPATH}/src/ds3gsubsmgr.c',
+                          '${BUILDPATH}/src/ds3gtputmgr.c',
+                          '${BUILDPATH}/src/ds3gtput_thres_mgr.c',
+                          '${BUILDPATH}/src/ds3g_tsrc_mgr.c',
+                          '${BUILDPATH}/src/ds3g_ipa_hdlr.c',
+                          '${BUILDPATH}/src/data_msg.c',
+			  '${BUILDPATH}/src/ds3gtpututil.c',
+                          '${BUILDPATH}/src/ds3g_burst_flow_control.c',
+                          '${BUILDPATH}/src/ds3gcmif_ex.c',
+                          '${BUILDPATH}/src/ds3g_dsd_nr5g_proc.c',
+                          '${BUILDPATH}/src/ds3g_qsh_if.c',
+                          '${BUILDPATH}/src/ds3gmmgsdiif_ex.c',
+                          '${BUILDPATH}/src/dsgen_iface6_hdlr_ex.c',
+                          '${BUILDPATH}/src/ds3gmgr_ex.c'
+                        ]
+
+env.AddBinaryLibrary(['MODEM_MODEM', 'MOB_DATAMODEM',], '${BUILDPATH}/lib_modem_datamodem_ds3gex', [LIB_DATA_DS3GEX_FILES, ], pack_exception=['USES_CUSTOMER_GENERATE_LIBS'])
+
+LIB_DATA_DS3GEX_FILES_L_PLUS_L = [
+                                   '${BUILDPATH}/src/ds3g_data_call_activity.c',
+                                   '${BUILDPATH}/src/ds3g_dds_switch_hdlr.c',
+                                   '${BUILDPATH}/src/ds3gtrmmgr.c'
+                                 ]
+
+env.AddBinaryLibrary(['MODEM_MODEM', 'MOB_DATAMODEM',], '${BUILDPATH}/lib_datamodem_ds3gex_l_plus_l', [LIB_DATA_DS3GEX_FILES_L_PLUS_L, ])

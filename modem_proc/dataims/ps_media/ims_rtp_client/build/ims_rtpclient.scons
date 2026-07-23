@@ -1,0 +1,76 @@
+#===============================================================================
+#
+# TMC Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2019 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/dataims.mpss/5.5/ps_media/ims_rtp_client/build/ims_rtpclient.scons#1 $
+#  $DateTime: 2021/06/30 03:57:39 $
+#  $Author: pwbldsvc $
+#  $Change: 31576690 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+#
+#===============================================================================
+
+# Import the Environment Variable for the Current Script
+Import('env')
+
+#-------------------------------------------------------------------------------
+# Building feature flags based on features being built
+#-------------------------------------------------------------------------------
+
+# Execute the sconsript in which the variables needs to be imported for the Current Script
+# and export the current environment to that script into which the variables will be exported to the it's export list
+
+# Import the required Variables from the export list of the Environment to which the other script file has added
+
+
+#-------------------------------------------------------------------------------
+# Set the Source PATH location
+#-------------------------------------------------------------------------------
+SRCPATH = '../src'
+
+
+# Set the Build path Location where the .o's and .lib's has to go
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+
+IMS_API = [
+	'IMS_DPL',
+	'IMS_PROCESS',
+	'IMS_RTP_CLIENT_INC',
+]
+
+env.RequireProtectedApi(IMS_API)
+
+env.RequirePublicApi(['IMSRTP'], area='API')
+
+IMS_QMI_IMSRTP_CLIENT_C_SOURCES     = ['${BUILDPATH}/ims_qmi_imsrtp_client.c']
+
+IMS_RTP_CLIENT_LIB_SOURCES = []
+
+#----------------------------------------------------------------------------------------#
+#                   RTP client specific file inclusion                                   #
+#----------------------------------------------------------------------------------------#
+#if 'FEATURE_IMS_MEDIA_VT' in env:
+IMS_RTP_CLIENT_LIB_SOURCES  += IMS_QMI_IMSRTP_CLIENT_C_SOURCES
+
+
+###########################################################################################
+
+# Create the library with the specified name and path with the list of objects to be added to that library
+# and add the library to the Modem Image
+env.AddBinaryLibrary(['MODEM_MODEM'], '${BUILDPATH}/ims_rtp_client', [IMS_RTP_CLIENT_LIB_SOURCES])

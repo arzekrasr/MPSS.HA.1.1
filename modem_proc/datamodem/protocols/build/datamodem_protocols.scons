@@ -1,0 +1,61 @@
+#===============================================================================
+#
+# Modem wrapper script
+#
+# GENERAL DESCRIPTION
+#    build script to load modem data software units
+#
+# Copyright (c) 2010 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/data.mpss/3.5..2.1/protocols/build/datamodem_protocols.scons#2 $
+#  $DateTime: 2019/10/22 02:53:17 $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 08/31/10   ack     Initial revision
+#
+#===============================================================================
+Import('env')
+
+#------------------------------------------------------------------------------
+# HW issue workaround
+#------------------------------------------------------------------------------
+if 'USES_SLOT1_PAGE_CONFLICT' in env:
+  env.Append(CPPDEFINES = ["FEATURE_DATA_SLOT1_PAGE_CONFLICT",])
+
+if 'USES_MOB' in env:
+  env.Append(MSVC_WARN = '/W3 /WX /wd4013 /wd4005 /wd4244 /wd4018')
+  
+env.Replace(USES_DATAMODEM_HC = True)
+env.Replace(USES_DATAMODEM_DC = True)
+env.Replace(USES_DATAMODEM_INET = True)
+env.Replace(USES_DATAMODEM_INET_SOCK_REARCH = True)
+env.Replace(USES_DATAMODEM_INET_DHCP_SERVER = True)
+env.Replace(USES_DATAMODEM_INET_DHCP_CLIENT = True)
+env.Replace(USES_DATAMODEM_INET_RSVP = True)
+env.Replace(USES_MODEM_DATAMODEM_IPV6 = True)
+env.Replace(USES_DATAMODEM_LINKLAYER = True)
+env.Replace(USES_DATAMODEM_LINKLAYER_PPP = True)
+env.Replace(USES_DATAMODEM_LINKLAYER_HDLC = True)
+env.Replace(USES_DATAMODEM_LINKLAYER_LLC = True)
+env.Replace(USES_DATAMODEM_LINKLAYER_EAP = True)
+
+if 'USES_CDMA' in env:
+  env.Replace(USES_DATAMODEM_MIP = True)
+
+if 'USES_DATAMODEM_ULT' not in env:
+  env.Replace(USES_DATAMODEM_HC_IPHC = True)
+  env.Replace(USES_DATAMODEM_HC_ROHC = True)
+  env.Replace(USES_DATAMODEM_DC_IPDC_V0 = True)
+  env.Replace(USES_DATAMODEM_DC_IPDC_V1 = True)
+
+env.LoadSoftwareUnits()

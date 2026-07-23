@@ -1,0 +1,70 @@
+#===============================================================================
+#
+# DAL Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2018 by QUALCOMM Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/dal/build/SConscript#3 $
+#  $DateTime: 2021/04/03 17:02:54 $
+#  $Author: pwbldsvc $
+#  $Change: 29910175 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+#
+#===============================================================================
+Import('env')
+
+env = env.Clone()
+dal_root = '${BUILD_ROOT}/core/dal'
+env.Replace(DAL_ROOT = dal_root)
+#env.Replace(DEVCFG_BOOT_TEST = 'yes')
+if 'DEVCFG_BOOT_TEST' in env:
+   env.Append(CPPDEFINES = ["DEVCFG_BOOT_TEST"]) 
+
+if env['MSM_ID'] in ['9x45']:
+	env.Append(CPPDEFINES=["FEATURE_MSM9645"])
+elif env['MSM_ID'] in ['9x55']:
+	env.Append(CPPDEFINES=["FEATURE_MSM9655"])
+elif env['MSM_ID'] in ['9x65']:
+	env.Append(CPPDEFINES=["FEATURE_MSM9665"])
+elif env['MSM_ID'] in ['8998']:
+	env.Append(CPPDEFINES=["FEATURE_MSM8998"])
+elif env['MSM_ID'] in ['845']:
+	env.Append(CPPDEFINES=["FEATURE_SDM845"])
+elif env['MSM_ID'] in ['670']:
+	env.Append(CPPDEFINES=["FEATURE_SDM670"])	
+elif env['MSM_ID'] in ['6150']:
+	env.Append(CPPDEFINES=["FEATURE_SM6150"])
+elif env['MSM_ID'] in ['nicobar']:
+	env.Append(CPPDEFINES=["FEATURE_NICOBAR"])
+elif env['MSM_ID'] in ['kamorta']:
+	env.Append(CPPDEFINES=["FEATURE_KAMORTA"])
+elif env['MSM_ID'] in ['divar']:
+	env.Append(CPPDEFINES=["FEATURE_DIVAR"])	
+elif env['MSM_ID'] in ['7150']:
+	env.Append(CPPDEFINES=["FEATURE_SM7150"])	
+elif env['MSM_ID'] in ['24']:
+	env.Append(CPPDEFINES=["FEATURE_SDX24"])
+elif env['MSM_ID'] in ['855']:
+	env.Append(CPPDEFINES=["FEATURE_SDM855"])
+else:
+	env.Append(CPPDEFINES=["FEATURE_DEFAULT"])
+    
+env.Append(CCFLAGS = " -fno-strict-aliasing")
+if 'USES_DEVCFG_STRICT_XML' in env:
+    env.Append(CPPDEFINES = ["DEVCFG_STRICT_XML"])
+
+env.Append(CPPPATH = '${DEVCFG_ROOT}/service/inc')
+env.LoadSoftwareUnits()

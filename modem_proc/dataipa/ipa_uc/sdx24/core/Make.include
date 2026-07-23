@@ -1,0 +1,9 @@
+#-*-makefile-*-
+# Add IU os module to image
+
+OS_PATH := $(call makefile_path)
+
+IMAGE_SRCS += $(wildcard $(OS_PATH)/src/*.S $(OS_PATH)/src/*.c)
+
+INCLUDES += $(OS_PATH)/inc
+

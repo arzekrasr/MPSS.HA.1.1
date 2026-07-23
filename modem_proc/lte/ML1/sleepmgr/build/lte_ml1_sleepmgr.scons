@@ -1,0 +1,136 @@
+#===============================================================================
+#
+# LTE ML1 Sleepmgr Scons
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2010 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 02/27/15    xl     Removed un-used code
+# 02/25/15    xl     Clean up SCONSCOP violations
+# 11/21/10   cguo    Initial version.
+#===============================================================================
+Import('env')
+env = env.Clone()
+env.Replace(HEXAGONCC_OPT = "${HEXAGON_OPT_2}")
+
+from glob import glob
+from os.path import join, basename
+
+#-------------------------------------------------------------------------------
+# Setup source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "../src"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Set MSG_BT_SSID_DFLT for legacy MSG macros
+#-------------------------------------------------------------------------------
+env.Append(CPPDEFINES = [
+   "MSG_BT_SSID_DFLT=MSG_SSID_LTE_ML1",
+])
+
+#-------------------------------------------------------------------------------
+# Necessary Public and Restricted API's
+#-------------------------------------------------------------------------------
+env.RequirePublicApi([
+    'HWENGINES',
+    'DEBUGTOOLS',
+    'DEBUGTRACE',
+    'SERVICES',
+    'SYSTEMDRIVERS',
+    'DAL',
+    'POWER',
+    'BUSES',
+	'MPROC',
+	'KERNEL',                             # needs to be last 
+    ], area='core')
+
+env.RequirePublicApi('QTF', area='mob') 
+	
+
+# Need to get access to LTE protected headers
+env.RequireProtectedApi([
+    'LTE',
+    ])
+
+#-------------------------------------------------------------------------------
+# Generate the library and add to an image
+#-------------------------------------------------------------------------------
+
+# Construct the list of source files by looking for *.c
+LTE_ML1_SLEEPMGR_SOURCES = ['${BUILDPATH}/' + basename(fname)
+                   for fname in glob(join(env.subst(SRCPATH), '*.c'))]
+
+import re
+for stmname in glob(join(env.subst(SRCPATH), '*.stm')):
+    match = re.search('([^\\\/]*)\.stm', stmname)
+    match.group(1)
+    env.STM2('${BUILDPATH}/__' + match.group(1) + '_int.c',
+             '${BUILDPATH}/' + match.group(1) + '.stm')
+    LTE_ML1_SLEEPMGR_SOURCES.append('${BUILDPATH}/__' + match.group(1) + '_int.c')
+env.Append(CPPPATH = '${BUILDPATH}')
+env.Append(CPPPATH = '${LTE_ROOT}/ML1/sleepmgr/build/${BUILDPATH}')
+
+
+if 'USES_ALLOW_REGENERATE_LIBS' in env:
+    # Compile the LTE ML1 Sleepmgr source and create a library (ship source)
+    env.AddLibrary(['MODEM_MODEM', 'MOB_LTE'], '${BUILDPATH}/lte_ml1_sleepmgr', LTE_ML1_SLEEPMGR_SOURCES)
+else:
+    # Compile the LTE ML1 Sleepmgr source and convert to a binary library
+    env.AddBinaryLibrary(['MODEM_MODEM', 'MOB_LTE'], '${BUILDPATH}/lte_ml1_sleepmgr', LTE_ML1_SLEEPMGR_SOURCES, pack_exception=['USES_CUSTOMER_GENERATE_LIBS'])
+
+#-------------------------------------------------------------------------------
+# avoid run-time errors when trying to send MSGR messages 
+#-------------------------------------------------------------------------------
+
+if 'USES_MSGR' in env:
+	env.AddUMID('${BUILDPATH}/lte_ml1_sleepmgr.umid', ['../inc/lte_ml1_sleepmgr_msg.h'])
+
+if 'USES_QDSS_SWE' in env:
+  QDSS_IMG = ['QDSS_EN_IMG']
+
+  events = [['LTE_MCPM_CFG_START','LTE_MCPM_CFG_START'],
+          ['LTE_MCPM_CFG_END','LTE_MCPM_CFG_END'],
+          ['LTE_MCPM_DECFG_START','LTE_MCPM_DECFG_START'],
+          ['LTE_MCPM_DECFG_END','LTE_MCPM_DECFG_END'],
+          ['LTE_RF_SLEEP_START','LTE_RF_SLEEP_START'],
+          ['LTE_RF_WAKEUP_END','LTE_RF_WAKEUP_END'],
+          ['LTE_STMR_ON','LTE_STMR_ON'],
+          ['LTE_LL1_SLEEP_CNF','LTE_LL1_SLEEP_CNF'],
+          ['LTE_RF_WAKEUP_CNF','LTE_RF_WAKEUP_CNF'],
+          ['LTE_ENTER_ONLINE_SLEEP_WAIT','LTE_ENTER_ONLINE_SLEEP_WAIT'],
+          ['LTE_ENTER_LIGHT_SLEEP','LTE_ENTER_LIGHT_SLEEP'],
+          ['LTE_EXIT_LIGHT_SLEEP','LTE_EXIT_LIGHT_SLEEP'],
+          ['LTE_EXIT_DL_DISABLE_SLEEP','LTE_EXIT_DL_DISABLE_SLEEP'],
+          ['LTE_ONLINE_LL1_WAKEUP_CNF','LTE_ONLINE_LL1_WAKEUP_CNF'],
+          ['LTE_PROCESS_WAKEUP_RX_CFG_CNF','LTE_PROCESS_WAKEUP_RX_CFG_CNF'],
+          ['LTE_AGC_START','LTE_AGC_START'],
+          ['LTE_AGC_END','LTE_AGC_END'],
+          ['LTE_TTL_END','LTE_TTL_END'],
+          ['LTE_FW_SLEEP_START','LTE_FW_SLEEP_START'],
+          ['LTE_FW_SLEEP_END','LTE_FW_SLEEP_END'],
+        ['LTE_MCPM_END_EVT','LTE_MCPM_END_EVT'],]
+  env.AddSWEInfo(QDSS_IMG,events)
+  
+if 'QDSS_TRACER_SWE' in env:
+  env.SWEBuilder(['../build/${BUILDPATH}/lte_ml1_sleepmgr_tracer_evt_ids.h'], None)
+#-------------------------------------------------------------------------------
+# Look for test build files
+#-------------------------------------------------------------------------------
+env.LoadSoftwareUnits()

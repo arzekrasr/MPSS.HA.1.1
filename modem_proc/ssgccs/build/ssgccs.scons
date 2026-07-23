@@ -1,0 +1,132 @@
+# --------------------------------------------------------------------------- #
+#
+# SSGCCS Component Build Configuration
+#
+# GENERAL DESCRIPTION
+#   SCons Build Script
+#
+# Copyright (c) 2019, 2020 QUALCOMM Technologies Incorporated.
+# All Rights Reserved.
+# Qualcomm Confidential and Proprietary
+#
+# Export of this technology or software is regulated by the U.S. Government.
+# Diversion contrary to U.S. law prohibited.
+#
+# All ideas, data and information contained in or disclosed by
+# this document are confidential and proprietary information of
+# Qualcomm Technologies INCORPORATED and all rights therein are expressly reserved.
+# By accepting this material the recipient agrees that this material
+# and the information contained therein are held in confidence and in
+# trust and will not be used, copied, reproduced in whole or in part,
+# nor its contents revealed in any manner to others without the express
+# written permission of Qualcomm Technologies INCORPORATED.
+#
+# --------------------------------------------------------------------------- #
+
+#-------------------------------------------------------------------------------
+# Import and clone the SCons environment
+#-------------------------------------------------------------------------------
+Import('env')
+env = env.Clone()
+
+import os
+#---------------------------------------------------------------------------- #
+# Return from SSGCCS if both modem_proc/ssgccs_r and modem_proc/ssgccs exist  #
+#---------------------------------------------------------------------------- #
+path = env.subst('${INC_ROOT}/ssgccs_r')
+curr_file_path = os.getcwd()
+if (os.path.exists(path) and '/modem_proc/ssgccs/' in curr_file_path):
+    Return()
+
+env.RequireRestrictedApi(['VIOLATIONS'])
+
+#In case we decide to remove the below MACRO definitions from utils.h
+#if env['PRODUCT_LINE'].startswith("MPSS.HI"):
+#    env.Append(CFLAGS = "-DFEATURE_2G_FAKE_BTS_CELL_INFO")
+#    env.PrintInfo('#define FEATURE_2G_FAKE_BTS_CELL_INFO from SSGCCS')
+#    env.Append(CFLAGS = "-DSSGCCS_ENABLE_CNTR_MEASURE")
+#    env.PrintInfo('#define SSGCCS_ENABLE_CNTR_MEASURE from SSGCCS')
+
+#env.Replace(HEXAGONCC_OPT = "${HEXAGON_OPT_2}")
+
+
+#----------------------------------------------------------------------------#
+# Necessary Public & Restricted API's
+#----------------------------------------------------------------------------#
+env.RequirePublicApi(['LTE', 'RRC'],            area='LTE')
+env.RequirePublicApi(['MMCP', 'PUBLIC'],        area='MMCP')
+env.RequirePublicApi(['WCDMA', 'PUBLIC'],       area='WCDMA')
+env.RequirePublicApi(['GERAN',],                area='FW')
+env.RequirePublicApi(['GERAN',],                area='GERAN')
+env.RequirePublicApi(['COMMON',],               area='RFA')
+env.RequirePublicApi(['CDMA',],                 area='RFA')
+env.RequirePublicApi(['WCDMA',],                area='RFA')
+env.RequirePublicApi(['MEAS',],                 area='RFA')
+env.RequirePublicApi(['RFLM',],                 area='RFA')
+env.RequirePublicApi(['LTE',],                  area='RFA')
+env.RequirePublicApi(['MCS',],                  area='MCS')
+env.RequirePublicApi(['RF',],                   area='FW')
+env.RequirePublicApi(['UIM', 'PUBLIC'],         area='UIM')
+env.RequirePublicApi(['PUBLIC',],               area='ONEX')
+env.RequirePublicApi(['QSH', 'A2'],             area='UTILS')
+env.RequirePublicApi(['NR5G'],                  area='NR5G')
+env.RequirePublicApi(['L2_FW'],                 area='L2_FW')
+env.RequirePublicApi(['DATAMODEM'],             area='DATAIPA')
+env.RequirePublicApi(['RFLM'],                  area='RFLM')
+env.RequirePublicApi(['SSGSCA'],                area='SSGSCA')
+
+env.RequirePublicApi(['COMMON', 
+                      'CDMA', 
+                      'MEAS', 
+                      'WCDMA',
+                      'LM', 
+                      'LTE', 
+                      'RFLM',
+                      'QLNK', ],               area='RF')
+
+env.RequirePublicApi(['KERNEL', 
+                      'DAL', 
+                      'SYSTEMDRIVERS', 
+                      'POWER', 
+                      'SERVICES', 
+                      'DEBUGTOOLS', 
+                      'STORAGE', 
+                      'MPROC',
+                      'SECUREMSM',
+                      'WIREDCONNECTIVITY', 
+                      'MEMORY'],                area='CORE')
+
+
+env.PublishPublicApi('SSGCCS',             ["${SSGCCS_ROOT}/api"])
+
+#Source files that may be changed at service level. Any source files in this folder will be
+#compiled instead of similar named files in any other SERVICE directories.
+SSGCCS_CELLSEC_DIR = []                                     # Location of the service specific files
+CELLSEC_PATH = []                                           # final list of all directories for services code
+SSGCCS_CELLSEC_DIR = ['${SSGCCS_ROOT}/service/cell_sec/src']
+SSGCCS_CELLSEC_DIR += ['${SSGCCS_ROOT}/service/cell_sec/algo']
+CELLSEC_PATH   += SSGCCS_CELLSEC_DIR
+
+# cust file relocation
+# Protected is "private within the SU" vs. Restricted with is visible to other SUs
+env.PublishProtectedApi('SSGCCS', [        
+        '${SSGCCS_ROOT}/service/inc',
+        '${SSGCCS_ROOT}/service/common/src',
+        CELLSEC_PATH,
+        ])
+
+Export('CELLSEC_PATH')
+
+if 'USES_MSGR' in env:
+    env.AddUMID('${BUILDPATH}/ssgccs_api.umid', ['${SSGCCS_ROOT}/api/ssgccs_msgr_msg.h'])
+
+# Convert warnings to errors in all SSGCCS sub-system
+# Add flag to convert all build errors due to deprecated APIs to warnings
+#TODO : Remove this flag once all deprecated APIs are removed in MPSS builds.
+env.Append(HEXAGON_WARN = " -Werror -Wno-error=deprecated-declarations ")
+
+# Load cleanpack script to remove private files etc. from customer builds:
+if os.path.exists('ssgccs_cleanpack.py') and env.GetOption('cleanpack'):
+    env.LoadToolScript('ssgccs_cleanpack.py')
+else:
+    env.LoadSoftwareUnits()

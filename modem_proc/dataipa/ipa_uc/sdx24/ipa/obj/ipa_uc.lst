@@ -1,0 +1,74 @@
+Architecture: iu
+Emulation: V5
+AddressSize: 32bit
+No information about unused
+No information about unusedsymbols
+Image component sizes
+     Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
+      376          0          0         48        208       3125   cpu_comm.o
+       22          0          0          0          0        285   debug_logging.o
+      228          0          0          0          0       1580   doorbell.o
+     2672          0          0          0        492       8228   eth_ipa_to_eth_ring_sm.o
+     1270          0          0          0        284       5080   eth_rx_ring_to_ipa_sm.o
+      860          0          0          0        168       3822   eth_tx_buff_to_ipa_sm.o
+      596          0          0          0        148       3412   eth_tx_ring_to_buff_sm.o
+      178          0          0          0          0       1204   fifo.o
+     3184          0          0        158        223      10377   gsi_mgr.o
+       76          0          0          0          0       2402   interrupts.o
+      144          0          0         32          0        914   ipa.o
+     2506          0         56         40         56       7322   ipa_hwp_unit_test.o
+        0          0          0          4          0        280   ipa_power_collapse_uc.o
+     2950          0        108         44        640       5488   ipa_ucp.o
+       66          0          0          0          0        408   iu_boot.o
+      474          0          0          0          0        917   iu_custom_vectors.o
+       54          0          0          0          0        452   iu_debug.o
+      152          0          0          0          0        489   iu_error.o
+        2          0          0          0          0        392   iu_smem.o
+      138          0          0          0          0        500   iu_vectors.o
+       24          0          0          0          0        408   iu_wait.o
+      210          0          0          0          0       1704   main.o
+      496          0         64          0        524       2671   notif_mgr.o
+      128          0          0          0          0       1927   offload_cpu_comm.o
+     1224          0          0         32        752       4508   qmb.o
+      666          0          0          0          0       3240   ring.o
+      368          0          0          0         36       2488   services.o
+      630          0         16         16        104       2355   systick.o
+   ----------------------------------------------------------------------
+    19694          0        244        374       4139      90534   Object Totals
+        0          0          0          0        504      14556   (incl. Generated)
+   ----------------------------------------------------------------------
+     Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Member Name
+       42          0          0          0          0          0   lshrdi3.c.o
+      196          0          0          0          0          0   udivsi3.S.o
+       12          0          0          0          0          0   umodsi3.S.o
+      126          0          0          0          0          0   memset.S.o
+   ----------------------------------------------------------------------
+      376          0          0          0          0          0   Library Totals
+   ----------------------------------------------------------------------
+     Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Name
+      376          0          0          0          0          0   libiu.a
+   ----------------------------------------------------------------------
+      376          0          0          0          0          0   Library Totals
+   ----------------------------------------------------------------------
+=============================================================================
+     Code (inc. data)   RO Data    RW Data    ZI Data      Debug
+    20070          0        244        374       4139      90534   Grand Totals
+=============================================================================
+   Total RO  Size (Code + RO Data)                20314 (  19.84kB)
+   Total RW  Size (RW Data + ZI Data)              4513 (   4.41kB)
+   Total ROM Size (Code + RO Data + RW Data)      20688 (  20.20kB)
+=============================================================================
+Program Size: Code=20070 RO-data=244 RW-data=374 ZI-data=4139
+Image component sizes
+     Code (inc. data)   RO Data    RW Data    ZI Data      Debug
+    19694          0        244        374       4139      90534   Object Totals
+        0          0          0          0        504      14556   (incl. Generated)
+      376          0          0          0          0          0   Library Totals
+=============================================================================
+     Code (inc. data)   RO Data    RW Data    ZI Data      Debug
+    20070          0        244        374       4139      90534   Grand Totals
+=============================================================================
+   Total RO  Size (Code + RO Data)                20314 (  19.84kB)
+   Total RW  Size (RW Data + ZI Data)              4513 (   4.41kB)
+   Total ROM Size (Code + RO Data + RW Data)      20688 (  20.20kB)
+=============================================================================

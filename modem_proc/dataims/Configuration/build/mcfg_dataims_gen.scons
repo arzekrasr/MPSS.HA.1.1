@@ -1,0 +1,472 @@
+
+#===============================================================================
+#
+# MCFG related SCons file
+#
+# GENERAL DESCRIPTION
+#    This build script provides tech areas with a method to select which groups 
+#    should be included in MCFG configurations at build time. 
+#
+# Copyright (c) 2017-2018 by QUALCOMM Technologies Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/dataims.mpss/5.5/Configuration/build/mcfg_dataims_gen.scons#2 $
+#  $DateTime: 2023/03/16 00:11:36 $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     -----------------------------------------------------------
+#===============================================================================
+
+Import('env')
+env = env.Clone()
+
+env.Append(CCFLAGS = ' -fno-common ')
+
+#------------------------------------------------------------------------------
+# MCFG Image Variables
+#------------------------------------------------------------------------------
+MCFG_HW_IMG = env.get('MCFG_HW_IMG')
+MCFG_SW_IMG = env.get('MCFG_SW_IMG')
+MCFG_IMGS   = env.get('MCFG_IMGS')
+
+try:
+    env['MCFG_SW_FALLBACK'] = 'Enabled'
+    env.SetFallbackGroup(MCFG_SW_IMG, 'dataims', 'modem_proc/dataims/Configuration/MasterMBNConfiguration/IMSLESS/ims_master.xml')
+except AttributeError as err:
+    if "MPSS.HA" not in env.subst('${PRODUCT_LINE}').upper():  # Skip this exception only on Habanero as 'SetFallbackGroup()' is not supported on Habanero.
+        raise Exception(err)
+
+#------------------------------------------------------------------------------
+# Add MCFG groups to accepted MBN configurations
+#------------------------------------------------------------------------------
+if 'USES_MCFG_XML_BUILDER' in env:
+    if MCFG_IMGS is not None and env.get('IMAGE_NAME') in MCFG_IMGS:
+        MCFG_DEFAULT_IMS_MASTER = {}
+        #Settings to be included in the default SW configuration
+        if 'mnrmtefs' in env['BUILD_ID']:
+            MCFG_DEFAULT_IMS_MASTER={'modem_proc/dataims/Configuration/MasterMBNConfiguration/Default/ims_masterMN.xml':['Default : Default',]}
+        else:
+            MCFG_DEFAULT_IMS_MASTER={'modem_proc/dataims/Configuration/MasterMBNConfiguration/Default/ims_master.xml':['Default : Default',]}
+        #End of settings to be included in the default SW configuration
+        MCFG_IMS_XMLS={}
+        
+        if env['PRODUCT_LINE'].startswith("MPSS.HI.1"):
+            env.AddMcfgInfo(MCFG_SW_IMG,{'modem_proc/dataims/Configuration/MasterMBNConfiguration/NA/ATT/ims_master.xml':['ATT : VoLTE'],})
+        else:
+            env.AddMcfgInfo(MCFG_SW_IMG,{'modem_proc/dataims/Configuration/MasterMBNConfiguration/NA/ATT_GID/ims_master.xml':['ATT : VoLTE'],})
+
+        MCFG_IMS_XMLS={
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/APAC/DCM/ims_master.xml':[
+                                                                              'DCM : Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/APAC/KDDI/ims_master.xml':[
+                                                                              'KDDI : Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/APAC/Rakuten/ims_master.xml':[
+                                                                              'Rakuten : Commercial',
+                                                                          ],
+                      'modem_proc/dataims/Configuration/MasterMBNConfiguration/APAC/RJIL/ims_master.xml':[
+                                                                              'Reliance : Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/APAC/SBM/ims_master.xml':[
+                                                                              'SBM : Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/AUNZ/Optus/ims_master.xml':[
+                                                                              'Optus : AU-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/AUNZ/Telstra/ims_master.xml':[
+                                                                              'Telstra : Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/AUNZ/Vodafone/ims_master.xml':[
+                                                                              'Vodafone : Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/Africa/CellC/SAfrica/ims_master.xml':[
+                                                                              'CellC : SAfrica-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/China/CMCC/Lab/ims_master.xml':[
+                                                                              'CMCC : Conf_VoLTE-Lab',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/China/CMCC/NsIOT/ims_master.xml':[
+                                                                              'CMCC : Nsiot_VoLTE-Lab',
+                                                                                                                                                      'CMCC : Nsiot_4RX_VoLTE-Lab'
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/China/CMCC/OpenMktCommercial/ims_master.xml':[
+                                                                              'CMCC : Volte_OpenMkt-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/China/CT/EPS/ims_master.xml':[
+                                                                              'CT : EPS_Only_VoLTE_Conf-Lab',
+                                                                          ],
+                      'modem_proc/dataims/Configuration/MasterMBNConfiguration/China/CT/hVoLTE/ims_master.xml':[
+                                                                              'CT : hVoLTE_OpenMkt-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/China/CT/Lab/ims_master.xml':[
+                                                                              'CT : VoLTE_Conf-Lab',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/China/CT/NoAPN/ims_master.xml':[
+                                                                              'CT : NoAPN_Vo_Conf-Lab',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/China/CT/ims_master.xml':[
+                                                                              'CT :  VoLTE_OpenMkt-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/China/CU/ims_master.xml':[
+                                                                              'CU : VoLTE-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/Bouygues/ims_master.xml':[
+                                                                              'Bouygues : France-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/DT/Commercial/ims_master.xml':[
+                                                                              'DT : Commercial-VoLTE',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/DT/Croatia/ims_master.xml':[
+                                                                              'DT : Croatia-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/DT/Czech/ims_master.xml':[
+                                                                              'DT : CZ-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/DT/Greece/ims_master.xml':[
+                                                                              'DT : Greece-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/DT/Poland/ims_master.xml':[
+                                                                              'DT : PL-Commercial',
+                                                                          ],
+                      'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/DT/Slovakia/ims_master.xml':[
+                                                                              'DT : Slovakia-Commercial',
+                                                                          ],
+                      'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/DT/Austria/ims_master.xml':[
+                                                                              'DT : Austria-Commercial',
+                                                                          ],
+                      'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/DT/Netherlands/ims_master.xml':[
+                                                                              'DT : NL-Commercial',
+                                                                          ],
+                      'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/DT/Hungary/ims_master.xml':[
+                                                                              'DT : Hungary-Commercial'
+                                                                          ],																
+                                                                                                                                              
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/EE/Commercial/ims_master.xml':[
+                                                                              'EE : Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/Elisa/Finland/ims_master.xml':[
+                                                                              'Elisa : FI-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/H3G/Denmark/ims_master.xml':[
+                                                                              'H3G : Denmark-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/H3G/SE/ims_master.xml':[
+                                                                              'H3G : SE-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/H3G/UK/ims_master.xml':[
+                                                                              'H3G : UK-Commercial',
+                                                                          ],
+                      'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/H3G/Austria/ims_master.xml':[
+                                                                              'H3G : Austria-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/H3G/Italy/ims_master.xml':[
+                                                                              'H3G : Italy-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/Orange/France/ims_master.xml':[
+                                                                              'Orange : France-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/Orange/Poland/ims_master.xml':[
+                                                                              'Orange : Poland-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/Orange/Romania/ims_master.xml':[
+                                                                              'Orange : Romania-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/Orange/Spain/ims_master.xml':[
+                                                                              'Orange : Spain-Commercial',
+                                                                          ],
+                      'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/Orange/Slovakia/ims_master.xml':[
+                                                                              'Orange : Slovakia-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/SFR/France/ims_master.xml':[
+                                                                              'SFR : FR-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/TDC/Denmark/ims_master.xml':[
+                                                                              'TDC : Denmark-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/TIM/Italy/ims_master.xml':[
+                                                                              'TIM : Italy-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/Tele2/Netherlands/ims_master.xml':[
+                                                                              'Tele2 : NL-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/Tele2/Sweden/ims_master.xml':[
+                                                                              'Tele2 : Sweden-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/Telefonica/Germany/ims_master.xml':[
+                                                                              'Telefonica : DE-Commercial',
+                                                                          ],
+			  'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/Telefonica/Spain/ims_master.xml':[
+                                                                              'Telefonica : Spain-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/Telefonica/UK/ims_master.xml':[
+                                                                              'Telefonica : UK-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/Telenor/Denmark/ims_master.xml':[
+                                                                              'Telenor : Denmark-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/Telenor/ims_master.xml':[
+                                                                              'Telenor : Norway-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/Telia/Norway/ims_master.xml':[
+                                                                              'Telia : Norway-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/Telia/Sweden/ims_master.xml':[
+                                                                              'Telia : Sweden-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/Vodafone/CZech/ims_master.xml':[
+                                                                              'Vodafone : CZ-VoLTE',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/Vodafone/Germany/ims_master.xml':[
+                                                                              'Vodafone : Germany-VoLTE',
+                                                                          ],
+                      'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/Vodafone/Hungary/ims_master.xml':[
+                                                                              'Vodafone : Hungary-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/Vodafone/Italy/ims_master.xml':[
+                                                                              'Vodafone : Italy-VoLTE',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/Vodafone/Netherlands/ims_master.xml':[
+                                                                              'Vodafone : Netherlands-VoLTE',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/Vodafone/Portugal/ims_master.xml':[
+                                                                              'Vodafone : Portugal-VoLTE',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/Vodafone/SAfrica/ims_master.xml':[
+                                                                              'Vodafone : SAfrica-VoLTE',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/Vodafone/Spain/ims_master.xml':[
+                                                                              'Vodafone : Spain-VoLTE',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/Vodafone/Swisscom/ims_master.xml':[
+                                                                              'Swisscom : Swiss-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/Vodafone/Turkey/ims_master.xml':[
+                                                                              'Vodafone : Turkey-VoLTE',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/Vodafone/UK/ims_master.xml':[
+                                                                              'Vodafone : UK-VoLTE',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/NK/ims_master.xml':[
+                                                                              'Test : NK_IOT',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/ER/ims_master.xml':[
+                                                                              'Test : ER_IOT',
+                                                                          ],
+
+
+                      'modem_proc/dataims/Configuration/MasterMBNConfiguration/EU/Vodafone/Ireland/ims_master.xml':[
+                                                                              'Vodafone : Ireland-Commercial',
+                                                                          ],														  
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/IMSLESS/ims_master.xml':[
+                                                                              'ATT : Non_VoLTE',
+                                                                              'CT : OpenMkt-Commercial',
+                                                                              'CU : OpenMkt-Commercial Subsidized-Commercial',
+                                                                              'DT : Commercial-Non_VoLTE',
+                                                                              'Orange : Group_Non_IMS-Commercial',
+                                                                              'Verizon : IMSless',
+                                                                              'Vodafone : Non_VoLTE',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/IR92/ims_master.xml':[
+                                                                              'ROW : Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/Korea/KT/ims_master.xml':[
+                                                                              'KT : Commercial_KT_LTE',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/Korea/LGU/ims_master.xml':[
+                                                                              'LGU : Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/Korea/SKT/ims_master.xml':[
+                                                                              'SKT : Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/Korea/TTA/ims_master.xml':[
+                                                                              'TTA : Commercial',
+                                                                          ],
+                      'modem_proc/dataims/Configuration/MasterMBNConfiguration/LATAM/TIM/ims_master.xml':[
+                                                                              'TIM : Brazil-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/LATAM/AMX/Claro/ims_master.xml':[
+                                                                              'Claro : Colombia-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/LATAM/AMX/Telcel/ims_master.xml':[
+                                                                              'AMX : MX-Commercial VoLTE',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/LATAM/Telefonica/Peru/ims_master.xml':[
+                                                                              'Telefonica : Peru-Commercial',
+                                                                          ],
+                      'modem_proc/dataims/Configuration/MasterMBNConfiguration/LATAM/Telefonica/Colombia/ims_master.xml':[
+                                                                              'Telefonica : Colombia-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/MEA/MarocTelecom/Morocco/ims_master.xml':[
+                                                                              'MoroccoTel : MA-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/MEA/STC/Saudi/ims_master.xml':[
+                                                                              'STC : SA-Commercial',
+                                                                          ],
+                                                                            
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/NA/ATT_5G/ims_master.xml':[
+                                                                              'ATT : 5G',
+                                                                          ],
+                      'modem_proc/dataims/Configuration/MasterMBNConfiguration/NA/ATT_FirstNet/ims_master.xml':[
+                                                                              'ATT : FirstNet',
+                                                                          ],
+			  'modem_proc/dataims/Configuration/MasterMBNConfiguration/NA/ATT_FirstNet_Guam_CNMI/ims_master.xml':[
+                                                                              'ATT : FirstNet_Guam_CNMI',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/NA/ATT_FirstNet_American_Samoa/ims_master.xml':[
+                                                                              'ATT : FirstNet_American_Samoa',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/NA/Canada/Bell/ims_master.xml':[
+                                                                              'Bell : CA-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/NA/Canada/Rogers/ims_master.xml':[
+                                                                              'Rogers : CA-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/NA/Canada/Telus/ims_master.xml':[
+                                                                              'Telus : CA-Commercial',
+                                                                          ],
+			  'modem_proc/dataims/Configuration/MasterMBNConfiguration/NA/Dish/ims_master.xml':[
+                                                                              'Dish : US-Commercial',
+                                                                          ],
+																		  
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/NA/Sprint/ims_master.xml':[
+                                                                              'Sprint : VoWiFi Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/NA/TMO/ims_master.xml':[
+                                                                              'TMO : Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/NA/USCC/ims_master.xml':[
+                                                                              'USCC : Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/NA/VZW/CDMALess/ims_master.xml':[
+                                                                              'Verizon : CDMAless',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/NA/VZW/hVoLTE/ims_master.xml':[
+                                                                              'Verizon : hVoLTE',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/Russia/Beeline/ims_master.xml':[
+                                                                              'Beeline : Gen_3GPP',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/Russia/Megafon/ims_master.xml':[
+                                                                              'MegaFon : RU-Commercial',
+                                                                          ],
+                      'modem_proc/dataims/Configuration/MasterMBNConfiguration/Russia/MTS/ims_master.xml':[
+                                                                              'MTS : RU-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/SEA/3HK/ims_master.xml':[
+                                                                              '3HK : HK-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/SEA/AIS/ims_master.xml':[
+                                                                              'AIS : Thailand-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/SEA/APT/ims_master.xml':[
+                                                                              'APT : Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/SEA/Chungwa/ims_master.xml':[
+                                                                              'ChunghwaTel : TW-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/SEA/DTAC/ims_master.xml':[
+                                                                              'DTAC : VoLTE-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/SEA/FarEastOne/ims_master.xml':[
+                                                                              'FarEastOne : Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/SEA/Globe/Philippines/ims_master.xml':[
+                                                                              'Globe : PH-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/SEA/HKT/ims_master.xml':[
+                                                                              'HKT : HK-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/SEA/M1/ims_master.xml':[
+                                                                              'M1 : SG-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/SEA/P1/ims_master.xml':[
+                                                                              'P1 : Malaysia-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/SEA/Singtel/ims_master.xml':[
+                                                                              'Singtel : Singapore-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/SEA/SmartFren/ims_master.xml':[
+                                                                              'Smartfren : VoWiFi-Commercial Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/SEA/Smartone/ims_master.xml':[
+                                                                              'SmarTone : HK-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/SEA/Starhub/ims_master.xml':[
+                                                                              'StarHub : SG-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/SEA/TM/ims_master.xml':[
+                                                                              'TM : Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/SEA/TSTAR/ims_master.xml':[
+                                                                              'TStar : TW-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/SEA/Truemove/ims_master.xml':[
+                                                                              'Truemove : VoLTE-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/SEA/UMobile/ims_master.xml':[
+                                                                              'UMobile : Malaysia-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/SEA/YTL/ims_master.xml':[
+                                                                              'YTL : Commercial',
+                                                                          ],
+                      'modem_proc/dataims/Configuration/MasterMBNConfiguration/SEA/Viettel/ims_master.xml':[
+                                                                              'Viettel : Vietnam-Commercial',
+                                                                          ],
+              'modem_proc/dataims/Configuration/MasterMBNConfiguration/W_One/ims_master.xml':[
+                                                                              'W_One : Commercial',
+                                                                          ],
+            }
+				
+        MCFG_IMS_XMLS.update(MCFG_DEFAULT_IMS_MASTER)
+        env.AddMcfgInfo(MCFG_SW_IMG,MCFG_IMS_XMLS)
+        env.AddMcfgInfo(MCFG_HW_IMG,
+        {
+          'modem_proc/dataims/Configuration/MasterMBNConfiguration/HW/MSM/ims_master.xml':[
+                                                                          'MDM9x55_Fusion : SR_DSDS-7+7_mode DR_DSDS-7+7_mode SS',
+                                                                          'MSM8998 : SR_DSDS-cmcc_subsidized DR_DSDS-LA-7+7_mode SS-LA SR_DSDS-LA-7+7_mode SS-WP8 SR_DSDS-WP8-7+7_mode DR_DSDS-WP8-7+7_mode',
+                                                                          'SDM660 : SR_DSDS-cmcc_subsidized SS-LA SR_DSDS-LA-7+7_mode',
+                                                                          'SDM670 : SR_DSDS-cmcc_subsidized SS-LA SR_DSDS-LA-7+7_mode',
+                                                                          'SDM845 : SR_DSDS-cmcc_subsidized SS-LA SR_DSDS-LA-7+7_mode SS-WP8 SR_DSDS-WP8-7+7_mode',
+																		  'SC8180X : SR_DSDS-cmcc_subsidized SS-LA SR_DSDS-LA-7+7_mode SS-WP8 SR_DSDS-WP8-7+7_mode',
+																		  'SM8150 : SR_DSDS-cmcc_subsidized SS-LA SR_DSDS-LA-7+7_mode SS-WP8 SR_DSDS-WP8-7+7_mode',
+																		  'SDX55 : SS-LA-FUSION DSDS-LA-FUSION SS_CDMALess-LA-FUSION DSDS_CDMALess-LA-FUSION Test-DSDS-LA-FUSION',
+																		  'Saipan :  SS-LA-STANDALONE DSDS-LA-STANDALONE SS_CDMALess-LA-STANDALONE DSDS_CDMALess-LA-STANDALONE Test-DSDS-LA-STANDALONE',
+																		  'Cedros : SS-LA-STANDALONE DSDS-LA-STANDALONE SS_CDMALess-LA-STANDALONE DSDS_CDMALess-LA-STANDALONE',
+																		  'Kodiak : SS-LA-STANDALONE DSDS-LA-STANDALONE SS_CDMALess-LA-STANDALONE DSDS_CDMALess-LA-STANDALONE',
+																		  'Lahaina : SS-LA-STANDALONE DSDS-LA-STANDALONE SS_CDMALess-LA-STANDALONE DSDS_CDMALess-LA-STANDALONE',
+																		  'Mannar : SS-LA-STANDALONE DSDS-LA-STANDALONE SS_CDMALess-LA-STANDALONE DSDS_CDMALess-LA-STANDALONE',
+																		  'Bitra  : SS-LA-STANDALONE DSDS-LA-STANDALONE SS_CDMALess-LA-STANDALONE DSDS_CDMALess-LA-STANDALONE',
+																		  'Chitwan  : SS-LA-FUSION DSDS-LA-FUSION SS_CDMALess-LA-FUSION DSDS_CDMALess-LA-FUSION',
+																		  'Waipio : SS-LA-STANDALONE DSDS-LA-STANDALONE SS_CDMALess-LA-STANDALONE DSDS_CDMALess-LA-STANDALONE Test-SS-LA-STANDALONE Test-DSDS-LA-STANDALONE',
+																		  'Olympic  : SS-LA-FUSION DSDS-LA-FUSION SS_CDMALess-LA-FUSION DSDS_CDMALess-LA-FUSION SS-LE-STANDALONE SS_CDMALess-LE-STANDALONE',
+																		  'Olympic  : Test-SS-LA-FUSION Test-DSDS-LA-FUSION',
+																		  'Strait: SS-LA-STANDALONE DSDS-LA-STANDALONE SS_CDMALess-LA-STANDALONE DSDS_CDMALess-LA-STANDALONE Test-DSDS-LA-STANDALONE',
+                                                                      ],
+		  'modem_proc/dataims/Configuration/MasterMBNConfiguration/HW/MDM/ims_master.xml':[                                                                          
+																		  'SDX24_Fusion : SS SR_DSDS-7+7_mode',
+																		  'SDX55 : SS-LE-STANDALONE SS_CDMALess-LE-STANDALONE',
+                                                                      ],														  																	  
+          'modem_proc/dataims/Configuration/MasterMBNConfiguration/HW/WD/ims_master.xml':[
+                                                                          'Waipio : SS-WD-STANDALONE DSSA-WD-STANDALONE',
+																		  'MSM8998 : SR_DSDS-WD-7+7_mode SS-WD',
+                                                                          'SDM845 : SR_DSDS-WD-7+7_mode SS-WD',
+																		  'SC8180X : SR_DSDS-WD-7+7_mode SS-WD DSSA-WD',
+																		  'SM8150 : SR_DSDS-WD-7+7_mode SS-WD',
+																		  'Cedros :  SS-WD-STANDALONE DSSA-WD-STANDALONE',
+																		  'Kodiak :  SS-WD-STANDALONE DSSA-WD-STANDALONE SS-LC-STANDALONE DSSA-LC-STANDALONE',
+																		  'Lahaina :  SS-WD-STANDALONE DSSA-WD-STANDALONE',
+																		  'Mannar :  SS-WD-STANDALONE DSSA-WD-STANDALONE',
+																		  'SDX55 : DSSA-WD-FUSION SS-WD-FUSION',
+																		  'Strait: SS-WD-STANDALONE DSSA-WD-STANDALONE',
+
+                                                                      ],
+        })

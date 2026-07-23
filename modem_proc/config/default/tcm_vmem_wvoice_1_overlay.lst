@@ -1,0 +1,32 @@
+*( .text.mcalwcdma_dec_get_decode_trblk_header .text.cold.mcalwcdma_dec_get_decode_trblk_header ) /* hotness=0.03 */
+
+*( .text.tcxomgr_get_int_ppb_uncertainty .text.cold.tcxomgr_get_int_ppb_uncertainty ) /* hotness=0.03 */
+
+*( .text.cfcm_cb_from_clm .text.cold.cfcm_cb_from_clm ) /* hotness=0.03 */
+
+*( .text.cfcm_msgr_process_sig .text.cold.cfcm_msgr_process_sig ) /* hotness=0.03 */
+
+*( .text.eul_calc_frnum_or_subfn .text.cold.eul_calc_frnum_or_subfn ) /* hotness=0.03 */
+
+*( .text.mcalwcdma_dec_do_hs_data_transfer .text.cold.mcalwcdma_dec_do_hs_data_transfer ) /* hotness=0.03 */
+
+*( .text.fws_diag_process_log .text.cold.fws_diag_process_log ) /* hotness=0.03 */
+
+*( .text.tcxomgr_update_rgs_values .text.cold.tcxomgr_update_rgs_values ) /* hotness=0.03 */
+
+*( .text.tcxomgr_get_time_and_temp .text.cold.tcxomgr_get_time_and_temp ) /* hotness=0.02 */
+
+*( .text.rflm_ccs_rf_event_time_check_diag_log_subpacket .text.cold.rflm_ccs_rf_event_time_check_diag_log_subpacket ) /* hotness=0.02 */
+
+*( .text.rlc_dl_decode_pdu_hdr .text.cold.rlc_dl_decode_pdu_hdr ) /* hotness=0.02 */
+
+*( .text.cfcm_task .text.cold.cfcm_task ) /* hotness=0.01 */
+
+*( .text.srchsched_set_nset_pn_srch_sync_params .text.cold.srchsched_set_nset_pn_srch_sync_params ) /* hotness=0.01 */
+
+*( .text.tcxomgr_log_rgs_data .text.cold.tcxomgr_log_rgs_data ) /* hotness=0.01 */
+
+*( .text.fws_task .text.cold.fws_task ) /* hotness=0.00 */
+
+*( .text.lte_mac_dl_task_main .text.cold.lte_mac_dl_task_main ) /* hotness=0.00 */
+

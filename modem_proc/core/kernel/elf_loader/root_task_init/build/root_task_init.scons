@@ -1,0 +1,48 @@
+#===============================================================================
+# Copyright (c) 2013 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#===============================================================================
+Import('env')
+import os
+env = env.Clone()
+
+
+CBSP_API = ['SYSTEMDRIVERS','DAL', 'POWER' , 'SERVICES', 'STORAGE', 'DEBUGTOOLS', 'WIREDCONNECTIVITY', 'KERNEL']
+env.RequirePublicApi(CBSP_API, area='core')
+
+if 'USES_WLAN_MPD':
+    env.Append(CPPDEFINES="ELF_LOADER_THREAD_NAME=\\\"wlan_process\\\"")
+else: 
+    env.Append(CPPDEFINES="ELF_LOADER_THREAD_NAME=\\\"avs_process\\\"")
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "${BUILD_ROOT}/core/kernel/elf_loader/root_task_init/src"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+ROOT_TASK_INIT_SOURCES =  [
+   '${BUILDPATH}/root_task_init.c',
+   ]
+
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+IMAGES = ['CORE_ROOT_PD', 'CORE_QDSP6_SW']
+
+if 'USES_GEN_SHARED_OBJECT' in env and 'USES_CUST_1' in env:
+   env.AddObject(IMAGES,'${BUILDPATH}/root_task_init', ROOT_TASK_INIT_SOURCES)
+
+   #------------------------------------------------------------------------------
+   # RCINIT Initializations and Task Entries
+   #------------------------------------------------------------------------------
+   env.AddRCInitTask(
+     ['CORE_MODEM'],
+     {
+     'sequence_group'             : 'RCINIT_GROUP_3',
+     'thread_name'                : 'ramfs_detect',
+     'thread_type'                : 'RCINIT_TASK_QURTTASK',
+     'thread_entry'               : 'ramfs_detect_task',
+     'stack_size_bytes'           : '2048', # not used in lookup
+     'priority_amss_order'        : 'LM_PRI_ORDER',
+   })

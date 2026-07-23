@@ -1,0 +1,95 @@
+#===============================================================================
+#
+# Utils/QSH/mdump
+#
+# GENERAL DESCRIPTION
+#    QTrace build script
+#
+# Copyright (c) 2017 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/utils.mpss/5.4/qsh/mdump/build/utils_qsh_mdump.scons#1 $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 10/25/18   mm      CR 2334418: Add stubs for MOB
+# 04/18/18   rs      CR 2210787: Use stabilty API to check minidump enable
+# 03/29/17   am      CR 2024062: Initial checkin
+#===============================================================================
+Import('env')
+
+if 'UTILS_QSH_STUBS' in env:
+  Return()
+
+from glob import glob
+from os.path import join, basename
+import os
+
+#-------------------------------------------------------------------------------
+# Setup source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "../src"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Generate the library and add to an image
+#-------------------------------------------------------------------------------
+
+
+env.RequirePublicApi(['RFTECH_CDMA'], area='RF')
+
+env.RequirePublicApi(['CDMA', 'COMMON', 'GNSS', 'GSM', 'LM', 'LTE', 'MEAS', 
+                      'TDSCDMA', 'WCDMA'], area='RF')
+
+env.RequirePublicApi(['RFLM'], area='RF')
+
+env.RequirePublicApi(['PERF'], area='PERF')
+env.RequirePublicApi(['RFTECH_CDMA'], area='RFTECH_CDMA')
+env.RequirePublicApi(['GERAN'], area='GERAN')
+env.RequirePublicApi(['C2K', 'GERAN', 'LTE', 'RF', 'WCDMA'], area='FW')
+env.RequirePublicApi(['ONEX', 'PUBLIC',], area='ONEX')
+env.RequirePublicApi(['CDMA', 'COMMON', 'GNSS', 'GSM', 'LM', 'LTE', 'MEAS', 
+                      'TDSCDMA', 'WCDMA'], area='RFA')
+env.RequirePublicApi(['RFLM'], area='RFLM')
+env.RequirePublicApi(['TDSCDMA',], area='TDSCDMA')
+env.RequirePublicApi(['PUBLIC','MMCP'], area='MMCP')
+env.RequirePublicApi(['MINIDUMP',], area='STABILITY')
+
+env.RequirePublicApi([
+        'SERVICES',
+        'DAL',
+        'MEMORY',
+        'DEBUGTOOLS',
+        'PRODUCTS',
+        ],
+        area='CORE')
+
+env.RequirePublicApi([
+        'MPROC',
+        ],
+        area='CORE')
+env.RequirePublicApi([
+        'STORAGE',
+        ],
+        area='CORE')
+
+# Construct the list of source files by looking for *.c
+MDUMP_SOURCES = ['${BUILDPATH}/' + basename(fname)
+                   for fname in glob(join(env.subst(SRCPATH), '*.c'))]
+
+# Compile the UTILS QSH source and convert to a binary library
+env.AddBinaryLibrary(['MODEM_MODEM','MOB_UTILS'], '${BUILDPATH}/utils_qsh_mdump', MDUMP_SOURCES)
+
+#-------------------------------------------------------------------------------
+# Continue loading software units
+#-------------------------------------------------------------------------------
+env.LoadSoftwareUnits()

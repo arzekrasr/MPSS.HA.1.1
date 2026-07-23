@@ -1,0 +1,163 @@
+
+#
+# diagbuffer Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2017 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //source/qcom/qct/core/services/diag/diagbuffer#10 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 08/30/17    sa     Changed flag to treat warning as errors.
+# 09/29/16    ph     Diag and ULOG integration. 
+# 12/05/16    rs     Added Flag to treat all compiler warnings as errors
+# 03/24/16   sa      Changed ULOG folder to Diagbuffer and made path changes for relocation
+# 12/20/13   c_skikug Adding the CMM script to the T32 menu
+# 07/16/12   jdp     Modified to support the new Badger directory structure.
+# 11/29/10   ss      Build changes for 8960 RIVA target.
+# 04/20/10   bjs     Add diag and processor name handling.
+# 08/13/09   taw     Initial version.
+#
+#===============================================================================
+Import('env')
+env = env.Clone()
+import os
+
+
+#-------------------------------------------------------------------------------
+# SRC PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "${BUILD_ROOT}/core/services/diag/"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Determine target information
+#-------------------------------------------------------------------------------
+env['LOCAL_TARG_CHIP'] = env['MSM_ID']
+#env['LOCAL_TARG_PROC'] = env.DetermineProcessorName()
+
+#-------------------------------------------------------------------------------
+# Local build searchpath for target customization
+#-------------------------------------------------------------------------------
+
+env.PublishProtectedApi('LOCAL_INCLUDE_PATH', [
+   SRCPATH + "diagbuffer/src",
+   SRCPATH + "diagbuffer/config",
+])
+env.RequireProtectedApi(['LOCAL_INCLUDE_PATH'])
+
+#-------------------------------------------------------------------------------
+# External depends outside CoreBSP
+#-------------------------------------------------------------------------------
+env.RequireExternalApi([
+   'CS',
+])
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_API = [
+   'DAL',
+   'POWER',
+   'SERVICES',
+   'SYSTEMDRIVERS',
+   'DEBUGTOOLS',
+   'DEBUGTRACE',
+   'WIREDCONNECTIVITY',
+   # needs to be last also contains wrong comdef.h
+   'KERNEL',
+]
+
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_API)
+env.RequireProtectedApi(['POWER_UTILS'])
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+
+# diagbuffer Library
+#
+DIAGBUFFER_LIB_SOURCES = [
+   '${BUILDPATH}/diagbuffer/src/ULogCore.c',
+   '${BUILDPATH}/diagbuffer/src/ULogFront.c',
+   '${BUILDPATH}/diagbuffer/src/ULogRead.c',
+   '${BUILDPATH}/diagbuffer/src/ULogDiag.c',
+]
+
+DIAGBUFFER_PARSER_SOURCES = [
+   '${BUILDPATH}/diagbuffer/src/ULogParsers.c',
+]
+
+DIAGBUFFER_LIB_ULOG_SOURCES = [
+   '${BUILDPATH}/diagbuffer/src/diagbuffer.c',
+   '${BUILDPATH}/diagbuffer/src/diagbuffer_msg_api.c',
+   '${BUILDPATH}/diagbuffer/src/diagbuffer_log_api.c',
+   '${BUILDPATH}/diagbuffer/src/diagbuffer_event_api.c',
+   '${BUILDPATH}/diagbuffer/src/ULogParsers_root.c',
+]
+
+
+#-------------------------------------------------------------------------------
+# Compile and create library
+#-------------------------------------------------------------------------------
+
+env.AddLibrary(['SINGLE_IMAGE', 'CBSP_SINGLE_IMAGE',
+                'MODEM_IMAGE', 'CBSP_MODEM_IMAGE',
+                'APPS_IMAGE', 'CBSP_APPS_IMAGE',
+                'QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE',
+                'WCN_IMAGE', 'CBSP_WCN_IMAGE', 'CORE_WCN',
+                'RPM_IMAGE',
+                'CORE_SPS',
+                'SBL3_BOOT_IMAGE',
+                'CORE_GSS',
+                'CORE_QDSP6_SENSOR_SW',
+                'CORE_USER_PD', 'CORE_ROOT_PD', 'CORE_QDSP6_SW'],
+               '${BUILDPATH}/diagbuffer', DIAGBUFFER_LIB_SOURCES)
+
+env.AddLibrary(['CORE_USER_PD'],
+               '${BUILDPATH}/diagbuffer_lsm', DIAGBUFFER_PARSER_SOURCES)
+
+env.AddLibrary(['MODEM_IMAGE', 'CBSP_MODEM_IMAGE',
+                'APPS_IMAGE', 'CBSP_APPS_IMAGE',
+                'QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE',
+                'SINGLE_IMAGE', 'CBSP_SINGLE_IMAGE',
+                'WCN_IMAGE',
+                'CORE_GSS'],
+               '${BUILDPATH}/diagbuffer_ulog', DIAGBUFFER_LIB_ULOG_SOURCES)
+
+if 'USES_RCINIT' in env:
+  RCINIT_IMG = ['WCN_IMAGE', 'CORE_MODEM', 'CORE_QDSP6_SW', 'APPS_IMAGE', 'CBSP_APPS_IMAGE']
+  env.AddRCInitFunc(           # Code Fragment in TMC: NO
+   RCINIT_IMG,                 #
+   {
+    'sequence_group'             : 'RCINIT_GROUP_2',            # required
+    'init_name'                  : 'ulog_backend',              # required
+    'init_function'              : 'ULogBackend_Init',          # required
+    'dependencies'               : ['dalsys',]
+   })
+
+#-------------------------------------------------------------------------------
+# Add CMM Scripts to T32 Menu
+#-------------------------------------------------------------------------------
+SRCPATHSCRIPTS = env['BUILD_ROOT'] + '/core/services/diag/diagbuffer/scripts'
+
+try:
+  env.AddCMMScripts ('MPSS', [SRCPATHSCRIPTS], { 'ULogDump.cmm' : 'ULog Dump'}, 'Power')
+except:
+  pass
+ 
+#--------------------------------------------------------------------------------
+# Enable this to treat compiler warnings as errors
+#--------------------------------------------------------------------------------
+env.Replace(HEXAGON_WARN = "-Werror -Wall")

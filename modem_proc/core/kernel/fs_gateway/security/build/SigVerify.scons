@@ -1,0 +1,55 @@
+#===============================================================================
+# Copyright (c) 2014-2015 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#===============================================================================
+Import('env')
+env = env.Clone()
+  
+core_public_apis = [
+   'DAL',
+   'SERVICES',
+   'SECUREMSM',
+   'KERNEL',
+   'LIBDL_DEP',
+   ]
+
+env.RequirePublicApi(core_public_apis, area='core')
+
+env.RequireRestrictedApi([
+  'LIBDL_SECURITY',
+  'SERVICES',
+  'SECUREMSM',
+  'LIBDL_SECURITY',
+  'FSGATEWAY_UTILS',
+  'FSGATEWAY_SECURITY',
+  'KERNEL',
+  'LIBDL_DEP',
+  ])
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "${MPSS_FS_GATEWAY_ROOT}/security/src"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+LIBDL_SECURITY_GUESTOS_SOURCES =  [
+   '${BUILDPATH}/SigVerify_hap_debug.c',
+   '${BUILDPATH}/SigVerify.c',
+   '${BUILDPATH}/gateway_security.c',
+]
+
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+GUEST_OS_IMAGES = ['QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE', 'CORE_QDSP6_SW']
+MODEM_IMAGES = ['MODEM_IMAGE', 'CBSP_MODEM_IMAGE']
+ALL_GUEST_IMAGES = MODEM_IMAGES + GUEST_OS_IMAGES
+
+if 'USES_GEN_SHARED_OBJECT' in env:
+  env.AddLibrary (ALL_GUEST_IMAGES, '${BUILDPATH}/SigVerify', LIBDL_SECURITY_GUESTOS_SOURCES)
+  
+#-------------------------------------------------------------------------------
+# Load Subunits (sys)
+#-------------------------------------------------------------------------------
+env.LoadSoftwareUnits()

@@ -1,0 +1,78 @@
+# -------------------------------------------------------------------------------- #
+#                       N A V S D D _ V T v 4 . S C O N S
+#
+# DESCRIPTION
+#   SCons file for Nav SDD subsystem.
+#
+#
+# INITIALIZATION AND SEQUENCING REQUIREMENTS
+#   None.
+#
+#
+#  Copyright (c) 2018 Qualcomm Technologies, Inc. 
+#  All Rights Reserved.
+#  Confidential and Proprietary - Qualcomm Technologies, Inc.
+# All Rights Reserved. Qualcomm Confidential and Proprietary
+# Export of this technology or software is regulated by the U.S. Government.
+# Diversion contrary to U.S. law prohibited.
+#
+# All ideas, data and information contained in or disclosed by
+# this document are confidential and proprietary information of
+# Qualcomm Technologies Incorporated and all rights therein are expressly reserved.
+# By accepting this material the recipient agrees that this material
+# and the information contained therein are held in confidence and in
+# trust and will not be used, copied, reproduced in whole or in part,
+# nor its contents revealed in any manner to others without the express
+# written permission of Qualcomm Technologies Incorporated.
+#
+# $Header: //components/rel/gnss8.mpss/11.1/gnss/mgp/me/gen9/navsdd/VTv4/build/navsdd_vtv4.scons#1 $
+# $DateTime: 2019/10/24 01:30:36 $
+# $Author: pwbldsvc $
+# 
+# --------------------------------------------------------------------------------- #
+
+#--------------------------------------------------------------------------------
+# Import the SCons environment
+#--------------------------------------------------------------------------------
+Import('gps_env')
+
+
+if 'USES_FEATURE_GNSS_NAVBB_VTV4_HW' not in gps_env:
+    Return()
+    
+gps_env.PrintInfo("  NavSDD VTv4 Supported") 
+
+#-------------------------------------------------------------------------------
+# Publish these private APIs for the rest of NavBB
+#------------------------------------------------------------------------------- 
+NAVSDD_PRIVATE_API = ['${GPS_ROOT}/gnss/mgp/me/'+gps_env['GPS_ME_FOLDER']+'/navsdd/VTv4/api',
+                      '${GPS_ROOT}/gnss/mgp/me/'+gps_env['GPS_ME_FOLDER']+'/navsdd/VTv4/inc',
+                      '${GPS_ROOT}/gnss/mgp/me/'+gps_env['GPS_ME_FOLDER']+'/navsdd/VTv4/src',
+                     ]
+
+gps_env.PublishPrivateApi('NAVSDD', NAVSDD_PRIVATE_API)
+gps_env.RequirePrivateApi('NAVSDD')
+
+#--------------------------------------------------------------------------------
+# Setup source PATH
+#--------------------------------------------------------------------------------
+SRCPATH = '../src'
+gps_env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#--------------------------------------------------------------------------------
+# Name of the subsystem to which this unit belongs
+#--------------------------------------------------------------------------------
+LIB_TARGET = '${BUILDPATH}/' + 'navsdd_vtv4'
+
+#--------------------------------------------------------------------------------
+# Images that this VU is added
+#--------------------------------------------------------------------------------
+IMAGES = ['MODEM_MODEM']
+
+#--------------------------------------------------------------------------------
+# Generate the library and add to a library
+#--------------------------------------------------------------------------------
+BINARY_LIB_SOURCES = gps_env.GenerateCompileList(SRCPATH, '*.c')
+gps_env.AddGPSFullBinaryLibrary(IMAGES, (LIB_TARGET + '_pvt'), BINARY_LIB_SOURCES)
+
+

@@ -1,0 +1,201 @@
+#===============================================================================
+#
+# MMODE Subsystem build script
+#
+# Copyright (c) 2010 by Qualcomm Technologies INCORPORATED.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: $
+#  $DateTime: 2012/05/02 18:32:49 $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 09/15/10   pm      Initial revision
+#
+#===============================================================================
+Import('env')
+
+# Load cleanpack script:
+import os
+if os.path.exists('mmcp_cleanpack.py'):
+   env.LoadToolScript('mmcp_cleanpack.py')
+       
+env.Replace(MMCP_ROOT = '${INC_ROOT}/mmcp')
+
+env.RequirePublicApi([
+        'CVD',
+        'MMUTILS',
+        'MVS',
+        ],
+        area='AVS')
+
+env.RequirePublicApi([
+        'APR',
+        ],
+        area='APR')
+
+env.RequirePublicApi([
+        'DAL',
+        'DEBUGTOOLS',
+        'KERNEL',
+        'MEMORY',
+        'MPROC',
+        'POWER',
+        'SECUREMSM',
+        'SERVICES',
+        'STORAGE',
+        'SYSTEMDRIVERS',
+        'WIREDCONNECTIVITY',
+        ],
+        area='CORE')
+
+env.RequirePublicApi([
+        'DATAMODEM',
+        ],
+        area='DATAMODEM')
+
+env.RequirePublicApi([
+        'COMMON',
+        'GERAN',
+        'RF',
+        'WCDMA',
+        ],
+        area='FW')
+
+env.RequirePublicApi([
+        'GERAN',
+        ],
+        area='GERAN')
+
+env.RequirePublicApi([
+        'GPS',
+        ],
+        area='GPS')
+
+env.RequirePublicApi([
+        'HDR',
+        ],
+        area='HDR')
+
+env.RequirePublicApi([
+        'LTE',
+        ],
+        area='LTE')
+
+env.RequirePublicApi([
+        'MCS',
+        ],
+        area='MCS')
+
+env.RequirePublicApi([
+        'MMCP',
+        ],
+        area='MMCP')
+
+env.RequirePublicApi([
+        'ONEX',
+        'PUBLIC',
+        ],
+        area='ONEX')
+
+env.RequirePublicApi([
+        'LOC',
+        'NAS',
+        'VOICE',
+        'WMS',
+        ],
+        area='QMIMSGS')
+
+env.RequirePublicApi([
+        'CDMA',
+        'COMMON',
+        'GNSS',
+        'GSM',
+        'LM',
+        'LTE',
+        'MEAS',
+        'WCDMA',
+        ],
+        area='RFA')
+
+env.RequirePublicApi([
+        'TDSCDMA',
+        ],
+        area='TDSCDMA')
+
+env.RequirePublicApi([
+        'UIM',
+        ],
+        area='UIM')
+
+env.RequirePublicApi([
+        'A2',
+        'OSYS',
+        'QSH',
+        'CAFI',
+        'COMMON',
+        ],
+        area='UTILS')
+
+env.RequirePublicApi([
+        'MPOWER',
+        ],
+        area='MPOWER')
+
+env.RequirePublicApi([
+        'WCDMA',
+        ],
+        area='WCDMA')
+
+if 'USES_MOB' in env:
+   env.RequirePublicApi(['QTF',],area='MOB')
+
+env.PublishProtectedApi('MMCP', [
+        '${MMCP_ROOT}/cust/inc',
+        '${MMCP_ROOT}/variation/inc',
+        '${MMCP_ROOT}/mmode/cm/src',    #wmscm.c => cmcall.h
+        '${MMCP_ROOT}/mmode/sd/inc',    #wmscm.c => cmcall.h => sd_i.h
+        '${MMCP_ROOT}/ecall/hlap/inc',
+        '${MMCP_ROOT}/ecall/emodem/inc',
+        '${MMCP_ROOT}/ecall/emodemlib/inc',
+         ])
+
+env.RequireProtectedApi(['MMCP'])
+
+#-------------------------------------------------------------------------------
+# An Attempt to make MMCP software Compiler-Warnings free
+# Override CCFLAGS for this Module. Make all Warnings to Errors!
+# Enable warnings -> errors for all
+#-------------------------------------------------------------------------------
+if os.environ.get('HEXAGON_RTOS_RELEASE').startswith('8'):
+    env = env.Clone(HEXAGONCC_WARN = "${HEXAGONCC_WARN} -Werror -Wno-constant-conversion -Wno-pointer-bool-conversion -Wno-unevaluated-expression -Wno-logical-not-parentheses") 
+    env = env.Clone(HEXAGONCXX_WARN = "${HEXAGONCCXX_WARN} -Werror -Wno-constant-conversion -Wno-pointer-bool-conversion -Wno-unevaluated-expression -Wno-logical-not-parentheses")
+else:
+    env = env.Clone(HEXAGONCC_WARN = "${HEXAGONCC_WARN} -Werror") 
+    env = env.Clone(HEXAGONCXX_WARN = "${HEXAGONCCXX_WARN} -Werror")
+	
+if env['PRODUCT_LINE'].startswith("MPSS.HA.1.0"):
+	env.Append(CPPDEFINES = 'FEATURE_GSTK_CC_VIDEO_DISABLED')
+	env.PrintInfo('#define FEATURE_GSTK_CC_VIDEO_DISABLED')
+
+
+env.Append(CPPDEFINES = 'FEATURE_CONN_MODE_MPLMN_OPT')
+env.PrintInfo('#define FEATURE_CONN_MODE_MPLMN_OPT')
+env.Append(CPPDEFINES = 'FEATURE_DEL_GUTI_ON_GW_PS_REJECT')
+env.PrintInfo('#define FEATURE_DEL_GUTI_ON_GW_PS_REJECT')	
+env.Append(CPPDEFINES = 'FEATURE_ROBOCALL')
+env.PrintInfo('#define FEATURE_ROBOCALL')
+env.Append(CPPDEFINES = 'FEATURE_EMM_LIMITED_SRV_EMERGENCY_REG')
+env.PrintInfo('#define FEATURE_EMM_LIMITED_SRV_EMERGENCY_REG')
+
+
+	
+env.LoadSoftwareUnits()

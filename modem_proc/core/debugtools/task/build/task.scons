@@ -1,0 +1,83 @@
+#===============================================================================
+#
+# TASK
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2012 - 2017 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //source/qcom/qct/core/debugtools/task/main/latest/default/build/task.scons#5 $
+#
+#===============================================================================
+
+Import('env')
+
+BUILD_TAGS_ROOT = env.get('TMS_BUILD_TAGS_ROOT')
+BUILD_TAGS_USER = env.get('TMS_BUILD_TAGS_USER')
+BUILD_TAGS_ROOT_MODEM = env.get('TMS_BUILD_TAGS_ROOT_MODEM')
+BUILD_TAGS_ROOT_NON_MODEM = env.get('TMS_BUILD_TAGS_ROOT_NON_MODEM')
+
+BUILD_TAGS_COMMON = BUILD_TAGS_ROOT + BUILD_TAGS_USER
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+
+env.VariantDir('${BUILDPATH}', "${BUILD_ROOT}/core/debugtools/task/src/", duplicate=0)
+
+#-------------------------------------------------------------------------------
+# External depends within CoreBSP
+#-------------------------------------------------------------------------------
+
+# NULL
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+
+CBSP_API = [
+   'DAL',
+   'DEBUGTOOLS',
+   'SERVICES',
+   'SYSTEMDRIVERS',
+   'KERNEL',   # needs to be last also contains wrong comdef.h
+   'TEST',
+]
+
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_API)
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+
+TASK_SOURCES =  [
+   '${BUILDPATH}/coremain.c',
+   '${BUILDPATH}/mobile.c',
+]
+
+MAIN_SOURCES = [
+    '${BUILDPATH}/main.c',
+]
+
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+
+#Commented in QDSP6
+if 'CORE_USER_PD' in env or 'USES_WLAN_USER_PD' in env:
+  env.Append(CPPDEFINES=['TASK_EXCLUDE_MAIN'])
+
+#Invoke test_init() from main() for Test PD
+if ('USES_TEST_MPD' in env):
+	env.Append(CPPDEFINES = ['TASK_MAIN_TESTPD'])  
+
+env.AddLibrary(BUILD_TAGS_COMMON, '${BUILDPATH}/task', TASK_SOURCES)
+
+#Add main.c only for wlan coredy builds
+env.AddLibrary(['COREDY_USER_MAIN'], '${BUILDPATH}/main', MAIN_SOURCES) 

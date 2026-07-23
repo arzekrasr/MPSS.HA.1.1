@@ -1,0 +1,67 @@
+#===============================================================================
+#
+# Utils/QSH/QTrace
+#
+# GENERAL DESCRIPTION
+#    QTrace build script
+#
+# Copyright (c) 2017 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/utils.mpss/5.4/qsh/qtrace/build/utils_qsh_qtrace.scons#1 $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 05/06/19   mm      CR 2380036: QTrace throttle feature
+# 10/26/18   mm      CR 2339319: Stream internal logs if hashed
+# 10/25/18   mm      CR 2334418: Add stubs for MOB
+# 06/23/17   mm      CR 2064268: Removing obsolete check for diag support
+# 04/04/17   mm      CR 2027602: Adding compile-time check for diag support
+# 03/29/17   mm      CR 2024062: Initial checkin
+#===============================================================================
+Import('env')
+
+if 'UTILS_QSH_STUBS' in env:
+  Return()
+
+from glob import glob
+from os.path import join, basename
+import os
+
+#-------------------------------------------------------------------------------
+# Setup source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "../src"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+# define feature flag if internal-only logs should be streamed
+if 'USES_INTERNAL_BUILD' in env or 'USES_MTRACE_HASH_INTERNAL_STRINGS' in env:
+  env.Append(CPPDEFINES = ['FEATURE_QTRACE_INT_STREAM'])
+
+#-------------------------------------------------------------------------------
+# Generate the library and add to an image
+#-------------------------------------------------------------------------------
+
+# build with -O2 to enable inline functions (default -Os)
+env.Append(CFLAGS = ['-O2'])
+
+# Construct the list of source files by looking for *.c
+QTRACE_SOURCES = ['${BUILDPATH}/' + basename(fname)
+                   for fname in glob(join(env.subst(SRCPATH), '*.c'))]
+
+# Compile the UTILS QSH source and convert to a binary library
+env.AddBinaryLibrary(['MODEM_MODEM','MOB_UTILS'], '${BUILDPATH}/utils_qsh_qtrace', QTRACE_SOURCES)
+
+#-------------------------------------------------------------------------------
+# Continue loading software units
+#-------------------------------------------------------------------------------
+env.LoadSoftwareUnits()

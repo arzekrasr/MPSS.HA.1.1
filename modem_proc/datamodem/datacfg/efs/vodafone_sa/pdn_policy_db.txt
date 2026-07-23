@@ -1,0 +1,10 @@
+PDN_APN_String:lte.vodacom.za;
+Supported_RAT_Priority_List:WWAN;
+PDN_APN_String:ims;
+Override_Type:API;
+Supported_RAT_Priority_List:WWAN,IWLAN;
+PDN_APN_String:xcap;
+Supported_RAT_Priority_List:WWAN;
+PDN_APN_String:sos;
+Supported_RAT_Priority_List:WWAN;
+

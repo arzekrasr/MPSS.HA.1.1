@@ -1,0 +1,106 @@
+#===============================================================================
+# Copyright (c) 2009 - 2010 Qualcomm Incorporated.
+# All Rights Reserved.
+# Qualcomm Confidential and Proprietary
+#
+#  $Header: //components/rel/core.mpss/10.0/settings/test/config/StringDeviceOne/build/SConscript#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#===============================================================================
+# DAL Timer Lib
+#-------------------------------------------------------------------------------
+Import('env')
+env = env.Clone()
+#if ('PLATFORM_KERNEL_TEST' not in env._dict['CPPDEFINES']):
+#    Return()
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+#SRCPATH = "${BUILD_ROOT}/core/test/platform/kernel/deviceconfig/drivers/StringDeviceOne"
+SRCPATH = "${BUILD_ROOT}/core/settings/test/config/StringDeviceOne"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# External depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_API = [
+   'DAL',
+   # needs to be last also contains wrong comdef.h      
+   'KERNEL',   
+   'TEST',
+]
+
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_API)
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+env.UsesInc([
+   "${DAL_API}",
+   "${DEBUGTOOLS_API}",
+   "${HWENGINES_API}",
+   "${MPROC_API}",
+   "${SERVICES_API}",
+   "${SYSTEMDRIVERS_API}",
+   "${KERNEL_API}",
+])
+
+env.UsesInc([
+   "${DAL_LEGACY}",
+   "${DEBUGTOOLS_LEGACY}",
+   "${HWENGINES_LEGACY}",
+   "${MPROC_LEGACY}",
+   "${SERVICES_LEGACY}",
+   "${SYSTEMDRIVERS_LEGACY}",
+
+   # needs to be last also contains wrong comdef.h
+   "${KERNEL_LEGACY}",
+])
+
+#-------------------------------------------------------------------------------
+# Source Code
+#-------------------------------------------------------------------------------
+
+env.Append(CPPPATH = [                    
+   #'${INC_ROOT}/core/test/platform/kernel/deviceconfig/api'   
+   '${INC_ROOT}/core/settings/test/interface'  
+])
+
+DAL_STRING_SOURCES =  [ 
+        '${BUILDPATH}/DalTestStringOne.c'
+]
+daltf_kernel_dalstring_obj = env.Object(DAL_STRING_SOURCES)
+daltf_kernel_dalstring_lib = env.Library('${BUILDPATH}/DALStringOne', daltf_kernel_dalstring_obj)
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+
+#GUEST_OS_IMAGES = ['QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE', 'CORE_QDSP6_SW']
+#MODEM_IMAGES = ['MODEM_IMAGE', 'CBSP_MODEM_IMAGE']
+#SENSOR_IMAGES = ['CORE_QDSP6_SENSOR_SW']
+#GENERIC_USER_PD = ['CORE_USER_PD']
+
+#ALL_GUEST_IMAGES = MODEM_IMAGES + GUEST_OS_IMAGES
+#ALL_USER_IMAGES = SENSOR_IMAGES + GENERIC_USER_PD
+
+#env.AddLibrary (['CORE_MODEM'], '${BUILDPATH}/DALStringOne', DAL_STRING_SOURCES)
+#env.AddLibrary (ALL_USER_IMAGES, '${BUILDPATH}/DALStringOne_USER', DAL_STRING_SOURCES)
+	
+env.AddLibrary (['CORE_MODEM'], '${BUILDPATH}/DALStringOne', DAL_STRING_SOURCES)
+	
+#devcfg_xml_path = "${BUILD_ROOT}/core/test/platform/kernel/deviceconfig/drivers/StringDeviceOne/dalstring_wcn_1_testplan.xml"
+devcfg_xml_path = "${BUILD_ROOT}/core/settings/test/config/StringDeviceOne/dalstring_wcn_1_testplan.xml"
+
+
+if 'USES_DEVCFG' in env:
+    DEVCFG_IMG = [
+        'DAL_DEVCFG_IMG', 'DAL_DEVCFG_AUDIO_PD_IMG',
+        'DEVCFG_CORE_QDSP6_SENSOR_SW', 'DEVCFG_CORE_QDSP6_AUDIO_SW'
+    ]
+
+    env.AddDevCfgInfo(DEVCFG_IMG,
+    {
+        'soc_xml' : [devcfg_xml_path]
+    })

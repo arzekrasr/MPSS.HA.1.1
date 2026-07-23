@@ -1,0 +1,65 @@
+#===============================================================================
+#
+# Settings Registrations
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2018 by QUALCOMM Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/settings/systemdrivers/ipcint/build/ipcint.scons#2 $
+#  $DateTime: 2020/07/26 11:21:23 $
+#  $Author: pwbldsvc $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+#
+#===============================================================================
+import os
+Import('env')
+
+#-----------------------------------------------------------------------------
+# Define paths
+#-----------------------------------------------------------------------------
+
+SRCPATH = "../config"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0) 
+
+#-------------------------------------------------------------------------------
+# DEVCFG
+#-------------------------------------------------------------------------------
+
+if 'USES_DEVCFG' in env:
+  source_path = os.path.abspath(SRCPATH)
+  image_path = os.path.join(source_path,env['IMAGE'], env['CHIPSET'])
+
+  # Stub files if necessary
+  if not os.path.exists(image_path):
+    image_path = os.path.join(source_path, 'stub')
+  
+  file_list = env.FindFiles(['*'], image_path)
+
+  env.AddDevCfgInfo(['DAL_DEVCFG_IMG'],
+   {
+    'soc_xml': file_list,
+   })
+
+  #---------------------------------------------------------------------------
+  # Pack out target specific files not needed
+  #---------------------------------------------------------------------------
+
+  # Remove target config files
+  ALL_CONFIG_FILES = env.FindFiles(
+    ['*'],
+    '../config/')
+  PACK_CONFIG_FILES = list(set(ALL_CONFIG_FILES) - set(file_list))
+  env.CleanPack(['CORE_MODEM'], PACK_CONFIG_FILES)

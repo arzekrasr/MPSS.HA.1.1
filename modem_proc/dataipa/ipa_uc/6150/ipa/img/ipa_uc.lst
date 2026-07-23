@@ -1,0 +1,120 @@
+Architecture: iu
+Emulation: V5
+AddressSize: 32bit
+Removing Unused input sections from the image.
+  Removing services.o(.text.MemWcopy), (24 bytes).
+  Removing services.o(.text.SERVICES_GetDB), (16 bytes).
+  Removing doorbell.o(.text.DOORBELL_EnableInt), (42 bytes).
+  Removing iu_smem.o(.text.iu_smem_register), (2 bytes).
+  Removing services.o(.text.SERVICES_ConvertDeviceToHostAddress), (52 bytes).
+  Removing interrupts.o(.text.ucIpaInt_Handler), (2 bytes).
+  Removing interrupts.o(.text.NVIC_ClearIrqs), (8 bytes).
+  Removing doorbell.o(.text.DOORBELL_DisableIntMask), (24 bytes).
+  Removing doorbell.o(.text.DOORBELL_DisableInt), (22 bytes).
+  Removing services.o(.text.SERVICES_ConvertHostToDeivceAddress), (58 bytes).
+  Removing services.o(.bss.gServicesDb), (32 bytes).
+  Removing interrupts.o(.text.NVIC_DisableIrqs), (16 bytes).
+  Removing services.o(.text.SERVICES_InitAddressConversion), (40 bytes).
+  Removing doorbell.o(.text.DOORBELL_EnableIntMask), (36 bytes).
+  Removing ipa.o(.text.ipa_query_pc_restore_rd_reg), (12 bytes).
+  Removing doorbell.o(.text.DOORBELL_SetValue), (18 bytes).
+  Removing cpu_comm.o(.text.CPU_COMM_GetLastCmdParams), (6 bytes).
+  Removing services.o(.text.MemCmp), (44 bytes).
+  Removing iu_smem.o(.text), (0 bytes).
+  Removing doorbell.o(.text.DOORBELL_GetValue), (18 bytes).
+20 unused section(s) (total 472 bytes) removed from the image.
+Removing Unused input sections from the image.
+       Removing symbol .text.CPU_COMM_GetLastCmdParams.
+       Removing symbol CPU_COMM_GetLastCmdParams.
+       Removing symbol .text.DOORBELL_DisableInt.
+       Removing symbol DOORBELL_DisableInt.
+       Removing symbol .text.DOORBELL_EnableInt.
+       Removing symbol DOORBELL_EnableInt.
+       Removing symbol .text.DOORBELL_GetValue.
+       Removing symbol DOORBELL_GetValue.
+       Removing symbol .text.DOORBELL_SetValue.
+       Removing symbol DOORBELL_SetValue.
+       Removing symbol .text.DOORBELL_EnableIntMask.
+       Removing symbol DOORBELL_EnableIntMask.
+       Removing symbol .text.DOORBELL_DisableIntMask.
+       Removing symbol DOORBELL_DisableIntMask.
+       Removing symbol .text.NVIC_DisableIrqs.
+       Removing symbol NVIC_DisableIrqs.
+       Removing symbol .text.NVIC_ClearIrqs.
+       Removing symbol NVIC_ClearIrqs.
+       Removing symbol .text.ucIpaInt_Handler.
+       Removing symbol ucIpaInt_Handler.
+       Removing symbol .text.ipa_query_pc_restore_rd_reg.
+       Removing symbol ipa_query_pc_restore_rd_reg.
+       Removing symbol .text.SERVICES_InitAddressConversion.
+       Removing symbol SERVICES_InitAddressConversion.
+       Removing symbol .text.SERVICES_GetDB.
+       Removing symbol SERVICES_GetDB.
+       Removing symbol .text.SERVICES_ConvertHostToDeivceAddress.
+       Removing symbol SERVICES_ConvertHostToDeivceAddress.
+       Removing symbol .text.SERVICES_ConvertDeviceToHostAddress.
+       Removing symbol SERVICES_ConvertDeviceToHostAddress.
+       Removing symbol .text.MemWcopy.
+       Removing symbol MemWcopy.
+       Removing symbol .text.MemCmp.
+       Removing symbol MemCmp.
+       Removing symbol gServicesDb.
+       Removing symbol .bss.gServicesDb.
+       Removing symbol .text.iu_smem_register.
+       Removing symbol iu_smem_register.
+38 unused symbol(s) removed from the image.
+Image component sizes
+     Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
+      442          0         12         40        224       3488   cpu_comm.o
+       22          0          0          0          0        288   debug_logging.o
+      156          0         12          0         32       2804   doorbell.o
+      160          0          0          0          0       1249   fifo.o
+       48          0          0          0          0       2360   interrupts.o
+      378          0          0         40          4       2261   ipa.o
+       56          0          0          0          0          0   iu_boot.o
+      274          0          0          0          0          0   iu_custom_vectors.o
+       54          0          0          0          0          0   iu_debug.o
+      150          0          0          0          0          0   iu_error.o
+        0          0          0          0          0        457   iu_smem.o
+      138          0          0          0          0          0   iu_vectors.o
+       24          0          0          0          0          0   iu_wait.o
+      178          0          0          0          4       1442   main.o
+      444          0          0         24        141       2869   notif_mgr.o
+     1032          0         24          0        332       4326   qmb.o
+       54          0          0          0          4       2701   services.o
+   ----------------------------------------------------------------------
+     3610          0         48        104       1245      29025   Object Totals
+        0          0          0          0        504       4780   (incl. Generated)
+   ----------------------------------------------------------------------
+     Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Member Name
+      126          0          0          0          0          0   memset.S.o
+   ----------------------------------------------------------------------
+      126          0          0          0          0          0   Library Totals
+   ----------------------------------------------------------------------
+     Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Name
+      126          0          0          0          0          0   libiu.a
+   ----------------------------------------------------------------------
+      126          0          0          0          0          0   Library Totals
+   ----------------------------------------------------------------------
+=============================================================================
+     Code (inc. data)   RO Data    RW Data    ZI Data      Debug
+     3736          0         48        104       1245      29025   Grand Totals
+=============================================================================
+   Total RO  Size (Code + RO Data)                 3784 (   3.70kB)
+   Total RW  Size (RW Data + ZI Data)              1349 (   1.32kB)
+   Total ROM Size (Code + RO Data + RW Data)       3888 (   3.80kB)
+=============================================================================
+Program Size: Code=3736 RO-data=48 RW-data=104 ZI-data=1245
+Image component sizes
+     Code (inc. data)   RO Data    RW Data    ZI Data      Debug
+     3610          0         48        104       1245      29025   Object Totals
+        0          0          0          0        504       4780   (incl. Generated)
+      126          0          0          0          0          0   Library Totals
+=============================================================================
+     Code (inc. data)   RO Data    RW Data    ZI Data      Debug
+     3736          0         48        104       1245      29025   Grand Totals
+=============================================================================
+   Total RO  Size (Code + RO Data)                 3784 (   3.70kB)
+   Total RW  Size (RW Data + ZI Data)              1349 (   1.32kB)
+   Total ROM Size (Code + RO Data + RW Data)       3888 (   3.80kB)
+=============================================================================

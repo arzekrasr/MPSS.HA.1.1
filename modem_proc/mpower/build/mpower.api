@@ -1,0 +1,180 @@
+# -------------------------------------------------------------------------- #
+# $Header: //depot/SBA/users/lteswint/ebf/mpl/BF-ENG-MCPM-HA-TA-HIch-MPSS.HA.1.0-00134-KAMORTA_RUMI_EVAL-1/modem_proc/mpower/build/mpower.api#3 $
+# --------------------------------------------------------------------------- #
+# Copyright (c) 2021 by QUALCOMM Technologies, Inc.  All Rights Reserved.
+#
+# All Rights Reserved. Qualcomm Confidential and Proprietary
+# Export of this technology or software is regulated by the U.S. Government.
+# Diversion contrary to U.S. law prohibited.
+#
+# All ideas, data and information contained in or disclosed by
+# this document are confidential and proprietary information of
+# Qualcomm Technologies Incorporated and all rights therein are expressly reserved.
+# By accepting this material the recipient agrees that this material
+# and the information contained therein are held in confidence and in
+# trust and will not be used, copied, reproduced in whole or in part,
+# nor its contents revealed in any manner to others without the express
+# written permission of Qualcomm Technologies Incorporated.
+
+#                  EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 09/06/18   jd      Ported latest changes from Saipan
+# 03/21/16   yz      Scons change for common codes Phase3
+# 12/25/14   yz      Scons violations fix
+# 01/05/16   yz      external build fix for Phase2 common codes
+# --------------------------------------------------------------------------- #
+
+# --------------------------------------------------------------------------- #
+# Import SCons Environment                                                    #
+# --------------------------------------------------------------------------- #
+Import('env')
+
+# --------------------------------------------------------------------------- #
+# Import os and re library                                                    #
+# --------------------------------------------------------------------------- #
+import os
+import re
+
+if env['MSM_ID'] in ['kamorta']:
+	env.Append(MPOWER_CHIPSET = "kamorta")
+if env['MSM_ID'] in ['qtang2']:
+	env.Append(MPOWER_CHIPSET = "qtang2")
+if env['MSM_ID'] in ['atherton']:
+	env.Append(MPOWER_CHIPSET = "atherton")
+if env['MSM_ID'] in ['aminiaq']:
+	env.Append(MPOWER_CHIPSET = "aminiaq")
+if env['MSM_ID'] in ['divar']:
+	env.Append(MPOWER_CHIPSET = "divar")
+	
+if env.PathExists('${BUILD_ROOT}/mpower'):
+    env.Replace(MPOWER_ROOT = '${INC_ROOT}/mpower')
+    env.Replace(MODEM_ROOT = '${INC_ROOT}')
+else:    
+    env.Replace(MPOWER_ROOT = '${INC_ROOT}/modem/mpower')
+    env.Replace(MODEM_ROOT = '${INC_ROOT}/modem')
+
+
+env.PublishPublicApi('MPOWER',      ["${MPOWER_ROOT}/api"])
+
+env.PublishPublicApi('MPOWER_MCPM_COMMON',      ["${MPOWER_ROOT}/mcpm/common/inc"])
+
+if 'USES_INTERNAL_BUILD' in env:
+  if 'USES_GNSS_SA' not in env: 
+    env.PublishPublicApi('MPOWER_MCPM_INC',      ["${MPOWER_ROOT}/mcpm/inc"])
+    env.PublishPublicApi('MPOWER_MPLM_INC',      ["${MPOWER_ROOT}/mplm/inc"])
+  else:
+    env.PublishPublicApi('MPOWER_MCPM_L1EM_STUB',      ["${MPOWER_ROOT}/mcpm/test/stubs/inc"])
+    env.PublishPublicApi('MPOWER_MCPM_INC',      ["${MPOWER_ROOT}/mcpm/inc"])
+    env.PublishPublicApi('MPOWER_MPLM_INC',      ["${MPOWER_ROOT}/mplm/inc"])
+else:
+  env.PublishPublicApi('MPOWER_MCPM_L1EM_STUB',      ["${MPOWER_ROOT}/mcpm/test/stubs/inc"])
+  env.PublishPublicApi('MPOWER_MCPM_INC',      ["${MPOWER_ROOT}/mcpm/inc"])
+  env.PublishPublicApi('MPOWER_MPLM_INC',      ["${MPOWER_ROOT}/mplm/inc"])
+
+TEMP_CHIPSET = env.get('CHIPSET')
+
+if (TEMP_CHIPSET == "kamorta"):
+  env.PublishPublicApi('MPOWER_MCPM_HW_SRC',      ["${MPOWER_ROOT}/mcpm/hw/kamorta/src"])
+elif (TEMP_CHIPSET == "aminiaq"):
+  env.PublishPublicApi('MPOWER_MCPM_HW_SRC',      ["${MPOWER_ROOT}/mcpm/hw/aminiaq/src"])
+elif (TEMP_CHIPSET == "qtang2"):
+  env.PublishPublicApi('MPOWER_MCPM_HW_SRC',      ["${MPOWER_ROOT}/mcpm/hw/qtang2/src"])
+elif (TEMP_CHIPSET == "atherton"):
+  env.PublishPublicApi('MPOWER_MCPM_HW_SRC',      ["${MPOWER_ROOT}/mcpm/hw/atherton/src"])
+elif (TEMP_CHIPSET == "divar"):
+  env.PublishPublicApi('MPOWER_MCPM_HW_SRC',      ["${MPOWER_ROOT}/mcpm/hw/divar/src"])  
+else:
+  env.PrintError("Unknown target, please change mba.scons file ")
+  
+env.PublishPublicApi('MPOWER_MCPM_HW_DEFAULT_SRC',      ["${MPOWER_ROOT}/mcpm/hw/default/src"])
+
+# Root paths that need to be ignored from UT dir includes
+ignore_root_path = "./../mcpm/test/target"
+
+L1EM_MPOWER_BRANCH_DIR = None
+mpower_branch_string = None
+
+for root, dirs, filenames in os.walk("./../mcpm/test/target"):
+
+  # RCI builds fail since the old UT directories are not deleted in the perforce which need to be ignored.
+  # 
+  # Example: Following paths are the old paths which happen to remain in the p4 even after deleting the old file structure.
+  #          ${MPOWER_ROOT}/mcpm/test/target/default 
+  #          ${MPOWER_ROOT}/mcpm/test/target/sdm845
+  #
+  # These need to be ignored in order to get the correct paths which will give the mpower branch.
+  # Hence, the immediate directories in target folder are ignored during the directory walk through.
+  # The directory walk through continues inside each mpower branch till a matching folder is found for required chipset.
+  dirs.sort()
+  if ignore_root_path == root:
+    continue
+  if 'MPOWER_CHIPSET' not in env:
+    env.PrintInfo("Warning: MPOWER_CHIPSET is not defined. ")
+  else:
+    for dir_name in dirs:
+      node_path = root + "/" + dir_name 
+      if env['MPOWER_CHIPSET'] in node_path:
+        L1EM_MPOWER_BRANCH_DIR = node_path
+        break
+		
+  if L1EM_MPOWER_BRANCH_DIR is not None:
+    L1EM_MPOWER_BRANCH_DIR = L1EM_MPOWER_BRANCH_DIR.replace("\\", "/")
+    mpower_branch_string = re.search("target/(\d+\.\d+)/", L1EM_MPOWER_BRANCH_DIR)
+    if mpower_branch_string:
+      env.Append(L1EM_MPOWER_BRANCH = mpower_branch_string.group(1))
+    break
+
+if None in (L1EM_MPOWER_BRANCH_DIR, mpower_branch_string):
+  env.PrintInfo("Warning: L1EM mpower branch not found. L1EM include paths could be incorrect. ")
+  # For external builds, the mcpm test (L1EM) module is absent. So, L1EM inc paths don't apply for those builds.
+  # So, we only exit compilation here only for internal builds.     
+  if 'USES_INTERNAL_BUILD' in env:
+    Exit(2)
+
+env.Append(L1EM_PRODUCT_LINE = env['PRODUCT_LINE'].replace(".", ""))
+
+env.PublishPublicApi('MPOWER_MCPM_L1EM_CMN',      ["${MPOWER_ROOT}/mcpm/test/common/inc"])
+env.PublishPublicApi('MPOWER_MCPM_L1EM_HW_INC',      ["${MPOWER_ROOT}/mcpm/test/common/hw/inc"])
+env.PublishPublicApi('MPOWER_MCPM_L1EM_TARGET_INC',      ['${MPOWER_ROOT}/mcpm/test/target/${L1EM_MPOWER_BRANCH}/default/inc'])
+env.PublishPublicApi('MPOWER_MCPM_L1EM_CHIPSET_INC',      ['${MPOWER_ROOT}/mcpm/test/target/${L1EM_MPOWER_BRANCH}/${MPOWER_CHIPSET}/inc'])
+##### Grouping all CP headers together ####
+# 
+# Total 5 headers are to be added:
+#  1. LTE
+#  2. W
+#  3. G
+#  4. 1X
+#  5. DO
+#
+###########################################
+
+if env.PathExists('${MODEM_ROOT}/lte_r'):
+  env.PublishPublicApi('MPOWER',      ["${MODEM_ROOT}/lte_r/api"])
+  env.PublishRestrictedApi('VIOLATIONS',['${MODEM_ROOT}/lte_r/api'])
+else:
+  env.PublishPublicApi('MPOWER',      ["${MODEM_ROOT}/lte/api"])
+  env.PublishRestrictedApi('VIOLATIONS',['${MODEM_ROOT}/lte/api'])
+
+# Somehow wcdma_common_api.h file gets auto-added in RCIs but not in PW builds. Below should fix that
+env.PublishPublicApi('MPOWER',       ['${MODEM_ROOT}/wcdma/api'])
+env.PublishRestrictedApi('VIOLATIONS',['${MODEM_ROOT}/wcdma/api'])
+
+# Adding G's headers as well as a precaution even though a build failure was not seen
+env.PublishPublicApi('MPOWER',       ['${MODEM_ROOT}/geran/api'])
+env.PublishRestrictedApi('VIOLATIONS',['${MODEM_ROOT}/geran/api'])
+
+# Adding 1X's headers as well as a precaution even though a build failure was not seen
+env.PublishPublicApi('MPOWER',       ['${MODEM_ROOT}/1x/api/public'])
+env.PublishRestrictedApi('VIOLATIONS',['${MODEM_ROOT}/1x/api/public'])
+
+# Adding DO/HDR's headers as well as a precaution even though a build failure was not seen
+env.PublishPublicApi('MPOWER',       ['${MODEM_ROOT}/hdr/api/public'])
+env.PublishRestrictedApi('VIOLATIONS',['${MODEM_ROOT}/hdr/api/public'])
+
+env.LoadAPIUnits()
+

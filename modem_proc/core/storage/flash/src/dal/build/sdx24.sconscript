@@ -1,0 +1,77 @@
+#===============================================================================
+#
+# sdx24 Target Specific Scons file for Flash DAL
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2017 Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Confidential and Proprietary
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/storage/flash/src/dal/build/sdx24.sconscript#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 01/25/17   eo      Update to support sdx24  
+# 02/26/16   bb      Enable spi-nor support 
+# 02/23/16   eo      Update to support 9x65
+# 08/11/15   sb      Cleanup 
+# 02/20/15   sb      Update to support 9x55
+# 09/08/14   sb      Disable SPI NOR support 
+# 06/17/14   sb      Update to support 9x45
+# 03/13/13   eo      Disable shared memory dependency
+# 01/18/13   eo      Add run time NAND/SPI NOR driver support
+# 10/15/12   sb      Add support for MBA
+# 09/05/12   sv      BAM based NAND driver support
+# 06/20/12   sv      Initial Revision
+#===============================================================================
+
+Import('env')
+
+nand_bam_reduced_images = [
+   'NAND_MBA_DRIVER',
+   ]
+
+nand_bam_images = [
+   'MODEM_IMAGE', 'CBSP_MODEM_IMAGE',
+   'QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE',
+   ]
+
+nor_spi_int_images = [
+   'QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE',
+   ]
+
+
+dictionary_keys = set(env.Dictionary())
+
+
+# Find the intersection
+nand_bam_images_result_keys = set(nand_bam_images) & dictionary_keys
+nand_bam_reduced_images_result_keys = set(nand_bam_reduced_images) & dictionary_keys
+nor_spi_int_images_result_keys = set(nor_spi_int_images) & dictionary_keys
+
+
+#Enable the required flags for this image
+if len(nor_spi_int_images_result_keys) != 0 :
+   env.Replace(ENABLE_NOR_SPI_INT = 'yes')
+
+#Enable the required flags for this image
+if len(nand_bam_reduced_images_result_keys) != 0 :
+   env.Replace(ENABLE_NAND_BAM_REDUCED = 'yes')
+elif len(nand_bam_images_result_keys) != 0 :
+   env.Replace(ENABLE_NAND_BAM = 'yes')
+
+#Disable SMEM dependency in flash driver
+if env.IsTargetEnable(['NAND_MBA_DRIVER']) :
+   env.Replace(DISABLE_SMEM_IN_FLASH = 'yes')
+

@@ -1,0 +1,532 @@
+#===============================================================================
+#
+# Target-Level Build Script for Modem Processor
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2016 by QUALCOMM Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/scripts.mpss/2.1.3/bsp/multi_pd_img/build/multi_pd_img.scons#12 $
+#  $DateTime: 2022/04/20 00:26:07 $
+#  $Change: 36691494 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+#
+#===============================================================================
+import sys
+import os
+Import('env')
+
+#------------------------------------------------------------------------------
+# Check if we need to load this script or just bail-out
+#------------------------------------------------------------------------------
+# alias first alias is always the target then the other possibles
+aliases = ['multi_pd_img']
+
+# init environment variables
+boot_img_name="bootimage_relocflag_${BUILD_ID}"
+boot_img_name_non_reloc="bootimage_nonrelocflag_${BUILD_ID}"
+
+env.InitImageVars(
+   alias_list=aliases,           # aliases
+   proc='qdsp6',              # proc
+   config='qdsp6_sw',
+   plat='qurt',
+   target=boot_img_name,# target (elf, image file name)
+   tools = [
+       '${BUILD_ROOT}/core/bsp/build/scripts/mbn_builder.py',
+       '${BUILD_ROOT}/core/bsp/build/scripts/QurtImageSconsBuilder.py',
+       '${BUILD_ROOT}/core/bsp/build/scripts/hexagon_strip_builder.py',
+       ]
+   )
+
+if not env.CheckAlias(alias_list=aliases):
+   Return()
+
+#---------------------------------------------------------------------------
+# Now that we know we need to build something, the first thing we need
+# to do is add our image to BuildProducts.txt, so that tools can verify
+# when our build is successful. Make sure we append, so that we don't
+# overwrite other images that have written to this file.
+
+# env.BuildProductsFile ignores the first parameter (i.e. the target parameter)
+# and will write the second parameter (the source parameter) into the
+# BuildProducts.txt file.
+#---------------------------------------------------------------------------
+env.BuildProductsFile("${BUILDPATH}/BuildProducts_qdsp6sw.txt", "${BUILD_ROOT}/build/ms/bin/${SHORT_BUILDPATH}/qdsp6sw.mbn")
+
+#---------------------------------------------------------------------------
+# Load in CBSP uses and path variables
+#---------------------------------------------------------------------------
+env.LoadToolScript('tbc_scripts', toolpath = ['${BUILD_ROOT}/scripts/bsp/build'])
+env.LoadToolScript('build_utils', toolpath = ['${BUILD_ROOT}/build/scripts'])
+env.InitTargetVariation()
+env.InitBuildConfig()
+env.InitQURTBuildConfig()
+
+if 'IMAGE_BUILD_LINK' not in env:
+   # If --filter is being used, none of this script is relevant
+   # SCons requires each alias given on its command line to be set to some
+   # list of targets.
+   for alias in aliases:
+      env.Alias(alias, [])
+   Return()
+
+#---------------------------------------------------------------------------
+# Load in the tools scripts
+#---------------------------------------------------------------------------
+
+env.Replace(QDSP6_LIBDIR = "${COREBSP_ROOT}/kernel/qurt/install/modemv5/lib")
+env.LoadToolScript('hexagon', toolpath = ['${BUILD_ROOT}/tools/build/scons/scripts'])
+if env['MSM_ID'] in ['atherton']:
+    # sectool v2
+    if ('SECTOOLS' in os.environ):
+        env.PrintInfo("Sectools centralized location : " + os.environ["SECTOOLS"] )
+        sectools_path = os.environ["SECTOOLS"]
+        profile_name=env['MSM_ID']+'_tz_security_profile.xml'
+        profile_path= os.path.join(os.environ["BUILD_ROOT"], 'config','security_profile',profile_name)
+        if (os.path.exists(profile_path)):
+            config_xml_path = profile_path
+        else:
+            env.PrintError("security profile not found at" + profile_path)
+            sys.exit(1)
+    else:
+        env.PrintError("""Sectools V2 centralized location not configured.
+        Refer https://qwiki.qualcomm.com/qct-securemsm/Sectools_v2 """)
+        sys.exit(1)
+else:
+    if env['MSM_ID'] in ['8998','8997','9x65','50m','660','845', '24', '855', '670', '6150', '7150', 'nicobar','kamorta','qtang2','divar', 'aminiaq']:
+        env.LoadToolScript('sectools_builder', toolpath = ['${BUILD_ROOT}/sectools'])
+    else:
+        env.LoadToolScript('sectools_builder', toolpath = ['${BUILD_ROOT}/tools/build/scons/sectools'])
+
+
+env.Append(CFLAGS = ARGUMENTS.get('T_CFLAGS', '') + ' ')
+env.Append(LFLAGS = ARGUMENTS.get('T_LFLAGS', '') + ' ')
+
+#this is the path for kernel to be used in multi PD build
+env.Replace(QDSP6_QURT_TOOLDIR = "${COREBSP_ROOT}/kernel/qurt/install/modemv5/scripts")
+if 'AddDummySegBuilder' not in env.get('BUILDERS'):
+   env.LoadToolScript('kernel_builders', toolpath=['${COREBSP_ROOT}/bsp/build/scripts'])
+
+env.Replace(ROOT_IMAGE='root_pd_img')
+MPSS_PHYS_ADDR = os.environ.get('HEXAGON_IMAGE_ENTRY')
+
+#---------------------------------------------------------------------------
+# Load in the tools scripts
+#---------------------------------------------------------------------------
+target_images = []
+target_images_reloc = []
+build_ms_targets = []
+target_images_non_reloc = []
+build_ms_targets_non_reloc = []
+audio_img=None
+
+#input to this scons
+if 'USES_NO_AUDIO_ON_Q6' not in env:
+   audio_img = env.RealPath('${BUILD_MS_ROOT}/M${BUILD_ASIC}${BUILD_ID}${BUILD_VER}_AUDIO_MERGED.elf', posix=True)
+guest_img = env.RealPath('${BUILD_MS_ROOT}/M${BUILD_ASIC}${BUILD_ID}${BUILD_VER}.elf', posix=True)
+
+#output of multipd weaver
+boot_img=env.RealPath('${BUILDPATH}/bootimage.pbn')
+boot_img_reloc=env.RealPath('${BUILDPATH}/bootimage_reloc.pbn')
+output_boot_img_name=env.RealPath('${BUILD_MS_ROOT}/'+boot_img_name+'.pbn')
+output_boot_img_name_non_reloc=env.RealPath('${BUILD_MS_ROOT}/'+boot_img_name_non_reloc+'.pbn')
+
+target_images.extend([boot_img])
+target_images_reloc.extend([boot_img_reloc])
+
+# LTO/PGO support
+env.InterceptAddLibraryCalls()
+
+#call multi pd weaver to generate relocated elf and final pbn
+if 'USES_GEN_SHARED_OBJECT' in env:
+   #Setup Stripping Tools
+   hexagon_strip = env.subst('$STRIP')
+   env.Replace(CORE_USER_SO_FILE_NAME = 'CORE_USER')
+   core_dso = env.RealPath('${BUILD_MS_ROOT}/M${BUILD_ASIC}${BUILD_ID}${BUILD_VER}.so', posix=True)
+   core_stripped_dso_name = env.RealPath('${SHORT_BUILDPATH}/${CORE_USER_SO_FILE_NAME}.so', posix=True) 
+   core_stripped_dso = env.HexagonStripBuilder(core_stripped_dso_name, core_dso)
+   ramfs_list = core_stripped_dso
+   
+   if 'USES_COREDY' in env:
+      guest_img = env.RealPath('${BUILD_MS_ROOT}/M${BUILD_ASIC}${BUILD_ID}${BUILD_VER}_CORE_BEFORE_QIB.elf', posix=True)
+      
+   if 'USES_WLAN_MPD' in env and 'USES_TEST_MPD' not in env:
+     elf_loader_img = env.RealPath('${BUILD_MS_ROOT}/M${BUILD_ASIC}${BUILD_ID}${BUILD_VER}_ELF_LOADER.elf', posix=True)
+     output_boot_img_source = [guest_img, elf_loader_img, core_stripped_dso]
+   elif 'USES_WLAN_MPD' in env and 'USES_TEST_MPD' in env: 
+     elf_loader_img = env.RealPath('${BUILD_MS_ROOT}/M${BUILD_ASIC}${BUILD_ID}${BUILD_VER}_ELF_LOADER.elf', posix=True)
+     elf_loader_img2 = env.RealPath('${BUILD_MS_ROOT}/M${BUILD_ASIC}${BUILD_ID}${BUILD_VER}_TESTPD_ELF_LOADER.elf', posix=True)
+     output_boot_img_source = [guest_img, elf_loader_img, elf_loader_img2, core_stripped_dso]
+
+   user_stripped_img = []
+   #Dynamic Elf build in separate CRM
+   if os.path.exists(env.RealPath('${BUILD_MS_ROOT}/AUDIO_MERGED.elf', posix=True)):
+       user_stripped_img += env.InstallAs(env.RealPath('${BUILD_MS_ROOT}/bin/AUDIO_MERGED.elf'),env.RealPath('${BUILD_MS_ROOT}/AUDIO_MERGED.elf', posix=True))
+       env.Replace(ELF_LOADER_IMAGE = 'avs_process')
+   elif os.path.exists(env.RealPath('${BUILD_ROOT}/wlan_bin/${MSM_ID}/wlanmdsp.mbn', posix=True)):
+       if 'USES_STATIC_STITCHED_PD' in env and 'USES_TEST_MPD' not in env:
+          user_stripped_img += env.InstallAs(env.RealPath('${BUILD_MS_ROOT}/wlanmdsp.mbn'), env.RealPath('${BUILD_ROOT}/wlan_bin/${MSM_ID}/wlanmdsp.mbn', posix=True))
+
+   if 'USES_WLAN_MPD' in env and 'USES_TEST_MPD' not in env:
+       env.Replace(ELF_LOADER_IMAGE = 'wlan_process')
+   elif 'USES_WLAN_MPD' in env and 'USES_TEST_MPD' in env:
+       env.Replace(ELF_LOADER_IMAGE = 'wlan_process')
+       env.Replace(ELF_LOADER_IMAGE2 ='test_process')
+
+   #Dynamic Elf build in same CRM
+   if 'USES_TEST_MPD' in env:
+      if 'USES_STATIC_STITCHED_PD' in env:
+              user_stripped_img += env.InstallAs(env.RealPath('${BUILD_MS_ROOT}/testpd.mbn'), env.RealPath('${MBN_ROOT}/testpd.mbn', posix=True))
+   if 'USES_LOCATION' in env:
+      location_img = env.RealPath('${BUILD_MS_ROOT}/LOC_PD_IMG_${BUILD_ID}.elf', posix=True)
+      user_stripped_img += env.HexagonStripBuilder(env.RealPath('${BUILD_MS_ROOT}/M${BUILD_ASIC}${BUILD_ID}${BUILD_VER}_LOC_STRIPPED.elf', posix=True), location_img)
+      
+   if user_stripped_img:
+      ramfs_list += user_stripped_img
+      #output_boot_img_source += user_stripped_img Not needed as InstallAs adds it to output somehow
+   if 'USES_WLAN_MPD' in env and 'USES_TEST_MPD' not in env:
+     env.PrintInfo("RAMFS list: [%s]" % ramfs_list+elf_loader_img+'  PROCESS NAME:${ELF_LOADER_IMAGE}') 
+   elif 'USES_WLAN_MPD' in env and 'USES_TEST_MPD' in env:
+      env.PrintInfo("RAMFS list: [%s]" % ramfs_list+elf_loader_img+'  PROCESS NAME:${ELF_LOADER_IMAGE}' +elf_loader_img2 +' PROCESS NAME:${ELF_LOADER_IMAGE2}') 
+      
+   if 'USES_PD_RESTARTABLE' in env and 'USES_WLAN_MPD' in env and 'USES_TEST_MPD' not in env:
+       output_boot_img = env.QurtImageBuilder(
+         target_images,
+         output_boot_img_source,
+         PHYS_ADDR=MPSS_PHYS_ADDR,
+         ALIAS={guest_img:'root_process', elf_loader_img:'${ELF_LOADER_IMAGE}'},
+         RAMFS=ramfs_list,
+         RESTART=[elf_loader_img],
+       )
+       output_boot_img_reloc = env.QurtImageBuilder(
+         target_images_reloc,
+         output_boot_img_source,
+         PHYS_ADDR=MPSS_PHYS_ADDR,
+         ALIAS={guest_img:'root_process', elf_loader_img:'${ELF_LOADER_IMAGE}'},
+         RAMFS=ramfs_list,
+         RESTART=[elf_loader_img],
+       )
+   elif 'USES_PD_RESTARTABLE' in env and 'USES_WLAN_MPD' in env and 'USES_TEST_MPD' in env:
+       output_boot_img = env.QurtImageBuilder(
+         target_images,
+         output_boot_img_source,
+         PHYS_ADDR=MPSS_PHYS_ADDR,
+         ALIAS={guest_img:'root_process', elf_loader_img:'${ELF_LOADER_IMAGE}',elf_loader_img2:'${ELF_LOADER_IMAGE2}'},
+         RAMFS=ramfs_list,
+         RESTART=[elf_loader_img,elf_loader_img2],
+         )
+       output_boot_img_reloc = env.QurtImageBuilder(
+         target_images_reloc,
+         output_boot_img_source,
+         PHYS_ADDR=MPSS_PHYS_ADDR,
+         ALIAS={guest_img:'root_process', elf_loader_img:'${ELF_LOADER_IMAGE}',elf_loader_img2:'${ELF_LOADER_IMAGE2}'},
+         RAMFS=ramfs_list,
+         RESTART=[elf_loader_img,elf_loader_img2],
+       )
+   else :
+       output_boot_img = env.QurtImageBuilder(
+         target_images,
+         output_boot_img_source,
+         PHYS_ADDR=MPSS_PHYS_ADDR,
+         ALIAS={guest_img:'root_process', elf_loader_img:'${ELF_LOADER_IMAGE}'},
+         RAMFS=ramfs_list,
+       )
+       output_boot_img_reloc = env.QurtImageBuilder(
+         target_images_reloc,
+         output_boot_img_source,
+         PHYS_ADDR=MPSS_PHYS_ADDR,
+         ALIAS={guest_img:'root_process', elf_loader_img:'${ELF_LOADER_IMAGE}'},
+         RAMFS=ramfs_list,
+       )
+elif 'USES_NO_AUDIO_ON_Q6' in env:
+   output_boot_img = env.QurtImageBuilder(target_images, [guest_img], PHYS_ADDR=MPSS_PHYS_ADDR, ALIAS={guest_img:'root_process'})
+   output_boot_img_reloc = env.QurtImageBuilder(target_images_reloc, [guest_img], PHYS_ADDR=MPSS_PHYS_ADDR, ALIAS={guest_img:'root_process'})
+else:
+   output_boot_img = env.QurtImageBuilder(target_images, [guest_img,audio_img], PHYS_ADDR=MPSS_PHYS_ADDR, ALIAS={guest_img:'root_process', audio_img:'audio_process'})
+   output_boot_img_reloc = env.QurtImageBuilder(target_images_reloc, [guest_img,audio_img], PHYS_ADDR=MPSS_PHYS_ADDR, ALIAS={guest_img:'root_process', audio_img:'audio_process'})
+
+   
+   
+#call ModifyRelocatableFlag after qurt image builder for both Relocatable & Non-Relocatable
+build_ms_targets = env.ModifyRelocatableFlagsBuilder(output_boot_img_name, output_boot_img[0])
+build_ms_targets_non_reloc = env.InstallAs(output_boot_img_name_non_reloc, output_boot_img[0])
+
+#-------------------------------------------------------------------------
+# Add a dummy segment for dynamic footprints
+#-------------------------------------------------------------------------
+build_ms_targets_stage2 = env.AddDummySegBuilder("${BUILD_MS_ROOT}/bootimage_relocflag_withdummyseg_${BUILD_ID}.pbn", [build_ms_targets, env.FindConfigFiles('cust_config.xml')[0]])
+build_ms_targets_non_reloc_stage2 = env.AddDummySegBuilder("${BUILD_MS_ROOT}/bootimage_nonrelocflag_withdummyseg_${BUILD_ID}.pbn", [build_ms_targets_non_reloc, env.FindConfigFiles('cust_config.xml')[0]])
+
+#generate mbn out of the final pbn
+## relocatable variant is default.
+install_root = env.subst('${MBN_ROOT}')
+image_name = 'qdsp6sw'
+install_nonreloc_root = os.path.join(env.subst('${MBN_ROOT}'), 'non-reloc')
+if env['MSM_ID'] in ['atherton']:
+    # Sectool V2 (By-passing MbnBuilder function)
+    installed_unsigned_root = os.path.join(install_root, "original")
+    install_nonreloc_unsigned_root = os.path.join(install_nonreloc_root, "original")
+else:
+    if env['MSM_ID'] in ['9x65', '50m', '24', '855', '6150', '7150', 'nicobar', 'kamorta', 'qtang2','divar', 'aminiaq']:
+        installed_unsigned_root = env.SectoolGetUnsignedInstallPath(install_root, "original")
+        install_nonreloc_unsigned_root = env.SectoolGetUnsignedInstallPath(install_nonreloc_root, "original")
+    else:
+        installed_unsigned_root = env.SectoolGetUnsignedInstallPath(install_base_dir=install_root)
+        install_nonreloc_unsigned_root = env.SectoolGetUnsignedInstallPath(install_base_dir=install_nonreloc_root)
+    multipd_mbn = env.MbnBuilder("${SHORT_BUILDPATH}/mpd", build_ms_targets_stage2, IMAGE_TYPE="qdsp6sw",
+        FLASH_TYPE=env['TARGET_FLASH_TYPE'],ENABLE_RELOCATABLE=True,
+        MBN_FILE=os.path.join(installed_unsigned_root, image_name))
+    ## build non-relocatable variant
+    multipd_mbn_non_reloc = env.MbnBuilder("${SHORT_BUILDPATH}/mpd_non_reloc", build_ms_targets_non_reloc_stage2, IMAGE_TYPE="qdsp6sw",
+        FLASH_TYPE=env['TARGET_FLASH_TYPE'],MBN_FILE=os.path.join(install_nonreloc_unsigned_root, image_name))
+
+# multi PD memory checker {{{
+myps_paths = [
+  'perf/scripts',
+]
+
+myps_paths = [
+  os.path.abspath(
+    os.path.join(*(
+     [env.subst('${BUILD_ROOT}')]
+     + i.split('/'))
+    )
+  )
+  for i in myps_paths
+]
+
+for potential_myps_dir in myps_paths:
+  if os.path.exists(potential_myps_dir):
+    myps_dir = potential_myps_dir
+    break
+# DONT CALL MC on coredy variant
+if 'USES_GEN_SHARED_OBJECT' not in env:
+   env.LoadToolScript(os.path.join(myps_dir, 'hook_mc.py'))
+   mc_standalone = env.McStandalonePrint(None, build_ms_targets_stage2)
+   if env['MSM_ID'] not in ['atherton']:
+      env.Depends(multipd_mbn, mc_standalone)
+# }}}
+
+
+if 'USES_EMULATION_PLATFORM' in env:
+   env.LoadToolScript('rumi_builder', toolpath = ['${BUILD_ROOT}/mcs/presil/tools'])
+   mbnfname = "${BUILD_MS_ROOT}/bin/${SHORT_BUILDPATH}/qdsp6sw.mbn"
+   binfname = "${BUILD_MS_ROOT}/" + image_name + "_${BUILD_ID}.bin"
+   multipd_bin = env.PreSilConvertMbnToBin(binfname, mbnfname)
+   env.Depends(multipd_bin, mbnfname)
+   target_images.append(multipd_bin)
+#----------------------------------------------------------------------------
+# Sectools signing
+# Default mapping will be used if msm_jtag_mapping.xml does not exist
+#----------------------------------------------------------------------------
+
+# Setting up signing parameters for Secure Boot 2.0 model.
+if env['MSM_ID'] in ['8998','8997']:
+    hw_version = "0x30020000"
+    vers = "0x3005"
+if env['MSM_ID'] in ['660']:
+    hw_version = "0x30060000"
+    vers = "0x3007"
+if env['MSM_ID'] in ['845']:
+    # Adding sectool signing support for SDM845 (Napali)
+    hw_version = "0x60000000"
+    vers = ""
+if env['MSM_ID'] in ['670']:
+    # Adding sectool signing support for SDM670 (Warlock)
+    hw_version = "0x60040000"
+    vers = "0x6005 0x6009 0x600A"
+# Setting up signing parameters for Secure Boot 3.0 model.
+if env['MSM_ID'] in ['855']:
+    # Adding sectool signing support for SDM855 (Hana)
+    hw_version = "0x60030000"
+    vers = "0x6003"
+if env['MSM_ID'] in ['24']:
+    # Adding sectool signing support for SDX24 (Chiron)
+    hw_version = "0x60020000"
+    vers = "0x6002"
+if env['MSM_ID'] in ['6150']:
+    # Adding sectool signing support for SM6150 (Talos)
+    hw_version = "0x60070100"
+    vers = "0x6007"
+if env['MSM_ID'] in ['7150']:
+    # Adding sectool signing support for SM7150 (Moorea)
+    hw_version = "0x600C0000"
+    vers = "0x600C"
+if env['MSM_ID'] in ['nicobar']:
+    # Adding sectool signing support for Nicobar
+    hw_version = "0x90010100"
+    vers = "0x9001"
+if env['MSM_ID'] in ['kamorta']:
+    # Adding sectool signing support for kamorta
+    hw_version = "0x90020100"
+    vers = "0x9002 0x9003"
+if env['MSM_ID'] in ['qtang2']:
+    # Adding sectool signing support for qtang2
+    hw_version = "0x70010200"
+    vers = "0x7001"
+if env['MSM_ID'] in ['aminiaq']:
+    # Adding sectool signing support for aminiaq
+    hw_version = "0x90080100"
+    vers = "0x9008"
+if env['MSM_ID'] in ['divar']:
+    # Adding sectool signing support for Divar
+    hw_version = "0x90070100"
+    vers = "0x9007"
+
+	
+if env['MSM_ID'] in ['atherton']:
+    # Sectool V2 
+    sectools_signed_mbn = env.Command('${MBN_ROOT}/qdsp6sw.mbn',
+                              '${BUILD_MS_ROOT}/bootimage_relocflag_withdummyseg_${BUILD_ID}.pbn',
+                              sectools_path + " secure-image $SOURCE \
+                              --outfile $TARGET \
+                              --image-id MPSS \
+                              --security-profile " + config_xml_path + \
+                              " --sign \
+                              --pil-split \
+                              --pil-split-outdir ${BUILD_MS_ROOT}/bin/${SHORT_BUILDPATH}/splitbins \
+                              --signing-mode TEST")
+    
+    sectools_signed_nonreloc_mbn = env.Command('${MBN_ROOT}/non-reloc/qdsp6sw.mbn',
+                              '${BUILD_MS_ROOT}/bootimage_nonrelocflag_withdummyseg_${BUILD_ID}.pbn',
+                              sectools_path + " secure-image $SOURCE \
+                              --outfile $TARGET \
+                              --image-id MPSS \
+                              --security-profile " + config_xml_path + \
+                              " --sign \
+                              --pil-split \
+                              --pil-split-outdir ${BUILD_MS_ROOT}/bin/${SHORT_BUILDPATH}/splitbins \
+                              --signing-mode TEST")
+    target_images.extend([build_ms_targets])
+    target_images_non_reloc.extend([build_ms_targets_non_reloc])
+else:
+    if env['MSM_ID'] in ['24']: # if block for secboot 3.0 targets
+        sectools_signed_mbn = env.SectoolBuilder(
+              target_base_dir = '${SHORT_BUILDPATH}',
+              source= multipd_mbn,
+              sign_id="qdsp6sw",
+              soc_hw_version = hw_version,
+              soc_vers = vers,
+              config='${BUILD_ROOT}/sectools/config/integration/secimage_eccv3.xml',
+              sectools_install_base_dir = install_root,
+              install_file_name = image_name + '.mbn')
+
+        sectools_signed_nonreloc_mbn = env.SectoolBuilder(
+              target_base_dir = '${SHORT_BUILDPATH}/non-reloc',
+              source= multipd_mbn_non_reloc,
+              sign_id="qdsp6sw",
+              soc_hw_version = hw_version,
+              soc_vers = vers,
+              config='${BUILD_ROOT}/sectools/config/integration/secimage_eccv3.xml',
+              sectools_install_base_dir = install_nonreloc_root,
+              install_file_name = image_name + '.mbn')
+    elif env['MSM_ID'] in ['855','6150','7150','nicobar', 'kamorta', 'qtang2','divar', 'aminiaq']:
+        sectools_signed_mbn = env.SectoolBuilder(
+              target_base_dir = '${SHORT_BUILDPATH}',
+              source= multipd_mbn,
+              sign_id="qdsp6sw",
+              soc_hw_version = hw_version,
+              soc_vers = vers,
+              config='${BUILD_ROOT}/sectools/config/integration/secimagev3.xml',
+              sectools_install_base_dir = install_root,
+              install_file_name = image_name + '.mbn')
+
+        sectools_signed_nonreloc_mbn = env.SectoolBuilder(
+              target_base_dir = '${SHORT_BUILDPATH}/non-reloc',
+              source= multipd_mbn_non_reloc,
+              sign_id="qdsp6sw",
+              soc_hw_version = hw_version,
+              soc_vers = vers,
+              config='${BUILD_ROOT}/sectools/config/integration/secimagev3.xml',
+              sectools_install_base_dir = install_nonreloc_root,
+              install_file_name = image_name + '.mbn')
+    elif env['MSM_ID'] in ['8998','8997','660','845','670']:
+        sectools_signed_mbn = env.SectoolBuilder(
+              target_base_dir = '${SHORT_BUILDPATH}',
+              source= multipd_mbn,
+              sign_id="qdsp6sw",
+              soc_hw_version = hw_version,
+              soc_vers = vers,
+              config='${BUILD_ROOT}/sectools/config/integration/secimagev2.xml',
+              sectools_install_base_dir = install_root,
+              install_file_name = image_name + '.mbn')
+
+        sectools_signed_nonreloc_mbn = env.SectoolBuilder(
+              target_base_dir = '${SHORT_BUILDPATH}/non-reloc',
+              source= multipd_mbn_non_reloc,
+              sign_id="qdsp6sw",
+              soc_hw_version = hw_version,
+              soc_vers = vers,
+              config='${BUILD_ROOT}/sectools/config/integration/secimagev2.xml',           
+              sectools_install_base_dir = install_nonreloc_root,
+              install_file_name = image_name + '.mbn')
+    elif env['MSM_ID'] in ['9x65','50m']:
+        sectools_signed_mbn = env.SectoolBuilder(
+              target_base_dir = '${SHORT_BUILDPATH}',
+              source= multipd_mbn,
+              sign_id="qdsp6sw",
+              config='${BUILD_ROOT}/sectools/config/integration/secimage_ecc.xml',
+              sectools_install_base_dir = install_root,
+              install_file_name = image_name + '.mbn')
+
+        sectools_signed_nonreloc_mbn = env.SectoolBuilder(
+              target_base_dir = '${SHORT_BUILDPATH}/non-reloc',
+              source= multipd_mbn_non_reloc,
+              sign_id="qdsp6sw", 
+              config='${BUILD_ROOT}/sectools/config/integration/secimage_ecc.xml',
+              sectools_install_base_dir = install_nonreloc_root,
+              install_file_name = image_name + '.mbn')
+    else:
+        msm_jtag_mapping_path = env.RealPath('${BUILD_ROOT}/build/ms/msm_jtag_mapping.xml')
+        sectools_signed_mbn = env.SectoolBuilder(
+              target_base_dir = '${SHORT_BUILDPATH}',
+              source= multipd_mbn,
+              sign_id="qdsp6sw",
+              msmid = env['MSM_ID'],
+              sectools_install_base_dir = install_root,
+              install_file_name = image_name + '.mbn',
+              msm_jtag_mapping_file=msm_jtag_mapping_path)
+
+        sectools_signed_nonreloc_mbn = env.SectoolBuilder(
+              target_base_dir = '${SHORT_BUILDPATH}/non-reloc',
+              source= multipd_mbn_non_reloc,
+              sign_id="qdsp6sw",
+              msmid = env['MSM_ID'],
+              sectools_install_base_dir = install_nonreloc_root,
+              install_file_name = image_name + '.mbn',
+              msm_jtag_mapping_file=msm_jtag_mapping_path)
+     #install relocatable target elf
+    target_elf = env.InstallAs('${BUILD_MS_ROOT}/${SHORT_BUILDPATH}/dsp.elf', multipd_mbn)
+    obj_mbn = env.InstallAs('${BUILD_MS_ROOT}/obj/qdsp6v5_ReleaseG/${SHORT_BUILDPATH}/dsp.mbn', multipd_mbn)
+
+    #install non-relocatable target elf
+    target_elf_non_reloc = env.InstallAs('${BUILD_MS_ROOT}/${SHORT_BUILDPATH}/dsp_non_reloc.elf', multipd_mbn_non_reloc)
+    obj_mbn_non_reloc = env.InstallAs('${BUILD_MS_ROOT}/obj/qdsp6v5_ReleaseG/non_reloc/${SHORT_BUILDPATH}/dsp.mbn', multipd_mbn_non_reloc)
+
+    target_images.extend([build_ms_targets,
+                     multipd_mbn,
+                     target_elf,
+                     obj_mbn])
+    
+    target_images_non_reloc.extend([build_ms_targets_non_reloc,
+                                 multipd_mbn_non_reloc,
+                                 target_elf_non_reloc,
+                                 obj_mbn_non_reloc])
+
+target_images.extend([sectools_signed_mbn, sectools_signed_nonreloc_mbn])
+
+env.PrintInfo(FindFile('build.cmd', '${BUILD_MS_ROOT}'))
+for alias in aliases:
+   env.Alias(alias, target_images + target_images_non_reloc)

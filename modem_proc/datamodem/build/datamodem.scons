@@ -1,0 +1,437 @@
+#===============================================================================
+#
+# Modem wrapper script
+#
+# GENERAL DESCRIPTION
+#    build script to load modem data software units
+#
+# Copyright (c) 2010-2013 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/data.mpss/3.5..2.1/build/datamodem.scons#9 $
+#  $DateTime: 2022/11/08 03:01:30 $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 08/31/10   ack     Initial revision
+#
+#===============================================================================
+import os
+
+Import('env')
+
+if env.PathExists('${BUILD_ROOT}/datamodem'):
+  env.Replace(DATAMODEM_ROOT = '${INC_ROOT}/datamodem')
+   
+else:    
+  env.Replace(DATAMODEM_ROOT = '${INC_ROOT}/modem/datamodem')
+
+
+env.RequirePublicApi(['COMMON','CDMA','WCDMA','GNSS','GSM','LTE','MEAS','TDSCDMA',],area='RF')
+
+env.RequirePublicApi(['RFLM',],area='RF')
+
+env.RequirePublicApi(['PUBLIC','DATAMODEM'], area='DATAMODEM')
+env.RequirePublicApi(['PUBLIC','DATAMODEM'], area='DATAIPA')
+env.RequirePublicApi(['PUBLIC','MMCP'], area='MMCP')
+env.RequirePublicApi(['PUBLIC','ONEX'], area='ONEX')
+env.RequirePublicApi(['PUBLIC','HDR'], area='HDR')
+env.RequirePublicApi(['PUBLIC','UIM'], area='UIM')
+env.RequirePublicApi(['MCS'], area='MCS')
+env.RequirePublicApi(['MEMORY'], area='CORE')
+env.RequirePublicApi(['LTE'], area='LTE')
+env.RequirePublicApi(['OSYS','A2','PUBLIC','COMMON','FC','PUBLIC', 'QSH','MUTILS_DSM','LSM'], area='UTILS')
+env.RequirePublicApi(['MVS'], area='AVS')
+env.RequirePublicApi(['WCDMA'], area='FW')
+env.RequirePublicApi(['PUBLIC','WCDMA'], area='WCDMA')
+env.RequirePublicApi(['IPSEC'], area='SEC')
+env.RequirePublicApi(['PUBLIC','GERAN'], area='GERAN')
+env.RequirePublicApi(['PUBLIC','TDSCDMA'], area='TDSCDMA')
+env.RequirePublicApi(['NAS','AUTH','CSVT','DMS','WDA','WDS','OTDT'], area='QMIMSGS')
+env.RequirePublicApi(['MYPS'], area='MYPS')
+env.RequirePublicApi(['NR5G'], area='NR5G')
+#-------------------------------------------------------------------------------
+# TRM/RFLM dependency.
+#-------------------------------------------------------------------------------
+env.RequirePublicApi(['COMMON','CDMA','WCDMA','GNSS','GSM','LTE','MEAS','TDSCDMA',],area='RFA')
+env.RequirePublicApi(['C2K','COMMON','GERAN','LTE','RF','TDSCDMA'],area='FW')                                                     
+env.RequirePublicApi(['RFLM',],area='RFLM')
+
+env.RequireRestrictedApi(['VIOLATIONS'])
+
+#--------------------------------------------------------------------------------
+# SEC Dependency
+#--------------------------------------------------------------------------------
+env.RequirePublicApi([
+        'KERNEL',
+        ],
+        area='CORE')
+
+env.RequirePublicApi([
+        'PUBLIC',
+        ],
+        area='DATAMODEM')
+
+env.RequirePublicApi([
+        'DAL',
+        'MEMORY',
+        'SECUREMSM',
+        'DEBUGTOOLS',
+        'SERVICES',
+        'SYSTEMDRIVERS',
+        ],
+        area='CORE')
+
+env.RequirePublicApi([
+        'SSL',
+        'IPSEC',
+        ],
+        area='SEC')
+
+env.RequirePublicApi([
+        'PUBLIC',
+        ],
+        area='HDR')
+
+env.RequirePublicApi([
+        'STORAGE',
+        ],
+        area='CORE')
+		
+#--------------------------------------------------------------------------------
+# IMS Dependency
+#--------------------------------------------------------------------------------
+
+env.RequirePublicApi([
+               'QSH_API',
+               ],area='UTILS')
+
+env.RequirePublicApi([
+               'QSH_PUBLIC',
+               ],area='UTILS')
+
+env.RequirePublicApi([
+               'QSH',
+               ],area='UTILS')
+
+env.RequirePublicApi([
+        'WIREDCONNECTIVITY',
+        'STORAGE',
+        'POWER',
+        ],
+        area='CORE')
+
+env.RequirePublicApi([
+               'COMPRESSED_HEAP',
+               ], area='PERF')
+
+env.RequireRestrictedApi(['VIOLATIONS'])
+
+env.PublishProtectedApi('DATAMODEM', [
+        '${DATAMODEM_ROOT}/interface/dsnet/inc',
+        '${DATAMODEM_ROOT}/interface/utils/inc',
+        '${DATAMODEM_ROOT}/3gpp2/ds707/inc',
+        '${DATAMODEM_ROOT}/protocols/api',
+        '${DATAMODEM_ROOT}/interface/atcop/inc',
+        '${DATAMODEM_ROOT}/cust/inc',
+        '${DATAMODEM_ROOT}/variation/inc',
+        '${DATAMODEM_ROOT}/interface/dssock/inc',
+        '${DATAMODEM_ROOT}/interface/sysapi/inc',
+        '${DATAMODEM_ROOT}/protocols/mip/inc',
+        '${DATAMODEM_ROOT}/interface/netiface/inc',
+        '${DATAMODEM_ROOT}/interface/pssock/inc',
+        '${DATAMODEM_ROOT}/3gpp2/hdrdata/inc',
+        '${DATAMODEM_ROOT}/3gpp2/1xrlp/inc',
+        '${DATAMODEM_ROOT}/interface/api',
+        '${DATAMODEM_ROOT}/protocols/inet/inc',
+        '${DATAMODEM_ROOT}/3gpp2/doqos/inc',
+        '${DATAMODEM_ROOT}/3gpp2/bcmcs/inc',
+        '${DATAMODEM_ROOT}/3gpp2/api',
+        '${DATAMODEM_ROOT}/interface/qmidata/inc',
+        '${DATAMODEM_ROOT}/protocols/linklayer/inc',
+        '${DATAMODEM_ROOT}/interface/qmicore/inc',
+        '${DATAMODEM_ROOT}/interface/tasks/inc',
+        '${DATAMODEM_ROOT}/interface/rmifacectls/inc',
+        '${DATAMODEM_ROOT}/interface/mux/inc',
+        '${DATAMODEM_ROOT}/interface/dss/inc',
+        '${DATAMODEM_ROOT}/3gpp2/jcdma/inc',
+        '${DATAMODEM_ROOT}/interface/dsprofile/inc',
+        '${DATAMODEM_ROOT}/interface/dsprofiledb/inc',
+        '${DATAMODEM_ROOT}/interface/mux/src',
+        '${DATAMODEM_ROOT}/interface/dssvc/inc',
+        '${DATAMODEM_ROOT}/protocols/hc/inc',
+        '${DATAMODEM_ROOT}/protocols/hc/inc',
+		'${DATAMODEM_ROOT}/protocols/sec/variation/inc',
+        '${DATAMODEM_ROOT}/protocols/sec/ssl/shared/src',
+        '${DATAMODEM_ROOT}/protocols/sec/ssl/chipset/src',
+        '${DATAMODEM_ROOT}/protocols/sec/ipsec/src',
+        '${DATAMODEM_ROOT}/protocols/sec/common/inc',
+        '${DATAMODEM_ROOT}/protocols/sec/cust/inc',
+        '${DATAMODEM_ROOT}/interface/ifacectls/inc',
+        '${DATAMODEM_ROOT}/tools/met/interface/dss/inc',
+        '${DATAMODEM_ROOT}/3gpp/api',
+        '${DATAMODEM_ROOT}/3gpp/csd/inc',
+        '${DATAMODEM_ROOT}/3gpp/ds3gex/inc',
+        '${DATAMODEM_ROOT}/3gpp/dsd/inc',
+        '${DATAMODEM_ROOT}/3gpp/dsmgr/inc',
+        '${DATAMODEM_ROOT}/3gpp/dsprofile/inc',
+        '${DATAMODEM_ROOT}/3gpp/embms/inc',
+        '${DATAMODEM_ROOT}/3gpp/epchandoff/inc',
+        '${DATAMODEM_ROOT}/3gpp/lteps/inc',
+        '${DATAMODEM_ROOT}/3gpp/msgr/inc',
+        '${DATAMODEM_ROOT}/3gpp/pdcp/inc',
+        '${DATAMODEM_ROOT}/3gpp/ps/inc',
+        '${DATAMODEM_ROOT}/3gpp/ps_ex/inc',
+        '${DATAMODEM_ROOT}/3gpp/rmsm/inc',
+        '${DATAMODEM_ROOT}/3gpp/umtsps/inc',
+		'${DATAMODEM_ROOT}/ims/sip/inc',
+        '${DATAMODEM_ROOT}/ims/dpl/inc',
+		'${DATAMODEM_ROOT}/ims/dpl/inc/${BUILD_ID}',
+        '${DATAMODEM_ROOT}/ims/framework/inc',
+        '${DATAMODEM_ROOT}/ims/cust/inc',
+        '${DATAMODEM_ROOT}/ims/imscore/inc',
+        '${DATAMODEM_ROOT}/ims/ps_media/rtp_core/inc',
+        '${DATAMODEM_ROOT}/ims/variation/inc',
+        '${DATAMODEM_ROOT}/ims/qipcall/inc',
+        '${DATAMODEM_ROOT}/ims/sigcomp/inc',
+        '${DATAMODEM_ROOT}/ims/Presence/inc',
+        '${DATAMODEM_ROOT}/ims/regmanager/src',
+        '${DATAMODEM_ROOT}/ims/ps_media/SDP/src',
+        '${DATAMODEM_ROOT}/ims/imscore/sipcore/src',
+        '${DATAMODEM_ROOT}/ims/ps_media/SDP/inc',
+        '${DATAMODEM_ROOT}/ims/dpl_media/inc',
+        '${DATAMODEM_ROOT}/ims/ps_media/common/inc',
+        '${DATAMODEM_ROOT}/ims/imsprocess/inc',
+        '${DATAMODEM_ROOT}/ims/dpl/src',
+        '${DATAMODEM_ROOT}/ims/ps_media/rtp_profile/inc',
+        '${DATAMODEM_ROOT}/ims/imsqmi/inc',
+        '${DATAMODEM_ROOT}/ims/ps_media/rtp_profile/src',
+        '${DATAMODEM_ROOT}/ims/ps_media/rtp_core/src',
+        '${DATAMODEM_ROOT}/ims/ps_media/rtp_test/inc',
+        '${DATAMODEM_ROOT}/ims/settings/src/amss',
+        '${DATAMODEM_ROOT}/ims/settings/inc',
+        '${DATAMODEM_ROOT}/ims/sip/src',
+        '${DATAMODEM_ROOT}/ims/framework/coreutils/src',
+        '${DATAMODEM_ROOT}/ims/XML/inc',
+        '${DATAMODEM_ROOT}/ims/dpl_media/src',
+        '${DATAMODEM_ROOT}/ims/framework/maf/src',
+        '${DATAMODEM_ROOT}/ims/regmanager/src/amss',
+        '${DATAMODEM_ROOT}/ims/ut/inc',
+        '${DATAMODEM_ROOT}/ims/apcs/inc',
+        '${DATAMODEM_ROOT}/ims/policymanager/inc',
+        '${DATAMODEM_ROOT}/ims/optionsmanager/inc',
+        '${DATAMODEM_ROOT}/ims/rcs/xdmc/inc/',
+        '${DATAMODEM_ROOT}/ims/rcs/uce/inc',
+        '${DATAMODEM_ROOT}/ims/rcs/uce/ucemonitor/inc',
+        '${DATAMODEM_ROOT}/ims/rcs/uce/uceservice/inc',
+        '${DATAMODEM_ROOT}/ims/rcs/uce/uceservice/common/inc',
+   ])
+   
+# ------------------------------------------------------------------------------
+# Sepcify the list of required include Paths
+#---------------------------------------------------------------------------------
+env.PublishProtectedApi('IMS_DPL',          ['${DATAMODEM_ROOT}/ims/dpl/inc','${IMS_ROOT}/dpl/inc/${BUILD_ID}',])
+env.PublishProtectedApi('IMS_DPL_MEDIA',    ['${DATAMODEM_ROOT}/ims/dpl_media/inc',])
+env.PublishProtectedApi('IMS_FRAMEWORK',    ['${DATAMODEM_ROOT}/ims/framework/inc',])
+env.PublishProtectedApi('IMS_SIP',          ['${DATAMODEM_ROOT}/ims/sip/inc',])
+env.PublishProtectedApi('IMS_IMSCORE',      ['${DATAMODEM_ROOT}/ims/imscore/inc',])
+env.PublishProtectedApi('IMS_SIGCOMP',      ['${DATAMODEM_ROOT}/ims/sigcomp/inc',])
+env.PublishProtectedApi('IMS_REGMGR',       ['${DATAMODEM_ROOT}/ims/regmanager/src',])
+env.PublishProtectedApi('IMS_PRESENCE',     ['${DATAMODEM_ROOT}/ims/Presence/inc',])
+env.PublishProtectedApi('IMS_QIPCALL',      ['${DATAMODEM_ROOT}/ims/qipcall/inc',])
+env.PublishProtectedApi('IMS_PROCESS',      ['${DATAMODEM_ROOT}/ims/imsprocess/inc',])
+env.PublishProtectedApi('IMS_QMI',          ['${DATAMODEM_ROOT}/ims/imsqmi/inc',])
+env.PublishProtectedApi('IMS_SETTINGS',     ['${DATAMODEM_ROOT}/ims/settings/src/amss',])
+env.PublishProtectedApi('IMS_XML',          ['${DATAMODEM_ROOT}/ims/XML/inc',])
+env.PublishProtectedApi('IMS_UT',           ['${DATAMODEM_ROOT}/ims/ut/inc',])
+env.PublishProtectedApi('IMS_UT_UIM',       ['${DATAMODEM_ROOT}/ims/ut/src',])
+env.PublishProtectedApi('IMS_AUTO_CONFIG',  ["${DATAMODEM_ROOT}/ims/rcs/autoconfig/inc",])
+env.PublishProtectedApi('IMS_RCS_COMMON',   ["${DATAMODEM_ROOT}/ims/rcs/common/inc",])
+env.PublishProtectedApi('IMS_RCS_XDMC',     ["${DATAMODEM_ROOT}/ims/rcs/xdmc/inc",])
+env.PublishProtectedApi('IMS_APCS',         ["${DATAMODEM_ROOT}/ims/apcs/inc",])
+env.PublishProtectedApi('IMS_PM',           ["${DATAMODEM_ROOT}/ims/policymanager/inc",])
+env.PublishProtectedApi('IMS_COM',          ['${DATAMODEM_ROOT}/ims/optionsmanager/inc',])
+env.PublishProtectedApi('IMS_UCE',          ["${DATAMODEM_ROOT}/ims/rcs/uce/inc",])
+env.PublishProtectedApi('IMS_UCE_MONITOR',  ["${DATAMODEM_ROOT}/ims/rcs/uce/ucemonitor/inc",])
+env.PublishProtectedApi('IMS_UCE_SERVICE_COMMON', ["${DATAMODEM_ROOT}/ims/rcs/uce/uceservice/common/inc",])
+env.PublishProtectedApi('IMS_UCE_SERVICE',  ["${DATAMODEM_ROOT}/ims/rcs/uce/uceservice/inc",])
+# ------------------------------------------------------------------------------
+# ps media list of path 
+#-------------------------------------------------------------------------------
+env.PublishProtectedApi('IMS_PS_MEDIA_SDP',                 ['${DATAMODEM_ROOT}/ims/ps_media/SDP/inc',])
+env.PublishProtectedApi('IMS_PS_MEDIA_QDJ',                 ['${DATAMODEM_ROOT}/ims/ps_media/qdj/inc',])
+env.PublishProtectedApi('IMS_PS_MEDIA_RTP_CORE',            ['${DATAMODEM_ROOT}/ims/ps_media/rtp_core/inc',])
+env.PublishProtectedApi('IMS_PS_MEDIA_RTP_TEST',            ['${DATAMODEM_ROOT}/ims/ps_media/rtp_test/inc',])
+env.PublishProtectedApi('IMS_PS_MEDIA_RTP_JITTER_BUFFER',   ['${DATAMODEM_ROOT}/ims/ps_media/rtp_jitter_buffer/inc',])
+env.PublishProtectedApi('IMS_PS_MEDIA_RTP_PROFILE',         ['${DATAMODEM_ROOT}/ims/ps_media/rtp_profile/inc',])
+env.PublishProtectedApi('IMS_PS_MEDIA_COMMON_INC',          ['${DATAMODEM_ROOT}/ims/ps_media/common/inc',])
+   
+env.RequireProtectedApi(['DATAMODEM'])
+
+#-------------------------------------------------------------------------------
+# AEEINTERFACE_CPLUSPLUS for C++
+#-------------------------------------------------------------------------------
+env.Append(CPPDEFINES = [
+   "AEEINTERFACE_CPLUSPLUS",
+])
+
+#-------------------------------------------------------------------------------
+# Necessary Core Public API's
+#-------------------------------------------------------------------------------
+CORE_PUBLIC_APIS = [
+    'DEBUGTOOLS',
+    'SERVICES',
+    'SYSTEMDRIVERS',
+    'WIREDCONNECTIVITY',
+    'STORAGE',
+    'SECUREMSM',
+    'BUSES',
+    'DAL',
+    'MPROC',
+    'POWER',
+    'UTILS',
+    # needs to be last also contains wrong comdef.h
+    'KERNEL',
+    ]
+
+env.RequirePublicApi(CORE_PUBLIC_APIS, area='core')
+env.RequirePublicApi(['WDS'], area='API')
+
+MODEM_RESTRICTED_APIS = [
+    'LTE',
+    ]
+env.RequireRestrictedApi(MODEM_RESTRICTED_APIS)
+
+
+env.RequirePublicApi(['DATAMODEM'], area='DATAMODEM')
+
+env.RequireRestrictedApi(['DATAMODEM'])
+
+# Only supported for MOB builds
+if 'USES_MOB' in env:
+  env.RequirePublicApi(['QTF'], area ='MOB')
+  env.RequireProtectedApi('MOB')
+  env.RequirePublicApi(['EFS'], area = 'MOB')
+
+env.RequirePublicApi(['QCHAT'], area='QCHAT')
+
+#-------------------------------------------------------------------------------
+# Load cleanpack script for pack process to kick in!
+#-------------------------------------------------------------------------------
+if os.path.exists('datamodem_cleanpack.py'):
+   env.LoadToolScript('datamodem_cleanpack.py')
+   
+#-------------------------------------------------------------------------------
+# Enable RmNet Port Configs Based on Chipset Variant!
+# Chipset => MSM (8960, 8974, 8x26, 8x10), Chipset => MDM (9x15, 9x25, 9x35) etc.,
+#-------------------------------------------------------------------------------
+if env['MSM_ID'] in ['8974', '8960', '8x26', '8x10']:
+   env.Append(CPPDEFINES = ['FEATURE_DATA_MPSS_MSM'])
+
+if env['MSM_ID'] in ['9x25', '9x15', '9x35']:
+   env.Append(CPPDEFINES = ['FEATURE_DATA_MPSS_MDM'])
+
+#-------------------------------------------------------------------------------
+# 8x10 - DataModem Ultra Low Tier COnfiguration
+#-------------------------------------------------------------------------------
+if env['MSM_ID'] in ['8x26', '8x10']:
+   env.Append(CPPDEFINES = ['FEATURE_DATA_MPSS_ULT'])
+   env.Replace(USES_DATAMODEM_ULT = True)
+   
+#-------------------------------------------------------------------------------
+# AT.2.0 Dev / Compiled on MSM8996
+#-------------------------------------------------------------------------------
+if env['MSM_ID'] in ['8996']:
+   env.Append(CPPDEFINES = ['FEATURE_DATA_MPSS_AT20_DEV'])
+   env.Replace(USES_DATAMODEM_AT20_DEV = True)
+
+#-------------------------------------------------------------------------------
+# DataModem IPA config (Disable for non-IPA chipsets)
+#-------------------------------------------------------------------------------
+if env['MSM_ID'] not in ['8909', '8916', '9609']:
+  env.Append(CPPDEFINES = ['FEATURE_DATA_IPA'])
+  env.Replace(USES_DATAMODEM_IPA = True) 
+  
+
+if env['MSM_ID'] in ['8998']:
+  if env['PRODUCT_LINE'] in ['MPSS.AT.3.0']:
+    env.Append(CPPDEFINES = ['FEATURE_IPA_REARCH_AT_4_0'])
+
+if env['PRODUCT_LINE'] not in ['MPSS.AT.3.0', 'MPSS.AT.3.1']:
+  env.Append(CPPDEFINES = ['FEATURE_DATA_TSRC'])
+
+if env['PRODUCT_LINE'] in ['MPSS.AT.4.0','MPSS.AT.4.3','MPSS.AT.4.4', 'MPSS.HA.1.0', 'MPSS.HA.1.0.c2', 'MPSS.HA.2.0','MPSS.HA.1.1']:
+  env.Append(CPPDEFINES = ['FEATURE_RELEASE_13_UNSUPP'])
+  env.Append(CPPDEFINES = ['FEATURE_ePCO_UNSUPP'])
+  
+if env['PRODUCT_LINE'] not in ['MPSS.AT.4.0','MPSS.AT.4.3','MPSS.AT.4.3.1','MPSS.AT.4.3.r1','MPSS.AT.4.4','MPSS.HA.1.0', 'MPSS.HA.1.0.c2', 'MPSS.HA.2.0','MPSS.HA.1.1']:
+  env.Append(CPPDEFINES = ['FEATURE_DATA_FLOW_MGMT'])
+  env.PrintInfo("FEATURE_DATA_FLOW_MGMT supported")
+
+if ('USES_FEATURE_LA2' in env):
+  env.Append(CPPDEFINES = ['FEATURE_DATA_FLOW_MGMT'])
+  env.PrintInfo("FEATURE_DATA_FLOW_MGMT supported with USES_FEATURE_LA2")
+	
+if env['PRODUCT_LINE'] in ['MPSS.HE.1.0','MPSS.HA.1.1']:
+  env.Append(CPPDEFINES = ['FEATURE_DATA_4_5G'])
+
+#-------------------------------------------------------------------------------
+# JO Pre-Sil (only)
+#-------------------------------------------------------------------------------
+if env['MSM_ID'] in ['8916']:
+  if env['PRODUCT_LINE'] in ['MPSS.DPM.2.0']:
+    env.Append(CPPDEFINES = ['FEATURE_DATA_JO_PRESIL'])
+    env.Replace(USES_DATAMODEM_JO_PRESIL = True) 
+
+#-------------------------------------------------------------------------------
+# An Attempt to make datamodem software Compiler-Warnings free
+# Override CCFLAGS for this Module. Make all Warnings to Errors!
+#-------------------------------------------------------------------------------
+#env.Append(HEXAGONCC_WARN = ' -Werror')
+#env.Append(HEXAGONCXX_WARN = ' -Werror')
+if os.environ.get('HEXAGON_RTOS_RELEASE').startswith('6'):
+  env.Append(HEXAGONCXX_WARN = ' -Werror-high -Werror-medium')
+  env.Append(HEXAGONCC_WARN = ' -Werror-high -Werror-medium')
+  #env.Append(CCFLAGS = '-Werror-all')
+
+# Set -Wdeclaration-after-statement to disallow C99 style variable declarations
+env.Append(HEXAGONCC_WARN = ' -Wdeclaration-after-statement ')
+
+if os.environ.get('HEXAGON_RTOS_RELEASE').startswith('8.3'):
+    env.Append(HEXAGONCC_WARN = ' -Wno-typedef-redefinition -Wno-enum-compare -Wno-c++11-narrowing -Wno-deprecated-register')
+    env.Append(HEXAGONCXX_WARN = ' -Wno-typedef-redefinition -Wno-enum-compare -Wno-c++11-narrowing -Wno-deprecated-register')
+  
+#----------------------------------------------------------------------------#
+# LLVM Static Analyzer! 
+#----------------------------------------------------------------------------#
+if 'DATA_ENABLE_LLVM_STATIC_ANALYZER' in env:
+  env.Replace(DATAMODEM_SA_DIR = '${INC_ROOT}/datamodem/sa/')
+  env.Append(CFLAGS = '--compile-and-analyze ${DATAMODEM_SA_DIR}')
+
+  
+#----------------------------------------------------------------------------#
+# LLVM - Enable Compiler Warnings to Errors (All Categories!)
+#----------------------------------------------------------------------------#
+#env.Append(CCFLAGS = '-Werror-all')
+#env.Append(CXXFLAGS = '-Werror-all')
+env.Append(HEXAGONCXX_WARN = ' -Wno-deprecated-declarations -Wno-error-deprecated-declarations -Werror -Werror-all')
+env.Append(HEXAGONCC_WARN = ' -Wno-deprecated-declarations -Wno-error-deprecated-declarations -Werror -Werror-all')
+env.Append(HEXAGON_WARN = ' -Wno-deprecated-declarations -Wno-error-deprecated-declarations -Werror -Werror-all')
+env.Append(CPPDEFINES = ['FEATURE_DATA_LLVM_7x'])
+
+#-------------------------------------------------------------------------------
+# Pack Exception Flag. Include the below flag in AddBinayLibrary if certain
+# Restricted Sources need to be included in external releases.
+#-------------------------------------------------------------------------------
+env.Replace(DATA_SOURCE_PACK_EXCEPTION = ['USES_CUSTOMER_GENERATE_AA_PROTECTED_LIBS',
+                              'USES_COMPILE_L1_OPT_AC_PROTECTED_LIBS'])
+
+env.LoadSoftwareUnits()

@@ -1,0 +1,102 @@
+# --------------------------------------------------------------------------- #
+# $Header: //components/rel/dataims.mpss/5.5/ps_media/rtp_audio/build/ims_rtp_audio.scons#1 $
+# --------------------------------------------------------------------------- #
+# Copyright (c) 2009 Qualcomm Technologies Incorporated.
+#
+# All Rights Reserved. Qualcomm Confidential and Proprietary
+# Export of this technology or software is regulated by the U.S. Government.
+# Diversion contrary to U.S. law prohibited.
+#
+# All ideas, data and information contained in or disclosed by
+# this document are confidential and proprietary information of
+# Qualcomm Technologies Incorporated and all rights therein are expressly reserved.
+# By accepting this material the recipient agrees that this material
+# and the information contained therein are held in confidence and in
+# trust and will not be used, copied, reproduced in whole or in part,
+# nor its contents revealed in any manner to others without the express
+# written permission of Qualcomm Technologies Incorporated.
+# ---------------------------------------------------------------------------
+
+# Import the Environment Variable for the Current Script
+Import('env')
+
+if 'USES_PSMEDIA' not in env:
+	Return()
+	
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = '../src'
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+env.PublishPrivateApi('IMS_RTP_AUDIO_INC', [ 
+	"${INC_ROOT}/modem/ims_rtp/ps_media/rtp_audio/src",
+    "${INC_ROOT}/modem/ims/ps_media/common/inc"	
+#	"${INC_ROOT}/multimedia/apr/utils/inc",
+#	"${INC_ROOT}/multimedia/apr/osal/inc",
+])
+
+#-------------------------------------------------------------------------------
+# Internal depends within IMS
+#-------------------------------------------------------------------------------
+IMS_API = [
+	'IMS_RTP_AUDIO',
+	'IMS_PS_MEDIA_RTP_CORE',
+	'IMS_PS_MEDIA_COMMON_INC',
+]
+
+env.RequireProtectedApi(IMS_API)
+
+#-------------------------------------------------------------------------------
+# Necessary Multimedia Public API's
+#-------------------------------------------------------------------------------
+MM_PUBLIC_APIS = [
+  'AUDIO',
+	'MMUTILS',
+	'VOICEMEM',	
+	'VOICELOG',	
+	'COMMON',
+	'VOICECFG',
+	'VAGENT',
+]
+
+
+env.RequirePublicApi(MM_PUBLIC_APIS, area='multimedia')
+
+env.RequirePublicApi([
+  'AVS_MPSS',
+  ], area='AVS')
+
+
+#---------------------------------AUDIO-----------------------------------------
+
+IMS_RTP_AUDIO_LIB_AUDIO_AMSS_C_SOURCES = [
+   '${BUILDPATH}/qpDplQdj.c',
+   '${BUILDPATH}/qpEvsPreviewFrame.c',
+   '${BUILDPATH}/qpaudio.c'
+]
+
+if 'USES_IMS_RTP' in env or 'USES_MEDIA_MBRESYNC' in env:
+	IMS_RTP_AUDIO_LIB_AUDIO_AMSS_C_SOURCES += [
+		'${BUILDPATH}/qpMailbox.c',
+]
+#-------------------------------------------------------------------
+#                   Audio                
+#-------------------------------------------------------------------
+if not 'USES_IMS_NO_AUDIO' in env:
+	if not 'USES_IMS_NO_AMSS' in env:
+		IMS_RTP_AUDIO_LIB_C_SOURCES=IMS_RTP_AUDIO_LIB_AUDIO_AMSS_C_SOURCES
+	
+
+###########################################################################################
+# Create the library with the specified name and path with the list of objects to be added to that library
+# and add the library to the Modem Image
+
+env.AddBinaryLibrary(['MODEM_MODEM'], '${BUILDPATH}/ims_rtp_audio', [IMS_RTP_AUDIO_LIB_C_SOURCES])
+																				
+# Treat compiler warnings as errors
+#env.Append(HEXAGON_WARN = ' -Wno-inline-new-delete -Wno-error-inline-new-delete -Werror -Werror-all')
+																				
+
+

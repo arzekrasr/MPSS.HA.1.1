@@ -1,0 +1,326 @@
+#===============================================================================
+#
+# Diag Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2012-2019 by QUALCOMM Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: $
+#  $DateTime: 2010/02/25 18:33:40 $
+#  $Author: sgownipa $
+#  $Change: 1194317 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when         who     what, where, why
+# ----------   ---     ---------------------------------------------------------
+# 02/27/19     gn      Removed chipset name dependency for memshare enablement
+# 10/28/18   kdey      Added featurized debug code for ring buffer corruption issue
+# 04/29/18     ph      Enable diag boot up logging.
+# 07/27/18     gn      Featurize SIO and DSM code under DIAG_SIO_SUPPORT
+# 06/04/18     gn      Deprecated unused legacy commands, Featurized commands that 
+#                      are applicable in a specific configuration
+# 08/30/17     sa      Changed flag to treat warning as errors.	
+# 06/19/17     ph      Tagging the data with dynamic diag IDs.
+# 12/05/16     rs      Added Flag to treat all compiler warnings as errors
+# 12/02/16     rs      removed compilation error introduced in Diag code due to smdl references
+# 11/08/16     tbg     Added diag_qshrink4 file
+# 10/12/16     sa      Added QSHTRACE file  
+# 10/06/16     gn      Changes to allocate large memory by DHMS
+# 07/08/16     gn      Unused Public API removal
+# 08/30/16     as      Include QMIMSGS COMMON api for qsocket_ids.h header file
+# 06/30/16     nk      SMD References Removal
+# 01/22/16     as      Packed out 8998 files
+# 08/31/15     ph      Added support for buffering mode APIs.
+# 09/03/15     vk      Removed LLVM compiler warning section
+# 08/12/15     xy      Verified DIAG uimage APIs in island mode
+# 05/06/15     ps      Diag over sockets and DSM removal
+# 06/15/15     xy      Added new DIAG APIs for uImage mode
+# 06/09/15     xy      Fixed compilation error when ialand flag is enabled
+# 05/12/15     xy      Added support for DIAG uImage APIs
+# 12/04/14     vk      Added diagbuf_mpd_common.c
+# 11/25/14     ph      Mainlined the feature DIAG_CONSUMER_API.
+# 07/23/2014   xy      Utilized optimized time get API 
+# 12/20/2013   rs      Ported LLVM warning fix.
+# 09/20/13     tbg     Added support for Diag over STM 
+# 08/31/2013   is      Support for peripheral buffering mode
+# 05/16/2013   sm      Removed diagreset.c
+# 02/08/2013   sr      Fixed compiler and Klockwork warnings 
+# 15/10/2012   ph      Removed the feature FEATURE_DIAG_DISALLOW_MEM_OPS.
+# 09/28/2012   rh      Changed rcinit group to group 1
+# 09/04/2012   ra      Removed diag_bringup_stub.c
+#===============================================================================
+Import('env')
+env = env.Clone()
+
+env.PrintInfo("diag.scons") 
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+
+SRCPATH = "${BUILD_ROOT}/core/services/diag"
+env.Append(CPPPATH = "${BUILD_ROOT}/core/services/diag/LSM/qurt/src")
+
+if not env.PathExists(SRCPATH):
+    SRCPATH = "${BUILD_ROOT}/services/diag"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+env.Append(CPPDEFINES=['MSG_BT_SSID_DFLT=MSG_SSID_DIAG']) 
+
+#-------------------------------------------------------------------------------
+# External depends within CoreBSP
+#-------------------------------------------------------------------------------
+env.RequireExternalApi([
+   'CS',
+   'DSM',
+   'MODEM',
+   'MODEM_MCS',
+   'MODEM_API',
+   'MODEM_1X',
+   'MODEM_ADIE',
+   'MODEM_DATA',
+   'MODEM_FTM',
+   'MODEM_GERAN',
+   'MODEM_GPS',
+   'MODEM_HDR',
+   'MODEM_MDSP',
+   'MODEM_NAS',
+   'MODEM_PMIC',
+   'MODEM_RF',
+   'MODEM_SERVICES',
+   'MODEM_UIM',
+   'MODEM_WCDMA',
+   'MULTIMEDIA_AUDIO',
+   'MULTIMEDIA',
+   'MULTIMEDIA_DISPLAY',
+   'MULTIMEDIA_CORE',
+   'WCONNECT',
+   'BREW',
+   'MODEM_MMODE',
+   'ASIC',
+])
+
+#-------------------------------------------------------------------------------
+# External Modem dependencies
+#-------------------------------------------------------------------------------
+MODEM_API = [
+   'WCDMA',
+   'MMODE',
+   'UIM',
+   'ONEX',
+   'MCS',
+   'API',
+   '1X',
+   'ADIE',
+   'DATA',
+   'FTM',
+   'GERAN',
+   'GPS',
+   'HDR',
+   'MDSP',
+   'NAS',
+   'PMIC',
+   'RF',
+   'SERVICES',
+]
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_API = [
+   'BOOT',
+   'BUSES',
+   'DAL',
+   'DEBUGTOOLS',
+   'DEBUGTRACE',
+   'HAL',
+   'HWENGINES',
+   'MPROC',
+   'POWER',
+   'SERVICES',
+   'STORAGE',
+   'SYSTEMDRIVERS',
+   'WIREDCONNECTIVITY',
+   # needs to be last also contains wrong comdef.h
+   'KERNEL',   
+]
+
+env.RequirePublicApi(MODEM_API, 'modem')
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_API)
+
+# For qsocket_ids.h header file 
+env.RequirePublicApi(['COMMON'], area='QMIMSGS')
+
+#-------------------------------------------------------------------------------
+# DEFINES
+#-------------------------------------------------------------------------------
+if "USES_DIAG_UART" in env:
+   env.Append(CPPDEFINES=["DIAG_SIO_UART"])
+   env.Append(CPPDEFINES=["DIAG_FRAMING"])
+   env.Append(CPPDEFINES=["DIAG_MAX_REQ_LEN_RSP_SEND"])
+   #Uncomment the following for standalone configuration and if DIAG_SIO_SUPPORT is not defined at target level
+   #env.Append(CPPDEFINES=["DIAG_SIO_SUPPORT"]) 
+else:
+   env.Append(CPPDEFINES=["DIAG_SMD_SUPPORT"])
+   env.Append(CPPDEFINES=["DIAG_SOCKET_SUPPORT"])
+	 
+   env.Append(CPPDEFINES=["DIAG_MP"])
+   env.Append(CPPDEFINES=["DIAG_IGNORE_RESET"])
+
+env.Append(CPPDEFINES=["FEATURE_SSM"])
+env.Append(CPPDEFINES=["DIAG_BUFFERING_SUPPORT"])
+env.Append(CPPDEFINES=["DIAG_SSM_WHITELIST"])
+env.Append(CPPDEFINES=["DIAG_GET_OPTIMIZED_TS"])
+
+# For Ring Buffer Corruption debug codes
+env.Append(CPPDEFINES=['DIAG_RING_BUFFER_DEBUG'])
+
+# Remove when Apps image supports Diag_ID generation
+# This allows modem image to hard code the value
+env.Append(CPPDEFINES=["DIAG_FORCE_DIAGID"])
+
+# Defaulting HARDWARE RAS FLushing to on.
+# This is to prevent unknown behavior from the hardware
+# when it fetches and decodes an invalid instruction on a return.
+# Once silicon validates there is no issue, we can remove the #define below.
+env.Append(CPPDEFINES=["__FLUSH_HARDWARE_RAS__"])
+
+# Set this flag to True to compile in Diag over STM support
+# If False, diag_stm.c file will not be compiled and the feature will be disabled
+diag_stm_support=True
+
+if diag_stm_support==True:
+   env.Append(CPPDEFINES=["FEATURE_DIAG_STM"])
+
+# Utils will provide stubbed APIs of dynamic heap if the functionality is not available
+env.Append(CPPDEFINES=["FEATURE_DIAG_DYNAMIC_HEAP"])
+
+# FEATURE_DIAG_STRESS_PROFILE is for dev testing
+# Do not leave enabled in CRM image
+#env.Append(CPPDEFINES=["FEATURE_DIAG_STRESS_PROFILE"])
+
+if 'USES_ISLAND_FEATURE' in env:
+   env.Append(CPPDEFINES=["DIAG_UIMAGE_MODE"])
+
+
+env.Append(CCFLAGS = "-G0")
+
+#-------------------------------------------------------------------------------
+# RCINIT
+#-------------------------------------------------------------------------------
+
+if 'USES_RCINIT' in env:
+   env.Append(CPPDEFINES=["FEATURE_RCINIT"])
+   RCINIT_IMG = ['CORE_MODEM', 'CORE_QDSP6_SW']
+   env.AddRCInitTask(           # DIAG
+    RCINIT_IMG,                 # define TMC_RCINIT_REXTASK_DIAG
+    {
+      'sequence_group'             : 'RCINIT_GROUP_1',                  # required
+      'thread_name'                : 'diag',                            # required
+      'stack_size_bytes'           : '16384',                           # 0x4000
+#      'priority_amss_order'        : 'SHARED_FOREGROUND_PRI_ORDER',
+      'priority_amss_order'        : 'DIAG_PRI_ORDER',
+      'cpu_affinity'               : 'REX_ANY_SMT_MASK',
+    })
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+
+if env.has_key('USES_DIAG_API_STUB'):
+   DIAG_SOURCES = [
+      '${BUILDPATH}/diag_api_stub/src/diag_api_stub.c',
+   ]
+else:
+   DIAG_SOURCES = [
+      '${BUILDPATH}/DCM/rtos/src/log_api.c',
+      '${BUILDPATH}/DCM/rtos/src/diagpkt.c',
+      '${BUILDPATH}/DCM/rtos/src/event_api.c',
+      '${BUILDPATH}/DCM/rtos/src/msg_api.c',
+      '${BUILDPATH}/DCM/rtos/src/diagdiag.c',
+      '${BUILDPATH}/DCM/rtos/src/paramsdiag.c',
+      '${BUILDPATH}/DCM/common/src/diag.c',
+      '${BUILDPATH}/DCM/common/src/diagbuf.c',
+      '${BUILDPATH}/DCM/common/src/diagdiag_common.c',
+      '${BUILDPATH}/DCM/common/src/diaglog.c',
+      '${BUILDPATH}/DCM/common/src/diaglog_standalone.c',
+      '${BUILDPATH}/DCM/common/src/msg.c',
+      '${BUILDPATH}/DCM/common/src/msg_standalone.c',
+      '${BUILDPATH}/DCM/common/src/event.c',
+      '${BUILDPATH}/DCM/common/src/event_standalone.c',
+      '${BUILDPATH}/DCM/common/src/feature.c',
+      '${BUILDPATH}/DCM/common/src/toolsdiag.c',
+      '${BUILDPATH}/DCM/common/src/diagmm.c',
+      '${BUILDPATH}/DCM/common/src/diagdsm.c',
+      '${BUILDPATH}/DCM/common/src/diagcomm_cmd.c',
+      '${BUILDPATH}/DCM/common/src/diagcomm_sio.c',
+      '${BUILDPATH}/DCM/common/src/diagcomm_io.c',
+      '${BUILDPATH}/DCM/common/src/diagcomm_io_sio.c',
+      '${BUILDPATH}/DCM/common/src/diagcomm_ctrl.c',
+      '${BUILDPATH}/platform/bmp/src/diagcomm_cfg.c',
+      '${BUILDPATH}/DCM/common/src/diag_dci_auth.c',
+      '${BUILDPATH}/DCM/common/src/diag_mode.c',
+      '${BUILDPATH}/DCM/common/src/diagcomm_cmd_perm.c',
+      '${BUILDPATH}/DCM/common/src/diagcomm_log_perm.c',
+      '${BUILDPATH}/DCM/common/src/diagcomm_event_perm.c',
+      '${BUILDPATH}/DCM/common/src/diag_qshrink4.c',
+      '${BUILDPATH}/platform/adsp/src/diag_qdi.c',
+      '${BUILDPATH}/LSM/common/src/diagbuf_mpd_common.c',
+      '${BUILDPATH}/LSM/common/src/diag_pd_common.c',
+      '${BUILDPATH}/DCM/common/src/diagcomm_io_udp.c',
+      '${BUILDPATH}/DCM/common/src/diagcomm_io_socket.c',
+      '${BUILDPATH}/DCM/common/src/diag_qshtrace.c',
+      '${BUILDPATH}/DCM/common/src/diag_diagID.c',
+      '${BUILDPATH}/DCM/rtos/src/diagmode_api.c',
+      '${BUILDPATH}/DCM/common/src/diag_early_log.c',
+   ]
+
+   if diag_stm_support==True:
+      DIAG_SOURCES += [
+         '${BUILDPATH}/DCM/common/src/diag_stm.c'
+   ]
+		
+   if env.has_key('USES_DIAG_FUSION'):
+      DIAG_SOURCES += [
+         '${BUILDPATH}/DCM/common/src/diag_fusion.c'
+   ]
+
+   if env.has_key('USES_DIAG_SMD_SUPPORT'):
+      DIAG_SOURCES += [
+         '${BUILDPATH}/DCM/common/src/diagcomm_smd.c',
+      ]
+      
+
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+DIAG_IMGS = ['MODEM_IMAGE', 'CBSP_MODEM_IMAGE', 
+             'APPS_IMAGE', 'CBSP_APPS_IMAGE',
+             'QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE', 
+             'SINGLE_IMAGE', 'CBSP_SINGLE_IMAGE', 
+             'WCN_IMAGE',
+             'CORE_GSS']
+
+diag_full_libs = env.AddLibrary(DIAG_IMGS,'${BUILDPATH}/diag',DIAG_SOURCES)
+
+#--------------------------------------------------------------------------------
+# Enable this to remove compile optimizations (for debugging)
+# DO NOT leave enabled when checking in file
+#--------------------------------------------------------------------------------
+#env.Replace(HEXAGONCC_OPT = "-O0")
+
+#--------------------------------------------------------------------------------
+# Enable this to treat compiler warnings as errors
+#--------------------------------------------------------------------------------
+env.Replace(HEXAGON_WARN = "-Werror -Wall")

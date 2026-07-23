@@ -1,0 +1,65 @@
+#===============================================================================
+#
+# F3 Trace Settings
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2017-2018 by QUALCOMM Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/settings/services/diag/build/diag_settings.scons#2 $
+#  $DateTime: 2020/02/14 06:00:59 $
+#  $Author: pwbldsvc $
+#  $Change: 22583787 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 11/07/18   is      Resolve build failure due to race condition
+# 04/29/18   ph      Enable diag boot up logging.
+# 01/26/17   jlg     Initial version; moved settings to core/settings directory
+#===============================================================================
+Import('env')
+env = env.Clone()
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "${BUILD_ROOT}/core/settings/services/diag/interface"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Publish Private APIs
+#-------------------------------------------------------------------------------
+env.PublishPrivateApi('SERVICES_DIAG', [
+   "${INC_ROOT}/core/settings/services/diag/interface",
+])
+
+env.RequirePublicApi([
+#  'HAL',
+#  'DAL',
+#  'DEBUGTRACE',
+   'SERVICES',
+#  'SYSTEMDRIVERS',
+#  'POWER',
+  'KERNEL',
+   ])
+
+#++++++++++++++++++++++++++++++
+# DAL DEVICE CONFIG SUPPORT
+#++++++++++++++++++++++++++++++
+if 'USES_DEVCFG' in env:
+    DEVCFG_IMG = ['DAL_DEVCFG_IMG']
+    env.AddDevCfgInfo(DEVCFG_IMG,
+    {
+       'soc_xml' : ['${BUILD_ROOT}/core/settings/services/diag/config/diag_f3_trace_devcfg.xml',
+                    '${BUILD_ROOT}/core/settings/services/diag/config/diag_early_log_config.xml',
+                    '${BUILDPATH}/diag_early_log_cfg.c'],
+    })

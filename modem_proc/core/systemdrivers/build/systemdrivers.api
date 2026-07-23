@@ -1,0 +1,59 @@
+#===============================================================================
+#
+# System Drivers INC PATHs
+#
+# GENERAL DESCRIPTION
+#    System Drivers INC PATHs
+#
+# Copyright (c) 2011 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/systemdrivers/build/systemdrivers.api#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#===============================================================================
+
+Import('env')
+
+#-------------------------------------------------------------------------------
+# Publish Public APIs
+# These are accessible internal or external to CoreBSP
+#-------------------------------------------------------------------------------
+
+env.PublishPublicApi('SYSTEMDRIVERS', [
+    "${INC_ROOT}/core/api/systemdrivers",
+    "${INC_ROOT}/core/api/systemdrivers/icb",
+    "${INC_ROOT}/core/api/pmic/pm",
+    "${INC_ROOT}/core/api/pmic/spmi",
+])
+
+#-------------------------------------------------------------------------------
+# Publish set of restricted APIs used just for the dal/config building.
+# These are directories containing headers required when compiling the DAL
+# properties.
+#-------------------------------------------------------------------------------
+
+env.PublishRestrictedApi('SYSTEMDRIVERS_DALCONFIG', [
+  "${INC_ROOT}/core/systemdrivers/clock/config",
+  "${INC_ROOT}/core/systemdrivers/clock/config/${CHIPSET}",
+  "${INC_ROOT}/core/systemdrivers/clock/src",
+  "${INC_ROOT}/core/systemdrivers/hal/clk/inc",
+  "${INC_ROOT}/core/systemdrivers/tlmm/config",
+  "${INC_ROOT}/core/systemdrivers/tlmm/config/${CHIPSET}"
+])
+
+#env.PublishRestrictedApi('SYSTEMDRIVERS', [
+#    "${INC_ROOT}/core/systemdrivers/icb/inc",
+#])
+
+
+# --------------------------------------------------------------------------- #
+# Search for additional APIs                                                  #
+# --------------------------------------------------------------------------- #
+
+env.LoadAPIUnits()
+

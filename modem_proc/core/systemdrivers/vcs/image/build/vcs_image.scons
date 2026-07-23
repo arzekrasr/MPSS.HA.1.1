@@ -1,0 +1,92 @@
+#===============================================================================
+#
+# VCS DRIVER HW (CHIPSET) LIBRARY
+#
+# Processor: MPSS
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright 2012-2014 QUALCOMM Technologies Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/systemdrivers/vcs/image/build/vcs_image.scons#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#
+#===============================================================================
+
+import os
+Import('env')
+env = env.Clone()
+
+#-------------------------------------------------------------------------------
+# Add API folders
+#-------------------------------------------------------------------------------
+
+VCS_BUILD_ROOT = os.getcwd();
+
+#-------------------------------------------------------------------------------
+# Define paths
+#-------------------------------------------------------------------------------
+
+SRCPATH = "../"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Define any features or compiler flags
+#-------------------------------------------------------------------------------
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+
+CBSP_API = [
+   'DAL',
+   'HAL',
+   'SERVICES',
+   'SYSTEMDRIVERS',
+   'POWER',
+   'KERNEL',
+   'DEBUGTRACE'
+]
+ 	 
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_API)
+
+#-------------------------------------------------------------------------------
+# Define sources
+#-------------------------------------------------------------------------------
+
+VCS_IMAGE_SOURCES = [
+   '${BUILDPATH}/VCSImage.c',
+]
+
+#-------------------------------------------------------------------------------
+# Add libraries to image
+#-------------------------------------------------------------------------------
+
+env.AddLibrary(
+   ['CORE_MODEM'],
+   '${BUILDPATH}/VCSImage',
+   VCS_IMAGE_SOURCES)
+
+#-------------------------------------------------------------------------------
+# Invoke image-specific build file
+#-------------------------------------------------------------------------------
+
+build_scons_path = "../mss/hw/{CHIPSET}/build"
+test_scons_file = os.getcwd() + "/" + build_scons_path.format(CHIPSET=env['CHIPSET']) + "/vcs_chipset.scons"
+
+# Stub image if no chipset-specific scons file defined yet.
+if os.path.exists(test_scons_file):
+  build_scons_path = build_scons_path.format(CHIPSET=env['CHIPSET'])
+else:
+  build_scons_path = build_scons_path.format(CHIPSET="stub")
+
+env.LoadSoftwareUnits(level=1, dir_patterns=[build_scons_path])

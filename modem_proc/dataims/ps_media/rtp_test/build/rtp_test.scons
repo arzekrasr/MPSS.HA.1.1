@@ -1,0 +1,77 @@
+#===============================================================================
+#
+# TMC Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2009 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/dataims.mpss/5.5/ps_media/rtp_test/build/rtp_test.scons#1 $
+#  $DateTime: 2021/06/30 03:57:39 $
+#  $Author: pwbldsvc $
+#  $Change: 31576690 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+#
+#===============================================================================
+Import('env')
+
+#-------------------------------------------------------------------------------
+# Get this folder compiled only if this is an internal build  
+#-------------------------------------------------------------------------------
+
+if 'USES_NO_STRIP_NO_ODM' not in env and 'USES_INTERNAL_BUILD' not in env :
+	Return() 
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = '../src'
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+env.PublishPrivateApi('IMS_RTP_TEST_INC', [ 
+"${INC_ROOT}/modem/ims/ps_media/common/inc",
+"${INC_ROOT}/modem/ims/ps_media/rtp_test/inc",
+])
+
+
+IMS_API_PUB = [
+	'IMS_DPL',
+	'IMS_PS_MEDIA_COMMON_INC',
+	'IMS_PS_MEDIA_QDJ',
+	'IMS_PS_MEDIA_RTP_CORE',
+	'IMS_PS_MEDIA_RTP_TEST',
+	'IMS_PS_MEDIA_RTP_JITTER_BUFFER',
+	'IMS_PS_MEDIA_RTP_PROFILE',
+]
+
+env.RequireProtectedApi(IMS_API_PUB)
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+QVP_RTP_RTPTEST_LIB_C_SOURCES=[
+]
+
+
+#-------------------------------------------------------------------------------
+# Create the library with the specified name and path with the list of objects to be added to that library
+# and add the library to the Apps Image
+#-------------------------------------------------------------------------------
+
+
+env.AddBinaryLibrary(['MODEM_MODEM'], '${BUILDPATH}/qvp_rtptest', [QVP_RTP_RTPTEST_LIB_C_SOURCES])
+
+# Treat compiler warnings as errors
+env.Append(HEXAGON_WARN = ' -Wno-inline-new-delete -Wno-error-inline-new-delete -Werror -Werror-all')

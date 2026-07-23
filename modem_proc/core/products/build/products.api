@@ -1,0 +1,31 @@
+#===============================================================================
+#
+# BOOT INC PATHs
+#
+# GENERAL DESCRIPTION
+#    api script
+#
+# Copyright 2016 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/products/build/products.api#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#
+#===============================================================================
+Import('env')
+
+env.PublishPublicApi('PRODUCTS', [
+   "${BUILD_ROOT}/core/api/products",
+])
+
+env.PublishRestrictedApi('PRODUCTS', [
+	'${BUILD_ROOT}/core/products/emulation/inc',
+	'${BUILD_ROOT}/core/products/emulation/coldboot/src',
+	'${BUILD_ROOT}/core/products/inc/',
+	'${BUILD_ROOT}/core/products/inc/${MSM_ID}',
+])

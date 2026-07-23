@@ -1,0 +1,93 @@
+#=================================================================
+# VS SConscript
+#=================================================================
+Import('env')
+
+env = env.Clone()
+
+VSSRCPATH = ".."
+env.VariantDir('${BUILDPATH}', VSSRCPATH, duplicate=0)
+
+#Uncomment below feature flag definition if PCM vocoder support is needed. 
+#env.Append(CFLAGS = '-DVS_PCM_VOCODER')
+
+env.PublishPrivateApi('VS', [
+    "${AVS_ROOT}/vsd/vs/inc/private",
+    "${AVS_ROOT}/vsd/vs/stubs"
+])
+
+if env['PRODUCT_LINE'].startswith("MPSS.HA"):
+  print('Compiling stubs for IPA DMA')
+  env.Append(CFLAGS = '-DIPA_STUB')
+  env.Append(CFLAGS = '-DMCPM_VSTMR_STUB')
+  env.Append(CFLAGS = '-DSLEEP_NPA_STUB')
+  print('Compiling vs_ipa_stub.c as PRODUCT_LINE starts with MPSS.HA')
+  VS_SOURCES_2 = [
+    '${BUILDPATH}/stubs/vs_ipa_stub.c'
+  ]
+ 
+
+if 'USES_FEATURE_VS_MEMORY_OPTIMISED' in env:
+  print('Compiling stubs for VS as USES_FEATURE_VS_MEMORY_OPTIMISED flag is defined')
+  VS_SOURCES = [
+    '${BUILDPATH}/stubs/vs.c'
+  ]
+else:
+  VS_SOURCES = [
+    '${BUILDPATH}/src/vs.c',
+    '${BUILDPATH}/src/vs_ssr_pdr.c',
+    '${BUILDPATH}/src/vs_cmd_handlers.c',
+    '${BUILDPATH}/src/vs_event_handlers.c',
+    '${BUILDPATH}/src/vs_state_control.c',
+    '${BUILDPATH}/src/vs_actions.c',
+    '${BUILDPATH}/src/vs_vocamr.c',
+    '${BUILDPATH}/src/vs_vocamrwb.c',
+    '${BUILDPATH}/src/vs_vocefr.c',
+    '${BUILDPATH}/src/vs_vocfr.c',
+    '${BUILDPATH}/src/vs_vochr.c',
+    '${BUILDPATH}/src/vs_vocevrca.c', 
+    '${BUILDPATH}/src/vs_voc4gv.c',
+    '${BUILDPATH}/src/vs_vocqcelp13k.c',
+    '${BUILDPATH}/src/vs_vocevs.c',
+    '${BUILDPATH}/src/vs_vocg711_v2.c',
+    '${BUILDPATH}/src/vs_vocamrwb2.c'
+  ]
+
+if 'AVS_MPSS_TEST' in env:
+  IMAGES = ['AVS_ADSP','AVS_ADSP_USER']
+else:
+  IMAGES = ['MULTIMEDIA_MODEM', 'MULTIMEDIA_QDSP6_SW']
+
+env.Append(CFLAGS = '-DVS_PROFILING')
+env.Append(CFLAGS = '-DVS_PROFILING_DATA_PCIE')
+if env['PRODUCT_LINE'].startswith("MPSS.HA"):
+  env.AddLibrary(IMAGES, ('${BUILDPATH}/vs/vs'), [VS_SOURCES, VS_SOURCES_2])
+else:
+  env.AddLibrary(IMAGES, ('${BUILDPATH}/vs/vs'), VS_SOURCES)
+
+#end else of if 'USES_FEATURE_VS_MEMORY_OPTIMISED' in env:
+
+#-------------------------------------------------------------------------------
+# RCINIT_GROUP_6 is only for logging purpose. It does not dictate the actual start sequence.
+# RCINIT_TASK_QURTTASK is also only for logging purpose.
+
+if 'AVS_MPSS_TEST' in env or 'USES_FEATURE_VS_MEMORY_OPTIMISED' in env or env['PRODUCT_LINE'].startswith("MPSS.BO"):
+  print("Skipping RCINIT Registration of VSERVICE Tasks")
+else:
+  print("RCINIT Registration of VSERVICE Tasks")
+  if 'USES_RCINIT' in env:
+    env.AddRCInitTask(
+        IMAGES,
+        {
+            'sequence_group'             : 'RCINIT_GROUP_6',
+            'thread_name'                : 'VS_HIGH',
+            'thread_type'                : 'RCINIT_TASK_QURTTASK',
+            'thread_entry'               : 'RCINIT_NULL',
+            'stack_size_bytes'           : '4096',
+            'priority_amss_order'        : 'APR_VS_HIGH_PRI_ORDER',
+
+        }
+    )
+#------------------------------------------------------------------------------- 
+#end else of if 'AVS_MPSS_TEST' in env or if 'USES_FEATURE_VS_MEMORY_OPTIMISED' in env or env['PRODUCT_LINE'].startswith("MPSS.BO"):
+

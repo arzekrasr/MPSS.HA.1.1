@@ -1,0 +1,130 @@
+###############################################################################
+# This is the deo_common_file.min specific to the VI-DEO driver.
+# It is called from deo_vi_build_file.min and add the paths and common objects.
+# If compiling from shared code it will add the aggregated files and paths to
+# the shared code compilation, otherwise it will add to test dependencies.
+#
+# Users should include deo_file.min and not this file.
+#
+# If the file has already been included from a vi-core, then the Build Guard
+# prevents the contents of the file, bracketed by the Build Guard, from
+# being included a second time.
+#
+# __DEO_COMMON_FILE_MIN__ is a build guard:
+#  - Similar behaviour as infdef guard in c header file
+#  - Once it is declared, the file will not be re-included again
+#  - Save the path of the included file and print the actuall pass for 
+#    every other include of this min file
+#  
+# VI_DEO_BUILD_FOR_SHARED_CODE detemines:
+#    1 = this file is being included by shared_code
+#    0 = this file is being included by vi-core 
+#
+# Makefile requires the following files:
+#  - None
+#
+# REVISION HISTORY:
+# -----------------------------------------------------------------------------
+# 31/31/2017 dbaum      - Added option for DEO_DONT_UPDATE_GOLBAL_VARS for not
+#                         appending objects, search paths and userflags to
+#                         global variables: TEST_DEPS, USRFLAGS, etc...
+# 02/12/2017 dbaum      - Initial creation of deo_file.min
+#
+# =============================================================================
+# * Copyright (c) 2017 QUALCOMM Incorporated.
+# * All Rights Reserved.
+# * Qualcomm Confidential and Proprietary
+# =============================================================================
+m_THISFILE:= $(lastword $(MAKEFILE_LIST))
+m_THISDIR:= $(dir $(m_THISFILE))
+m_Basename:= $(shell basename $(m_THISDIR))
+m_FileName:= $(shell basename $(m_THISFILE))
+
+$(info --- Reading: $(m_THISFILE))
+$(info --- dir: $(m_THISDIR))
+$(info --- basename: $(m_Basename))
+$(info --- filename: $(m_FileName))
+
+#-------------------------------------------------------------------------------
+# Build Guard (Start)             __DEO_COMMON_FILE_MIN__
+#
+# This prevents the CONTENTS of THIS file from being included a second time,
+# if already included from a VI Core similar to ifndef guard in c header file.
+#-------------------------------------------------------------------------------
+ifeq ($(__DEO_COMMON_FILE_MIN__),)
+__DEO_COMMON_FILE_MIN__:=$(m_THISFILE)
+
+#-------------------------------------------------------------------------------
+# Determine if included in shared_code/common/drivers or in a VI Core. 
+# Sets VI_DEO_BUILD_FOR_SHARED_CODE accordingly for Build Guard to work:
+#    0 = Build it for vi core
+#    1 = build it for Shared Code
+#-------------------------------------------------------------------------------
+# Default - building for shared_code
+VI_DEO_BUILD_FOR_SHARED_CODE:=1
+ifneq ($(findstring shared_code,$(m_THISDIR)),shared_code)
+   # Building for vi_core
+   $(info --- Including $(m_FileName) in vi_core)
+   VI_DEO_BUILD_FOR_SHARED_CODE:=0
+endif
+
+$(info --- $(m_FileName): VI_DEO_BUILD_FOR_SHARED_CODE $(VI_DEO_BUILD_FOR_SHARED_CODE))
+
+# ===========================================================================
+#  Definitions
+# ===========================================================================
+DEO_COMMON_SRC_PATH:=$(m_THISDIR)../src
+
+$(info --- $(m_FileName): DEO_COMMON_SRC_PATH $(DEO_COMMON_SRC_PATH))
+
+# ===========================================================================
+#  DEO common objects, paths and user flags
+# ===========================================================================
+DEO_DRIVER_OBJS+= \
+   VVDRV_deo_init.o        \
+   VVDRV_deo_interrupt.o   \
+   VVDRV_deo_mempool.o     \
+   VVDRV_deo_time.o        
+   
+DEO_DRIVER_PATHS+= $(DEO_COMMON_SRC_PATH)
+
+ifeq ($(DEO_DRIVER_CONCURRENT_EXECUTION), 1)
+   DEO_DRIVER_USRFLAGS+= -DDEO_DRIVER_CONCURRENT_EXECUTION
+endif # DEO_DRIVER_CONCURRENT_EXECUTION
+
+# ===========================================================================
+#  Print all information
+# ===========================================================================
+$(info --- $(m_FileName): MY_NAME $(MY_NAME))
+$(info --- $(m_FileName): MY_LIB_NAME $(MY_LIB_NAME))
+$(info --- $(m_FileName): DEO_DRIVER_LIB $(DEO_DRIVER_LIB))
+$(info --- $(m_FileName): DEO_DRIVER_OBJS $(DEO_DRIVER_OBJS))
+$(info --- $(m_FileName): DEO_DRIVER_PATHS $(DEO_DRIVER_PATHS))
+$(info --- $(m_FileName): DEO_DRIVER_USRFLAGS $(DEO_DRIVER_USRFLAGS))
+$(info --- $(m_FileName): DEO_DRIVER_DEPENDENCY_LIST $(DEO_DRIVER_DEPENDENCY_LIST))
+$(info --- $(m_FileName): DEO_DRIVER_CONCURRENT_EXECUTION $(DEO_DRIVER_CONCURRENT_EXECUTION))
+
+# ===========================================================================
+# Add DEO Objects, Paths and Userflags for non-convex targets
+# ===========================================================================
+ifneq ($(DEO_DONT_UPDATE_GOLBAL_VARS), 1)
+   ifeq ($(VI_DEO_BUILD_FOR_SHARED_CODE), 1)
+      # Adding file for shared code
+      VV_PROC_SHARED_OBJS+= $(DEO_DRIVER_OBJS)
+      VV_PROC_SHARED_PATHS+= $(DEO_DRIVER_PATHS)
+      USRFLAGS+= $(DEO_DRIVER_USRFLAGS)
+   else # VI_DEO_BUILD_FOR_SHARED_CODE
+      TEST_DEPS+= $(DEO_DRIVER_OBJS)
+      TEST_INCLUDE_PATHS+= $(DEO_DRIVER_PATHS)
+      USRFLAGS+= $(DEO_DRIVER_USRFLAGS)
+   endif # VI_DEO_BUILD_FOR_SHARED_CODE
+endif # DEO_DONT_UPDATE_GOLBAL_VARS
+
+#-------------------------------------------------------------------------------
+# Build Guard (End)              __DEO_COMMON_FILE_MIN__
+#-------------------------------------------------------------------------------
+else # __DEO_COMMON_FILE_MIN__
+$(info --- already included: $(__DEO_COMMON_FILE_MIN__))
+endif # __DEO_COMMON_FILE_MIN__
+
+$(info --- Exit: $(m_FileName))

@@ -1,0 +1,2 @@
+python code_gen.py --enable_file=ACXpuStaticConfigEnable_V2.h --config_file=ACXpuStaticConfig_V2.c --header=header.txt --version_suffix=_V2 --xml=..\..\..\cfg\8996\tz\IstariAccessControl_V2.xml
+

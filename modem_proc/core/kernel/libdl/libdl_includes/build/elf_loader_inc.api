@@ -1,0 +1,22 @@
+#===============================================================================
+# Elf Loader Include
+#
+# GENERAL DESCRIPTION
+#    Includes for Elf Loader
+#
+# Copyright (c) 2013 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/kernel/libdl/libdl_includes/build/elf_loader_inc.api#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#===============================================================================
+Import('env')
+
+#-------------------------------------------------------------------------------
+# Publish include dirs
+#-------------------------------------------------------------------------------
+env.LoadAPIUnits()

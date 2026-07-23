@@ -1,0 +1,408 @@
+#===============================================================================
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2013-2020 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/dataipa.mpss/3.2/ipa/build/datamodem_ipa.scons#9 $
+#  $DateTime: 2021/07/20 01:20:40 $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 06/01/21   ns      CR#2959020 Addition of chipset folder for Atherton
+# 04/05/21   mk      CR#2915951: Scons changes for DEVAR chipset
+# 01/12/20   mk      Qtang2: OCIMEM address update
+# 12/11/20   ua      CR2835202 addition of chip id changes for atherton.
+# 02/01/19   ak      CR2390915: Clock freq updation for Moorea
+# 12/27/18   ak      CR2373314: IPA related Initial Code Changes for Nicobar
+# 11/13/18   ua      chipID to chipName changes.
+# 09/28/17   scv     CR1116362: Use dsm_util_any_size API for TCP ACKs
+# 06/05/17   gk      Support for Uplink Firewall.
+# 05/05/17   vm      CR#2042814 IPA DL Prod Changes
+# 04/28/17   db      Define XPU3 flag only for Napali.
+# 07/05/16   tz      Move GSI tests to test path.
+# 05/10/16   pgm     8998 IPA3.1 version.
+# 04/21/16   jg      Load IPA HWP via EFS changes
+# 03/25/16   pgm     Task priority changes.
+# 02/12/16   ns      CR974764: O2 Compiler Optimization
+# 12/01/15   am      Keeping ipa_auth feature for 8998  
+# 04/01/15   SaCh    Replacing IPA_HWP_H with IPA_HWP_TN_H and IPA_HWP_ROW_H
+# 02/17/15   mi      CR#739684:IPA ZIP feature check-in.
+# 11/07/14   ag      FTM policy support
+# 06/30/14   rp      Migrate to CFCM framework for BO 2.0
+# 04/09/14   mi      CR#634911: IPA QSH Framework changes.
+# 03/19/14   pgm     Support for mcfg_* addr translation API.
+# 10/08/13   rp      Cleaning up the featurizations in IPA driver    
+# 08/20/13   rp      Support for running all test cases within IPA or within an area
+# 05/23/13   am      Changes for loading MHI image
+# 03/27/13   rp      Initial revision
+# 04/22/13   rp      On Target QTF Compilation
+#===============================================================================
+Import('env')
+import os
+
+from glob import glob
+from os.path import join, basename
+
+#-------------------------------------------------------------------------------
+# Check build flags
+#-------------------------------------------------------------------------------
+if 'USES_WPLT' in env:
+    Return()
+
+if 'USES_DATAMODEM_IPA' not in env:
+    Return()
+
+if 'USES_MOB' in env and 'USES_OFFTARGET_IPA_ENABLE' not in env:
+    Return()
+
+#-------------------------------------------------------------------------------
+# Check If Chipset is 9x55/8998. If not return.
+#-------------------------------------------------------------------------------
+if env['MSM_ID'] not in ['9x65', '845', '50m', '24','670','6150','7150','nicobar','rennell', 'kamorta', 'qtang2', 'atherton','divar']:
+   Return()
+
+if env['MSM_ID'] in ['845','670','640','6150','7150','nicobar','rennell', 'kamorta', 'qtang2', 'atherton','divar']:
+   env.Append(CPPDEFINES = ['FEATURE_DATA_IPA_AUTH_XPU3'])
+
+if env['MSM_ID'] in ['qtang2']:
+   env.Append(CPPDEFINES = ['FEATURE_DATA_IPA_HW_RESET_ENABLE'])
+
+if env['MSM_ID'] not in ['845','670','640','6150','7150','nicobar','rennell', 'kamorta', 'qtang2', 'atherton','divar']:
+  env.Append(CPPDEFINES = ['FEATURE_IPA_PLATFORM_MDM'])
+#-------------------------------------------------------------------------------
+# Necessary C #defines
+#-------------------------------------------------------------------------------
+#turn off debug if requested  
+if ARGUMENTS.get('DEBUG_OFF','no') == 'yes':
+    env.Replace(ARM_DBG = "")
+    env.Replace(HEXAGON_DBG = "")
+    env.Replace(GCC_DBG = "")
+
+#turn on debug if requested
+if ARGUMENTS.get('DEBUG_ON','no') == 'yes':
+    env.Replace(ARM_DBG = "-g --dwarf2") 
+    env.Replace(HEXAGON_DBG = "-g")  
+    env.Replace(GCC_DBG = "-g")
+
+#Turn on QTF On-Target for IPA if requested
+if 'USES_STRIDE' in env:
+    env.Append(CPPDEFINES = ['FEATURE_IPA_TEST_ON_TARGET_QTF_ENABLED'])
+    env.Append(CPPDEFINES = ['FEATURE_MSGR'])
+    env.Append(CPPDEFINES = ['FEATURE_DATA_IPA'])
+    env.RequirePublicApi(['MCS', 'QTF'], area='mcs')
+
+# When using MOB
+if 'USES_MOB' in env:
+  env.Append(CPPDEFINES = ['FEATURE_IPA_MOB'])
+  env.RequirePublicApi(['QTF'], area='MOB')
+  env.Append(MSVC_WARN = '/W3 /wd4214 /wd4820 /wd4005 /wd4013 /wd4029 /wd4244 /wd4018 /wd4200 ') #/WX
+  #enable most comp warnings to become errors
+
+#-------------------------------------------------------------------------------
+# Necessary Core Public API's
+#-------------------------------------------------------------------------------
+CORE_PUBLIC_APIS = [
+    'HWENGINES',
+    'DEBUGTOOLS',
+    'SERVICES',
+    'SYSTEMDRIVERS',
+    'WIREDCONNECTIVITY',
+    'STORAGE',
+    'DAL',
+    'POWER',
+    'SECUREMSM',
+    'BUSES',
+    'MPROC',
+    'DAL',
+    'DAL',
+    'MEMORY',
+    # needs to be last also contains wrong comdef.h
+    'KERNEL',
+    ]
+
+env.RequirePublicApi(CORE_PUBLIC_APIS, area='core')
+#-------------------------------------------------------------------------------
+# Necessary Modem Public API's
+#-------------------------------------------------------------------------------
+MODEM_PUBLIC_APIS = [
+    'MMODE',
+    'DATAMODEM',
+    'UIM',
+    'MCS',
+    'ONEX',
+    'DATA',
+    'HDR',
+    'WMS',
+    'PBM',
+    'NAS',
+    'GERAN',
+    'WCDMA',
+    'RFA',
+    'GPS',
+    'ECALL',
+    'QTF',
+    ]
+	
+if 'MOB_DATAIPA' in env:
+  MODEM_PUBLIC_APIS+=['DATADRIVER_IPA_EMULATION']
+
+env.RequirePublicApi(MODEM_PUBLIC_APIS)
+
+env.RequirePublicApi([
+       'PERF',
+       ],
+       area='PERF')
+
+env.RequirePublicApi([
+        'MCFG',
+        ],
+        area='MCFG')
+#-------------------------------------------------------------------------------
+# Necessary Utils Public API's
+#-------------------------------------------------------------------------------
+UTILS_PUBLIC_APIS = [
+    'UTILS',
+    'QSH',
+    'MUTILS_DSM',
+    ]
+
+env.RequirePublicApi(UTILS_PUBLIC_APIS, area='utils')
+#-------------------------------------------------------------------------------
+# Necessary Modem Restricted API's
+#-------------------------------------------------------------------------------
+MODEM_RESTRICTED_APIS = [
+    'MODEM_DATA',
+    'MODEM_DATACOMMON',
+    'DATAMODEM',
+    'DATADRIVER_IPA',
+    'MCS',
+    'ONEX',
+    'NAS',
+    'HDR',
+    'MMODE',
+    'RFA',
+    'GERAN',
+    'UIM',
+    'WCDMA',
+    'UTILS',
+    'MDSP',
+    'GPS',
+    'FW',
+    'LTE',
+    ]
+
+env.RequireRestrictedApi(MODEM_RESTRICTED_APIS)
+#-------------------------------------------------------------------------------
+# Non-compliant Private Header Include Paths (Must be removed for CRM builds)
+#-------------------------------------------------------------------------------
+#if ARGUMENTS.get('SCONS_VIOLATIONS_LEVEL',0) > 99:
+#    print "SCONS VIOLATIONS enabled" 
+#    env.PublishPrivateApi('VIOLATIONS', [
+#    '${INC_ROOT}/core/systemdrivers/clk/inc'
+#    ])
+#    env.RequirePrivateApi('VIOLATIONS')
+
+#-------------------------------------------------------------------------------
+# Load ELF conversion script
+#-------------------------------------------------------------------------------
+#if os.path.exists('./scripts/ipa_elf2hex.py'):
+#    env.LoadToolScript('./scripts/ipa_elf2hex.py')
+
+#-------------------------------------------------------------------------------
+# Setup source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "../../"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# IPA HWP
+#-------------------------------------------------------------------------------
+env['IPA_SDM_ID'] = env['MSM_ID']
+
+if env['MSM_ID']  == '7150':
+  env['IPA_SDM_ID'] = '6150'
+  env.Append(CPPDEFINES = ['FEATURE_TARGET_MOOREA'])
+
+if env['MSM_ID']  == 'rennell':
+  env['IPA_SDM_ID'] = '6150'
+  env.Append(CPPDEFINES = ['FEATURE_TARGET_RENNELL'])
+
+if env['MSM_ID']  == 'kamorta':
+  env['IPA_SDM_ID'] = 'kamorta'
+  env.Append(CPPDEFINES = ['FEATURE_TARGET_KAMORTA'])
+
+if env['MSM_ID']  == 'qtang2':
+  env.Append(CPPDEFINES = ['FEATURE_TARGET_QTANG2'])
+  env['IPA_SDM_ID'] = 'kamorta'
+  env.Append(CPPDEFINES = ['FEATURE_TARGET_KAMORTA'])
+
+if env['MSM_ID']  == 'divar':
+  env['IPA_SDM_ID'] = 'kamorta'
+  env.Append(CPPDEFINES = ['FEATURE_TARGET_KAMORTA'])
+ 
+if env['MSM_ID']  == 'atherton':
+  env['IPA_SDM_ID'] = 'atherton'
+  env.Append(CPPDEFINES = ['FEATURE_TARGET_ATHERTON'])
+ 
+if env['MSM_ID']  == 'nicobar':
+  env['IPA_SDM_ID'] = 'nicobar'
+  env.Append(CPPDEFINES = ['FEATURE_TARGET_NICOBAR'])
+  
+if env.PathExists('${BUILD_ROOT}/dataipa/ipa/chipset/${IPA_SDM_ID}'):
+  env.PublishPrivateApi('IPA_HWP', [
+                        '${BUILD_ROOT}/dataipa/ipa/chipset/${IPA_SDM_ID}',
+                       ])
+  env.Append(CPPDEFINES = [ 'IPA_HWP_TN_H=\\\"ipa_hwp_tn.h\\\"'  ])
+  
+  if env['MSM_ID']  == 'qtang2':
+    env.Append(CPPDEFINES = [ 'IPA_HWP_ROW_H=\\\"ipa_hwp_row_2.h\\\"'  ])
+  else:
+    env.Append(CPPDEFINES = [ 'IPA_HWP_ROW_H=\\\"ipa_hwp_row.h\\\"'  ])
+
+  env.Append(CPPDEFINES = ['IPA_HWP_HPS_H=\\\"ipa_hwp_hps.h\\\"'  ])
+  env.Append(CPPDEFINES = ['IPA_HWP_DPS_H=\\\"ipa_hwp_dps.h\\\"'  ])
+  env.Append(CPPDEFINES = ['IPA_HWIO_H=\\\"ipa_hwio.h\\\"'  ])
+  env.Append(CPPDEFINES = ['IPA_HWIOI_H=\\\"ipa_hwioi.h\\\"'  ])
+  env.Append(CPPDEFINES = ['IPA_HWIO_DEF_H=\\\"ipa_hwio_def.h\\\"'  ])
+  env.Append(CPPDEFINES = ['IPA_GCC_HWIO_H=\\\"ipa_gcc_hwio.h\\\"'  ])
+  env.Append(CPPDEFINES = ['IPA_GCC_HWIO_DEF_H=\\\"ipa_gcc_hwio_def.h\\\"'  ])
+  env.Append(CPPDEFINES = ['IPA_HW_COMMON_EX_H=\\\"ipa_hw_common_ex.h\\\"'  ])
+  env.Append(CPPDEFINES = ['IPA_PLAT_STUB_H=\\\"ipa_plat_stub.h\\\"'  ])
+# Uncomment below line to enable IPA HWP EFS loading
+# env.Append(CPPDEFINES=["FEATURE_IPA_HWP_EFS_LOADING"])
+
+if env.PathExists('${BUILD_ROOT}/dataipa/gsi/chipset/${IPA_SDM_ID}'):
+  env.PublishPrivateApi('IPA_HWP', [
+                        '${BUILD_ROOT}/dataipa/gsi/chipset/${IPA_SDM_ID}',
+                       ])
+
+#-------------------------------------------------------------------------------
+# Generate the library and add to an image
+#-------------------------------------------------------------------------------
+# Construct the list of source files by looking for *.c
+# 1. IPA Sources
+DATAMODEM_IPA_DRIVER_SOURCES = ['${BUILDPATH}/ipa/src/' + basename(fname)
+    for fname in glob(join(env.subst(SRCPATH)+'ipa/src/', '*.c'))]
+# 2. GSI Sources
+DATAMODEM_IPA_DRIVER_SOURCES += ['${BUILDPATH}/gsi/src/' + basename(fname)
+    for fname in glob(join(env.subst(SRCPATH)+'gsi/src/', '*.c'))]
+# 3. GSI/OSAL Sources
+DATAMODEM_IPA_DRIVER_SOURCES += ['${BUILDPATH}/gsi/osal/qurt/' + basename(fname)
+    for fname in glob(join(env.subst(SRCPATH)+'gsi/osal/qurt/', '*.c'))]
+
+# GSI test sources
+if 'USES_STRIDE' in env or 'MOB_DATAIPA' in env:
+  DATAMODEM_IPA_DRIVER_SOURCES += ['${BUILDPATH}/tools/tests/driver/gsi/' + basename(fname)
+      for fname in glob(join(env.subst(SRCPATH)+'tools/tests/driver/gsi/', '*.c'))]
+  DATAMODEM_IPA_DRIVER_SOURCES += ['${BUILDPATH}/ipa/ipa_stride/build/core_root_libs/qdsp6/sdm640.coredy.test/' + basename(fname)
+      for fname in glob(join(env.subst(SRCPATH)+'ipa/ipa_stride/build/core_root_libs/qdsp6/sdm640.coredy.test/', '*.cpp'))]
+	  
+# Compile emu module
+if 'MOB_DATAIPA' in env:	
+  env.Append(CPPDEFINES = [
+  'WIN32','_DEBUG','_CONSOLE',
+  '_CRT_SECURE_NO_WARNINGS',
+  '_MBCS','DEO_DEBUG',
+  'BAM_DEBUG',
+  'BAM_HAL_PLATFORM_FILE_H=\"VVHAL_platform.h\"',
+  'GSI_MSMHWIOREG_H=\"msmhwioreg_dut.h\"',
+  'GSI_MSMHWIOBASE_H=\"msmhwiobase_dut.h\"',
+  'GSI_PLATFORM_FILE=\"VVHAL_platform.h\"',
+  'GSI_FW_IPA_IMAGE_FILE=\"firmware/fw_mhi_ipa_gsi_1.1.inc\"',
+  'DEO_DEBUG_LEVEL=4',
+  'COPSS_SECURITY',
+  'CONFIG_XPU',
+  'SET_IPA_R3PC_NOC_RANDOM_DELAY',
+  'DEO_MEMPOOL_DMA_POOL_COUNT=3',
+  'IPA_DMA_INTERNAL_MEMORY',
+  'DEO_CONFIG_MEMPOOL'
+  ])
+  DATAMODEM_IPA_DRIVER_SOURCES += ['${BUILDPATH}/emu/mgr/' + basename(fname)
+    for fname in glob(join(env.subst(SRCPATH)+'emu/mgr/', '*.c*'))]
+  DATAMODEM_IPA_DRIVER_SOURCES += ['${BUILDPATH}/emu/DEO/common/src/' + basename(fname)
+      for fname in glob(join(env.subst(SRCPATH)+'emu/DEO/common/src/', '*.c'))]
+  DATAMODEM_IPA_DRIVER_SOURCES += ['${BUILDPATH}/emu/DEO/windows/COPSS/' + basename(fname)
+      for fname in glob(join(env.subst(SRCPATH)+'emu/DEO/windows/COPSS/', '*.c'))]	  
+
+IPA_ALL_SOURCES = [DATAMODEM_IPA_DRIVER_SOURCES]
+
+# Compile the DATAMODEM IPA Driver source and convert to a binary library
+env.AddBinaryLibrary(['MODEM_MODEM','MOB_DATAIPA'], '${BUILDPATH}/lib_ipa', 
+    IPA_ALL_SOURCES)
+
+#-------------------------------------------------------------------------------
+# RCINIT Task definitions
+# Any changes in the following section should also be added to 
+# /ipa_stride/stride_dummy.cpp for MOB emulation support.
+#-------------------------------------------------------------------------------
+#TBD: Tweak The task configuration later. As of now using A2 Per tasks config
+# Build image for which this task belongs
+RCINIT_IPA = ['MODEM_MODEM', 'MOB_DATAIPA', 'CORE_MODEM', 'CORE_QDSP6_SW']
+
+# RC Init Task Dictionary
+RCINIT_TASK_IPA_DL = {
+            'thread_name'          : 'ipa_dl',
+            'sequence_group'       : 'RCINIT_GROUP_3',
+            'stack_size_bytes'     : '8192',
+            'priority_amss_order'  : 'IPA_DL_PRI_ORDER',
+            'thread_entry'         : 'ipa_dl_task_main',
+            'cpu_affinity'         : 'REX_ANY_CPU_AFFINITY_MASK',
+			'policy_optin'         : ['default', 'ftm', ],
+    }
+
+# RC Init Task Dictionary
+RCINIT_TASK_IPA_DL_PROD = {
+            'thread_name'          : 'ipa_dl_prod',
+            'sequence_group'       : 'RCINIT_GROUP_3',
+            'stack_size_bytes'     : '8192',
+            'priority_amss_order'  : 'IPA_DL_PRI_ORDER',
+            'thread_entry'         : 'ipa_dl_prod_task_main',
+            'cpu_affinity'         : 'REX_ANY_CPU_AFFINITY_MASK',
+            'policy_optin'         : ['default', 'ftm', ],
+    }
+
+# RC Init Task Dictionary
+RCINIT_TASK_IPA_UL = {
+            'thread_name'          : 'ipa_ul',
+            'sequence_group'       : 'RCINIT_GROUP_3',
+            'stack_size_bytes'     : '8192',
+            'priority_amss_order'  : 'IPA_UL_PRI_ORDER',
+            'thread_entry'         : 'ipa_ul_task_main',
+            'cpu_affinity'         : 'REX_ANY_CPU_AFFINITY_MASK',
+			'policy_optin'         : ['default', 'ftm', ],
+    }
+    
+RCINIT_TASK_IPA_CTL = {
+            'thread_name'          : 'ipa_ctl',
+            'sequence_group'       : 'RCINIT_GROUP_3',
+            'stack_size_bytes'     : '8192',
+            'priority_amss_order'  : 'IPA_UL_PRI_ORDER',
+            'thread_entry'         : 'ipa_ctl_task_main',
+            'cpu_affinity'         : 'REX_ANY_CPU_AFFINITY_MASK',
+			'policy_optin'         : ['default', 'ftm', ],
+    }
+
+# Add tasks to RCInit
+if 'USES_RCINIT' in env:
+    env.AddRCInitTask(RCINIT_IPA, RCINIT_TASK_IPA_DL)
+    env.AddRCInitTask(RCINIT_IPA, RCINIT_TASK_IPA_UL)
+    env.AddRCInitTask(RCINIT_IPA, RCINIT_TASK_IPA_CTL)
+    env.AddRCInitTask(RCINIT_IPA, RCINIT_TASK_IPA_DL_PROD)
+
+#-------------------------------------------------------------------------------
+# Look for QTF On Target code compilation 
+#-------------------------------------------------------------------------------
+env.Replace(HEXAGONCC_OPT = "${HEXAGON_OPT_2}")
+env.LoadSoftwareUnits()

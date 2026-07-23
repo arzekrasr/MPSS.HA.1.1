@@ -1,0 +1,47 @@
+#===============================================================================
+#
+# Modem HDR API wrapper script
+#
+# GENERAL DESCRIPTION
+#    build script to load API's for modem/hdr
+#
+# Copyright (c) 2012 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/hdr.mpss/6.0/build/hdr.api#1 $
+#  $DateTime: 2019/06/19 22:12:26 $
+#
+#                      EDIT HISTORY FOR FILE
+#                      
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#  
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 05/06/15   wsh     Fixed SconsCop warnings
+# 12/06/13   cnx     Cleaned up HWIO violations.
+# 11/13/12   cnx     Removed modem folder.
+# 09/11/12   cnx     Removed modem folder.
+# 05/03/12   jgr     Add moved public files
+# 11/11/10   cnx     Published modem/hdr/api as restricted API 
+# 08/17/10   cnx     Updated the comments
+# 07/10/10   enj     Initial revision
+#
+#===============================================================================
+Import('env')
+
+if env.PathExists('${BUILD_ROOT}/hdr'):
+    env.Replace(HDR_ROOT = '${INC_ROOT}/hdr')
+else:    
+    env.Replace(HDR_ROOT = '${INC_ROOT}/modem/hdr')
+
+env.PublishPublicApi('HDR',       ["${HDR_ROOT}/api"])
+env.PublishPublicApi('PUBLIC',    ["${HDR_ROOT}/api/public"])
+
+#next line for with modem folder only
+env.PublishPublicApi('HDR',       ["${HDR_ROOT}/api/public"])
+
+env.LoadAPIUnits()

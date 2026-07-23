@@ -1,0 +1,245 @@
+##===============================================================================
+# UIM SIMLOCK Subsystem build script
+# GENERAL DESCRIPTION
+#    build script for modem/uim/simlock
+#
+#                       COPYRIGHT INFORMATION
+#
+# Copyright (c) 2014 - 2021 QUALCOMM Technologies, Inc (QTI) and its licensors.
+# All Rights Reserved.  QUALCOMM Technologies Proprietary.
+# Export of this technology or software
+# is regulated by the U.S. Government. Diversion contrary to U.S. law prohibited.
+#
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //source/qcom/qct/modem/uim/simlock/build/main/latest/uim_simlock.scons#1
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 04/05/21   tq      Simlock fuse support for Divar
+# 12/09/20   shp     Simlock fuse support for Atherton
+# 09/09/20   vgd     Simlock fuse support for qtang2 chipset
+# 02/14/20   vdc     Simlock fuse support for Agatti
+# 10/04/19   sch     Simlock fuse support for HA
+# 10/04/19   sch     Simlock fuse support for 8953 chipset
+# 10/03/19   sch     Simlock fuse support for kamorta chipset
+# 05/02/19   bcho    Simlock fuse support for Rennell
+# 12/03/18   vgd     Remote SIM Unlock support for SIMLOCK_RSU_MODE_D
+# 11/13/18   bcho    Simlock fuse support for Nicobar
+# 05/11/18   bcho    Simlock fuse support for SM6150/SM7150
+# 05/07/18   dd      Remote SIM Unlock support to switch configuration
+# 08/16/17   bcho    Simlock fuse support for SDM670
+# 07/13/17   av      Enhanced simlock RSU solution
+# 02/24/17   av      Simlock fuse support for sdx50m, sdx20m and sdx24
+# 01/19/17   vdc     Added stub file for simlock 3GPP2 functions
+# 12/01/16   vdc     Extend blob to support lock/unlock with HCK
+# 11/28/16   vdc     Added stub file for simlock library functions
+# 11/03/16   bcho    Support for multi-app policy in SimLock for OR condition
+# 09/28/16   bcho    Support for Starhawk and Starlord chipset
+# 08/01/16   hyo     Support for Napali chipset
+# 03/21/16   av      Introduce support for SimLock fuse
+# 11/26/15   sp      Updated copyright
+# 07/06/15   bcho    Redundant checks for SIMLOCK
+# 05/15/15   vv      Support for RSU set configuration in simlock
+# 05/15/15   vv      Support for RSU in simlock
+# 05/15/15   stv     SIMLOCK time related files
+# 11/26/14   av      Changes to make sure task opts for inclusion in FTM mode
+# 11/10/14   vv      Add support for setting emergency mode for all the RATs
+# 09/29/14   kr      removing compiler warnings
+# 09/26/14   vv      Added support for the remote SFS
+# 08/29/14   vv      Added support for temporary unlock
+# 06/10/14   vv      Enable Simlock UT
+# 06/03/14   vv      Added support for OTA unlock
+# 05/21/14   vv      Increase the SIMLOCK stack size
+# 05/12/14   vv      Enable SIMLOCK test framework
+# 04/14/14   vv      Added support for identifying conflicting codes
+# 02/25/14   tl      Initial version
+#
+#===============================================================================
+
+
+#-----------------------------------------
+# Import and clone the SCons environment
+#-----------------------------------------
+Import('env')
+env = env.Clone()
+
+# Verify that USES_RUIM is set, otherwise bail out now
+if 'USES_RUIM' not in env:
+    Return()
+
+#-----------------------------------------
+# Setup source PATH
+#-----------------------------------------
+SRCPATH = "../src"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-----------------------------------------
+# Set MSG_BT_SSID_DFLT for legacy MSG macros
+#-----------------------------------------
+env.Append(CPPDEFINES = [
+   "MSG_BT_SSID_DFLT=MSG_SSID_RUIM",
+])
+
+#-----------------------------------------
+# Necessary Public API's
+#-----------------------------------------
+CORE_APIS = [
+    'DEBUGTOOLS',
+    'SERVICES',
+    'STORAGE',
+    'SYSTEMDRIVERS',
+    'DAL',
+    'SECUREMSM',
+    'MPROC',
+    'BOOT',
+    'KERNEL',
+    ]
+
+SIMLOCK_PUBLIC_APIS = [
+    'UIM',
+    'COMMON',
+    'UIMRMT',
+    ]
+
+# We need the UIM "inc" dirs
+env.RequireRestrictedApi(['UIM'])
+
+#------------------------------------------
+# Determine the chipset so that appropriate
+# HWIO macro header can be included
+#------------------------------------------
+if env['CHIPSET'] in ['msm8998']:
+   env.Append(CPPDEFINES = ['FEATURE_UIM_MSM8998_HWIO_MACROS'])
+elif env['CHIPSET'] in ['msm8997']:
+   env.Append(CPPDEFINES = ['FEATURE_UIM_MSM8997_HWIO_MACROS'])
+elif env['CHIPSET'] in ['mdm9x55']:
+   env.Append(CPPDEFINES = ['FEATURE_UIM_MDM9x55_HWIO_MACROS'])
+elif env['CHIPSET'] in ['mdm9x65']:
+   env.Append(CPPDEFINES = ['FEATURE_UIM_MDM9x65_HWIO_MACROS'])
+elif env['CHIPSET'] in ['sdm845']:
+   env.Append(CPPDEFINES = ['FEATURE_UIM_SDM845_HWIO_MACROS'])
+elif env['CHIPSET'] in ['sdm660']:
+   env.Append(CPPDEFINES = ['FEATURE_UIM_SDM660_HWIO_MACROS'])
+elif env['CHIPSET'] in ['sdm630']:
+   env.Append(CPPDEFINES = ['FEATURE_UIM_SDM630_HWIO_MACROS'])
+elif env['CHIPSET'] in ['sdx50m']:
+   env.Append(CPPDEFINES = ['FEATURE_UIM_SDX50M_HWIO_MACROS'])
+elif env['CHIPSET'] in ['sdx20m']:
+   env.Append(CPPDEFINES = ['FEATURE_UIM_SDX20M_HWIO_MACROS'])
+elif env['CHIPSET'] in ['sdx24']:
+   env.Append(CPPDEFINES = ['FEATURE_UIM_SDX24_HWIO_MACROS'])
+elif env['CHIPSET'] in ['sdm670']:
+   env.Append(CPPDEFINES = ['FEATURE_UIM_SDM670_HWIO_MACROS'])
+elif env['CHIPSET'] in ['sm6150']:
+   env.Append(CPPDEFINES = ['FEATURE_UIM_SM6150_HWIO_MACROS'])
+elif env['CHIPSET'] in ['sm7150']:
+   env.Append(CPPDEFINES = ['FEATURE_UIM_SM7150_HWIO_MACROS'])
+elif env['CHIPSET'] in ['nicobar']:
+   env.Append(CPPDEFINES = ['FEATURE_UIM_NICOBAR_HWIO_MACROS'])
+elif env['CHIPSET'] in ['rennell']:
+   env.Append(CPPDEFINES = ['FEATURE_UIM_RENNELL_HWIO_MACROS'])
+elif env['CHIPSET'] in ['kamorta']:
+   env.Append(CPPDEFINES = ['FEATURE_UIM_KAMORTA_HWIO_MACROS'])
+elif env['CHIPSET'] in ['msm8953']:
+   env.Append(CPPDEFINES = ['FEATURE_UIM_KAMORTA_HWIO_MACROS'])
+elif env['CHIPSET'] in ['agatti']:
+   env.Append(CPPDEFINES = ['FEATURE_UIM_AGATTI_HWIO_MACROS'])
+elif env['CHIPSET'] in ['qtang2']:
+   env.Append(CPPDEFINES = ['FEATURE_UIM_QTANG2_HWIO_MACROS'])
+elif env['CHIPSET'] in ['atherton']:
+   env.Append(CPPDEFINES = ['FEATURE_UIM_ATHERTON_HWIO_MACROS'])
+elif env['CHIPSET'] in ['divar']:
+   env.Append(CPPDEFINES = ['FEATURE_UIM_DIVAR_HWIO_MACROS'])
+else:
+   env.PrintWarning("SimLock: Unknown Chipset!")
+
+
+#-----------------------------------------
+# Generate the library and add to an image
+#-----------------------------------------
+SIMLOCK_C_SOURCES = [
+    '${BUILDPATH}/simlock_modem_lib.c',
+    '${BUILDPATH}/simlock_modem_lib_stubs.c',
+    '${BUILDPATH}/simlock_modem.c',
+    '${BUILDPATH}/simlock.c',
+    '${BUILDPATH}/simlocklib.c',
+    '${BUILDPATH}/simlock_3gpp.c',
+    '${BUILDPATH}/simlock_category.c',
+    '${BUILDPATH}/simlock_config.c',
+    '${BUILDPATH}/simlock_crypto.c',
+    '${BUILDPATH}/simlock_efs.c',
+    '${BUILDPATH}/simlock_file.c',
+    '${BUILDPATH}/simlock_sfs.c',
+    '${BUILDPATH}/simlock_sfs_remote.c',
+    '${BUILDPATH}/simlock_util.c',
+    '${BUILDPATH}/simlock_category_conflicts.c',
+    '${BUILDPATH}/simlock_modem_ota.c',
+    '${BUILDPATH}/simlock_timer.c',
+    '${BUILDPATH}/simlock_switch_sfs.c',
+    '${BUILDPATH}/simlock_cm.c',
+    '${BUILDPATH}/simlock_time.c',
+    '${BUILDPATH}/simlock_time_nitz.c',
+    '${BUILDPATH}/simlock_time_gps.c',
+    '${BUILDPATH}/simlock_rsu.c',
+    '${BUILDPATH}/simlock_rsu_key.c',
+    '${BUILDPATH}/simlock_rsu_config.c',
+    '${BUILDPATH}/simlock_temp_unlock.c',
+    '${BUILDPATH}/simlock_validity.c',
+    '${BUILDPATH}/simlock_fuse.c',
+    '${BUILDPATH}/simlock_policy.c',
+    '${BUILDPATH}/simlock_delay.c',
+    '${BUILDPATH}/simlock_mmgsdi.c'
+]
+
+if 'USES_CDMA' in env:
+  SIMLOCK_C_SOURCES += [
+      '${BUILDPATH}/simlock_3gpp2.c'
+  ]
+else:
+  SIMLOCK_C_SOURCES += [
+      '${BUILDPATH}/simlock_3gpp2_stubs.c'
+  ]
+
+# Add our library to the MODEM_AMSS image
+env.AddLibrary(['MODEM_MODEM','MOB_UIM'], '${BUILDPATH}/uim_simlock', SIMLOCK_C_SOURCES)
+
+# Load test units
+env.LoadSoftwareUnits()
+
+# Build image for which this task belongs
+RCINIT_SIMLOCK = ['MODEM_MODEM','MOB_UIM']
+
+# RC Init Function Dictionary
+RCINIT_INIT_SIMLOCK = {
+            'sequence_group'      : 'RCINIT_GROUP_4',
+            'init_name'           : 'simlock_task_init',
+            'init_function'       : 'simlock_task_init',
+            'dependencies'        : [],
+            'policy_optin'        : ['default', 'ftm', ]
+    }
+
+# RC Init Task Dictionary
+RCINIT_TASK_SIMLOCK= {
+            'thread_name'         : 'simlock',
+            'sequence_group'      : 'RCINIT_GROUP_4',
+            'stack_size_bytes'    : '4096',
+            'priority_amss_order' : 'GSDI_PRI_ORDER',
+            'stack_name'          : 'simlock_stack',
+            'thread_entry'        : 'simlock_main',
+            'tcb_name'            : 'simlock_tcb',
+            'cpu_affinity'        : env.subst('$MODEM_CPU_AFFINITY'),
+            'policy_optin'        : ['default', 'ftm', ]
+    }
+
+# Add init function to RCInit
+if 'USES_MODEM_RCINIT' in env:
+  env.AddRCInitTask(RCINIT_SIMLOCK, RCINIT_TASK_SIMLOCK)
+  env.AddRCInitFunc(RCINIT_SIMLOCK, RCINIT_INIT_SIMLOCK)

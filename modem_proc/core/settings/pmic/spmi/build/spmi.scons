@@ -1,0 +1,136 @@
+#===============================================================================
+# SPMI Libs
+#
+# GENERAL DESCRIPTION
+#    SPMI Build Script
+#
+# Copyright (c) 2013-2016 by Qualcomm Technologies Incorporated. All Rights Reserved.
+#-------------------------------------------------------------------------------
+#  $Header: //components/rel/core.mpss/10.0/settings/pmic/spmi/build/spmi.scons#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Change: 18983508 $
+#===============================================================================
+import os, re
+Import('env')
+
+#-------------------------------------------------------------------------------
+# Load sub scripts
+#-------------------------------------------------------------------------------
+env.LoadSoftwareUnits()
+
+#-------------------------------------------------------------------------------
+# Setup
+#-------------------------------------------------------------------------------
+
+INC_DIRS = []
+
+SRCPATH = "../config"
+
+env = env.Clone()
+
+if env.has_key('MODEM_PROC') or env['ARMTOOLS'] == 'ARMCT6':
+    env['CCFLAGS'] += '-std=c99'
+elif env.has_key('SPMI_BOOT_DRIVER'):
+    pass
+else:
+    env['CCFLAGS'] += '--c99'
+
+env.Append(CPPDEFINES = ["FEATURE_LIBRARY_ONLY"])   
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+CHIP_FAMILY='bruin'
+    
+
+#-------------------------------------------------------------------------------
+# Helper Functions
+#-------------------------------------------------------------------------------
+def getConfigFiles(target, pattern='*'):
+    return getTargetFiles(target, pattern, SRCPATH) ##+ '/platform/config/' + CHIP_FAMILY)
+    
+def getTargetFiles(target, pattern, baseCfgDir):
+    t = target
+    
+    # Look for an exact match
+    file = env.GlobFiles(baseCfgDir + '/' + target + '/' + pattern, posix=True)
+    
+    if not file:
+        if target[1] == 'x':
+            # Try a slightly more specific version (e.g. 8x16 -> 8916)
+            target = target[:1] + '[0-9]' + target[2:]
+        else:
+            # Try a slightly more generic version (e.g. 8916 -> 8x16)
+            target = target[:1] + 'x' + target[2:]
+            
+        file = env.GlobFiles(baseCfgDir + '/' + target + '/' + pattern, posix=True)
+        
+    if not file:
+        # Fallback to the default
+        file = env.GlobFiles(baseCfgDir + '/default/' + pattern, posix=True)
+    
+    if not file:
+        env.PrintDebugInfo('spmi', 'No SPMI files found for %s/%s/%s' % (baseCfgDir, t, pattern) )
+        
+    return file
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_APIS = [
+   'HAL',
+   'DAL',
+   'SYSTEMDRIVERS',
+   'SERVICES',
+   'POWER',
+   'PMIC',
+   'DEBUGTRACE',
+   'SECUREMSM',  # for tzos_log   
+   'BOOT',       # for boot_log
+]
+
+env.RequirePublicApi(CBSP_APIS)
+env.RequireRestrictedApi(['PMIC_DEVCFG_INTERFACE'])
+
+#-------------------------------------------------------------------------------
+# Sources & Libraries
+#-------------------------------------------------------------------------------
+MAIN_LIB_IMAGES = ['QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE', 
+                   'RPM_IMAGE', 
+                   'TZOS_IMAGE', 'HYPERVISOR_IMAGE',
+                   'EMMCBLD_IMAGE', 'EHOSTDL_IMAGE', 'HOSTDL_IMAGE',
+                   'SPMI_BOOT_DRIVER',
+                   'WCN_IMAGE', 'CBSP_WCN_IMAGE', 'CORE_WCN',
+                   'APPS_IMAGE', 'CBSP_APPS_IMAGE', 'DEVICEPROGRAMMER_NAND_IMAGE']
+              
+HALT_LIB_IMAGES = ['TZOS_IMAGE']
+
+BARE_LIB_IMAGES = ['EMMCBLD_IMAGE','EHOSTDL_IMAGE','HOSTDL_IMAGE','DEVICEPROGRAMMER_NAND_IMAGE','HYPERVISOR_IMAGE']
+
+
+spmi_config_cfile_path = getConfigFiles(env['MSM_ID'], '*.c')
+spmi_block_cfg_arr = [f.replace(SRCPATH, '${BUILDPATH}') for f in spmi_config_cfile_path]
+
+
+spmi_config_xml = getConfigFiles(env['MSM_ID'], '*.xml')
+spmi_config_xml = ', '.join(spmi_config_xml)
+
+
+if spmi_config_xml and 'USES_DEVCFG' in env:
+    if env.get('USES_DEVCFG_MULTIPLE_TAGS', False) or env.get('USES_MULTI_DEVCFG', False):
+        devXmlMap = {}
+        for cfg in env['DEVCFG_XML_TAGS']:
+            devXmlMap[cfg] = [spmi_config_xml] + spmi_block_cfg_arr
+        
+        env.AddDevCfgInfo(['DAL_DEVCFG_IMG'], devXmlMap)
+    else:
+        env.AddDevCfgInfo(['DAL_DEVCFG_IMG'], {'devcfg_xml': [spmi_config_xml] + spmi_block_cfg_arr})
+
+#-------------------------------------------------------------------------------
+# Clean pack configuration
+#-------------------------------------------------------------------------------
+if 'USES_DEVCFG' in env:
+  source_path = os.path.abspath(SRCPATH)
+  image_path = os.path.join(source_path, env['MSM_ID'])
+  used_files = env.FindFiles(['*'], image_path)
+  all_files = env.FindFiles(['*'], '../config/')
+  packed_files = list(set(all_files) - set(used_files))
+  env.CleanPack(['CORE_MODEM'], packed_files)

@@ -1,0 +1,102 @@
+#===============================================================================
+#
+# TSENS Settings Build Script
+#
+# GENERAL DESCRIPTION
+#    TSENS Settings Build Script
+#
+# Copyright (c) 2017, 2018 Qualcomm Technologies, Inc.
+# All Rights Reserved.
+# Qualcomm Technologies Confidential and Proprietary.
+#
+#===============================================================================
+
+Import('env')
+env = env.Clone()
+
+if env['MSM_ID'] not in ['845', '24','670','6150','7150','nicobar','kamorta','divar']:
+   Return();
+
+#-------------------------------------------------------------------------------
+# SRC PATH
+#-------------------------------------------------------------------------------
+
+SRCPATH = "${BUILD_ROOT}/core/settings/hwengines/tsens"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+
+CBSP_API = [
+   'DAL',
+   'HWENGINES',
+   'SERVICES',
+   'SYSTEMDRIVERS',
+]
+
+CBSP_RESTRICTED_API = [
+   'TSENS_SETTINGS_INTERFACE',
+]
+
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_RESTRICTED_API)
+
+#-------------------------------------------------------------------------------
+# Configuration
+#-------------------------------------------------------------------------------
+
+TSENS_THRESHOLD_SUPPORT = False
+
+#-------------------------------------------------------------------------------
+# Features
+#-------------------------------------------------------------------------------
+
+if TSENS_THRESHOLD_SUPPORT:
+   env.Append(CPPDEFINES = [
+      "FEATURE_TSENS_THRESHOLDS"
+   ])
+
+#-------------------------------------------------------------------------------
+# XML files
+#-------------------------------------------------------------------------------
+
+if 'USES_DEVCFG' in env:
+   env.AddDevCfgInfo(['DAL_DEVCFG_IMG'],
+   {
+         '845_xml' : ['${BUILD_ROOT}/core/settings/hwengines/tsens/config/${MSM_ID}/tsens_props.xml',
+                      '${BUILDPATH}/config/${MSM_ID}/TsensBsp.c'],
+         '24_xml' :  ['${BUILD_ROOT}/core/settings/hwengines/tsens/config/${MSM_ID}/tsens_props.xml',
+                      '${BUILDPATH}/config/${MSM_ID}/TsensBsp.c'],
+         '670_xml' : ['${BUILD_ROOT}/core/settings/hwengines/tsens/config/${MSM_ID}/tsens_props.xml',
+                      '${BUILDPATH}/config/${MSM_ID}/TsensBsp.c'],
+         '6150_xml' : ['${BUILD_ROOT}/core/settings/hwengines/tsens/config/${MSM_ID}/tsens_props.xml',
+                      '${BUILDPATH}/config/${MSM_ID}/TsensBsp.c'],
+         'nicobar_xml' : ['${BUILD_ROOT}/core/settings/hwengines/tsens/config/${MSM_ID}/tsens_props.xml',
+                      '${BUILDPATH}/config/${MSM_ID}/TsensBsp.c'],
+         'kamorta_xml' : ['${BUILD_ROOT}/core/settings/hwengines/tsens/config/${MSM_ID}/tsens_props.xml',
+                      '${BUILDPATH}/config/${MSM_ID}/TsensBsp.c'],
+         'agatti_xml' : ['${BUILD_ROOT}/core/settings/hwengines/tsens/config/agatti/tsens_props.xml',
+                      '${BUILDPATH}/config/agatti/TsensBsp.c'],						  			  
+         '7150_xml' : ['${BUILD_ROOT}/core/settings/hwengines/tsens/config/${MSM_ID}/tsens_props.xml',
+                      '${BUILDPATH}/config/${MSM_ID}/TsensBsp.c'],
+		 'divar_xml' : ['${BUILD_ROOT}/core/settings/hwengines/tsens/config/${MSM_ID}/tsens_props.xml',
+                      '${BUILDPATH}/config/${MSM_ID}/TsensBsp.c'],			  
+   })
+
+#-------------------------------------------------------------------------------
+# Pack files (files to remove)
+#-------------------------------------------------------------------------------
+
+TSENS_IMAGES = ['CORE_MODEM', 'CORE_APPS', 'TSENS_BOOT_DRIVER']
+
+# Remove BSP files
+ALL_CONFIG_FILES = env.FindFiles(['*'], '${BUILD_ROOT}/core/settings/hwengines/tsens/config/')
+MY_CONFIG_FILES =  env.FindFiles(['*'], '${BUILD_ROOT}/core/settings/hwengines/tsens/config/${MSM_ID}/')
+if env['MSM_ID'] in ['kamorta']:
+  AGATTI_CONFIG_FILES = env.FindFiles(['*'], '${BUILD_ROOT}/core/settings/hwengines/tsens/config/agatti/')
+  PACK_CONFIG_FILES = list(set(ALL_CONFIG_FILES) - set(MY_CONFIG_FILES) - set(AGATTI_CONFIG_FILES))
+else:
+  PACK_CONFIG_FILES = list(set(ALL_CONFIG_FILES) - set(MY_CONFIG_FILES))
+env.CleanPack(TSENS_IMAGES, PACK_CONFIG_FILES)
+

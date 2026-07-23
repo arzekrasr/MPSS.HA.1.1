@@ -1,0 +1,6 @@
+#-*-makefile-*-
+# Add modules to image
+
+IMAGE_SRCS += $(wildcard $(ROOT_DIR)/src/*.S $(ROOT_DIR)/src/*.c)
+
+INCLUDES += $(ROOT_DIR)/src

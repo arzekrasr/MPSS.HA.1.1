@@ -1,0 +1,124 @@
+#===============================================================================
+#
+# DAL Framework
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009- 2018 Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# Qualcomm Confidential and Proprietary
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/dal/framework/build/SConscript#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 4/16/13    sho     Move all source code unrelated to device management out
+#
+#===============================================================================
+Import('env')
+env = env.Clone()
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "${DAL_ROOT}/framework/src"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_API = [
+   'DAL',
+   'MPROC',
+   'SERVICES',
+   'SYSTEMDRIVERS',
+   # needs to be last also contains wrong comdef.h
+   'KERNEL',
+]
+
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_API)
+
+#-------------------------------------------------------------------------------
+# DalModDir.c file
+#-------------------------------------------------------------------------------
+DalModDir = []
+if 'USES_DEVCFG' in env:
+    if 'USES_DEVCFG_STRICT_XML' not in env:
+		env.Tool('dalconfig_builder', toolpath = ['${DEVCFG_SCRIPTS}'])
+		devcfg_xml_tag_list = env.get('DEVCFG').getFeature('devcfgXMLTagList')
+		target_img = env.get('DEVCFG').getFeature('targetImg')
+		config_str          = env.get('MSM_ID') + '_' + target_img
+		Master_XML          = File(env.subst('${DEVCFG_ROOT}/build/${BUILDPATH}/DevCfg_master_'+config_str+'.xml'))
+		DalModDir           = env.DALModDirSrcBuilder('${BUILDPATH}/DalModDir_'+config_str+'.c', 
+												  [Master_XML], 
+												   CONFIG=config_str)
+    else:
+        devcfg_xml_tag_list = env.get('DEVCFG').devcfgXMLTagList
+        target_img = env.get('DEVCFG').targetImg
+        config_str = devcfg_xml_tag_list[0]
+        #Master_XML = File(env.subst('${{DEVCFG_ROOT}}/build/${{BUILDPATH}}/data/{}/master.xml'.format(config_str)))
+        Master_XML = env.devcfgMasterXml("${{BUILDPATH}}/{}/{}".format(env.get('DEVCFG').devcfgXMLTagList[0],'master.xml'), [])
+        DalModDir = env.DALModDirSrcBuilder('${BUILDPATH}/DalModDir_'+config_str+'.c', [Master_XML], CONFIG=config_str)
+
+
+
+#-------------------------------------------------------------------------------
+# GuestOS Source Code
+#-------------------------------------------------------------------------------
+GUESTOS_SOURCES =  [
+   '${BUILDPATH}/common/dalfwkbase.c',
+   '${BUILDPATH}/common/DALDevice.c',
+   '${BUILDPATH}/common/DALMemDesc.c',
+   '${BUILDPATH}/common/DALQueue.c',
+   ]
+
+
+if env.GetUsesFlag('USES_MBA') is True:
+   if len(DalModDir):
+       env.AddObject(['MBA_CORE_SW'],DalModDir[0])
+   if env.GetUsesFlag('USES_QPIC_NAND') is True:
+      env.AddLibrary(['MBA_CORE_SW'], '${BUILDPATH}/DALFwk', GUESTOS_SOURCES)
+elif env.GetUsesFlag('USES_MPSS_MULTI_PD') is True:
+   if env.GetUsesFlag('USES_USER_PD') is True:
+      env.Append(CPPDEFINES = ["FEATURE_DAL_REMOTE_CLIENT"])
+   env.Append(CPPDEFINES = ["FEATURE_DAL_REMOTE"])
+   GUESTOS_SOURCES.extend([
+      '${BUILDPATH}/qdi/DALQdiQurtOS.c',
+      '${BUILDPATH}/qdi/DALQdiRcvr.S'])
+
+if len(DalModDir):      
+    GUESTOS_SOURCES.append(DalModDir[0].path)
+env.AddLibrary(
+   ['SINGLE_IMAGE', 'CBSP_SINGLE_IMAGE', 'MODEM_IMAGE', 'CBSP_MODEM_IMAGE',
+    'APPS_IMAGE', 'CBSP_APPS_IMAGE', 'QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE'],
+    '${BUILDPATH}/DALFwk', GUESTOS_SOURCES)
+
+#-------------------------------------------------------------------------------
+# User Source Code
+#-------------------------------------------------------------------------------
+USER_SOURCES =  [
+   '${BUILDPATH}/common/dalfwkbase.c',
+   '${BUILDPATH}/common/DALQueue.c',
+   '${BUILDPATH}/common/DALDevice.c',
+   '${BUILDPATH}/qdi/DALQdiFwdr.S',
+   '${BUILDPATH}/qdi/DALQdiUser.c',
+   ]
+if len(DalModDir):
+    USER_SOURCES.append(DalModDir[0].path)
+env.AddLibrary(['CORE_USER_PD'], '${BUILDPATH}/DALFwk_user', USER_SOURCES)
+
+#-------------------------------------------------------------------------------
+# Load Subunits (sys)
+#-------------------------------------------------------------------------------
+env.LoadSoftwareUnits()

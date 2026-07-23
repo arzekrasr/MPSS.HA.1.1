@@ -1,0 +1,104 @@
+#===============================================================================
+#
+# INTEGRITY_CHECK Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2015 by QUALCOMM Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header:
+#  $DateTime: 
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 10/07/15   skotalwa  Scons for heap quota    
+#===============================================================================
+
+Import('env')
+env = env.Clone()
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+
+SRCPATH = "${BUILD_ROOT}/perf/heap_mgt/src"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+HEAP_MGT_SOURCES = [
+    '${BUILDPATH}/heap_mgt.c',
+    '${BUILDPATH}/heap_mem_reclaim.c',
+]
+
+env.PublishPrivateApi('HEAP_MGT_INC', [
+   "${INC_ROOT}/perf/heap_mgt/inc",   
+])
+
+#-------------------------------------------------------------------------------
+# External depends
+#-------------------------------------------------------------------------------
+#HEAP_MGT_API = [ 'KERNEL' , 'DAL', 'POWER' , 'SERVICES', 'STORAGE', 'DEBUGTOOLS', 'WIREDCONNECTIVITY', 'MEMORY' ]
+HEAP_MGT_API = [
+   'SERVICES',#Includes msg.h
+   #'MPROC',
+   #'SYSTEMDRIVERS',
+   'DEBUGTOOLS', #Includes rcevt_dal.h
+   'DEBUGTRACE',
+   'DAL',
+   'DIAG',#Includes diagpkt, diagbuf,diagcmd.h
+   'POWER',
+   
+   # needs to be last also contains wrong comdef.h
+   'KERNEL', # To include qurt.h, assert.h
+]
+
+env.RequirePublicApi(HEAP_MGT_API, area='CORE')
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+HEAP_MGT_SOURCES = []
+if 'USES_HEAP_QUOTA_BUDGET' in env:
+	HEAP_MGT_SOURCES = [
+	'${BUILDPATH}/heap_mgt.c',
+  '${BUILDPATH}/heap_mem_reclaim.c',
+	]
+else :
+  HEAP_MGT_SOURCES = [
+	'${BUILDPATH}/heap_mem_reclaim.c',
+	]
+
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+
+env.AddLibrary(['CORE_QDSP6_SW'], '${BUILDPATH}/heap_mgt', HEAP_MGT_SOURCES)
+
+# Load test units
+#env.LoadSoftwareUnits()
+
+#-------------------------------------------------------------------------------
+# RCINIT Task and Init Fields and Initialization
+#-------------------------------------------------------------------------------
+
+if 'USES_RCINIT' in env and 'USES_HEAP_QUOTA_BUDGET' in env:
+   RCINIT_IMG = ['CORE_QDSP6_SW']
+   env.AddRCInitFunc(           # Code Fragment in TMC: NO
+    RCINIT_IMG,                 # define TMC_RCINIT_INIT_DSM_INIT
+    {
+     'sequence_group'             : 'RCINIT_GROUP_2',                   # required
+     'init_name'                  : 'heap_mgt',                              # required
+     'init_function'              : 'heap_mgt_init',                         # required
+     'dependencies'               : ['dalsys','smem','err_store','clk_regime',]   
+    })
+

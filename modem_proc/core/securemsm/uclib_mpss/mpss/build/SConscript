@@ -1,0 +1,116 @@
+#===============================================================================
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2020 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary
+#
+#-------------------------------------------------------------------------------
+
+import os
+import re
+Import('env')
+env = env.Clone()
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "${BUILD_ROOT}/core/securemsm/uclib_mpss/mpss"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# External depends outside CoreBSP
+#-------------------------------------------------------------------------------
+env.RequireExternalApi([
+   'BREW',
+   'CS',
+   'DSM',
+])
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_API = [
+   'DAL',
+   'DEBUGTOOLS',
+   'HAL',
+   'MPROC',
+   'SECUREMSM',
+   'SERVICES',
+   'UCLIB_PRV',
+   'STORAGE',
+   'SYSTEMDRIVERS',
+   'WIREDCONNECTIVITY',
+   'BOOT',
+   'HWENGINES',
+   'POWER',
+   'UCLIB_MPSS',
+   'UCLIB',
+   'PrngCL',
+   # needs to be last also contains wrong comdef.h
+   'KERNEL',
+   'HWKM'
+]
+
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_API)
+
+SME_PROTECTED_API = [
+                      'SME_SMECOM',
+                    ]
+env.RequireProtectedApi(SME_PROTECTED_API)
+
+#-------------------------------------------------------------------------------
+# Compiler, object, and linker definitions
+#-------------------------------------------------------------------------------
+
+env.Append(ARMCC_CODE = " ${ARM_SPLIT_SECTIONS}")
+env.Replace(ARMLD_NOREMOVE_CMD = "")
+
+env.Append(CPPDEFINES = ['_ARM_', '__arm', 'ARM', 'ARM_BREW_BUILD'])
+env.Append(ARMCC_OPT = ' -EC --loose_implicit_cast ')
+env.Append(ARMCPP_OPT = ' -EC --loose_implicit_cast ')
+if env.has_key('BUILD_BOOT_CHAIN'):
+   env.Append(CPPDEFINES = ['FEATURE_LIBRARY_ONLY'])
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+
+MPSS_UCLIB_SOURCES = ['${BUILDPATH}/ucenv_mpss.c']
+
+UCLIB_LEGACY_MPSS_SOURCES = [ 
+                              '${BUILDPATH}/legacy/ce/src/CeML_wrap.c',
+                              '${BUILDPATH}/legacy/ce/src/CeML_kdf_wrap.c',
+                              '${BUILDPATH}/legacy/ce/src/CeCL_Mss.c',
+                              '${BUILDPATH}/legacy/ce/src/ce_dal_stub.c',
+                              '${BUILDPATH}/legacy/ce/src/ce_hwkm_wrap.c',
+                             ]
+
+MPSS_UCLIB_SOURCES.extend(UCLIB_LEGACY_MPSS_SOURCES)
+
+path = env.RealPath('${BUILD_ROOT}/core/securemsm/uclib_mpss/mpss/legacy/ce/inc2/')
+DEL_FILES = env.FindFiles("*.h", path)
+
+env.CleanPack(['SINGLE_IMAGE', 'CBSP_SINGLE_IMAGE',
+      'MODEM_IMAGE',  'CBSP_MODEM_IMAGE',
+      'APPS_IMAGE',   'CBSP_APPS_IMAGE',
+      'QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE',
+      'MBA_CORE_SW'
+     ], DEL_FILES)
+
+
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+env.AddBinaryLibrary(
+     ['SINGLE_IMAGE', 'CBSP_SINGLE_IMAGE',
+      'MODEM_IMAGE',  'CBSP_MODEM_IMAGE',
+      'APPS_IMAGE',   'CBSP_APPS_IMAGE',
+      'QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE'
+     ],
+      '${BUILDPATH}/CeML',
+      MPSS_UCLIB_SOURCES
+     )

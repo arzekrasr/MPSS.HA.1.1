@@ -1,0 +1,58 @@
+#===============================================================================
+#
+# Modem API wrapper script
+#
+# GENERAL DESCRIPTION
+#    build script to load API's for modem
+#
+# Copyright (c) 2012 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/data.mpss/3.5..2.1/build/datamodem.api#2 $
+#  $DateTime: 2019/10/22 02:53:17 $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 07/23/12   ma      Remove Modem directory
+# 05/03/12   jgr     Add moved public files
+# 07/10/10   enj     Initial revision
+#
+#===============================================================================
+Import('env')
+if env.PathExists('${BUILD_ROOT}/datamodem'):
+   env.Replace(DATAMODEM_ROOT = '${INC_ROOT}/datamodem')
+else:
+   env.Replace(DATAMODEM_ROOT = '${INC_ROOT}/modem/datamodem')
+
+
+env.PublishPublicApi('DATAMODEM',   ["${DATAMODEM_ROOT}/api"])
+env.PublishPublicApi('PUBLIC',      ["${DATAMODEM_ROOT}/api/public"])
+
+
+#remove everything through last line, when modem folder is removed-------------------
+env.PublishRestrictedApi('DATAMODEM',   ["${INC_ROOT}/datamodem/interface/qmimsglib/inc"])
+#env.PublishPublicApi('DATACOMMON',  ["${INC_ROOT}/datamodem/interface/qmimsglib/inc"])
+#env.PublishPublicApi('DATA',        ["${INC_ROOT}/datamodem/interface/qmimsglib/inc"])
+
+if 'USES_MOB' in env:
+  env.PublishRestrictedApi('DATAMODEM',[
+  '${DATAMODEM_ROOT}/tools/tests/wlan/iwlan_s2b/src',
+  '${DATAMODEM_ROOT}/tools/tests/wlan/iwlan_s2b/inc',
+  '${DATAMODEM_ROOT}/tools/tests/wlan/mapcon/src',
+  '${DATAMODEM_ROOT}/tools/tests/wlan/mapcon/inc',
+  ])
+
+env.PublishRestrictedApi('DATAMODEM',   ["${INC_ROOT}/datamodem/api"])
+env.PublishPublicApi('DATAMODEM',       ["${INC_ROOT}/datamodem/api/public"])
+#env.PublishPublicApi('DATA',            ["${INC_ROOT}/modem/datamodem/api/public"])
+#env.PublishPublicApi('DATACOMMON',      ["${INC_ROOT}/modem/datamodem/api/public"])
+
+env.LoadAPIUnits()

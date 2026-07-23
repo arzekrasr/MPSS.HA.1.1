@@ -1,0 +1,52 @@
+#===============================================================================
+#
+# CHIP INFO MBA LIBRARY
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2011-2017 Qualcomm Technologies Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/systemdrivers/chipinfo/mba/build/chipinfo_mba.scons#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#
+#===============================================================================
+
+Import('env')
+env = env.Clone()
+
+#-----------------------------------------------------------------------------
+# Define paths
+#-----------------------------------------------------------------------------
+
+MBA_CHIPINFO_SRC = "../"
+env.VariantDir('${BUILDPATH}', MBA_CHIPINFO_SRC, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# External depends outside CoreBSP
+#-------------------------------------------------------------------------------
+
+env.RequireExternalApi([
+])
+
+#-------------------------------------------------------------------------------
+# Define sources
+#-------------------------------------------------------------------------------
+
+MBA_CHIPINFO_SOURCES = ['${BUILDPATH}/ChipInfoMBA.c']
+
+#-------------------------------------------------------------------------------
+# Add libraries to image
+#-------------------------------------------------------------------------------
+
+env.AddLibrary(
+  ['MBA_CORE_SW'],
+  '${BUILDPATH}/chipinfo_mba',
+  MBA_CHIPINFO_SOURCES )
+

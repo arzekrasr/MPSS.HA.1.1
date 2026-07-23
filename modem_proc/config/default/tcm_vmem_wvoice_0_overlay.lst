@@ -1,0 +1,982 @@
+*( .text.wl1_msim_get_conn_subid .text.cold.wl1_msim_get_conn_subid ) /* hotness=36.66 */
+
+*( .text.l1m_is_ue_in_ftm_mode .text.cold.l1m_is_ue_in_ftm_mode ) /* hotness=34.35 */
+
+*( .text.rflm_ccs_rf_enqueue_task .text.cold.rflm_ccs_rf_enqueue_task ) /* hotness=30.49 */
+
+*( .text.wl1_seq_get_cfn .text.cold.wl1_seq_get_cfn ) /* hotness=25.55 */
+
+*( .text.l1_binsrch_compare_unsigned_byte_word_tgt .text.cold.l1_binsrch_compare_unsigned_byte_word_tgt ) /* hotness=18.43 */
+
+*( .text.os_ThreadIdGet .text.cold.os_ThreadIdGet ) /* hotness=17.45 */
+
+*( .text.rflm_wcdma_txagc_skip_pa_stm .text.cold.rflm_wcdma_txagc_skip_pa_stm ) /* hotness=17.29 */
+
+*( .text.demod_get_hs_serving_fing_tpc_idx .text.cold.demod_get_hs_serving_fing_tpc_idx ) /* hotness=16.71 */
+
+*( .text.srchsetutil_get_set_count .text.cold.srchsetutil_get_set_count ) /* hotness=15.42 */
+
+*( .text.vstmr_wcdma_event_isr .text.cold.vstmr_wcdma_event_isr ) /* hotness=12.92 */
+
+*( .text.STMR_REF_COUNT_DYNAMIC .text.cold.STMR_REF_COUNT_DYNAMIC ) /* hotness=11.62 */
+
+*( .text.hs_get_cur_ul_cfg_ptr .text.cold.hs_get_cur_ul_cfg_ptr ) /* hotness=11.54 */
+
+*( .text.wl1_rxd_get_prim_ant_id .text.cold.wl1_rxd_get_prim_ant_id ) /* hotness=11.35 */
+
+*( .text.vstmr_wcdma_event_service_periodic .text.cold.vstmr_wcdma_event_service_periodic ) /* hotness=10.58 */
+
+*( .text.stmr_status_dump .text.cold.stmr_status_dump ) /* hotness=10.53 */
+
+*( .text.math_ceil .text.cold.math_ceil ) /* hotness=10.51 */
+
+*( .text.wl1_fet_is_dape_enabled_in_fw .text.cold.wl1_fet_is_dape_enabled_in_fw ) /* hotness=10.12 */
+
+*( .text.__rmbd8 .text.cold.__rmbd8 ) /* hotness=9.97 */
+
+*( .text.srch_is_txd_det_pending .text.cold.srch_is_txd_det_pending ) /* hotness=9.79 */
+
+*( .text.rflm_txagc_grfc_pa_reset_config .text.cold.rflm_txagc_grfc_pa_reset_config ) /* hotness=9.67 */
+
+*( .text.__lmbd64 .text.cold.__lmbd64 ) /* hotness=9.21 */
+
+*( .text.rflm_wcdma_tuner_event_proc .text.cold.rflm_wcdma_tuner_event_proc ) /* hotness=8.99 */
+
+*( .text.__rmbd32 .text.cold.__rmbd32 ) /* hotness=8.94 */
+
+*( .text.mcalwcdma_evt_tx_tl_handler .text.cold.mcalwcdma_evt_tx_tl_handler ) /* hotness=8.49 */
+
+*( .text.__lmbd16 .text.cold.__lmbd16 ) /* hotness=8.39 */
+
+*( .text.rlci_get_dl_ctl_blk_ptr_by_rlc_id .text.cold.rlci_get_dl_ctl_blk_ptr_by_rlc_id ) /* hotness=7.88 */
+
+*( .text.stmr_update_event_processing_status .text.cold.stmr_update_event_processing_status ) /* hotness=7.52 */
+
+*( .text.normalize .text.cold.normalize ) /* hotness=7.50 */
+
+*( .text.l1_cm_get_ul_params .text.cold.l1_cm_get_ul_params ) /* hotness=7.31 */
+
+*( .text.srch_eng_to_ecio .text.cold.srch_eng_to_ecio ) /* hotness=7.01 */
+
+*( .text.l1m_get_local_cmd_buf .text.cold.l1m_get_local_cmd_buf ) /* hotness=6.64 */
+
+*( .text.rflm_txagc_callback .text.cold.rflm_txagc_callback ) /* hotness=6.54 */
+
+*( .text.wl1_is_wfw_in_qta_gap .text.cold.wl1_is_wfw_in_qta_gap ) /* hotness=6.44 */
+
+*( .text.wva_int_lock_fn .text.cold.wva_int_lock_fn ) /* hotness=6.25 */
+
+*( .text.compute_tfc_bo .text.cold.compute_tfc_bo ) /* hotness=6.20 */
+
+*( .text.eliminate_tfc_based_on_tti .text.cold.eliminate_tfc_based_on_tti ) /* hotness=5.89 */
+
+*( .text.rflm_wcdma_tx_proc_stable_pwr .text.cold.rflm_wcdma_tx_proc_stable_pwr ) /* hotness=5.57 */
+
+*( .text.l1m_put_local_cmd .text.cold.l1m_put_local_cmd ) /* hotness=5.57 */
+
+*( .text.dl_phch_is_fdpch_enabled .text.cold.dl_phch_is_fdpch_enabled ) /* hotness=5.55 */
+
+*( .text.wenc_update_tx_pwr_mpr_hist_agc .text.cold.wenc_update_tx_pwr_mpr_hist_agc ) /* hotness=5.30 */
+
+*( .text.rlci_chk_dl_reset_pending .text.cold.rlci_chk_dl_reset_pending ) /* hotness=5.23 */
+
+*( .text.wl1_get_profile_point .text.cold.wl1_get_profile_point ) /* hotness=5.17 */
+
+*( .text.wl1ulsar_tx_power_filter .text.cold.wl1ulsar_tx_power_filter ) /* hotness=5.01 */
+
+*( .text.wenc_get_timing_info .text.cold.wenc_get_timing_info ) /* hotness=4.89 */
+
+*( .text.stmr_get_combiner_cfn .text.cold.stmr_get_combiner_cfn ) /* hotness=4.83 */
+
+*( .text.mcalwcdma_dec_query_handle_type_hs .text.cold.mcalwcdma_dec_query_handle_type_hs ) /* hotness=4.75 */
+
+*( .text.dl_cell_check_for_ongoing_td_detection .text.cold.dl_cell_check_for_ongoing_td_detection ) /* hotness=4.68 */
+
+*( .text.wcdma_l1_get_tcb .text.cold.wcdma_l1_get_tcb ) /* hotness=4.62 */
+
+*( .text.srchsetutil_get_base_ptr .text.cold.srchsetutil_get_base_ptr ) /* hotness=4.52 */
+
+*( .text.enc_elmn_tfc_by_rateAdj .text.cold.enc_elmn_tfc_by_rateAdj ) /* hotness=4.50 */
+
+*( .text.dltri_path_db_init .text.cold.dltri_path_db_init ) /* hotness=4.46 */
+
+*( .text.stmr_int2_isr .text.cold.stmr_int2_isr ) /* hotness=4.36 */
+
+*( .text.mdsp_sync_get_sw_cmd_done_counter .text.cold.mdsp_sync_get_sw_cmd_done_counter ) /* hotness=4.33 */
+
+*( .text.wl1_qta_skip_olpc .text.cold.wl1_qta_skip_olpc ) /* hotness=4.28 */
+
+*( .text.wva_int_unlock_fn .text.cold.wva_int_unlock_fn ) /* hotness=4.25 */
+
+*( .text.tlm_get_tx_sys_time .text.cold.tlm_get_tx_sys_time ) /* hotness=4.16 */
+
+*( .text.mcalwcdma_dec_get_cctrch_info_id .text.cold.mcalwcdma_dec_get_cctrch_info_id ) /* hotness=4.12 */
+
+*( .text.math_abs .text.cold.math_abs ) /* hotness=4.12 */
+
+*( .text.wl1_rxd_get_div_ant_id .text.cold.wl1_rxd_get_div_ant_id ) /* hotness=4.00 */
+
+*( .text.srchsched_get_async_step1_srch_timer .text.cold.srchsched_get_async_step1_srch_timer ) /* hotness=4.00 */
+
+*( .text.mcalwcdma_evt_rx_tl_handler .text.cold.mcalwcdma_evt_rx_tl_handler ) /* hotness=3.99 */
+
+*( .text.math_log_base_2_x100 .text.cold.math_log_base_2_x100 ) /* hotness=3.98 */
+
+*( .text.l2_get_release_flag_indicator .text.cold.l2_get_release_flag_indicator ) /* hotness=3.92 */
+
+*( .text.STMR_TX_SYS_TIME_STATUS .text.cold.STMR_TX_SYS_TIME_STATUS ) /* hotness=3.84 */
+
+*( .text.l2_validate_as_id .text.cold.l2_validate_as_id ) /* hotness=3.83 */
+
+*( .text.l1_binsrch .text.cold.l1_binsrch ) /* hotness=3.82 */
+
+*( .text.dlchmgr_get_phch_hdle_idx_from_phch .text.cold.dlchmgr_get_phch_hdle_idx_from_phch ) /* hotness=3.75 */
+
+*( .text.rlci_get_ul_ctl_blk_index_for_rlc_id .text.cold.rlci_get_ul_ctl_blk_index_for_rlc_id ) /* hotness=3.64 */
+
+*( .text.dl_trch_ilpc_debug_logpkt .text.cold.dl_trch_ilpc_debug_logpkt ) /* hotness=3.49 */
+
+*( .text.select_tfc .text.cold.select_tfc ) /* hotness=3.45 */
+
+*( .text.os_ThreadBlockGet .text.cold.os_ThreadBlockGet ) /* hotness=3.40 */
+
+*( .text.mcalwcdma_evt_gen_tl_handler .text.cold.mcalwcdma_evt_gen_tl_handler ) /* hotness=3.27 */
+
+*( .text.rflm_wcdma_txagc_disable_pa_hys .text.cold.rflm_wcdma_txagc_disable_pa_hys ) /* hotness=3.26 */
+
+*( .text.rlc_profile_dump_start .text.cold.rlc_profile_dump_start ) /* hotness=3.19 */
+
+*( .text.wl1_dl_get_curr_tuned_chan .text.cold.wl1_dl_get_curr_tuned_chan ) /* hotness=3.07 */
+
+*( .text.srch_check_if_cell_stuck .text.cold.srch_check_if_cell_stuck ) /* hotness=3.06 */
+
+*( .text.dl_get_sub_id_from_cctrch_idx .text.cold.dl_get_sub_id_from_cctrch_idx ) /* hotness=3.04 */
+
+*( .text.stmr_int0_isr .text.cold.stmr_int0_isr ) /* hotness=2.95 */
+
+*( .text.mcalwcdma_dec_get_crc_result_bits .text.cold.mcalwcdma_dec_get_crc_result_bits ) /* hotness=2.95 */
+
+*( .text.demod_get_comb_fing_rssi .text.cold.demod_get_comb_fing_rssi ) /* hotness=2.84 */
+
+*( .text.srchsetutil_get_serving_cell .text.cold.srchsetutil_get_serving_cell ) /* hotness=2.81 */
+
+*( .text.stmr_get_cntr_src .text.cold.stmr_get_cntr_src ) /* hotness=2.71 */
+
+*( .text.dl_cell_get_carr_idx_from_fing .text.cold.dl_cell_get_carr_idx_from_fing ) /* hotness=2.67 */
+
+*( .text.srchsched_get_full_srch_timer .text.cold.srchsched_get_full_srch_timer ) /* hotness=2.65 */
+
+*( .text.dl_get_trch_enable_state .text.cold.dl_get_trch_enable_state ) /* hotness=2.58 */
+
+*( .text.mcalwcdma_dec_get_tfci_decode_status .text.cold.mcalwcdma_dec_get_tfci_decode_status ) /* hotness=2.50 */
+
+*( .text.wl1_rfm_get_max_tx_pwr_limit .text.cold.wl1_rfm_get_max_tx_pwr_limit ) /* hotness=2.50 */
+
+*( .text.wl1_rfm_get_min_tx_power_val .text.cold.wl1_rfm_get_min_tx_power_val ) /* hotness=2.50 */
+
+*( .text.l1_cm_query_delta_sir_applied_in_tti .text.cold.l1_cm_query_delta_sir_applied_in_tti ) /* hotness=2.50 */
+
+*( .text.STMR_FRAME_REF_STATUS .text.cold.STMR_FRAME_REF_STATUS ) /* hotness=2.42 */
+
+*( .text.rlci_enh_get_am_buffer_status .text.cold.rlci_enh_get_am_buffer_status ) /* hotness=2.36 */
+
+*( .text.tlm_get_wrc_dynamic .text.cold.tlm_get_wrc_dynamic ) /* hotness=2.33 */
+
+*( .text.wl1_rfm_get_max_tx_power_in_rf_sleep .text.cold.wl1_rfm_get_max_tx_power_in_rf_sleep ) /* hotness=2.25 */
+
+*( .text.srchsetutil_get_intlock .text.cold.srchsetutil_get_intlock ) /* hotness=2.25 */
+
+*( .text.dl_cctrch_table_idx_lookup .text.cold.dl_cctrch_table_idx_lookup ) /* hotness=2.25 */
+
+*( .text.srch_carr_active .text.cold.srch_carr_active ) /* hotness=2.19 */
+
+*( .text.wl1_seq_get_sfn .text.cold.wl1_seq_get_sfn ) /* hotness=2.15 */
+
+*( .text.mcalwcdma_dec_free_dob_handle .text.cold.mcalwcdma_dec_free_dob_handle ) /* hotness=2.12 */
+
+*( .text.l1_cm_query_cm_ul .text.cold.l1_cm_query_cm_ul ) /* hotness=2.10 */
+
+*( .text.wl1_is_qta_active .text.cold.wl1_is_qta_active ) /* hotness=2.06 */
+
+*( .text.enc_get_mtpl_minus_tpc_accu_hist .text.cold.enc_get_mtpl_minus_tpc_accu_hist ) /* hotness=2.03 */
+
+*( .text.wenc_update_powerheadroom_and_tfc_restriction .text.cold.wenc_update_powerheadroom_and_tfc_restriction ) /* hotness=2.02 */
+
+*( .text.srchsetutil_get_intfree .text.cold.srchsetutil_get_intfree ) /* hotness=2.00 */
+
+*( .text.srchfachdrx_query_edrx_active .text.cold.srchfachdrx_query_edrx_active ) /* hotness=1.91 */
+
+*( .text.l1m_state_is_fach .text.cold.l1m_state_is_fach ) /* hotness=1.88 */
+
+*( .text.mcalwcdma_dec_get_tf_index .text.cold.mcalwcdma_dec_get_tf_index ) /* hotness=1.88 */
+
+*( .text.mcalwcdma_dec_get_trch_index .text.cold.mcalwcdma_dec_get_trch_index ) /* hotness=1.88 */
+
+*( .text.stmr_int1_isr .text.cold.stmr_int1_isr ) /* hotness=1.86 */
+
+*( .text.dl_tri_get_per_rl_svc .text.cold.dl_tri_get_per_rl_svc ) /* hotness=1.83 */
+
+*( .text.mcalwcdma_dec_get_decode_cfn .text.cold.mcalwcdma_dec_get_decode_cfn ) /* hotness=1.75 */
+
+*( .text.mcalwcdma_dec_get_skipped_decode_status .text.cold.mcalwcdma_dec_get_skipped_decode_status ) /* hotness=1.75 */
+
+*( .text.srch_skip_eval_on_carrier .text.cold.srch_skip_eval_on_carrier ) /* hotness=1.75 */
+
+*( .text.wcdma_accumulate_tx_power .text.cold.wcdma_accumulate_tx_power ) /* hotness=1.73 */
+
+*( .text.eliminate_tfc_based_on_cm .text.cold.eliminate_tfc_based_on_cm ) /* hotness=1.71 */
+
+*( .text.dl_phch_get_spread_factor .text.cold.dl_phch_get_spread_factor ) /* hotness=1.67 */
+
+*( .text.wenc_handle_txpwr_proc_and_meas .text.cold.wenc_handle_txpwr_proc_and_meas ) /* hotness=1.66 */
+
+*( .text.rlc_profile_dump_end .text.cold.rlc_profile_dump_end ) /* hotness=1.64 */
+
+*( .text.rflm_txagc_diag_log_subpacket .text.cold.rflm_txagc_diag_log_subpacket ) /* hotness=1.64 */
+
+*( .text.srch_pn_store_bypass_mode_results .text.cold.srch_pn_store_bypass_mode_results ) /* hotness=1.63 */
+
+*( .text.srchsched_get_nastt_srch_due .text.cold.srchsched_get_nastt_srch_due ) /* hotness=1.60 */
+
+*( .text.mac_ul_get_channel_type .text.cold.mac_ul_get_channel_type ) /* hotness=1.57 */
+
+*( .text.write_trch_cfg1_ram .text.cold.write_trch_cfg1_ram ) /* hotness=1.56 */
+
+*( .text.rlc_ul_enh_buffer_status .text.cold.rlc_ul_enh_buffer_status ) /* hotness=1.51 */
+
+*( .text.math_floor_64 .text.cold.math_floor_64 ) /* hotness=1.51 */
+
+*( .text.rfm_wcdma_log_agc .text.cold.rfm_wcdma_log_agc ) /* hotness=1.50 */
+
+*( .text.rlci_get_ul_ctl_blk_ptr_by_rlc_id .text.cold.rlci_get_ul_ctl_blk_ptr_by_rlc_id ) /* hotness=1.50 */
+
+*( .text.eliminate_tfc_based_on_ue_tx_pwr .text.cold.eliminate_tfc_based_on_ue_tx_pwr ) /* hotness=1.47 */
+
+*( .text.STMR_COMBINER_COUNT_STATUS .text.cold.STMR_COMBINER_COUNT_STATUS ) /* hotness=1.43 */
+
+*( .text.dl_phch_get_pilot_bits .text.cold.dl_phch_get_pilot_bits ) /* hotness=1.43 */
+
+*( .text.dl_phch_get_slot_format_idx .text.cold.dl_phch_get_slot_format_idx ) /* hotness=1.43 */
+
+*( .text.dl_get_dpch_tpc_bits .text.cold.dl_get_dpch_tpc_bits ) /* hotness=1.43 */
+
+*( .text.wl1_rfm_set_txfreezeaccum .text.cold.wl1_rfm_set_txfreezeaccum ) /* hotness=1.42 */
+
+*( .text.mdsp_wcdma_l1_execute_event_handler .text.cold.mdsp_wcdma_l1_execute_event_handler ) /* hotness=1.40 */
+
+*( .text.rflm_dm_get_txagc_data .text.cold.rflm_dm_get_txagc_data ) /* hotness=1.39 */
+
+*( .text.eulsg_capture_timing_info .text.cold.eulsg_capture_timing_info ) /* hotness=1.39 */
+
+*( .text.l1m_query_rel5_supported .text.cold.l1m_query_rel5_supported ) /* hotness=1.38 */
+
+*( .text.wl1_rfm_get_tx_agc_val .text.cold.wl1_rfm_get_tx_agc_val ) /* hotness=1.38 */
+
+*( .text.dl_query_dch_cctrch_loopback_status .text.cold.dl_query_dch_cctrch_loopback_status ) /* hotness=1.35 */
+
+*( .text.num_set_bits8 .text.cold.num_set_bits8 ) /* hotness=1.33 */
+
+*( .text.euledpch_uph_meas_update .text.cold.euledpch_uph_meas_update ) /* hotness=1.32 */
+
+*( .text.wva_map_vocoder_type_wcdma_to_vs .text.cold.wva_map_vocoder_type_wcdma_to_vs ) /* hotness=1.26 */
+
+*( .text.mcalwcdma_dec_tbset_decode_done_cb .text.cold.mcalwcdma_dec_tbset_decode_done_cb ) /* hotness=1.26 */
+
+*( .text.rlc_get_fc_ptr .text.cold.rlc_get_fc_ptr ) /* hotness=1.25 */
+
+*( .text.wva_thread_lock_fn .text.cold.wva_thread_lock_fn ) /* hotness=1.25 */
+
+*( .text.tlm_get_align_cntr .text.cold.tlm_get_align_cntr ) /* hotness=1.25 */
+
+*( .text.dl_tri_get_carr_idx_from_fing .text.cold.dl_tri_get_carr_idx_from_fing ) /* hotness=1.23 */
+
+*( .text.srch_pn_add_bypass_srch_eng .text.cold.srch_pn_add_bypass_srch_eng ) /* hotness=1.22 */
+
+*( .text.rlci_enh_get_data_num_bytes .text.cold.rlci_enh_get_data_num_bytes ) /* hotness=1.22 */
+
+*( .text.dl_tri_get_finger_end_idx .text.cold.dl_tri_get_finger_end_idx ) /* hotness=1.20 */
+
+*( .text.dl_tri_get_finger_start_idx .text.cold.dl_tri_get_finger_start_idx ) /* hotness=1.20 */
+
+*( .text.L2_ACQ_UL_LW_UNLOCK .text.cold.L2_ACQ_UL_LW_UNLOCK ) /* hotness=1.17 */
+
+*( .text.wva_thread_unlock_fn .text.cold.wva_thread_unlock_fn ) /* hotness=1.17 */
+
+*( .text.dec_free_status_handle .text.cold.dec_free_status_handle ) /* hotness=1.16 */
+
+*( .text.srch_get_rounded_rscp .text.cold.srch_get_rounded_rscp ) /* hotness=1.16 */
+
+*( .text.dl_get_psc_for_cell_db_idx .text.cold.dl_get_psc_for_cell_db_idx ) /* hotness=1.15 */
+
+*( .text.dl_query_cctrcht_btfd_type .text.cold.dl_query_cctrcht_btfd_type ) /* hotness=1.15 */
+
+*( .text.dl_trch_bler_info_update_w_tb_info .text.cold.dl_trch_bler_info_update_w_tb_info ) /* hotness=1.14 */
+
+*( .text.hs_is_hsdpa_active .text.cold.hs_is_hsdpa_active ) /* hotness=1.14 */
+
+*( .text.wl1_rxd_handle_olpc_qual_meas_update .text.cold.wl1_rxd_handle_olpc_qual_meas_update ) /* hotness=1.14 */
+
+*( .text.cfcm_cfg_cpu_monitor_client_cmd_status .text.cold.cfcm_cfg_cpu_monitor_client_cmd_status ) /* hotness=1.13 */
+
+*( .text.wl1_preparing_for_qta .text.cold.wl1_preparing_for_qta ) /* hotness=1.12 */
+
+*( .text.wl1_dsr_state_machine_active .text.cold.wl1_dsr_state_machine_active ) /* hotness=1.12 */
+
+*( .text.__rmbd16 .text.cold.__rmbd16 ) /* hotness=1.12 */
+
+*( .text.dl_cell_get_alloc_cell_id_bmsk .text.cold.dl_cell_get_alloc_cell_id_bmsk ) /* hotness=1.11 */
+
+*( .text.mcalwcdma_is_srch_abort_pending .text.cold.mcalwcdma_is_srch_abort_pending ) /* hotness=1.10 */
+
+*( .text.wl1_pwr_logpkt_upd_decoder_type .text.cold.wl1_pwr_logpkt_upd_decoder_type ) /* hotness=1.09 */
+
+*( .text.demod_is_hs_only_tpc_enabled_by_nv .text.cold.demod_is_hs_only_tpc_enabled_by_nv ) /* hotness=1.06 */
+
+*( .text.dl_trblk_crc_status_rpt .text.cold.dl_trblk_crc_status_rpt ) /* hotness=1.05 */
+
+*( .text.dl_phch_get_cltd_enable_status .text.cold.dl_phch_get_cltd_enable_status ) /* hotness=1.05 */
+
+*( .text.enc_has_dpch_done_pcp .text.cold.enc_has_dpch_done_pcp ) /* hotness=1.05 */
+
+*( .text.mac_compute_pdus_from_rlc_status .text.cold.mac_compute_pdus_from_rlc_status ) /* hotness=1.02 */
+
+*( .text.srchsched_get_aset_pn_cnt .text.cold.srchsched_get_aset_pn_cnt ) /* hotness=1.00 */
+
+*( .text.srchsched_get_nset_pn_cnt .text.cold.srchsched_get_nset_pn_cnt ) /* hotness=1.00 */
+
+*( .text.srchsched_get_pn_set_invalidated .text.cold.srchsched_get_pn_set_invalidated ) /* hotness=1.00 */
+
+*( .text.mcalwcdma_wenc_phychan_tx_init .text.cold.mcalwcdma_wenc_phychan_tx_init ) /* hotness=0.96 */
+
+*( .text.mdsp_wcdma_l1_event_isr_handler .text.cold.mdsp_wcdma_l1_event_isr_handler ) /* hotness=0.96 */
+
+*( .text.rlc_dl_set_cipher_logging .text.cold.rlc_dl_set_cipher_logging ) /* hotness=0.95 */
+
+*( .text.srchsetutil_get_aset_count_c0 .text.cold.srchsetutil_get_aset_count_c0 ) /* hotness=0.93 */
+
+*( .text.L2_ACQ_UL_LW_LOCK .text.cold.L2_ACQ_UL_LW_LOCK ) /* hotness=0.93 */
+
+*( .text.srch_check_if_any_srch_ongoing .text.cold.srch_check_if_any_srch_ongoing ) /* hotness=0.93 */
+
+*( .text.mcalwcdma_wenc_erama_write_init .text.cold.mcalwcdma_wenc_erama_write_init ) /* hotness=0.93 */
+
+*( .text.srch_put_attenuation_in_ecio_val .text.cold.srch_put_attenuation_in_ecio_val ) /* hotness=0.91 */
+
+*( .text.tlm_get_aligned_cell_psc_and_ch_off .text.cold.tlm_get_aligned_cell_psc_and_ch_off ) /* hotness=0.91 */
+
+*( .text.ul_rm_parms_calc .text.cold.ul_rm_parms_calc ) /* hotness=0.89 */
+
+*( .text.wl1_dl_carrcfg_is_multicarrier_configured .text.cold.wl1_dl_carrcfg_is_multicarrier_configured ) /* hotness=0.89 */
+
+*( .text.mcalwcdma_dec_free_status_fifo .text.cold.mcalwcdma_dec_free_status_fifo ) /* hotness=0.89 */
+
+*( .text.dl_olpc_check_for_winddown .text.cold.dl_olpc_check_for_winddown ) /* hotness=0.86 */
+
+*( .text.dl_phch_stmr_ctr_tt_handler .text.cold.dl_phch_stmr_ctr_tt_handler ) /* hotness=0.85 */
+
+*( .text.srchcm_get_cur_gsm_rssi_meas_state .text.cold.srchcm_get_cur_gsm_rssi_meas_state ) /* hotness=0.85 */
+
+*( .text.build_ul_tblks .text.cold.build_ul_tblks ) /* hotness=0.85 */
+
+*( .text.fill_eram_ctl_buf .text.cold.fill_eram_ctl_buf ) /* hotness=0.84 */
+
+*( .text.dl_phychan_lookup .text.cold.dl_phychan_lookup ) /* hotness=0.83 */
+
+*( .text.dl_tri_is_hs_enabled .text.cold.dl_tri_is_hs_enabled ) /* hotness=0.83 */
+
+*( .text.rxd_cap_meas_update .text.cold.rxd_cap_meas_update ) /* hotness=0.82 */
+
+*( .text.mcalwcdma_dec_decode_done_isr_handler_cb .text.cold.mcalwcdma_dec_decode_done_isr_handler_cb ) /* hotness=0.81 */
+
+*( .text.tlm_get_cfn_from_cfn_wrc_diff .text.cold.tlm_get_cfn_from_cfn_wrc_diff ) /* hotness=0.81 */
+
+*( .text.dl_dec_maint_event_handler .text.cold.dl_dec_maint_event_handler ) /* hotness=0.81 */
+
+*( .text.mcalwcdma_dec_get_trch_is_voice .text.cold.mcalwcdma_dec_get_trch_is_voice ) /* hotness=0.78 */
+
+*( .text.mcalwcdma_dec_update_tfci_stat_logpkt .text.cold.mcalwcdma_dec_update_tfci_stat_logpkt ) /* hotness=0.75 */
+
+*( .text.wl1_rfm_log_agc .text.cold.wl1_rfm_log_agc ) /* hotness=0.75 */
+
+*( .text.srchsched_increment_nset_pn_cnt .text.cold.srchsched_increment_nset_pn_cnt ) /* hotness=0.75 */
+
+*( .text.l1m_voice_call_only_active .text.cold.l1m_voice_call_only_active ) /* hotness=0.75 */
+
+*( .text.srchsched_increment_aset_pn_cnt .text.cold.srchsched_increment_aset_pn_cnt ) /* hotness=0.75 */
+
+*( .text.mcalwcdma_dec_set_crc_oride_status .text.cold.mcalwcdma_dec_set_crc_oride_status ) /* hotness=0.75 */
+
+*( .text.dl_tri_per_rl_triage_get_ref_fing .text.cold.dl_tri_per_rl_triage_get_ref_fing ) /* hotness=0.75 */
+
+*( .text.eliminate_tfc_based_on_bo .text.cold.eliminate_tfc_based_on_bo ) /* hotness=0.75 */
+
+*( .text.enc_get_data_dch .text.cold.enc_get_data_dch ) /* hotness=0.74 */
+
+*( .text.wenc_update_num_active_trch .text.cold.wenc_update_num_active_trch ) /* hotness=0.73 */
+
+*( .text.rxd_meas_logging_update .text.cold.rxd_meas_logging_update ) /* hotness=0.71 */
+
+*( .text.wl1_pwr_logpkt_upd_fet_slots .text.cold.wl1_pwr_logpkt_upd_fet_slots ) /* hotness=0.71 */
+
+*( .text.srchmeas_get_filt_idx .text.cold.srchmeas_get_filt_idx ) /* hotness=0.71 */
+
+*( .text.dl_dch_maint_event_handler .text.cold.dl_dch_maint_event_handler ) /* hotness=0.71 */
+
+*( .text.cfcm_cpu_monitor_process_load_percentage .text.cold.cfcm_cpu_monitor_process_load_percentage ) /* hotness=0.70 */
+
+*( .text.mcalwcdma_srch_get_srch_results .text.cold.mcalwcdma_srch_get_srch_results ) /* hotness=0.70 */
+
+*( .text.stmr_get_current_time .text.cold.stmr_get_current_time ) /* hotness=0.70 */
+
+*( .text.rlci_enh_get_status_num_bytes .text.cold.rlci_enh_get_status_num_bytes ) /* hotness=0.70 */
+
+*( .text.rlci_get_tm_buffer_status .text.cold.rlci_get_tm_buffer_status ) /* hotness=0.69 */
+
+*( .text.wva_process_wcdma_l1_vfr_event .text.cold.wva_process_wcdma_l1_vfr_event ) /* hotness=0.68 */
+
+*( .text.rlci_dl_am_base_timer_handler .text.cold.rlci_dl_am_base_timer_handler ) /* hotness=0.68 */
+
+*( .text.srchcpcdrx_check_if_searches_are_programmed .text.cold.srchcpcdrx_check_if_searches_are_programmed ) /* hotness=0.68 */
+
+*( .text.srch_hho_intraf_timing_known_hho_prog .text.cold.srch_hho_intraf_timing_known_hho_prog ) /* hotness=0.67 */
+
+*( .text.srchcm_update_time_counter .text.cold.srchcm_update_time_counter ) /* hotness=0.65 */
+
+*( .text.mac_eul_tti_is_2ms .text.cold.mac_eul_tti_is_2ms ) /* hotness=0.65 */
+
+*( .text.wl1_get_xo_async_read_buf .text.cold.wl1_get_xo_async_read_buf ) /* hotness=0.65 */
+
+*( .text.mdsp_sync_send_cmd .text.cold.mdsp_sync_send_cmd ) /* hotness=0.65 */
+
+*( .text.srchevt_periodic_meas_reporting_check .text.cold.srchevt_periodic_meas_reporting_check ) /* hotness=0.64 */
+
+*( .text.enc_get_data .text.cold.enc_get_data ) /* hotness=0.64 */
+
+*( .text.dl_cell_get_carr_idx_from_cell_db_idx .text.cold.dl_cell_get_carr_idx_from_cell_db_idx ) /* hotness=0.64 */
+
+*( .text.attach_mac_parameters .text.cold.attach_mac_parameters ) /* hotness=0.63 */
+
+*( .text.srch_get_curr_freq .text.cold.srch_get_curr_freq ) /* hotness=0.63 */
+
+*( .text.dlchmgr_get_cctrch_idx_idx_from_phch .text.cold.dlchmgr_get_cctrch_idx_idx_from_phch ) /* hotness=0.63 */
+
+*( .text.srchsched_set_async_step1_srch_timer .text.cold.srchsched_set_async_step1_srch_timer ) /* hotness=0.62 */
+
+*( .text.mcalwcdma_q1_srch_done_isr .text.cold.mcalwcdma_q1_srch_done_isr ) /* hotness=0.62 */
+
+*( .text.wl1_hsdrx_ctrl_access_last_decoded_subfr_data .text.cold.wl1_hsdrx_ctrl_access_last_decoded_subfr_data ) /* hotness=0.62 */
+
+*( .text.rlci_get_um_buffer_status .text.cold.rlci_get_um_buffer_status ) /* hotness=0.62 */
+
+*( .text.enc_accu_ul_dpch_pwr_info_sample .text.cold.enc_accu_ul_dpch_pwr_info_sample ) /* hotness=0.62 */
+
+*( .text.srch_heartbeat_event_handler_sched .text.cold.srch_heartbeat_event_handler_sched ) /* hotness=0.61 */
+
+*( .text.l1m_free_local_cmd_buf .text.cold.l1m_free_local_cmd_buf ) /* hotness=0.60 */
+
+*( .text.wl1_cxm_get_cxm_client_id .text.cold.wl1_cxm_get_cxm_client_id ) /* hotness=0.59 */
+
+*( .text.mcalwcdma_evt_tx_mvs_timing_evt_handler .text.cold.mcalwcdma_evt_tx_mvs_timing_evt_handler ) /* hotness=0.59 */
+
+*( .text.tlm_get_rxtl_sfn_and_wrc .text.cold.tlm_get_rxtl_sfn_and_wrc ) /* hotness=0.59 */
+
+*( .text.wenc_build_frame_indication_to_mac .text.cold.wenc_build_frame_indication_to_mac ) /* hotness=0.59 */
+
+*( .text.wcdma_log_alloc .text.cold.wcdma_log_alloc ) /* hotness=0.57 */
+
+*( .text.STMR_GET_TX_TTI_COUNT_STATUS .text.cold.STMR_GET_TX_TTI_COUNT_STATUS ) /* hotness=0.57 */
+
+*( .text.srchsched_is_step1_srch_due_in_intraf_mode .text.cold.srchsched_is_step1_srch_due_in_intraf_mode ) /* hotness=0.57 */
+
+*( .text.wenc_enqueue_internal_meas_cmd .text.cold.wenc_enqueue_internal_meas_cmd ) /* hotness=0.56 */
+
+*( .text.wenc_enqueue_txpwr_sar_filtering_cmd .text.cold.wenc_enqueue_txpwr_sar_filtering_cmd ) /* hotness=0.56 */
+
+*( .text.demod_is_hs_only_tpc_mode_on .text.cold.demod_is_hs_only_tpc_mode_on ) /* hotness=0.56 */
+
+*( .text.proc_build_ul_frame_ind .text.cold.proc_build_ul_frame_ind ) /* hotness=0.56 */
+
+*( .text.tlm_get_snapshot .text.cold.tlm_get_snapshot ) /* hotness=0.56 */
+
+*( .text.l2_dl_wait .text.cold.l2_dl_wait ) /* hotness=0.56 */
+
+*( .text.mcalwcdma_wenc_write_trch_cfg1_ram .text.cold.mcalwcdma_wenc_write_trch_cfg1_ram ) /* hotness=0.55 */
+
+*( .text.srchcpcdrx_log_srch_stop .text.cold.srchcpcdrx_log_srch_stop ) /* hotness=0.55 */
+
+*( .text.dl_phch_get_hwch_from_handle .text.cold.dl_phch_get_hwch_from_handle ) /* hotness=0.54 */
+
+*( .text.hs_get_mc_state .text.cold.hs_get_mc_state ) /* hotness=0.54 */
+
+*( .text.l1m_process_local_cmd .text.cold.l1m_process_local_cmd ) /* hotness=0.54 */
+
+*( .text.rxd_qual_meas_update .text.cold.rxd_qual_meas_update ) /* hotness=0.54 */
+
+*( .text.msgri_rex_send .text.cold.msgri_rex_send ) /* hotness=0.53 */
+
+*( .text.srch_pn_add_unique_cells_for_srch .text.cold.srch_pn_add_unique_cells_for_srch ) /* hotness=0.52 */
+
+*( .text.srchsched_handle_srch_done_cmd .text.cold.srchsched_handle_srch_done_cmd ) /* hotness=0.52 */
+
+*( .text.mac_update_ciphering_params .text.cold.mac_update_ciphering_params ) /* hotness=0.52 */
+
+*( .text.wenc_dpdch_start_frame_reached_after_pcp .text.cold.wenc_dpdch_start_frame_reached_after_pcp ) /* hotness=0.51 */
+
+*( .text.wl1_dsr_controller .text.cold.wl1_dsr_controller ) /* hotness=0.51 */
+
+*( .text.euledpch_write_mpr_bins_to_fw .text.cold.euledpch_write_mpr_bins_to_fw ) /* hotness=0.50 */
+
+*( .text.STMR_TX_SYS_TIME_FULL_SEG_STATUS .text.cold.STMR_TX_SYS_TIME_FULL_SEG_STATUS ) /* hotness=0.50 */
+
+*( .text.wl1_in_frame_after_qta .text.cold.wl1_in_frame_after_qta ) /* hotness=0.50 */
+
+*( .text.wenc_update_radio_frame_number .text.cold.wenc_update_radio_frame_number ) /* hotness=0.50 */
+
+*( .text.dl_trblk_header_read_event_handler .text.cold.dl_trblk_header_read_event_handler ) /* hotness=0.50 */
+
+*( .text.srch_find_earliest_path .text.cold.srch_find_earliest_path ) /* hotness=0.49 */
+
+*( .text.l1_phy_ul_build_frame_ind .text.cold.l1_phy_ul_build_frame_ind ) /* hotness=0.48 */
+
+*( .text.wl1_rfm_populate_agc_params .text.cold.wl1_rfm_populate_agc_params ) /* hotness=0.48 */
+
+*( .text.wl1_update_modem_power_stats .text.cold.wl1_update_modem_power_stats ) /* hotness=0.48 */
+
+*( .text.wva_wcdma_event_cb .text.cold.wva_wcdma_event_cb ) /* hotness=0.47 */
+
+*( .text.mcalwcdma_check_if_srch_is_issued .text.cold.mcalwcdma_check_if_srch_is_issued ) /* hotness=0.46 */
+
+*( .text.dltri_get_strongest_fing .text.cold.dltri_get_strongest_fing ) /* hotness=0.45 */
+
+*( .text.mcalwcdma_is_srch_queue_active .text.cold.mcalwcdma_is_srch_queue_active ) /* hotness=0.45 */
+
+*( .text.event_sorted_list_iter_get .text.cold.event_sorted_list_iter_get ) /* hotness=0.45 */
+
+*( .text.rlc_enh_hs_rach_check_rach_trigger .text.cold.rlc_enh_hs_rach_check_rach_trigger ) /* hotness=0.44 */
+
+*( .text.wl1_ul_query_qta_manager .text.cold.wl1_ul_query_qta_manager ) /* hotness=0.44 */
+
+*( .text.rflm_wcdma_txagc_diag_log_subpacket .text.cold.rflm_wcdma_txagc_diag_log_subpacket ) /* hotness=0.43 */
+
+*( .text.calc_dbm_x10_frm_linear .text.cold.calc_dbm_x10_frm_linear ) /* hotness=0.43 */
+
+*( .text.wl1ulsar_tx_power_report .text.cold.wl1ulsar_tx_power_report ) /* hotness=0.43 */
+
+*( .text.srch_get_metric_for_cell_info .text.cold.srch_get_metric_for_cell_info ) /* hotness=0.43 */
+
+*( .text.srch_grow_filter .text.cold.srch_grow_filter ) /* hotness=0.42 */
+
+*( .text.wl1_dsr_qual_meas_update .text.cold.wl1_dsr_qual_meas_update ) /* hotness=0.42 */
+
+*( .text.geran_tcb_read .text.cold.geran_tcb_read ) /* hotness=0.41 */
+
+*( .text.srch_get_rxagc_from_upd_rf_api .text.cold.srch_get_rxagc_from_upd_rf_api ) /* hotness=0.41 */
+
+*( .text.srchcrutils_is_resel_in_progress .text.cold.srchcrutils_is_resel_in_progress ) /* hotness=0.41 */
+
+*( .text.srchsched_intraf_mode_srch_scheduler .text.cold.srchsched_intraf_mode_srch_scheduler ) /* hotness=0.41 */
+
+*( .text.enc_set_ul_maint_event_parameters .text.cold.enc_set_ul_maint_event_parameters ) /* hotness=0.40 */
+
+*( .text.dl_trblk_crc_status_cmd .text.cold.dl_trblk_crc_status_cmd ) /* hotness=0.40 */
+
+*( .text.l2_ul_wait .text.cold.l2_ul_wait ) /* hotness=0.40 */
+
+*( .text.tlm_get_rx_tl_cfn .text.cold.tlm_get_rx_tl_cfn ) /* hotness=0.40 */
+
+*( .text.wenc_validate_ul_state .text.cold.wenc_validate_ul_state ) /* hotness=0.40 */
+
+*( .text.ul_query_cm_tfcs_restriction .text.cold.ul_query_cm_tfcs_restriction ) /* hotness=0.40 */
+
+*( .text.srchdch_aset_filt_for_sir_target .text.cold.srchdch_aset_filt_for_sir_target ) /* hotness=0.39 */
+
+*( .text.dl_olpc_report_channel_crc_status .text.cold.dl_olpc_report_channel_crc_status ) /* hotness=0.38 */
+
+*( .text.wcdma_l1_task .text.cold.wcdma_l1_task ) /* hotness=0.38 */
+
+*( .text.srch_log_rssi_for_avg .text.cold.srch_log_rssi_for_avg ) /* hotness=0.37 */
+
+*( .text.wl1_msim_check_fw_app_status .text.cold.wl1_msim_check_fw_app_status ) /* hotness=0.36 */
+
+*( .text.wl1_cme_update_schic_logging .text.cold.wl1_cme_update_schic_logging ) /* hotness=0.36 */
+
+*( .text.getsqrt .text.cold.getsqrt ) /* hotness=0.36 */
+
+*( .text.srchsetutil_get_base_aset_ptr_c0 .text.cold.srchsetutil_get_base_aset_ptr_c0 ) /* hotness=0.35 */
+
+*( .text.wl1_demback_ext_update_logging .text.cold.wl1_demback_ext_update_logging ) /* hotness=0.35 */
+
+*( .text.dl_set_olpc_target_val .text.cold.dl_set_olpc_target_val ) /* hotness=0.34 */
+
+*( .text.wl1_query_qta_activity .text.cold.wl1_query_qta_activity ) /* hotness=0.34 */
+
+*( .text.dl_dec_tsn_q_intlock .text.cold.dl_dec_tsn_q_intlock ) /* hotness=0.33 */
+
+*( .text.rlci_am_base_timer_cb .text.cold.rlci_am_base_timer_cb ) /* hotness=0.33 */
+
+*( .text.srch_mcal_whl1_status_cb .text.cold.srch_mcal_whl1_status_cb ) /* hotness=0.33 */
+
+*( .text.srch_enable_ops_sanity_chk .text.cold.srch_enable_ops_sanity_chk ) /* hotness=0.32 */
+
+*( .text.rlci_ul_am_base_timer_handler .text.cold.rlci_ul_am_base_timer_handler ) /* hotness=0.32 */
+
+*( .text.ul_sf_calc .text.cold.ul_sf_calc ) /* hotness=0.31 */
+
+*( .text.srch_get_rxagc .text.cold.srch_get_rxagc ) /* hotness=0.31 */
+
+*( .text.mdsp_sync_cmd_done_isr .text.cold.mdsp_sync_cmd_done_isr ) /* hotness=0.30 */
+
+*( .text.wl1_cme_update_eq_logging .text.cold.wl1_cme_update_eq_logging ) /* hotness=0.30 */
+
+*( .text.enchs_upload_beta_table_to_mdsp .text.cold.enchs_upload_beta_table_to_mdsp ) /* hotness=0.30 */
+
+*( .text.srchcpcdrx_log_list_srch_start .text.cold.srchcpcdrx_log_list_srch_start ) /* hotness=0.30 */
+
+*( .text.srchdch_filt_idx_for_interf_irat_meas .text.cold.srchdch_filt_idx_for_interf_irat_meas ) /* hotness=0.29 */
+
+*( .text.mcalwcdma_srch_update_pn_sync_parms .text.cold.mcalwcdma_srch_update_pn_sync_parms ) /* hotness=0.29 */
+
+*( .text.demod_set_tpc_threshold .text.cold.demod_set_tpc_threshold ) /* hotness=0.29 */
+
+*( .text.write_trch_cfg0_ram .text.cold.write_trch_cfg0_ram ) /* hotness=0.29 */
+
+*( .text.wenc_enable_ul_tx_wrapper .text.cold.wenc_enable_ul_tx_wrapper ) /* hotness=0.29 */
+
+*( .text.srchdch_calc_ecio_rscp_pathloss_mult_filter .text.cold.srchdch_calc_ecio_rscp_pathloss_mult_filter ) /* hotness=0.29 */
+
+*( .text.wl1_dl_get_curr_tune_chan_rx_freq_kHz .text.cold.wl1_dl_get_curr_tune_chan_rx_freq_kHz ) /* hotness=0.28 */
+
+*( .text.pick_tfc_with_highest_bo .text.cold.pick_tfc_with_highest_bo ) /* hotness=0.28 */
+
+*( .text.srchdch_aset_cset_srch_done .text.cold.srchdch_aset_cset_srch_done ) /* hotness=0.27 */
+
+*( .text.wva_map_vocamr_codec_mode_wcdma_to_vs .text.cold.wva_map_vocamr_codec_mode_wcdma_to_vs ) /* hotness=0.27 */
+
+*( .text.srch_send_cmd_for_rxd_cb .text.cold.srch_send_cmd_for_rxd_cb ) /* hotness=0.26 */
+
+*( .text.srchsched_issue_pn_search_to_mcal .text.cold.srchsched_issue_pn_search_to_mcal ) /* hotness=0.26 */
+
+*( .text.wenc_perform_cleanup .text.cold.wenc_perform_cleanup ) /* hotness=0.26 */
+
+*( .text._ZN16rf_script_buffer25get_rffe_transaction_timeEth26rf_buffer_transaction_typeh .text.cold._ZN16rf_script_buffer25get_rffe_transaction_timeEth26rf_buffer_transaction_typeh ) /* hotness=0.26 */
+
+*( .text.srch_pn_get_result .text.cold.srch_pn_get_result ) /* hotness=0.26 */
+
+*( .text.srchdch_sort_prim_neighbors_for_qice .text.cold.srchdch_sort_prim_neighbors_for_qice ) /* hotness=0.25 */
+
+*( .text.msgr_rex_free_msg_buf .text.cold.msgr_rex_free_msg_buf ) /* hotness=0.25 */
+
+*( .text.dl_dec_tsn_q_intfree .text.cold.dl_dec_tsn_q_intfree ) /* hotness=0.25 */
+
+*( .text.mcalwcdma_demod_get_freqcommon .text.cold.mcalwcdma_demod_get_freqcommon ) /* hotness=0.25 */
+
+*( .text.batt_npa_send_notification .text.cold.batt_npa_send_notification ) /* hotness=0.25 */
+
+*( .text.wl1_trm_carrier_aggregation_on .text.cold.wl1_trm_carrier_aggregation_on ) /* hotness=0.25 */
+
+*( .text.wl1_rxd_get_pch_f3_enabled .text.cold.wl1_rxd_get_pch_f3_enabled ) /* hotness=0.25 */
+
+*( .text.srch_get_measurement_status .text.cold.srch_get_measurement_status ) /* hotness=0.25 */
+
+*( .text.srchcpcdrx_set_step1_nn_parameters .text.cold.srchcpcdrx_set_step1_nn_parameters ) /* hotness=0.25 */
+
+*( .text.event_sorted_list_iter_next .text.cold.event_sorted_list_iter_next ) /* hotness=0.25 */
+
+*( .text._ZN26rfcommon_atuner_next_state17set_scenario_typeE36rfcommon_atuner_next_state_scen_type .text.cold._ZN26rfcommon_atuner_next_state17set_scenario_typeE36rfcommon_atuner_next_state_scen_type ) /* hotness=0.25 */
+
+*( .text._ZN3rfaC2Ev .text.cold._ZN3rfaC2Ev ) /* hotness=0.25 */
+
+*( .text.lmtsmgr_notify_tech_plimit .text.cold.lmtsmgr_notify_tech_plimit ) /* hotness=0.24 */
+
+*( .text.srchdch_proc_acset_srch .text.cold.srchdch_proc_acset_srch ) /* hotness=0.24 */
+
+*( .text.enc_ul_maint_event_handler .text.cold.enc_ul_maint_event_handler ) /* hotness=0.24 */
+
+*( .text.wcdma_periodic_stat_log_update .text.cold.wcdma_periodic_stat_log_update ) /* hotness=0.24 */
+
+*( .text.srch_combine_path_engy .text.cold.srch_combine_path_engy ) /* hotness=0.24 */
+
+*( .text.mcalwcdma_srch_do_srch_from_sched .text.cold.mcalwcdma_srch_do_srch_from_sched ) /* hotness=0.24 */
+
+*( .text.srchsched_proc_pn_srch_results .text.cold.srchsched_proc_pn_srch_results ) /* hotness=0.24 */
+
+*( .text.srch_determine_rxd_mode .text.cold.srch_determine_rxd_mode ) /* hotness=0.23 */
+
+*( .text.lmtsmgr_handle_tech_power_update .text.cold.lmtsmgr_handle_tech_power_update ) /* hotness=0.23 */
+
+*( .text.dl_tri_is_any_fing_has_aset_service .text.cold.dl_tri_is_any_fing_has_aset_service ) /* hotness=0.23 */
+
+*( .text.srchsched_is_pn_srch_due_in_intraf_mode .text.cold.srchsched_is_pn_srch_due_in_intraf_mode ) /* hotness=0.23 */
+
+*( .text.wenc_rf_prep_temp_comp .text.cold.wenc_rf_prep_temp_comp ) /* hotness=0.22 */
+
+*( .text.write_erama_data .text.cold.write_erama_data ) /* hotness=0.22 */
+
+*( .text.rfcommon_atuner_acknowledge_script .text.cold.rfcommon_atuner_acknowledge_script ) /* hotness=0.22 */
+
+*( .text.lmtsmgr_task .text.cold.lmtsmgr_task ) /* hotness=0.22 */
+
+*( .text.wl1m_execute_timeout_hldr .text.cold.wl1m_execute_timeout_hldr ) /* hotness=0.22 */
+
+*( .text.mcalwcdma_demod_update_combiner_threshold .text.cold.mcalwcdma_demod_update_combiner_threshold ) /* hotness=0.21 */
+
+*( .text._ZN23rfcommon_atuner_manager18acknowledge_scriptEm .text.cold._ZN23rfcommon_atuner_manager18acknowledge_scriptEm ) /* hotness=0.21 */
+
+*( .text.rf_buffer_get_script_ptr .text.cold.rf_buffer_get_script_ptr ) /* hotness=0.21 */
+
+*( .text.wl1_rxd_ctrl_cmd_handler .text.cold.wl1_rxd_ctrl_cmd_handler ) /* hotness=0.21 */
+
+*( .text.ul_pre_rm_bits .text.cold.ul_pre_rm_bits ) /* hotness=0.21 */
+
+*( .text.lmtsmgr_task_check_dog .text.cold.lmtsmgr_task_check_dog ) /* hotness=0.21 */
+
+*( .text.srch_list_win_ctr .text.cold.srch_list_win_ctr ) /* hotness=0.21 */
+
+*( .text.srch_log_srch_result_pn .text.cold.srch_log_srch_result_pn ) /* hotness=0.21 */
+
+*( .text.srchzz_get_offline_pich_staus_from_nv .text.cold.srchzz_get_offline_pich_staus_from_nv ) /* hotness=0.21 */
+
+*( .text.enc_process_tx_data .text.cold.enc_process_tx_data ) /* hotness=0.21 */
+
+*( .text.vstmr_wcdma_vfr_isr_cb .text.cold.vstmr_wcdma_vfr_isr_cb ) /* hotness=0.21 */
+
+*( .text.dl_trch_init_pwrctrl_sync_logpkt .text.cold.dl_trch_init_pwrctrl_sync_logpkt ) /* hotness=0.20 */
+
+*( .text.rlc_ptp_ul_comp_sdu_in_advance .text.cold.rlc_ptp_ul_comp_sdu_in_advance ) /* hotness=0.20 */
+
+*( .text.wl1_cme_update_qice_debug_logging .text.cold.wl1_cme_update_qice_debug_logging ) /* hotness=0.20 */
+
+*( .text.srch_set_pn_sync_params .text.cold.srch_set_pn_sync_params ) /* hotness=0.20 */
+
+*( .text.wl1_dpch_demod_enh_update_logging .text.cold.wl1_dpch_demod_enh_update_logging ) /* hotness=0.20 */
+
+*( .text.wl1_dl_carrcfg_carrier_aggr_tune_bmsk .text.cold.wl1_dl_carrcfg_carrier_aggr_tune_bmsk ) /* hotness=0.20 */
+
+*( .text.srch_perform_win_ctr .text.cold.srch_perform_win_ctr ) /* hotness=0.20 */
+
+*( .text.srchsched_set_aset_pn_srch_sync_params .text.cold.srchsched_set_aset_pn_srch_sync_params ) /* hotness=0.20 */
+
+*( .text.wenc_handle_qta_gap .text.cold.wenc_handle_qta_gap ) /* hotness=0.19 */
+
+*( .text.sar_core_insert_in_table .text.cold.sar_core_insert_in_table ) /* hotness=0.19 */
+
+*( .text._ZN16rf_script_buffer11append_rffeEhhtPh26rf_buffer_transaction_typeshhhhh .text.cold._ZN16rf_script_buffer11append_rffeEhhtPh26rf_buffer_transaction_typeshhhhh ) /* hotness=0.19 */
+
+*( .text.rlci_am_dequeue_advance .text.cold.rlci_am_dequeue_advance ) /* hotness=0.19 */
+
+*( .text.mcalwcdma_srch_q1_cmd_post_cb .text.cold.mcalwcdma_srch_q1_cmd_post_cb ) /* hotness=0.19 */
+
+*( .text.wl1_qta_update_frame_cnt_for_cleanup .text.cold.wl1_qta_update_frame_cnt_for_cleanup ) /* hotness=0.19 */
+
+*( .text.lmtsmgr_process_sar_input .text.cold.lmtsmgr_process_sar_input ) /* hotness=0.19 */
+
+*( .text.srchsetutil_get_comp_base_ptr .text.cold.srchsetutil_get_comp_base_ptr ) /* hotness=0.19 */
+
+*( .text.wva_log_event_info .text.cold.wva_log_event_info ) /* hotness=0.19 */
+
+*( .text.dl_olpc_update_sir_target .text.cold.dl_olpc_update_sir_target ) /* hotness=0.18 */
+
+*( .text.event_sorted_list_insert_backwards .text.cold.event_sorted_list_insert_backwards ) /* hotness=0.18 */
+
+*( .text.l1_phy_dl_trblk_header_ind .text.cold.l1_phy_dl_trblk_header_ind ) /* hotness=0.18 */
+
+*( .text.lmtsmgr_msgr_process_sig .text.cold.lmtsmgr_msgr_process_sig ) /* hotness=0.18 */
+
+*( .text.voice_amr_ul_processing .text.cold.voice_amr_ul_processing ) /* hotness=0.17 */
+
+*( .text.mdsp_sync_deliver_dsp_cmd .text.cold.mdsp_sync_deliver_dsp_cmd ) /* hotness=0.17 */
+
+*( .text.mdsp_sync_timeout .text.cold.mdsp_sync_timeout ) /* hotness=0.17 */
+
+*( .text.srch_pn_add_cells_for_pn_srch .text.cold.srch_pn_add_cells_for_pn_srch ) /* hotness=0.17 */
+
+*( .text.wl1_cme_is_triage_suspended .text.cold.wl1_cme_is_triage_suspended ) /* hotness=0.17 */
+
+*( .text.ps_find_set_bits .text.cold.ps_find_set_bits ) /* hotness=0.17 */
+
+*( .text.wenc_calc_start_dpdch_frame .text.cold.wenc_calc_start_dpdch_frame ) /* hotness=0.17 */
+
+*( .text.dl_sync_detect_phase2 .text.cold.dl_sync_detect_phase2 ) /* hotness=0.16 */
+
+*( .text.srch_filter_srch_result .text.cold.srch_filter_srch_result ) /* hotness=0.16 */
+
+*( .text.wl1_ul_process_post_qta_gap .text.cold.wl1_ul_process_post_qta_gap ) /* hotness=0.16 */
+
+*( .text.wenc_init_trch_db .text.cold.wenc_init_trch_db ) /* hotness=0.16 */
+
+*( .text.dl_sync_detect .text.cold.dl_sync_detect ) /* hotness=0.16 */
+
+*( .text.srch_pn_get_total_eng .text.cold.srch_pn_get_total_eng ) /* hotness=0.16 */
+
+*( .text._event_task_sort .text.cold._event_task_sort ) /* hotness=0.16 */
+
+*( .text.event_builder_push_transaction_rffe .text.cold.event_builder_push_transaction_rffe ) /* hotness=0.16 */
+
+*( .text.dl_generate_and_process_sync_ind .text.cold.dl_generate_and_process_sync_ind ) /* hotness=0.15 */
+
+*( .text.srchsched_handle_srch_ops_cmd .text.cold.srchsched_handle_srch_ops_cmd ) /* hotness=0.15 */
+
+*( .text._ZN15rfdevice_qtuner32rfdevice_qtuner_process_ag_tableEP14rf_buffer_intfP17rf_rffe_data_typeh24rf_device_execution_types .text.cold._ZN15rfdevice_qtuner32rfdevice_qtuner_process_ag_tableEP14rf_buffer_intfP17rf_rffe_data_typeh24rf_device_execution_types ) /* hotness=0.15 */
+
+*( .text.rfcommon_mdsp_event_commit .text.cold.rfcommon_mdsp_event_commit ) /* hotness=0.15 */
+
+*( .text._ZN15rfdevice_qtuner25program_default_tune_codeEPhS0_P14rf_buffer_intf24rf_device_execution_types .text.cold._ZN15rfdevice_qtuner25program_default_tune_codeEPhS0_P14rf_buffer_intf24rf_device_execution_types ) /* hotness=0.15 */
+
+*( .text.srch_map_mcal_srch_to_whl1_srch_type .text.cold.srch_map_mcal_srch_to_whl1_srch_type ) /* hotness=0.14 */
+
+*( .text.mc_LogNoIpcThrottle .text.cold.mc_LogNoIpcThrottle ) /* hotness=0.14 */
+
+*( .text.wcdma_l2_ul_task .text.cold.wcdma_l2_ul_task ) /* hotness=0.14 */
+
+*( .text.mdsp_sync_send_status_dump_cmd .text.cold.mdsp_sync_send_status_dump_cmd ) /* hotness=0.14 */
+
+*( .text.lmtsmgr_trans_sys_bands_to_rf_bands .text.cold.lmtsmgr_trans_sys_bands_to_rf_bands ) /* hotness=0.14 */
+
+*( .text.wcdma_l2_dl_task .text.cold.wcdma_l2_dl_task ) /* hotness=0.14 */
+
+*( .text.srch_interf_evaluate_events_2d_2f .text.cold.srch_interf_evaluate_events_2d_2f ) /* hotness=0.14 */
+
+*( .text.hs_get_cell_db_idx .text.cold.hs_get_cell_db_idx ) /* hotness=0.14 */
+
+*( .text.srchdch_check_reconfirm_thresh_on_new_neighbors .text.cold.srchdch_check_reconfirm_thresh_on_new_neighbors ) /* hotness=0.14 */
+
+*( .text.srchdch_sort_dc_neighbors_for_qice .text.cold.srchdch_sort_dc_neighbors_for_qice ) /* hotness=0.14 */
+
+*( .text.mdsp_sync_send_offline_search_cmd .text.cold.mdsp_sync_send_offline_search_cmd ) /* hotness=0.13 */
+
+*( .text.sampserv_mgr_query_ss_unfreeze_status .text.cold.sampserv_mgr_query_ss_unfreeze_status ) /* hotness=0.13 */
+
+*( .text.mcalwcdma_srch_done_isr .text.cold.mcalwcdma_srch_done_isr ) /* hotness=0.13 */
+
+*( .text.wcdma_l2_dl_get_tcb .text.cold.wcdma_l2_dl_get_tcb ) /* hotness=0.13 */
+
+*( .text.mcalwcdma_decdata_get_tsn_info_q .text.cold.mcalwcdma_decdata_get_tsn_info_q ) /* hotness=0.12 */
+
+*( .text.mcalwcdma_decdata_get_concatenated_pdu_tsn_q .text.cold.mcalwcdma_decdata_get_concatenated_pdu_tsn_q ) /* hotness=0.12 */
+
+*( .text._ZN3rfanwEj .text.cold._ZN3rfanwEj ) /* hotness=0.12 */
+
+*( .text.mcalwcdma_q0_srch_done_isr .text.cold.mcalwcdma_q0_srch_done_isr ) /* hotness=0.12 */
+
+*( .text._ZN29rfcommon_atuner_current_state14generate_tokenE18rfm_mode_enum_type26rfcommon_atuner_state_typehPhh24rf_device_execution_typePm .text.cold._ZN29rfcommon_atuner_current_state14generate_tokenE18rfm_mode_enum_type26rfcommon_atuner_state_typehPhh24rf_device_execution_typePm ) /* hotness=0.12 */
+
+*( .text.srchsched_intraf_mode_srch_done .text.cold.srchsched_intraf_mode_srch_done ) /* hotness=0.12 */
+
+*( .text.dl_triage .text.cold.dl_triage ) /* hotness=0.12 */
+
+*( .text.srchsetutil_get_composite_count .text.cold.srchsetutil_get_composite_count ) /* hotness=0.12 */
+
+*( .text.dl_olpc_check_for_windup .text.cold.dl_olpc_check_for_windup ) /* hotness=0.12 */
+
+*( .text.srchsetutil_local_search .text.cold.srchsetutil_local_search ) /* hotness=0.12 */
+
+*( .text.wcdma_l2_ul_get_tcb .text.cold.wcdma_l2_ul_get_tcb ) /* hotness=0.11 */
+
+*( .text.hs_query_e_fach_state .text.cold.hs_query_e_fach_state ) /* hotness=0.11 */
+
+*( .text._event_insert_task .text.cold._event_insert_task ) /* hotness=0.11 */
+
+*( .text.dl_debug_evaluate_ue_mtpl .text.cold.dl_debug_evaluate_ue_mtpl ) /* hotness=0.11 */
+
+*( .text.event_builder_translate_payload .text.cold.event_builder_translate_payload ) /* hotness=0.11 */
+
+*( .text.mcalwcdma_dec_get_trblk_data .text.cold.mcalwcdma_dec_get_trblk_data ) /* hotness=0.11 */
+
+*( .text.dl_control_tx_based_on_sync_sig .text.cold.dl_control_tx_based_on_sync_sig ) /* hotness=0.10 */
+
+*( .text.wl1_dl_carrcfg_is_carrier_aggregation_active_in_curr_cfg_db .text.cold.wl1_dl_carrcfg_is_carrier_aggregation_active_in_curr_cfg_db ) /* hotness=0.10 */
+
+*( .text.srch_pn_determine_nc_nn .text.cold.srch_pn_determine_nc_nn ) /* hotness=0.10 */
+
+*( .text.rflm_warning_indicate .text.cold.rflm_warning_indicate ) /* hotness=0.10 */
+
+*( .text.l1_cm_state_update .text.cold.l1_cm_state_update ) /* hotness=0.10 */
+
+*( .text.rxd_is_active .text.cold.rxd_is_active ) /* hotness=0.10 */
+
+*( .text.tcxomgr_send_cmd .text.cold.tcxomgr_send_cmd ) /* hotness=0.10 */
+
+*( .text.mcalwcdma_demod_status_dump .text.cold.mcalwcdma_demod_status_dump ) /* hotness=0.10 */
+
+*( .text.wva_worker_thread_fn .text.cold.wva_worker_thread_fn ) /* hotness=0.10 */
+
+*( .text.tcxomgr_schedule_rgs_update .text.cold.tcxomgr_schedule_rgs_update ) /* hotness=0.09 */
+
+*( .text.srch_get_carr_freq .text.cold.srch_get_carr_freq ) /* hotness=0.09 */
+
+*( .text.wenc_skip_bfi_for_starting_qta_gap .text.cold.wenc_skip_bfi_for_starting_qta_gap ) /* hotness=0.09 */
+
+*( .text.srchsetutil_search .text.cold.srchsetutil_search ) /* hotness=0.09 */
+
+*( .text.demod_status_dump .text.cold.demod_status_dump ) /* hotness=0.09 */
+
+*( .text.cfcm_msgr_send_msg .text.cold.cfcm_msgr_send_msg ) /* hotness=0.09 */
+
+*( .text.wl1_dl_drxctrl_log_activity_times .text.cold.wl1_dl_drxctrl_log_activity_times ) /* hotness=0.09 */
+
+*( .text.dltri_perform_demod_status_dump .text.cold.dltri_perform_demod_status_dump ) /* hotness=0.09 */
+
+*( .text.dl_cltd_bypass_sync_ind_evaluate .text.cold.dl_cltd_bypass_sync_ind_evaluate ) /* hotness=0.09 */
+
+*( .text.event_builder_commit .text.cold.event_builder_commit ) /* hotness=0.08 */
+
+*( .text.e_ul_get_cfn_val .text.cold.e_ul_get_cfn_val ) /* hotness=0.08 */
+
+*( .text.tcxomgr_get_cmd_buf .text.cold.tcxomgr_get_cmd_buf ) /* hotness=0.08 */
+
+*( .text.rfcommon_mdsp_event_start .text.cold.rfcommon_mdsp_event_start ) /* hotness=0.08 */
+
+*( .text.ps_rm_task .text.cold.ps_rm_task ) /* hotness=0.08 */
+
+*( .text.srchdch_nastt_done .text.cold.srchdch_nastt_done ) /* hotness=0.08 */
+
+*( .text.mcalwcdma_demod_post_dsd_done_cmd .text.cold.mcalwcdma_demod_post_dsd_done_cmd ) /* hotness=0.08 */
+
+*( .text.event_builder_start .text.cold.event_builder_start ) /* hotness=0.07 */
+
+*( .text.rfcommon_mdsp_event_push .text.cold.rfcommon_mdsp_event_push ) /* hotness=0.07 */
+
+*( .text.rrc_get_as_id .text.cold.rrc_get_as_id ) /* hotness=0.07 */
+
+*( .text.ul_per_slot_agc_log_handler .text.cold.ul_per_slot_agc_log_handler ) /* hotness=0.07 */
+
+*( .text.mcalwcdma_demod_status_dump_wrapup .text.cold.mcalwcdma_demod_status_dump_wrapup ) /* hotness=0.07 */
+
+*( .text.lte_l2_common_send_msg_with_variant .text.cold.lte_l2_common_send_msg_with_variant ) /* hotness=0.07 */
+
+*( .text.dl_check_for_rl_fail_in_dch .text.cold.dl_check_for_rl_fail_in_dch ) /* hotness=0.07 */
+
+*( .text.rlc_enh_calc_rlc_hdr_length .text.cold.rlc_enh_calc_rlc_hdr_length ) /* hotness=0.07 */
+
+*( .text.wl1_update_rgs_values .text.cold.wl1_update_rgs_values ) /* hotness=0.07 */
+
+*( .text.wl1_atuner_timer_handler .text.cold.wl1_atuner_timer_handler ) /* hotness=0.07 */
+
+*( .text.msgr_set_hdr_variant .text.cold.msgr_set_hdr_variant ) /* hotness=0.06 */
+
+*( .text.srchset_cell_exists_in_pn_set .text.cold.srchset_cell_exists_in_pn_set ) /* hotness=0.06 */
+
+*( .text.srch_nastt_get_result .text.cold.srch_nastt_get_result ) /* hotness=0.06 */
+
+*( .text.enchs_do_logging .text.cold.enchs_do_logging ) /* hotness=0.06 */
+
+*( .text.lte_l2_timer_cb .text.cold.lte_l2_timer_cb ) /* hotness=0.06 */
+
+*( .text.event_sorted_list_iter_init .text.cold.event_sorted_list_iter_init ) /* hotness=0.06 */
+
+*( .text.rflm_ccs_event_done_callback .text.cold.rflm_ccs_event_done_callback ) /* hotness=0.05 */
+
+*( .text.rf_buffer_create .text.cold.rf_buffer_create ) /* hotness=0.05 */
+
+*( .text.srchsched_check_issuing_subsequent_nastt_searches .text.cold.srchsched_check_issuing_subsequent_nastt_searches ) /* hotness=0.05 */
+
+*( .text.tcxomgr_get_crystal_type .text.cold.tcxomgr_get_crystal_type ) /* hotness=0.05 */
+
+*( .text.get_rf_timetick64_difference .text.cold.get_rf_timetick64_difference ) /* hotness=0.04 */
+
+*( .text.wcdma_mac_hs_dl_task .text.cold.wcdma_mac_hs_dl_task ) /* hotness=0.04 */
+
+*( .text.ipa_ul_task_main .text.cold.ipa_ul_task_main ) /* hotness=0.04 */
+
+*( .text.tcxomgr_ft_eval_table .text.cold.tcxomgr_ft_eval_table ) /* hotness=0.04 */
+

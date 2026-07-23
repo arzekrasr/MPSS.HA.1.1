@@ -1,0 +1,120 @@
+#===============================================================================
+#
+# TMC Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2009 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/dataims.mpss/5.5/services/ism/build/ism.scons#1 $
+#  $DateTime: 2021/06/30 03:57:39 $
+#  $Author: pwbldsvc $
+#  $Change: 31576690 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+#
+#===============================================================================
+
+Import('env')
+
+
+
+#-------------------------------------------------------------------------------
+# Building feature flags based on features being built
+#-------------------------------------------------------------------------------
+
+# Execute the sconsript in which the variables needs to be imported for the Current Script
+# and export the current environment to that script into which the variables will be exported to the it's export list
+
+# Import the required Variables from the export list of the Environment to which the other script file has added
+
+SRCPATH = '../src'
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+# ------------------------------------------------------------------------------
+# Sepcify the list of required include Paths
+#-------------------------------------------------------------------------------
+env.PublishPrivateApi('IMS_ISM_INC', [ 
+"${IMS_ROOT}/dataims/services/ism/inc",
+])
+
+#-------------------------------------------------------------------------------
+# Internal depends within IMS
+#-------------------------------------------------------------------------------
+
+IMS_API = [
+   'IMS_DPL',
+   'IMS_DPL_MEDIA',
+   'IMS_SETTINGS_PROCESS_INC',
+   'IMS_PS_MEDIA_SDP',
+   'IMS_PS_MEDIA_QDJ',
+   'IMS_FRAMEWORK',
+   'IMS_SIP',
+   'IMS_IMSCORE',
+   'IMS_REGMGR',
+   'IMS_PS_MEDIA_RTP_CORE',
+   'IMS_PS_MEDIA_RTP_JITTER_BUFFER',
+   'IMS_PS_MEDIA_RTP_PROFILE',
+   'IMS_PS_MEDIA_SDP',
+   'IMS_PS_MEDIA_QDJ',
+   'IMS_PS_MEDIA_COMMON_INC',
+   'IMS_SETTINGS',
+   'IMS_PROCESS',
+   'IMS_XML',
+   'IMS_QIPCALL',
+   'IMS_AUTO_CONFIG',
+   'IMS_REG_PM',
+   'IMS_ICS',
+   'IMS_ICS_CLIENT'
+]
+
+env.RequireProtectedApi(IMS_API)
+
+
+IMS_ISM_LIB_CPP_SOURCES=[
+    '${BUILDPATH}/IMSList.cpp',
+    '${BUILDPATH}/ISMInstance.cpp',
+	'${BUILDPATH}/ISMCmAdapter.cpp',
+	'${BUILDPATH}/ISMCommonServiceData.cpp',
+    '${BUILDPATH}/ISMDomainSelectionHandler.cpp',
+	'${BUILDPATH}/ISMDplHandler.cpp',
+	'${BUILDPATH}/ISMEmergencyService.cpp',
+	'${BUILDPATH}/ISMEmergencyPDNHandler.cpp',
+    '${BUILDPATH}/ISMEventPublisher.cpp',
+	'${BUILDPATH}/ISMFactory.cpp',
+	'${BUILDPATH}/ISMFeatureTag.cpp',
+	'${BUILDPATH}/ISMFtManagerService.cpp',
+	'${BUILDPATH}/ISMHlosAdapter.cpp',
+	'${BUILDPATH}/ISMPmQueryManager.cpp',
+    '${BUILDPATH}/ISMQipcallAdapter.cpp',
+	'${BUILDPATH}/ISMServiceHandler.cpp',
+	'${BUILDPATH}/ISMRmAdapter.cpp',
+	'${BUILDPATH}/ISMService.cpp',
+	'${BUILDPATH}/ISMServiceManager.cpp',
+	'${BUILDPATH}/ISMMsgService.cpp',
+	'${BUILDPATH}/ISMTimer.cpp',
+	'${BUILDPATH}/ISMUtils.cpp',
+	'${BUILDPATH}/ISMVideoService.cpp',
+	'${BUILDPATH}/ISMVoiceService.cpp',
+	'${BUILDPATH}/ISMUssdService.cpp',
+    '${BUILDPATH}/ISMRcsService.cpp',
+]
+
+
+
+
+# Create the library with the specified name and path with the list of objects to be added to that library
+# and add the library to the Apps Image
+
+env.AddBinaryLibrary(['MODEM_MODEM'], '${BUILDPATH}/ims_ism', [IMS_ISM_LIB_CPP_SOURCES])

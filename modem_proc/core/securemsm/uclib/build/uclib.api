@@ -1,0 +1,40 @@
+#===============================================================================
+# Copyright (c) 2017 - 2020 Qualcomm Technologies, Inc. and/or its subsidiaries.
+# All Rights Reserved.
+# Confidential and Proprietary - Qualcomm Technologies, Inc.
+#-------------------------------------------------------------------------------
+#
+# Uclib APIs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+#===============================================================================
+
+Import('env')
+
+#-------------------------------------------------------------------------------
+# Publish UCLIB APIs
+# Restricted - Accessible to other modules within component
+# Public - Accessible internal or external to the component
+#-------------------------------------------------------------------------------
+
+if env.has_key('UCLIB_IMAGE') and env['UCLIB_IMAGE'] == 'QDSP6':
+    env.PublishRestrictedApi('UCLIB',
+                              ['${BUILD_ROOT}/core/securemsm/uclib/api/uclib',
+                              ]
+                            )
+else:
+    # Publish Public in case of TZ, SBL
+    env.PublishPublicApi('UCLIB',
+                          ['${INC_ROOT}/uclib/api/uclib',
+                            # Need to fix/remove exposing internal api below
+                           '${INC_ROOT}/uclib/uclib/engine/cipher/sw/aes',
+                          ]
+                        )
+
+# --------------------------------------------------------------------------- #
+# Search for additional APIs                                                  #
+# --------------------------------------------------------------------------- #
+
+env.LoadAPIUnits()

@@ -1,0 +1,77 @@
+#===============================================================================
+#
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2009,2017, 2021 by QUALCOMM Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/debugtrace/build/SConscript#3 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 05/06/17   rs      Added MSM_IDs for warlock and Napaliv2  
+#===============================================================================
+
+# Importing all exported environment variables form other Scons script files
+Import('env')
+
+
+# Add to this list as more targets are added
+if env['MSM_ID'] not in ['845', '670', '6150','7150','nicobar','kamorta','agatti','divar']:
+  Return()
+
+#-------------------------------------------------------------------------------
+# Publish Protected APIs
+# These are accessible within QDSS
+#-------------------------------------------------------------------------------
+
+env.PublishProtectedApi('DEBUGTRACE',[
+   "${DEBUGTRACE_INC_ROOT}/core/debugtrace/common/hal/inc",
+   "${DEBUGTRACE_INC_ROOT}/core/debugtrace/csr/hal/inc",
+   "${DEBUGTRACE_INC_ROOT}/core/debugtrace/common/src",
+   "${DEBUGTRACE_INC_ROOT}/core/debugtrace/tlmm/hal/inc",
+   "${DEBUGTRACE_INC_ROOT}/core/debugtrace/tracer/src",
+])
+
+if env.IsTargetEnable(['VENUS_VSS']):
+   env.PublishPrivateApi('DEBUGTRACE',[
+      "${DEBUGTRACE_INC_ROOT}/core/debugtrace/common/hal/inc",
+      "${DEBUGTRACE_INC_ROOT}/core/debugtrace/common/inc",
+   ])
+
+#-------------------------------------------------------------------------------
+#Define QDSS features here
+#-------------------------------------------------------------------------------
+
+### Place qdss_init in standalone mode ###
+#env.Replace(USES_QDSS_STANDALONE=True)
+
+
+#-------------------------------------------------------------------------------
+# Environment variables
+#-------------------------------------------------------------------------------
+
+if 'USES_QDSS_STANDALONE' in env:
+   env.Append(CCFLAGS = " -DQDSS_STANDALONE_MODE=1")
+
+if env.IsTargetEnable(['VENUS_VSS']):
+   env.Append(CCFLAGS = " -DTRACER_VENUS_BUILD")
+
+if ( ('USES_AUDIO_PD' in env) or ('USES_WLAN_PD' in env)):
+   env.Append(CCFLAGS = " -DQDSS_USER_PD_BUILD")
+
+
+#-------------------------------------------------------------------------------
+# Load sub scripts
+#-------------------------------------------------------------------------------
+env.LoadSoftwareUnits()
+

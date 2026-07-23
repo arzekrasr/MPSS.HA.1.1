@@ -1,0 +1,101 @@
+#===============================================================================
+#
+# Health Monitor
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2014, 2018 by Qualcomm Technologies, Inc.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/mproc/hmon/build/hmon.scons#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+#
+#===============================================================================
+Import('env')
+env = env.Clone()
+env.Append(CPPDEFINES=['MSG_BT_SSID_DFLT=MSG_SSID_ONCRPC'])
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "${BUILD_ROOT}/core/mproc/hmon/src"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_API = [
+   'DEBUGTOOLS',
+   'DAL',
+   'MPROC',
+   'DIAG',
+   'STORAGE',
+   'SERVICES',
+   'MEMORY',
+   'SYSTEMDRIVERS',
+   'MPROC_QMI_PRIVATE',
+   'WIREDCONNECTIVITY',
+   'KERNEL',
+]
+
+
+#-------------------------------------------------------------------------------
+# Convert warnings to errors
+#-------------------------------------------------------------------------------
+if 'ARMTOOLS' in env:
+   env.Append(CFLAGS = "--diag_error=warning ")
+   env.Append(CFLAGS = "--diag_error=77")
+   env.Append(CFLAGS = "--diag_error=117")
+   env.Append(CFLAGS = "--diag_error=940")
+
+if 'HEXAGON_TOOLS' in env:
+   env.Append(CFLAGS = "-Werror ")
+
+env.RequirePublicApi(CBSP_API)
+env.RequirePublicApi(['HMON','COMMON'], area='QMIMSGS')
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+
+SOURCES = [
+  "${BUILDPATH}/health_monitor.c",
+]
+
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+IMAGES = ['MODEM_IMAGE', 'CBSP_MODEM_IMAGE', 'QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE', 'CORE_GSS']
+
+# QMI Libs released to all rex based images
+env.AddLibrary(IMAGES, '${BUILDPATH}/hmon', SOURCES)
+
+#-------------------------------------------------------------------------------
+if 'USES_RCINIT' in env:
+   RCINIT_IMG = ['CORE_MODEM', 'CORE_QDSP6_SW', 'CORE_GSS', 'WCN_IMAGE', 'CBSP_APPS_IMAGE', 'APPS_IMAGE']
+   env.AddRCInitTask(           # Code Fragment in TMC: NO
+    RCINIT_IMG,                 # define TMC_RCINIT_INIT_QMI_FW_INIT
+    {
+     'sequence_group'             : 'RCINIT_GROUP_6',        # required
+     'thread_name'                : 'hmon',                  # required
+     'thread_entry'               : 'health_monitor_thread', # required
+     'stack_size_bytes'           : '4192',
+     'priority_amss_order'        : 'SHARED_IDLE_SERVICE_PRI_ORDER',
+     'cpu_affinity'               : 'REX_ANY_SMT_MASK',
+     'dependencies'               : [],
+     'policy_optin'               : ['default']
+    })

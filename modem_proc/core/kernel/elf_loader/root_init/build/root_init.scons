@@ -1,0 +1,100 @@
+#===============================================================================
+#
+# Basic root_init script
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2014-2016 by QUALCOMM Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/kernel/elf_loader/root_init/build/root_init.scons#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Change: 18983508 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+#09/26/16    tkuo    enable run-time PD spawn check.
+#===============================================================================
+Import('env')
+import os
+env = env.Clone()
+
+env.RequireRestrictedApi([
+   'LIBDL',
+   'FSGATEWAY',
+   'ELF_LOADER',
+   'DEBUGTOOLS',
+  ])
+
+core_public_apis = [
+ 'DAL',
+ 'DEBUGTOOLS',
+ 'SERVICES',
+ 'KERNEL',
+ 'STORAGE',
+ ]
+
+env.RequirePublicApi(core_public_apis, area='core')
+
+# Define User Process name here. Dynamic Loader is in the same process domain as User PD image
+if 'USES_WLAN_MPD' in env  and 'USES_TEST_MPD' not in env:
+    env.Append(CPPDEFINES="ELF_LOADER_THREAD_NAME=\\\"wlan_process\\\"")
+elif 'USES_WLAN_MPD' in env and 'USES_TEST_MPD' in env:
+    env.Append(CPPDEFINES="ELF_LOADER_THREAD_NAME=\\\"test_process\\\"")
+else:
+    env.Append(CPPDEFINES="ELF_LOADER_THREAD_NAME=\\\"avs_process\\\"")
+#Use Service Registry to enable or diable PD spawn.
+#comment out this line if we don't plan to use service registry to spawn User PD 
+if 'USES_STATIC_STITCHED_PD' not in env:
+    env.Append(CPPDEFINES="ENABLE_SERVREG_AUTO_SPAWN_PD")
+
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "${BUILD_ROOT}/core/kernel/elf_loader/root_init/src"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+INIT_SOURCES =  [
+   '${BUILDPATH}/root_init.c',
+   ]
+
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+IMAGES = ['CORE_ROOT_PD', 'CORE_QDSP6_SW']
+
+if 'USES_GEN_SHARED_OBJECT' in env:
+   env.AddObject(IMAGES, INIT_SOURCES)
+
+   #------------------------------------------------------------------------------
+   # RCINIT Initializations and Task Entries
+   #------------------------------------------------------------------------------
+   if 'USES_RCINIT' in env:
+      if 'USES_WLAN_MPD' in env  and 'USES_TEST_MPD' not in env:
+         env.AddRCInitFunc(
+         ['CORE_ROOT_PD', 'CORE_QDSP6_SW'] ,
+         {
+         'sequence_group'             : 'RCINIT_GROUP_7',            # required
+         'init_name'                  : 'eloader_init',              # required
+         'init_function'              : 'libdl_wlanpd_init',         # required
+          'dependencies'               : ['servreg'],
+         })
+      elif 'USES_WLAN_MPD' in env and 'USES_TEST_MPD' in env:
+         env.AddRCInitFunc(
+         ['CORE_ROOT_PD', 'CORE_QDSP6_SW'] ,
+         {
+         'sequence_group'             : 'RCINIT_GROUP_7',            # required
+         'init_name'                  : 'eloader_init',              # required
+         'init_function'              : 'libdl_testpd_init',         # required
+         'dependencies'               : ['servreg'],
+      })
+

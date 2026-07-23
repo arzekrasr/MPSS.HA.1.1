@@ -1,0 +1,44 @@
+# -------------------------------------------------------------------------------- #
+#                N A V B B _ S R C . S C O N S
+#
+# DESCRIPTION
+#   SCons file for the NavBB Src module.
+#
+#  Copyright (c) 2017 Qualcomm Technologies, Inc. 
+#  All Rights Reserved.
+#  Confidential and Proprietary - Qualcomm Technologies, Inc. 
+#
+# $Header: //components/rel/gnss8.mpss/11.1/gnss/mgp/me/gen9/navbb/src/build/navbb_src.scons#1 $
+# $DateTime: 2019/10/24 01:30:36 $
+# $Author: pwbldsvc $
+# --------------------------------------------------------------------------------- #
+
+Import('gps_env')
+
+#--------------------------------------------------------------------------------
+# Setup source PATH
+#--------------------------------------------------------------------------------
+SRCPATH = '../src'
+gps_env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#--------------------------------------------------------------------------------
+# Name of the subsystem to which this unit belongs
+#--------------------------------------------------------------------------------
+LIB_TARGET = '${BUILDPATH}/' + 'gnss_mgpme_gen9_navbb'
+
+#--------------------------------------------------------------------------------
+# Images that this VU is added
+#--------------------------------------------------------------------------------
+IMAGES = ['MODEM_MODEM']
+
+#--------------------------------------------------------------------------------
+# Generate the library and add to an image
+#--------------------------------------------------------------------------------
+BINARY_LIB_SOURCES = gps_env.GenerateCompileList(SRCPATH, '*.c')
+
+#--------------------------------------------------------------------------------
+# Ship our code as binary library and add it to the Modem image
+#--------------------------------------------------------------------------------
+gps_env.AddGPSFullBinaryLibrary(IMAGES, (LIB_TARGET + '_pvt'), BINARY_LIB_SOURCES, pack_exception=['USES_CUSTOMER_GENERATE_LIBS'])
+
+gps_env.LoadSoftwareUnits()

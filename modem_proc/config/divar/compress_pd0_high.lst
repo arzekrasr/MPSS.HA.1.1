@@ -1,0 +1,74 @@
+/*List of files to compress for CLADE High Priority */
+
+/* TEXT */
+*modem_proc/1x/drivers*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/1x/diag*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/1x/stub*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/1x/mux*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/1x/srch*:(  .text  .text.* .gnu.linkonce.t.* )
+
+*modem_proc/tdscdma/l1*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/tdscdma/interface*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/tdscdma/l2*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/tdscdma/mac*:(  .text  .text.* .gnu.linkonce.t.* )
+
+*modem_proc/wcdma/l1*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/wcdma/interface*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/wcdma/common*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/wcdma/l2*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/wcdma/mac*:(  .text  .text.* .gnu.linkonce.t.* )
+
+*modem_proc/geran/gdrivers*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/geran/gmsgrif*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/geran/gmac*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/geran/gsndcp*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/geran/gcommon*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/geran/gmdsp6*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/geran/gl1*:(  .text  .text.* .gnu.linkonce.t.* )
+
+*modem_proc/lte*:(  .text  .text.* .gnu.linkonce.t.* )
+
+*modem_proc/hdr/bc*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/hdr/drivers*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/hdr/hit*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/hdr/tap*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/hdr/common*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/hdr/srch*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/hdr/mac*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/hdr/cp*:(  .text  .text.* .gnu.linkonce.t.* )
+
+*modem_proc/datamodem*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/qmimsgs*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/loc*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/cta*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/sec*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/mpower_cmn*:(  EXCLUDE_FILE(mcpm_rm.o mcpm_utils.o mcpm_npa.o mcpm_resrc_modem_blk.o) .text  EXCLUDE_FILE(mcpm_rm.o mcpm_utils.o mcpm_npa.o mcpm_resrc_modem_blk.o) .text.* EXCLUDE_FILE(mcpm_rm.o mcpm_utils.o mcpm_npa.o mcpm_resrc_modem_blk.o) .gnu.linkonce.t.* )
+*modem_proc/mpower/*:( EXCLUDE_FILE(mcpm_resrc_rf.o  mcpm_resrc_modem_blk.o) .text EXCLUDE_FILE(mcpm_resrc_rf.o  mcpm_resrc_modem_blk.o)  .text.* EXCLUDE_FILE(mcpm_resrc_rf.o  mcpm_resrc_modem_blk.o) .gnu.linkonce.t.* )
+
+*modem_proc/hap*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/qchat*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/mcfg_fwk*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/avs*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/apr*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/mcs*:(  EXCLUDE_FILE(mtrace*.o vstmr_init.o coex_algos.o) .text  EXCLUDE_FILE(mtrace*.o vstmr_init.o coex_algos.o) .text.* EXCLUDE_FILE(mtrace*.o vstmr_init.o coex_algos.o) .gnu.linkonce.t.* )
+*modem_proc/utils*:( EXCLUDE_FILE(atf_test.o qsh.o a2_dbg.o  qshi_mdump.o qshi_mdump.o) .text EXCLUDE_FILE(atf_test.o qsh.o a2_dbg.o  qshi_mdump.o qshi_mdump.o) .text.* EXCLUDE_FILE(atf_test.o qsh.o a2_dbg.o  qshi_mdump.o qshi_mdump.o) .gnu.linkonce.t.* )
+/* *modem_proc/perf*:(  .text  .text.* .gnu.linkonce.t.* ) */
+*modem_proc/uim*:(  .text  .text.* .gnu.linkonce.t.* )
+
+
+/*Moving Core and FW and IPA items to the end of the high priority List, so they will not be overwritten during the FW overlay process*/
+
+/*Do not remove alignment, Linker can only handle cache line aligned inputs for compression*/
+
+*audio_avs*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/ims*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/dataims*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/ims_rtp*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/wcdma/rlc*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/tdscdma/rlc*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/tdscdma/diag*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/geran/gl2*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/geran/grr*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/geran/gllc*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/geran/grlc*:(  .text  .text.* .gnu.linkonce.t.* )
+*modem_proc/geran/gdiag*:(  .text  .text.* .gnu.linkonce.t.* )

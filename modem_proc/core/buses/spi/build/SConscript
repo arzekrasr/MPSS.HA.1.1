@@ -1,0 +1,105 @@
+#===============================================================================
+#
+# GENERAL DESCRIPTION
+#    Public build script for SPMI BUS driver.
+#
+# Copyright (c) 2009-2014, 2021 by QUALCOMM, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/buses/spi/build/SConscript#3 $
+#  $DateTime: 2022/02/15 02:04:43 $
+#  $Author: pwbldsvc $
+#  $Change: 35440740 $
+#                      EDIT HISTORY FOR FILE
+#                      
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#  
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 08/20/19   bng     Removed SPI BLSP driver compilation for QUPv3 Divar
+# 06/10/15   vmk     Ported for 9x55
+#
+#===============================================================================
+Import('env')
+
+#-------------------------------------------------------------------------------
+# Load sub scripts
+#-------------------------------------------------------------------------------
+env.LoadSoftwareUnits()
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+env = env.Clone()
+# Additional defines
+env.Append(CPPDEFINES = ["FEATURE_LIBRARY_ONLY"])   
+
+SRCPATH = "../src"
+IMAGES = []
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0) 
+
+CBSP_APIS = []
+SPI_CONFIG_XML = []
+
+#-------------------------------------------------------------------------------
+# Publish Private APIs
+#-------------------------------------------------------------------------------
+env.PublishPrivateApi('BUSES_SPI_DEVICE', [
+   '${INC_ROOT}/core/buses/spi/src/logs/inc/',
+   '${INC_ROOT}/core/buses/spi/src/device/',
+   '${INC_ROOT}/core/buses/spi/src/device/inc',
+   '${INC_ROOT}/core/buses/qup/hw',
+   '${INC_ROOT}/core/buses/qup/inc',
+])
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_APIS += [
+   'BUSES',
+   'DAL',
+   'HAL',
+   'SYSTEMDRIVERS',
+   'KERNEL',   
+   'SERVICES',   
+   'HWENGINES',
+   'DEBUGTOOLS',
+   'POWER',
+]
+
+env.RequirePublicApi(CBSP_APIS)
+env.RequireRestrictedApi(CBSP_APIS)
+
+if env['MSM_ID'] in ['divar', 'kamorta']:
+   Return();
+
+if env.has_key('MODEM_PROC'):
+      IMAGES = ['QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE']
+else:
+   Return();      
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+SPI_DEVICE_GLOB_FILES = env.GlobFiles('../src/*/*.c', posix=True)
+
+#GLOB returns the relative path name, it needs to replaced with correct build location
+SPI_DEVICE_SOURCES = [path.replace(SRCPATH, '${BUILDPATH}') for path in SPI_DEVICE_GLOB_FILES]
+
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+# env.AddLibrary is a new API, only if the IMAGES is valid in the build env
+# the objects will built and added to the image.
+#-------------------------------------------------------------------------------
+env.AddLibrary(IMAGES, '${BUILDPATH}/SpiDevice', SPI_DEVICE_SOURCES)
+
+SPI_CONFIG_XML = {'9655_xml' : ['${BUILD_ROOT}/core/buses/spi/config/spi_props_mpss_9x55.xml'] }
+
+if 'USES_DEVCFG' in env:
+      env.AddDevCfgInfo(['DAL_DEVCFG_IMG'], SPI_CONFIG_XML)

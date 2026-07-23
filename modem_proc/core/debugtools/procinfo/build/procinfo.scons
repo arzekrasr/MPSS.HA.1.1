@@ -1,0 +1,129 @@
+# vi: tw=128 ts=3 sw=3 et
+# @file procinfo.scons
+# @brief This file contains the API details for the process information services
+#===============================================================================
+# NOTE: The @brief description above does not appear in the PDF.
+# The tms_mainpage.dox file contains the group/module descriptions that
+# are displayed in the output PDF generated using Doxygen and LaTeX. To
+# edit or update any of the group/module text in the PDF, edit the
+# tms_mainpage.dox file or contact Tech Pubs.
+#===============================================================================
+#===============================================================================
+# Copyright (c) 2016, 18 Qualcomm Technologies Incorporated.
+# All Rights Reserved.
+# Qualcomm Confidential and Proprietary.
+#===============================================================================
+#===============================================================================
+# Edit History
+# $Header: //components/rel/core.mpss/10.0/debugtools/procinfo/build/procinfo.scons#1 $
+# $DateTime: 2019/04/24 00:03:26 $
+# $Change: 18983508 $
+# $Author: pwbldsvc $
+#===============================================================================
+
+Import('env')
+
+BUILD_TAGS_ROOT = env.get('TMS_BUILD_TAGS_ROOT')
+BUILD_TAGS_USER = env.get('TMS_BUILD_TAGS_USER')
+BUILD_TAGS_ROOT_MODEM = env.get('TMS_BUILD_TAGS_ROOT_MODEM')
+BUILD_TAGS_ROOT_NON_MODEM = env.get('TMS_BUILD_TAGS_ROOT_NON_MODEM')
+
+BUILD_TAGS_COMMON = BUILD_TAGS_ROOT + BUILD_TAGS_USER
+
+#Procinfo client test enabled?
+PROCINFO_CLIENT_TEST_ENABLED = False
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+
+env.VariantDir('${BUILDPATH}', '../src', duplicate=0)
+
+#-------------------------------------------------------------------------------
+# External Dependency
+#-------------------------------------------------------------------------------
+
+
+#-------------------------------------------------------------------------------
+# Internal Dependency
+#-------------------------------------------------------------------------------
+
+env.RequirePublicApi([
+   'DAL',
+   'TMS',
+   'DEBUGTOOLS', # alias to TMS
+   'DEBUGTRACE',
+   'SERVICES',
+   'STORAGE',
+   'SYSTEMDRIVERS',
+   'KERNEL', # needs to be last (also contains wrong comdef.h)
+])
+
+env.RequireRestrictedApi([
+   'TMS_RESTRICTED',
+   'DEBUGTOOLS', # alias to TMS
+])
+
+#-------------------------------------------------------------------------------
+# Sources
+#-------------------------------------------------------------------------------
+
+PROCINFO_ROOT_SRCS = [
+      '${BUILDPATH}/procinfo_qdi.c',
+      '${BUILDPATH}/procinfo_qdi_client_root.c',
+      ]
+
+PROCINFO_USER_SRCS = [
+      '${BUILDPATH}/procinfo_qdi_client_user.c',
+   ]
+
+if (PROCINFO_CLIENT_TEST_ENABLED == True):
+   PROCINFO_ROOT_SRCS.append('${BUILDPATH}/procinfo_qdi_client_test.c')
+   PROCINFO_USER_SRCS.append('${BUILDPATH}/procinfo_qdi_client_test.c')
+
+#-------------------------------------------------------------------------------
+# Libraries
+#-------------------------------------------------------------------------------
+
+env.AddLibrary(BUILD_TAGS_ROOT, '${BUILDPATH}/procinfo_qdi', PROCINFO_ROOT_SRCS)
+
+env.AddLibrary(BUILD_TAGS_USER, '${BUILDPATH}/procinfo_qdi_client', PROCINFO_USER_SRCS)
+
+#-------------------------------------------------------------------------------
+# Task Provisioning Information
+#-------------------------------------------------------------------------------
+
+if 'USES_RCINIT' in env:
+
+   env.AddRCInitFunc(
+      BUILD_TAGS_ROOT,
+      {
+         'sequence_group'             : 'RCINIT_GROUP_0',
+         'init_name'                  : 'procinfo',
+         'init_function'              : 'procinfo_qdi_init',
+         'dependencies'               : ['tms_utils'],       
+      })
+      
+   env.AddRCInitFunc(
+      BUILD_TAGS_COMMON,
+      {
+         'sequence_group'             : 'RCINIT_GROUP_0',
+         'init_name'                  : 'procinfo_qdi_client',
+         'init_function'              : 'procinfo_qdi_client_init',
+         'dependencies'               : [ 'procinfo' ],
+      })
+
+   if (PROCINFO_CLIENT_TEST_ENABLED == True):
+      env.AddRCInitFunc(
+         BUILD_TAGS_COMMON,
+         {
+            'sequence_group'             : 'RCINIT_GROUP_7',
+            'init_name'                  : 'procinfo_qdi_client_test',
+            'init_function'              : 'procinfo_qdi_client_test',
+         })
+
+#-------------------------------------------------------------------------------
+# DALCFG Image "Static" Configuration Items
+#-------------------------------------------------------------------------------
+
+# NONE

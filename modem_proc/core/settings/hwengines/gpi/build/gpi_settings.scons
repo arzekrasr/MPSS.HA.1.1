@@ -1,0 +1,103 @@
+#===============================================================================
+#
+# GPI Settings
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2017-2018, 2021 by Qualcomm Technologies, Inc.  All Rights Reserved.
+# Qualcomm Technologies, Inc. Confidential and Proprietary.
+#
+#-------------------------------------------------------------------------------
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 06/10/21   bn      Divar support
+# 05/30/18   pc      Talos and Moorea support
+# 10/10/17   ah      Poipu support
+# 06/09/17   ah      Hana support
+# 03/09/17   ah      Added support for SDM830
+# 02/16/17   ah      Created separate file for settings
+#===============================================================================
+Import('env')
+env = env.Clone()
+
+# List of chips or prefixes that should be packed out instead of stubbed because
+# they are not supported, e.g. modems
+UNSUPPORTED_CHIPS = ['mdm', 'sdx']
+
+# List of procs where GPI is supported. Driver code is packed out unless
+# supported, e.g. supported on SLPI_PROC but not CDSP_PROC
+SUPPORTED_PROCS = ['ADSP_PROC', 'SLPI_PROC', 'SDC_PROC', 'MODEM_PROC', 'APPS_PROC']
+
+# List of images used for packing out GPI code
+PACK_IMAGES = ['CORE_Q6_ROOT', 'CORE_SLPI_SDC', 'CORE_MODEM', 'TZOS_IMAGE']
+
+if all(x not in env for x in SUPPORTED_PROCS) or any(x in env.get('CHIPSET') for x in UNSUPPORTED_CHIPS):
+   GPI_SETTINGS = env.FindFiles(['*'], '${COREBSP_ROOT}/settings/hwengines/gpi')
+   env.CleanPack(PACK_IMAGES, GPI_SETTINGS)
+   Return()
+
+if env['MSM_ID'] not in  ['6150', '7150','nicobar','kamorta','divar']:
+    Return()
+
+
+#-------------------------------------------------------------------------------
+# Dependencies
+#-------------------------------------------------------------------------------
+GPI_SETTINGS_PUBLIC_API = [
+   'SYSTEMDRIVERS',
+   'SERVICES',
+]
+
+env.RequirePublicApi(GPI_SETTINGS_PUBLIC_API)
+env.RequireRestrictedApi('GPI_SETTINGS')
+chip = env['CHIPSET'].upper()
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+if env['MSM_ID'] in ['6150', '7150','nicobar','kamorta','divar']:
+   SRCPATH = "${BUILD_ROOT}/core/settings/hwengines/gpi/config/%s" % chip,
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Device Configuration File Registrations
+#-------------------------------------------------------------------------------
+if ('USES_DEVCFG' in env) and not (env.has_key('BUILD_TOOL_CHAIN') or env.has_key('BUILD_BOOT_CHAIN')):
+   DEVCFG_IMG = ['DAL_DEVCFG_IMG']
+   if env['MSM_ID'] in ['6150']:
+      env.AddDevCfgInfo(DEVCFG_IMG,
+      {
+            '6150_xml'  : ['${BUILD_ROOT}/core/settings/hwengines/gpi/config/SM6150/gpi_mpss_6150.xml',
+                          '${BUILDPATH}/gpi_mpss_6150.c']
+      })
+   elif env['MSM_ID'] in ['7150']:
+      env.AddDevCfgInfo(DEVCFG_IMG,
+      {
+            '7150_xml'  : ['${BUILD_ROOT}/core/settings/hwengines/gpi/config/SM7150/gpi_mpss_7150.xml',
+                          '${BUILDPATH}/gpi_mpss_7150.c']
+      })
+   elif env['MSM_ID'] in ['nicobar']:
+      env.AddDevCfgInfo(DEVCFG_IMG,
+      {
+            'nicobar_xml'  : ['${BUILD_ROOT}/core/settings/hwengines/gpi/config/NICOBAR/gpi_mpss_nicobar.xml',
+                          '${BUILDPATH}/gpi_mpss_nicobar.c']
+      })
+   elif env['MSM_ID'] in ['kamorta']:
+      env.AddDevCfgInfo(DEVCFG_IMG,
+      {
+            'soc_xml'  : ['${BUILD_ROOT}/core/settings/hwengines/gpi/config/KAMORTA/gpi_mpss_kamorta.xml',
+                          '${BUILDPATH}/gpi_mpss_kamorta.c']
+      })
+   elif env['MSM_ID'] in ['divar']:
+      env.AddDevCfgInfo(DEVCFG_IMG,
+      {
+            'divar_xml'  : ['${BUILD_ROOT}/core/settings/hwengines/gpi/config/DIVAR/gpi_mpss_divar.xml',
+                          '${BUILDPATH}/gpi_mpss_divar.c']
+      })	  

@@ -1,0 +1,98 @@
+#===============================================================================
+# LIBDL Build SCons
+#
+# GENERAL DESCRIPTION
+#    SCons file for building libdl
+#
+# Copyright (c) 2013, 2020 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/kernel/libdl/build/libdl.scons#2 $
+#  $DateTime: 2020/06/16 09:59:17 $
+#  $Author: pwbldsvc $
+#  $Change: 24386207 $
+#===============================================================================
+
+Import('env')
+import os
+env = env.Clone()
+
+libdl_root = '${BUILD_ROOT}/core/kernel/libdl'
+env.Replace(LIBDL_ROOT = libdl_root)
+
+env.RequirePublicApi([
+ 'LIBDL',
+ 'LIBDL_DEP',
+])
+
+env.RequireRestrictedApi([
+   'ELF_LOADER',
+  ])
+
+core_public_apis = [
+'DAL',
+'DEBUGTOOLS',
+'KERNEL',
+'SERVICES',
+]
+
+env.RequirePublicApi(core_public_apis, area='core')
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = libdl_root
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+env.PublishPrivateApi('LIBDL_PRIVATE', "${BUILD_ROOT}/core/kernel/libdl/src")
+env.RequirePrivateApi('LIBDL_PRIVATE')
+
+env.PublishPrivateApi('LIBDL_INC', "${BUILD_ROOT}/core/kernel/libdl/inc")
+env.RequirePrivateApi('LIBDL_INC')
+
+RTLD_SOURCES =  [
+ '${BUILDPATH}/src/rtld.c',
+ '${BUILDPATH}/src/map_object.c',
+ '${BUILDPATH}/src/reloc.c',
+ '${BUILDPATH}/src/symbol.c',
+ '${BUILDPATH}/src/debug.c',
+ '${BUILDPATH}/src/load.c',
+ '${BUILDPATH}/src/search.c',
+ '${BUILDPATH}/src/headers.c',
+ '${BUILDPATH}/src/paths.c',
+ '${BUILDPATH}/src/arch/hexagon/mdreloc.c',
+ '${BUILDPATH}/src/arch/hexagon/rtld_start.S',
+ '${BUILDPATH}/src/rtld_dependencies.c',
+ '${BUILDPATH}/src/libdl_printf.c',
+ ]
+
+RTLD_INIT_SOURCES =  [
+ '${BUILDPATH}/src/rtld_init.c',
+ ]
+
+RTLD_STUB_SOURCES =  [
+ '${BUILDPATH}/src/rtld_stub.c',
+]
+ 
+env.Append(CPPDEFINES = 'ELFSIZE=32')
+
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+
+rtld_lib = env.AddBinaryLibrary(
+  ['ELF_LOADER_IMG'],'${BUILDPATH}/rtld', RTLD_SOURCES)
+
+# Always link in rtld init into the guest OS
+rtld_init_lib = env.AddBinaryLibrary(
+  ['ELF_LOADER_IMG'],'${BUILDPATH}/rtld_init', RTLD_INIT_SOURCES)
+
+rtld_stub = env.AddObject(['CORE_USER_PIC'], RTLD_STUB_SOURCES)
+
+#-------------------------------------------------------------------------------
+# Load Subunits (sys)
+#-------------------------------------------------------------------------------
+env.LoadSoftwareUnits()
+

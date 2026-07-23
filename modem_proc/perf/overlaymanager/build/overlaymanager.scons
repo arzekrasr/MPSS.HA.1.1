@@ -1,0 +1,99 @@
+#===============================================================================
+#
+# OVERLAY MANAGER
+#
+# GENERAL DESCRIPTION
+#    Overlay Manager build script
+#
+# Copyright (c) 2009-2016 by Qualcomm Technologies Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: 
+#  $DateTime: 
+#  $Author: 
+#  $Change: 
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 2/9/2016   gbrar   Creation
+#===============================================================================
+import os
+Import('env')
+env = env.Clone()
+env.Append(CFLAGS = " -Werror -Wall")
+if 'USES_GNSS_ONLY_NO_WWAN' in env:
+	Return() 
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+
+SRCPATH = "${BUILD_ROOT}/perf/overlaymanager/src"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# External dependencies
+#-------------------------------------------------------------------------------
+CBSP_API = [
+   'SERVICES',#Includes msg.h
+   'STORAGE', #For EFS operations
+   'DAL',
+
+   # needs to be last also contains wrong comdef.h
+   'KERNEL', # To include qurt.h, assert.h
+]
+
+env.RequirePublicApi(CBSP_API,area='CORE')
+env.RequirePublicApi(['MCS'], area='MCS')
+env.RequirePublicApi(['MMCP'], area='MMCP')
+env.RequirePublicApi(['PUBLIC'], area='MMCP')
+env.RequirePublicApi(['UIM'], area='UIM')
+env.RequirePublicApi(['PUBLIC'], area='UIM')
+
+
+MODEM_PUBLIC_APIS = [
+    'MMODE',
+    'UIM',
+    'MCS'
+    ]
+env.RequirePublicApi(MODEM_PUBLIC_APIS)
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+OVERLAYMANAGER_SOURCE_FILES = []
+OVERLAYMANAGER_SOURCE_FILES = [
+	'${BUILDPATH}/overlaymanager.c'
+	]
+	
+if env['PRODUCT_LINE'].startswith("MPSS.AT.2.3"):
+   env.Append(CPPDEFINES = ["PERF_AT23_TARGET"])
+
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+# Compile the overlay manager source and convert to a library
+env.AddBinaryLibrary(['CORE_QDSP6_SW'],'${BUILDPATH}/overlaymanager',[OVERLAYMANAGER_SOURCE_FILES])
+
+#-------------------------------------------------------------------------------
+# RCINIT Task and Init Fields and Initialization
+#-------------------------------------------------------------------------------
+RCINIT_INIT_OVERLAYMANAGER_INIT = {
+  'sequence_group'             : 'RCINIT_GROUP_6',        # Allow CM and VMEM to boot
+  'init_name'                  : 'overlaymanager',      
+  'init_function'              : 'overlaymanager_init',     
+  'priority'		       : '255',                   # Update to task priority csv
+  'dependencies'               : ['vmem'] 		  # CM,can also be added here
+}
+
+if 'USES_RCINIT' in env and 'USES_GNSS_SA' not in env:
+   RCINIT_IMG = ['CORE_QDSP6_SW']
+   # INIT OVERLAY MANAGER
+   env.AddRCInitFunc( RCINIT_IMG, RCINIT_INIT_OVERLAYMANAGER_INIT )

@@ -1,0 +1,106 @@
+﻿#===============================================================================
+#
+# IMS_SIPPROXY Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2020 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/dataims.mpss/5.5/protocols/sipproxy/build/ims_sipproxy.scons#1 $
+#  $DateTime: 2021/06/30 03:57:39 $
+#  $Author: pwbldsvc $
+#  $Change: 31576690 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 23-Jan-2020 	tlau	  Initial check-in
+#===============================================================================
+Import('env')
+
+if 'USES_FEATURE_LOOPBACK' in env:
+	env.PrintDebugInfo('any',"USES_FEATURE_LOOPBACK SIPProxy Enabled")
+else:
+	env.PrintDebugInfo('any',"SipProxy Disabled")
+	Return()
+	
+if 'USES_IMS_SIPPROXY' not in env:
+	env.PrintDebugInfo('any',"USES_IMS_SIPPROXY not SIPProxy Disabled")
+	Return()
+
+
+
+# Execute the sconsript in which the variables needs to be imported for the Current Script
+# and export the current environment to that script into which the variables will be exported to the it's export list
+
+# Import the required Variables from the export list of the Environment to which the other script file has added
+
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = '../'
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Internal depends within IMS
+#-------------------------------------------------------------------------------
+IMS_API = ['IMS_SIPPROXY',
+           'IMS_SIP'
+           'IMS_DPL',
+           'IMS_FRAMEWORK',
+           'IMS_IMSCORE',
+           'IMS_REGMGR',
+		   'IMS_SIPPROXY_PARSER']
+
+env.RequireProtectedApi(IMS_API)
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+IMS_SIPPROXY_FLAGS = ['MAF_NO_GLOBALS',
+				 'QP_DONOT_OVERLOAD_NEW_DELETE',
+				 'QMAF',
+				 'QP_ENABLE_MMI_MODULE',
+				 'FORCE_STATIC',
+				 'AEE_STATIC',
+				 'USE_SIMPLE_LOGGING',
+				 'IMS_AMSS_STATIC_BUILD',
+				 'FEATURE_AMSS_DPL',
+				 'QP_ENABLE_SIGNALS',
+				 'XDM_INCLUDE_GROUPMEMBER',
+                 'FEATURE_IMS_SPARQ']
+
+IMS_SIPPROXY_LIB_CPP_SOURCES = ['${BUILDPATH}/src/SipProxy.cpp']
+
+IMS_SIPPROXY_LIB_C_SOURCES = ['${BUILDPATH}/parser/src/qims_sip_address.c',
+                                '${BUILDPATH}/parser/src/qims_sip_decode.c',
+                                '${BUILDPATH}/parser/src/qims_sip_encode.c',
+                                '${BUILDPATH}/parser/src/qims_sip_header.c',
+                                '${BUILDPATH}/parser/src/qims_sip_match.c',
+                                '${BUILDPATH}/parser/src/qims_sip_param.c',
+                                '${BUILDPATH}/parser/src/qims_sip_parser.c',
+                                '${BUILDPATH}/parser/src/qims_sip_parser_ua_apis.c',
+                                '${BUILDPATH}/parser/src/qims_sip_parser_utils.c',
+                                '${BUILDPATH}/parser/src/qims_sip_string.c',
+                                '${BUILDPATH}/parser/src/qims_sip_teladdress.c',
+                                '${BUILDPATH}/parser/src/qims_sip_utils.c',
+                                '${BUILDPATH}/parser/src/qimsfw_utils.c',
+                                '${BUILDPATH}/src/testbench_sipproxy.c']
+
+# Append the list of Macro Definitions as flags to the Compiler so that it will do a conditional compilation
+env.Append( CPPDEFINES = IMS_SIPPROXY_FLAGS )
+
+# Create the library with the specified name and path with the list of objects to be added to that library
+# and add the library to the Apps Image
+
+env.AddBinaryLibrary(['MODEM_MODEM'], '${BUILDPATH}/sipproxy', [IMS_SIPPROXY_LIB_CPP_SOURCES,IMS_SIPPROXY_LIB_C_SOURCES])

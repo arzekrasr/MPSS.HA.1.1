@@ -1,0 +1,32 @@
+#===============================================================================
+#
+# Data Subsystem API
+#
+# GENERAL DESCRIPTION
+#    API Build script
+#
+# Copyright (c) 2009-2009 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#  $Header: //components/rel/data.mpss/3.5..2.1/appsrv/ssl/build/datamodem_ssl.api#2 $
+#  $DateTime: 2019/10/22 02:53:17 $ $Author: pwbldsvc $
+#
+#              EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 05/05/14   youjunf      Initial Version
+#===============================================================================
+Import('env')
+
+# ------------------------------------------------------------------------------
+# Include Paths
+#-------------------------------------------------------------------------------
+env.PublishRestrictedApi('DATAMODEM', [
+    "${INC_ROOT}/datamodem/appsrv/ssl/inc",
+])

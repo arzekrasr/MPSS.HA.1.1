@@ -1,0 +1,73 @@
+#===============================================================================
+#
+#                             Edit History
+#
+# $Header: //components/rel/core.mpss/10.0/systemdrivers/coredefault/build/coreinit.scons#4 $
+# when         who     what, where, why
+# ----------   ---     ---------------------------------------------------------
+# 2017/01/06   sds     Initial Creation
+#
+#===============================================================================
+#           Copyright (c) 2017 Qualcomm Technologies, Incorporated.
+#                     All Rights Reserved.
+#                   QUALCOMM Proprietary/GTDR
+#===============================================================================
+Import('env')
+env = env.Clone()
+if env['CHIPSET'] in ['divar']:
+   env['CHIPSET'] = 'kamorta'
+   
+
+#-------------------------------------------------------------------------------
+# Python library imports
+#-------------------------------------------------------------------------------
+import os
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+BUILDPATH = '..'
+env.VariantDir('${BUILDPATH}', BUILDPATH, duplicate=0)
+SRCPATH = os.path.join( BUILDPATH, 'hw' )
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_APIS = [
+  'DAL',
+  'POWER',
+  'SYSTEMDRIVERS',
+  'SERVICES',
+  'KERNEL',
+]
+
+env.RequirePublicApi(CBSP_APIS)
+env.RequireRestrictedApi(CBSP_APIS)
+
+#-------------------------------------------------------------------------------
+# Build products for RCINIT
+#-------------------------------------------------------------------------------
+if 'USES_RCINIT' in env and env['MSM_ID'] in ['845','670','6150','7150','nicobar','kamorta','divar']:
+  RCINIT_IMG = ['CORE_MODEM']
+
+  RCINIT_INIT_COREINIT = {
+    'sequence_group' : 'RCINIT_GROUP_0', # required
+    'init_name'      : 'coreinit',       # required
+    'init_function'  : 'coreinit_init',  # required
+    'dependencies'   : ['npa','icbarb'], # opt [python list]
+  }
+  env.AddRCInitFunc( RCINIT_IMG, RCINIT_INIT_COREINIT )
+
+#-------------------------------------------------------------------------------
+# Sources, target specific
+#-------------------------------------------------------------------------------
+coreinit_src = env.GlobFiles( os.path.join(SRCPATH, env['CHIPSET'], '*.c') )
+
+# Prepend build path
+coreinit_src = ['${BUILDPATH}' + filename[2:] for filename in coreinit_src]
+
+#-------------------------------------------------------------------------------
+# Images 
+#-------------------------------------------------------------------------------
+env.AddLibrary( ['CORE_MODEM'], '${BUILDPATH}/coreinit', coreinit_src )
+

@@ -1,0 +1,122 @@
+# vi: tw=128 ts=3 sw=3 et
+# @file dog_virtual.scons
+# @brief This file contains the API details for the Dog Services (Hardware/Software)
+#===============================================================================
+# NOTE: The @brief description above does not appear in the PDF.
+# The tms_mainpage.dox file contains the group/module descriptions that
+# are displayed in the output PDF generated using Doxygen and LaTeX. To
+# edit or update any of the group/module text in the PDF, edit the
+# tms_mainpage.dox file or contact Tech Pubs.
+#===============================================================================
+#===============================================================================
+# Copyright (c) 2015-2016,18 Qualcomm Technologies Incorporated.
+# All Rights Reserved.
+# Qualcomm Confidential and Proprietary.
+#===============================================================================
+#===============================================================================
+# Edit History
+# $Header: //components/rel/core.mpss/10.0/debugtools/dog/build/dog_virtual.scons#1 $
+# $DateTime: 2019/04/24 00:03:26 $
+# $Change: 18983508 $
+# $Author: pwbldsvc $
+#===============================================================================
+
+Import('env')
+
+BUILD_TAGS_ROOT = env.get('TMS_BUILD_TAGS_ROOT')
+BUILD_TAGS_USER = env.get('TMS_BUILD_TAGS_USER')
+BUILD_TAGS_ROOT_MODEM = env.get('TMS_BUILD_TAGS_ROOT_MODEM')
+BUILD_TAGS_ROOT_NON_MODEM = env.get('TMS_BUILD_TAGS_ROOT_NON_MODEM')
+
+BUILD_TAGS_COMMON = BUILD_TAGS_ROOT + BUILD_TAGS_USER
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+
+env.VariantDir('${BUILDPATH}', '../src', duplicate=0)
+
+#-------------------------------------------------------------------------------
+# External Dependency
+#-------------------------------------------------------------------------------
+
+
+#-------------------------------------------------------------------------------
+# Internal Dependency
+#-------------------------------------------------------------------------------
+
+env.RequirePublicApi([
+   'DAL',
+   'TMS',
+   'DEBUGTOOLS', # alias to TMS
+   'DEBUGTRACE',
+   'SERVICES',
+   'STORAGE',
+   'SYSTEMDRIVERS',
+   'KERNEL', # needs to be last (also contains wrong comdef.h)
+])
+
+env.RequireRestrictedApi([
+   'TMS_RESTRICTED',
+   'DEBUGTOOLS', # alias to TMS
+])
+
+#-------------------------------------------------------------------------------
+# Sources
+#-------------------------------------------------------------------------------
+
+if 'MODEM_PROC' in env:
+   #MPSS specific - other subsystems define flag in top-level scons
+   if 'USES_ISLAND' in env:
+      #Required when variables from G0 are extern to G8/other library files
+      env.Append(CPPDEFINES=['DOG_EXTERN_ATTR = "DLL_API_BSS_SECTION"'])
+   else:
+      env.Append(CPPDEFINES=['DOG_EXTERN_ATTR = ']) 
+else:
+   env.Append(CPPDEFINES=['DOG_EXTERN_ATTR = ']) 
+
+DOG_ROOT = [
+      '${BUILDPATH}/dog_virtual_root.c',
+   ]
+
+DOG_USER = [
+   '${BUILDPATH}/dog_virtual_user.c',
+]
+
+#-------------------------------------------------------------------------------
+# Libraries
+#-------------------------------------------------------------------------------
+
+env.AddLibrary(BUILD_TAGS_ROOT, '${BUILDPATH}/dog_virtual_root', DOG_ROOT)
+
+env.AddLibrary(BUILD_TAGS_USER, '${BUILDPATH}/dog_virtual_user', DOG_USER)
+
+#-------------------------------------------------------------------------------
+# Task Provisioning Information
+#-------------------------------------------------------------------------------
+
+if 'USES_RCINIT' in env:
+
+   env.AddRCInitFunc(
+      BUILD_TAGS_ROOT,
+      {
+         'sequence_group'             : 'RCINIT_GROUP_0',
+         'init_name'                  : 'dog_qdi',
+         'init_function'              : 'dog_qdi_init',
+         'dependencies'               : [ 'dog_hal_root', 'tms_utils'],
+      })
+
+   env.AddRCInitFunc(
+      BUILD_TAGS_USER,
+      {
+         'sequence_group'             : 'RCINIT_GROUP_0',
+         'init_name'                  : 'dog_qdi',
+         'init_function'              : 'dog_qdi_init',
+         'dependencies'               : ['dalsys', 'timer_client', 'timer_init', 'tms_utils'],
+      })
+
+#-------------------------------------------------------------------------------
+# DALCFG Image "Static" Configuration Items
+#-------------------------------------------------------------------------------
+
+# NONE

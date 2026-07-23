@@ -1,0 +1,84 @@
+# -*-makefile-*-
+# Common rules for building targets, and dependency generation.
+
+# Tools
+CC = $(IU_TOOLS_BIN)/iu-clang
+CXX = $(IU_TOOLS_BIN)/iu-clang++
+LD = $(IU_TOOLS_BIN)/iu-link
+OBJDUMP = $(IU_TOOLS_BIN)/iu-llvm-objdump
+AR = $(IU_TOOLS_BIN)/llvm-ar
+ECHO = echo
+TOUCH = touch
+CP = cp
+RM = rm -f
+MKDIR = mkdir -p
+P4 = p4
+
+# Aggregate flags.
+CFLAGS_ALL = $(CFLAGS)
+CXXFLAGS_ALL = $(CFLAGS_ALL)
+CPPFLAGS_DEP = -MT $@ -MMD -MP -MF $(@:.o=.d)
+CPPFLAGS_ALL = $(addprefix -D,$(DEFINES)) $(addprefix -I ,$(INCLUDES)) $(CPPFLAGS_DEP) $(CPPFLAGS) 
+LDFLAGS_ALL = $(LDFLAGS)
+
+# C-preprocessed assembly
+$(BUILD_DIR)/%.o: %.S $(BUILD_DIR)/%.d | create_build_dir
+	@$(ECHO) ----: $(notdir $<)
+	$(CC) $(CPPFLAGS_ALL) $(CFLAGS_ALL) -c -o $@ $<
+
+# C/C++ compilation
+$(BUILD_DIR)/%.o: %.c $(BUILD_DIR)/%.d | create_build_dir
+	@$(ECHO) ----: $(notdir $<)
+	$(CC) $(CPPFLAGS_ALL) $(CFLAGS_ALL) -c -o $@ $<
+
+$(BUILD_DIR)/%.o: %.cpp $(BUILD_DIR)/%.d | create_build_dir
+	@$(ECHO) ----: $(notdir $<)
+	$(CXX) $(CPPFLAGS_ALL) $(CXXFLAGS_ALL) -c -o $@ $<
+
+$(BUILD_DIR)/%.o: %.cc $(BUILD_DIR)/%.d | create_build_dir
+	@$(ECHO) ----: $(notdir $<)
+	$(CXX) $(CPPFLAGS_ALL) $(CXXFLAGS_ALL) -c -o $@ $<
+
+# Disassembly
+$(IMG_DIR)/%.dis: $(IMG_DIR)/%.elf | create_img_dir
+	@$(ECHO) ----: $(notdir $@)
+	$(OBJDUMP) -d -t -demangle -print-imm-hex=1 $< > $@
+
+# c -disassembly
+$(IMG_DIR)/%.cdis: $(IMG_DIR)/%.elf | create_img_dir
+	@$(ECHO) ----: $(notdir $@)
+	$(OBJDUMP) -S -t -demangle -print-imm-hex=1 $< > $@
+
+
+# Disable built-in rules
+%.o: %.s
+
+# Don't automatically delete intermediate files
+.SECONDARY:
+
+# Suppress commands unless VERBOSE is specified.
+ifeq ($(VERBOSE),)
+.SILENT:
+endif
+
+# Create build directory
+.PHONY: create_build_dir
+create_build_dir:
+	$(MKDIR) $(BUILD_DIR)/
+
+# Create img directory
+.PHONY: create_img_dir
+create_img_dir:
+	$(MKDIR) $(IMG_DIR)/
+
+# Clean target is a double-colon rule, so user makefiles can add more cleanup
+# if necessary.
+.PHONY: clean
+clean::
+	$(RM) -r $(BUILD_DIR) $(IMG_DIR)
+
+
+# Dependencies
+$(BUILD_DIR)/%.d: ;
+
+-include $(DEPEND_FILES)

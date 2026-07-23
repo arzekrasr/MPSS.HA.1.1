@@ -1,0 +1,17 @@
+APN_String:vzwims;
+PDN_IP_Version_Type:V4_V6;
+PCSCF_Addr_Needed:1;
+RAN_Type:EHRPD;
+APN_Class:1;
+Failure_Timer_1:0;
+Failure_Timer_2:0;
+Failure_Timer_3:60;
+Failure_Timer_4:120;
+Failure_Timer_5:480;
+Failure_Timer_6:900;
+Disallow_Timer_1:0;
+Disallow_Timer_2:0;
+Disallow_Timer_3:60;
+Disallow_Timer_4:120;
+Disallow_Timer_5:480;
+Disallow_Timer_6:900;

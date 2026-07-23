@@ -1,0 +1,255 @@
+# vi: tw=128 ts=3 sw=3 et
+# @file pd_mon.scons
+# @brief This file contains the API details for the Protection Domain Monitor, API 1.0
+#===============================================================================
+# NOTE: The @brief description above does not appear in the PDF.
+# The tms_mainpage.dox file contains the group/module descriptions that
+# are displayed in the output PDF generated using Doxygen and LaTeX. To
+# edit or update any of the group/module text in the PDF, edit the
+# tms_mainpage.dox file or contact Tech Pubs.
+#===============================================================================
+#===============================================================================
+# Copyright (c) 2015-2021 by Qualcomm Technologies, Inc.
+# All Rights Reserved.
+# Confidential and Proprietary - Qualcomm Technologies, Inc.
+#===============================================================================
+#===============================================================================
+# Edit History
+# $Header: //components/rel/core.mpss/10.0/debugtools/pd_mon/build/pd_mon.scons#6 $
+# $DateTime: 2021/04/03 13:18:12 $
+# $Change: 29909749 $
+# $Author: pwbldsvc $
+#===============================================================================
+
+Import('env')
+
+BUILD_TAGS_ROOT = env.get('TMS_BUILD_TAGS_ROOT')
+BUILD_TAGS_USER = env.get('TMS_BUILD_TAGS_USER')
+BUILD_TAGS_ROOT_MODEM = env.get('TMS_BUILD_TAGS_ROOT_MODEM')
+BUILD_TAGS_ROOT_NON_MODEM = env.get('TMS_BUILD_TAGS_ROOT_NON_MODEM')
+BUILD_TAGS_WLAN = env.get('TMS_BUILD_TAGS_WLAN')
+
+BUILD_TAGS_COMMON = BUILD_TAGS_ROOT + BUILD_TAGS_USER
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+
+env.VariantDir('${BUILDPATH}', '../src', duplicate=0)
+
+#-------------------------------------------------------------------------------
+# External Dependency
+#-------------------------------------------------------------------------------
+
+#env.RequirePublicApi([
+#   ['XYZ'], area='ABC'
+#])
+
+#-------------------------------------------------------------------------------
+# CFLAGS
+#-------------------------------------------------------------------------------
+if 'USES_PD_RESTARTABLE' in env:
+   env.Append(CFLAGS = "-DCHECK_ENABLE_PDRESTART")
+
+VERSION_IMG = [
+   'IMAGE_TREE_VERSION_AUTO_GENERATE',
+]
+
+if env.IsTargetEnable(VERSION_IMG):
+   env.Append(CFLAGS = "-DADD_ROOT_PD_IMAGE_VER")
+
+#-------------------------------------------------------------------------------
+# Internal Dependency
+#-------------------------------------------------------------------------------
+
+env.RequirePublicApi([
+   'DAL',
+   'TMS',
+   'DEBUGTOOLS', # alias to TMS
+   'DEBUGTRACE',
+   'SERVICES',
+   'STORAGE',
+   'SYSTEMDRIVERS',
+   'KERNEL', # needs to be last (also contains wrong comdef.h)
+])
+
+env.RequireRestrictedApi([
+   'TMS_RESTRICTED',
+   'DEBUGTOOLS', # alias to TMS
+   'LIBDL_RESTRICTED',
+   'KERNEL',
+])
+
+#-------------------------------------------------------------------------------
+# Sources
+#-------------------------------------------------------------------------------
+#
+#if not (env.has_key('MODEM_PROC')):
+#  env.Append(CPPDEFINES=['PD_DUMP_FS_SHELL_USE_FAPI'])
+
+PD_MON_ROOT = [
+   '${BUILDPATH}/pd_dump.c',
+   '${BUILDPATH}/pd_dump_qdi.c',
+   '${BUILDPATH}/pd_dump_qurt_cb.c',
+   '${BUILDPATH}/pd_dump_fs_al.c',
+   '${BUILDPATH}/pd_elf.c',
+   '${BUILDPATH}/pd_mon.c',
+   '${BUILDPATH}/pd_mon_internal.c',
+   '${BUILDPATH}/pd_mon_restart_dalcfg.c',
+   '${BUILDPATH}/pd_mon_pd_restart_config.c',
+   '${BUILDPATH}/pd_mon_dump_dalcfg.c',
+   '${BUILDPATH}/pd_mon_pd_dump_config.c',
+]
+
+PD_MON_USER = [
+   '${BUILDPATH}/pd_dump_user.c',
+   '${BUILDPATH}/pd_dump_qdi_client.c',
+   '${BUILDPATH}/pd_mon_user.c',
+   '${BUILDPATH}/pd_mon_internal_user.c',
+]
+
+if env.has_key('CORE_QDSP6_WLAN_PD'):
+  PD_MON_USER.append('${BUILDPATH}/pd_dump_user_rtld_debug.c')
+
+PD_DUMP_SECURITY_SRC_PATH = "${BUILD_ROOT}/core/debugtools/pd_mon/src/" 
+PD_DUMP_SECURITY_HAL_PATH = "${BUILD_ROOT}/core/debugtools/pd_mon/src/hal/" 
+
+#default
+PD_DUMP_SECURITY_TARGET = 'sdm845'
+
+if env['HAL_PLATFORM'] in ['845','855','1000']:
+  PD_DUMP_SECURITY_TARGET = 'sdm845'
+elif env['HAL_PLATFORM'] in ['670']:
+  PD_DUMP_SECURITY_TARGET = 'sdm670'
+elif env['HAL_PLATFORM'] in ['9x65','24']:
+  PD_DUMP_SECURITY_TARGET = 'sdx20m'
+elif env['HAL_PLATFORM'] in ['50m','50mv2']:
+  PD_DUMP_SECURITY_TARGET = 'sdx50m'
+elif env['HAL_PLATFORM'] in ['55']:
+  PD_DUMP_SECURITY_TARGET = 'sdx55'
+elif env['HAL_PLATFORM'] in ['6150']:
+  PD_DUMP_SECURITY_TARGET = 'sm6150'
+elif env['HAL_PLATFORM'] in ['nicobar']:
+  PD_DUMP_SECURITY_TARGET = 'nicobar'
+elif env['HAL_PLATFORM'] in ['kamorta']:
+  PD_DUMP_SECURITY_TARGET = 'kamorta'
+elif env['HAL_PLATFORM'] in ['agatti']:
+  PD_DUMP_SECURITY_TARGET = 'agatti'
+elif env['HAL_PLATFORM'] in ['7150']:
+  PD_DUMP_SECURITY_TARGET = 'sm7150'
+elif env['HAL_PLATFORM'] in ['divar']:
+  PD_DUMP_SECURITY_TARGET = 'divar'
+else:
+    env.PrintWarning('TMS_PD_MON USING DEFAULT HEADER: ' + PD_DUMP_SECURITY_TARGET + '.')
+
+#Generate PD_DUMP_SECURITY_TARGET header name
+PD_DUMP_SECURITY_HEADER = 'pd_dump_security_hal_' + PD_DUMP_SECURITY_TARGET + '.h'
+
+#Define PD_DUMP_SECURITY_HEADER for SOURCES
+env.Append(CPPDEFINES=['PD_DUMP_SECURITY_HEADER=\\"hal/'+PD_DUMP_SECURITY_HEADER+'\\"'])
+
+#-------------------------------------------------------------------------------
+# Libraries
+#-------------------------------------------------------------------------------
+
+env.AddLibrary(BUILD_TAGS_ROOT, '${BUILDPATH}/pd_mon_root', PD_MON_ROOT)
+env.AddBinaryLibrary(BUILD_TAGS_ROOT, '${BUILDPATH}/pd_mon_root_sec', '${BUILDPATH}/pd_dump_security.c')
+
+env.AddLibrary(BUILD_TAGS_USER, '${BUILDPATH}/pd_mon_user', PD_MON_USER)
+
+#Clean pack files (no ship)
+PD_DUMP_ALL_HEADERS = env.FindFiles(['*.h'], PD_DUMP_SECURITY_HAL_PATH)
+PD_DUMP_SECURITY_SRCS = env.FindFiles(['pd_dump_security.c'], PD_DUMP_SECURITY_SRC_PATH)
+PD_MON_NO_SHIP_FILES = list(set(PD_DUMP_ALL_HEADERS) | set(PD_DUMP_SECURITY_SRCS))
+
+#env.PrintWarning('PD_MON_NO_SHIP_FILES: ' + str(PD_MON_NO_SHIP_FILES))
+
+env.CleanPack(BUILD_TAGS_ROOT, PD_MON_NO_SHIP_FILES)
+
+#-------------------------------------------------------------------------------
+# Task Provisioning Information
+#-------------------------------------------------------------------------------
+
+if 'USES_RCINIT' in env:
+
+ env.AddRCInitFunc(
+  BUILD_TAGS_ROOT,
+  {
+   'sequence_group'             : 'RCINIT_GROUP_0',
+   'init_name'                  : 'pd_dump_root',
+   'init_function'              : 'pd_dump_host_init',
+   # Dependency PD_QURT Drivers
+   'dependencies'               : [ 'dev_allsig', 'dev_anysig', 'dev_barrer', 'dev_cond', 'dev_pmutex', 'dev_sem', 'tms_utils']
+  })
+
+ env.AddRCInitFunc(
+  BUILD_TAGS_ROOT,
+  {
+   'sequence_group'             : 'RCINIT_GROUP_0',
+   'init_name'                  : 'pd_dump_interface_init',
+   'init_function'              : 'pd_dump_interface_init',
+   'dependencies'               : [ 'pd_dump_root']
+  })
+
+ env.AddRCInitFunc(
+  BUILD_TAGS_ROOT,
+  {
+   'sequence_group'             : 'RCINIT_GROUP_0',
+   'init_name'                  : 'pd_mon_root',
+   'init_function'              : 'pd_mon_host_init',
+   'dependencies'               : [ 'pd_dump_root', 'tms_utils', 'dog_qdi']
+  })
+
+ # Prerequsite Dependency in USER Protection Domain is that
+ # GROUP_0/GROUP_1 from ROOT has already initialized. This means that
+ # a USER Protection Domain must not attempt to spawn before GROUP_1
+ # as the services in the ROOT to support it may not have initialized.
+
+ env.AddRCInitFunc(
+  BUILD_TAGS_USER,
+  {
+   'sequence_group'             : 'RCINIT_GROUP_0',
+   'init_name'                  : 'pd_mon_user',
+   'init_function'              : 'pd_mon_user_init',
+   'dependencies'               : [ 'pd_mon_root', 'tms_utils'] # Only Relevant *in* ROOT+USER Configs; Ignored in USER
+  })
+
+ if env.has_key('CORE_QDSP6_WLAN_PD'):
+  env.AddRCInitFunc(
+   BUILD_TAGS_USER,
+   {
+    'sequence_group'             : 'RCINIT_GROUP_1',
+    'init_name'                  : 'pd_dump_user_rtld_debug_init',
+    'init_function'              : 'pd_dump_user_rtld_debug_init',
+   })
+
+#-------------------------------------------------------------------------------
+# Tracer Software Events
+#-------------------------------------------------------------------------------
+
+PD_MON_SWE_EVENTS = [
+   [ 'PD_DUMP_SWE_R',          'PD_DUMP Relse        %x %x', 'T' ], # Release
+   [ 'PD_DUMP_SWE_E',          'PD_DUMP Error        %x %x', 'T' ], # Error
+   [ 'PD_DUMP_SWE_I',          'PD_DUMP Init         %x %x', 'T' ], # Initialize
+   [ 'PD_DUMP_SWE_D',          'PD_DUMP Dest         %x %x', 'T' ], # Destroy
+   [ 'PD_DUMP_SWE_EDB',        'PD_DUMP DumpBeg      %x %x', 'T' ], # Elf Dump Begin
+   [ 'PD_DUMP_SWE_EDE',        'PD_DUMP DumpEnd      %x %x', 'T' ], # Elf Dump End
+   [ 'PD_DUMP_SWE_EC',         'PD_DUMP EnableChk    %x %x', 'T' ], # Enable Check
+   [ 'PD_DUMP_SWE_RC',         'PD_DUMP ReadCount    %x %x', 'T' ], # Read Count
+   [ 'PD_DUMP_SWE_WC',         'PD_DUMP WriteCount   %x %x', 'T' ], # Write Count
+   [ 'PD_DUMP_SWE_OE',         'PD_DUMP OpenElf      %x %x', 'T' ], # Open Elf
+   [ 'PD_DUMP_SWE_HI',         'PD_DUMP HdrInit      %x %x', 'T' ], # Headers Initialize
+   [ 'PD_DUMP_SWE_HIE',        'PD_DUMP HdrInitError %x %x', 'T' ], # Headers Initialize
+   [ 'PD_DUMP_SWE_HPE',        'PD_DUMP HdrPrgError  %x %x', 'T' ], # Headers Initialize
+   [ 'PD_DUMP_SWE_HSE',        'PD_DUMP HdrSecError  %x %x', 'T' ], # Headers Initialize
+   [ 'PD_DUMP_SWE_HOE',        'PD_DUMP HdrOffError  %x %x', 'T' ], # Headers Initialize
+   [ 'PD_DUMP_SWE_WE',         'PD_DUMP WriteElf     %x %x', 'T' ], # Headers Write
+   [ 'PD_DUMP_SWE_HD',         'PD_DUMP HdrDest      %x %x', 'T' ], # Headers Destroy
+   [ 'PD_DUMP_SWE_CE',         'PD_DUMP CloseElf     %x %x', 'T' ], # Close Elf
+]
+
+if 'USES_QDSS_SWE' in env and len(PD_MON_SWE_EVENTS) != 0:
+   env.Append(CPPDEFINES = ['PD_MON_TRACER_SWEVT'])
+   env.Append(CPPPATH = ['${BUILD_ROOT}/core/debugtools/pd_mon/build/${BUILDPATH}'])
+   env.SWEBuilder(['${BUILD_ROOT}/core/debugtools/pd_mon/build/${BUILDPATH}/pd_mon_tracer_swe.h'], None)
+   env.AddSWEInfo(BUILD_TAGS_ROOT, PD_MON_SWE_EVENTS)

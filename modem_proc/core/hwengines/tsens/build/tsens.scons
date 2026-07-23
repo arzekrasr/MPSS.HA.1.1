@@ -1,0 +1,171 @@
+#===============================================================================
+#
+# Tsens Libs
+#
+# GENERAL DESCRIPTION
+#    Tsens Libs build script
+#
+# Copyright (c) 2010, 2013-2017 Qualcomm Technologies, Inc.
+# All Rights Reserved.
+# Qualcomm Technologies Confidential and Proprietary.
+#
+#===============================================================================
+
+Import('env')
+env = env.Clone()
+
+if env['MSM_ID'] not in ['845', '24','670','6150','7150','nicobar','kamorta','divar']:
+   Return();
+
+#-------------------------------------------------------------------------------
+# Defines
+#-------------------------------------------------------------------------------
+
+#-------------------------------------------------------------------------------
+# Publish Private APIs
+#-------------------------------------------------------------------------------
+
+env.PublishPrivateApi('HWENGINES_TSENS', [
+   "${INC_ROOT}/core/hwengines/tsens/dal/common",
+   "${INC_ROOT}/core/hwengines/tsens/dal/v2",
+   "${INC_ROOT}/core/hwengines/tsens/diag/protected",
+])
+
+#-------------------------------------------------------------------------------
+# SRC PATH
+#-------------------------------------------------------------------------------
+
+SRCPATH = "${BUILD_ROOT}/core/hwengines/tsens"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+
+CBSP_API = [
+   'DAL',
+   'HWENGINES',
+   'SERVICES',
+   'SYSTEMDRIVERS',
+   'KERNEL',
+]
+
+CBSP_RESTRICTED_API = [
+   'HWENGINES',
+   'TSENS_SETTINGS_INTERFACE',
+]
+
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_RESTRICTED_API)
+
+#-------------------------------------------------------------------------------
+# Configuration
+#-------------------------------------------------------------------------------
+
+TSENS_THRESHOLD_SUPPORT = False
+TSENS_DIAG_SUPPORT = True
+TSENS_TEST_SUPPORT = False
+
+#-------------------------------------------------------------------------------
+# Features
+#-------------------------------------------------------------------------------
+
+if TSENS_THRESHOLD_SUPPORT:
+   env.Append(CPPDEFINES = [
+      "FEATURE_TSENS_THRESHOLDS"
+   ])
+
+#-------------------------------------------------------------------------------
+# Sources
+#-------------------------------------------------------------------------------
+
+TSENS_DAL_COMMON_SOURCES = [
+   '${BUILDPATH}/dal/common/DALTsensFwk.c',
+   '${BUILDPATH}/dal/common/DALTsensInfo.c',
+]
+
+TSENS_DAL_HW_SOURCES = [
+   '${BUILDPATH}/dal/v2/DALTsens.c',
+]
+
+TSENS_HAL_SOURCES = [
+   '${BUILDPATH}/hal/${MSM_ID}/HALtsens.c',
+]
+
+TSENS_DIAG_SOURCES = [
+   '${BUILDPATH}/diag/src/TsensDiag.c'
+]
+
+TSENS_TEST_SOURCES = [
+   '${BUILDPATH}/test/src/TsensTest.c',
+]
+
+#-------------------------------------------------------------------------------
+# RCINIT
+#-------------------------------------------------------------------------------
+
+RCINIT_IMAGES = ['CORE_MODEM', 'CORE_APPS']
+
+RCINIT_INIT_FUNC_1 = {
+   'sequence_group'             : 'RCINIT_GROUP_2',
+   'init_name'                  : 'tsens_diag',
+   'init_function'              : 'TsensDiagInit',
+   'dependencies'               : ['npa'],
+}
+
+RCINIT_INIT_FUNC_2 = {
+   'sequence_group'             : 'RCINIT_GROUP_2',
+   'init_name'                  : 'tsens_test',
+   'init_function'              : 'tsens_test',
+   'dependencies'               : ['npa'],
+}
+
+if 'USES_RCINIT' in env:
+   if TSENS_DIAG_SUPPORT:
+      env.AddRCInitFunc(RCINIT_IMAGES, RCINIT_INIT_FUNC_1)
+   if TSENS_TEST_SUPPORT:
+      env.AddRCInitFunc(RCINIT_IMAGES, RCINIT_INIT_FUNC_2)
+
+#-------------------------------------------------------------------------------
+# Libraries
+#-------------------------------------------------------------------------------
+
+TSENS_IMAGES = ['CORE_MODEM', 'CORE_APPS', 'TSENS_BOOT_DRIVER']
+
+env.AddLibrary(TSENS_IMAGES,
+               '${BUILDPATH}/tsens',
+               [TSENS_DAL_COMMON_SOURCES, TSENS_DAL_HW_SOURCES, TSENS_HAL_SOURCES])
+
+if TSENS_DIAG_SUPPORT:
+   env.AddLibrary (TSENS_IMAGES,
+                   '${BUILDPATH}/tsens_diag',
+                   [TSENS_DIAG_SOURCES])
+
+if TSENS_TEST_SUPPORT:
+   env.AddLibrary(TSENS_IMAGES,
+                  '${BUILDPATH}/tsens_test',
+                  [TSENS_TEST_SOURCES])
+
+#-------------------------------------------------------------------------------
+# Pack files (files to remove)
+#-------------------------------------------------------------------------------
+
+# Remove HAL files
+ALL_HAL_FILES = env.FindFiles(['*'], '${BUILD_ROOT}/core/hwengines/tsens/hal/')
+MY_HAL_FILES =  env.FindFiles(['*'], '${BUILD_ROOT}/core/hwengines/tsens/hal/${MSM_ID}/')
+PACK_HAL_FILES = list(set(ALL_HAL_FILES) - set(MY_HAL_FILES))
+env.CleanPack(TSENS_IMAGES, PACK_HAL_FILES)
+
+# Remove test files
+TEST_FILES = env.FindFiles(['*'], '${BUILD_ROOT}/core/hwengines/tsens/test/')
+env.CleanPack(TSENS_IMAGES, TEST_FILES)
+
+# Remove scripts
+SCRIPT_FILES = env.FindFiles(['*'], '${BUILD_ROOT}/core/hwengines/tsens/scripts/')
+env.CleanPack(TSENS_IMAGES, SCRIPT_FILES)
+
+# Remove diag files
+if not TSENS_DIAG_SUPPORT:
+   DIAG_FILES = env.FindFiles(['*'], '${BUILD_ROOT}/core/hwengines/tsens/diag/')
+   env.CleanPack(TSENS_IMAGES, DIAG_FILES)
+

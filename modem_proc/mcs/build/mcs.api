@@ -1,0 +1,82 @@
+#===============================================================================
+#
+# MCS API script
+#
+# Copyright (c) 2020 Qualcomm Technologies Incorporated.
+# All Rights Reserved.
+# Qualcomm Confidential and Proprietary
+
+# Export of this technology or software is regulated by the U.S. Government.
+# Diversion contrary to U.S. law prohibited.
+
+# All ideas, data and information contained in or disclosed by
+# this document are confidential and proprietary information of
+# Qualcomm Technologies Incorporated and all rights therein are expressly reserved.
+# By accepting this material the recipient agrees that this material
+# and the information contained therein are held in confidence and in
+# trust and will not be used, copied, reproduced in whole or in part,
+# nor its contents revealed in any manner to others without the express
+# written permission of Qualcomm Technologies Incorporated.
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/mcs.mpss/5.2/build/mcs.api#2 $
+#
+#===============================================================================
+import os
+
+# ---------------------------------------------------------------------------
+# Import SCons Environment then set ROOTs and GLOBALs
+# ---------------------------------------------------------------------------
+Import('env')
+
+# find the mcs dir name, either 'mcs_r' or 'mcs'
+parts = os.path.split(env['COMPONENT_ROOT'])
+mcsdir = parts[-1]
+env.PrintInfo('MCS home directory is ' + mcsdir)
+
+# set LOCAL and GLOBAL vars for easy & accurate path reference
+env.Replace(MCS_DIR = eval('mcsdir'))
+env.SetGlobalVar('GLOBAL_MCS_DIR', '${MCS_DIR}')
+
+env.Replace(MCS_ROOT = env.subst("${COMPONENT_ROOT}"))
+env.SetGlobalVar('GLOBAL_MCS_ROOT', '${MCS_ROOT}')
+
+env.Replace(MCS_BUILDER_ROOT = env.subst("${COMPONENT_ROOT}/tools/build"))
+env.SetGlobalVar('GLOBAL_MCS_BUILDER_ROOT', '${MCS_BUILDER_ROOT}')
+
+env.Replace(MCS_EZEFS_COMPILER_ROOT = env.subst("${COMPONENT_ROOT}/ezefs/tools"))
+env.SetGlobalVar('GLOBAL_MCS_EZEFS_COMPILER_ROOT', '${MCS_EZEFS_COMPILER_ROOT}')
+
+if 'USES_MOB' in env and not 'USES_MOB_HEXSIM' in env:
+  #  For MOB the header is always generated in the gen sub-dir
+  env.Replace(MCS_MSGR_HEADER = env.subst("${MCS_ROOT}/msgr/gen/__msgr_global_umids.h"))
+  env.SetGlobalVar('GLOBAL_MCS_MSGR_HEADER', '${MCS_MSGR_HEADER}')
+else:
+  #  For target builds the header is generated based on the modem target sub-dir
+  #  Note that the first part is expanded here, with either mcs or mcs_r
+  #  While the second part is a strict string that is not expanded until the user evaluates the global
+  env.Replace(MCS_MSGR_HEADER = env.subst("${MCS_ROOT}/msgr/build/") + "${BUILDPATH}/__msgr_global_umids.h")
+  #  Cannot use ${MSC_MSGR_HEADER} for SetGlobal as expansion is purposefully disabled via "False"
+  #  This is so that ${BUILDPATH} is not expanded until it is actually used
+  env.SetGlobalVar('GLOBAL_MCS_MSGR_HEADER', env.subst("${MCS_ROOT}/msgr/build/")+"${BUILDPATH}/__msgr_global_umids.h", False)
+
+# ---------------------------------------------------------------------------
+# Publish Public Include Paths to the rest of MODEM
+#----------------------------------------------------------------------------
+env.PublishPublicApi('MCS', ["${MCS_ROOT}/api", 
+                             "${MCS_ROOT}/api/hwio/${CHIPSET}",
+                             "${MCS_ROOT}/api/msgr",
+                             "${MCS_ROOT}/api/private",
+                             "${MCS_ROOT}/api/tcxomgr",
+                             "${MCS_ROOT}/api/vstmr"], area='MCS')
+
+if env.IsBuildInternal():
+  env.PublishPublicApi('MCS', ["${MCS_ROOT}/api/hwio/${CHIPSET}/int"], area='MCS')
+else:
+  env.PublishPublicApi('MCS', ["${MCS_ROOT}/api/hwio/${CHIPSET}/ext"], area='MCS')
+
+# ---------------------------------------------------------------------------
+# Search for additional APIs
+# ---------------------------------------------------------------------------
+env.LoadAPIUnits()

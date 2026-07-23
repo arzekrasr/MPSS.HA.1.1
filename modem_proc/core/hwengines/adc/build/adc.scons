@@ -1,0 +1,231 @@
+#===============================================================================
+#
+# ADC Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+#   Copyright (c) 2009-2017 Qualcomm Technologies, Inc.
+#   All Rights Reserved.
+#   Qualcomm Technologies Proprietary and Confidential.
+#
+#===============================================================================
+
+Import('env')
+env = env.Clone()
+
+SUPPORTED_TARGETS = ['845', '24','670','6150','7150','nicobar','kamorta', 'divar']
+
+#-------------------------------------------------------------------------------
+# Publish Private APIs
+#-------------------------------------------------------------------------------
+
+env.PublishPrivateApi('HWENGINES_ADC', [
+   "${INC_ROOT}/core/hwengines/adc/dal/src",
+   "${INC_ROOT}/core/hwengines/adc/devices/common/protected",
+   "${INC_ROOT}/core/hwengines/adc/devices/vadc/src",
+   "${INC_ROOT}/core/hwengines/adc/devices/vadctm/src",
+   "${INC_ROOT}/core/hwengines/adc/diag/protected",
+   "${INC_ROOT}/core/hwengines/adc/log/src"
+])
+
+#-------------------------------------------------------------------------------
+# SRC PATH
+#-------------------------------------------------------------------------------
+
+SRCPATH = "${BUILD_ROOT}/core/hwengines/adc"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+
+CBSP_API = [
+   'DAL',
+   'BUSES',
+   'HWENGINES',
+   'SERVICES',
+   'SYSTEMDRIVERS',
+   'PMIC',
+   'POWER',
+   'KERNEL',
+]
+
+CBSP_RESTRICTED_API = [
+   'ADC_SETTINGS_INTERFACE',
+   'PMIC',
+]
+
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_RESTRICTED_API)
+
+#-------------------------------------------------------------------------------
+# Configuration
+#-------------------------------------------------------------------------------
+
+ADC_BOOT_DRIVER  = False
+ADC_DIAG_SUPPORT = True
+ADC_DIAG_LOGGING = True
+ADC_TEST_SUPPORT = False
+
+env.Append(CPPDEFINES = [
+      "ADC_MAX_NUM_DEVICES=1",
+      "VADC_MAX_NUM_DEVICES=2",
+      "VADCTM_MAX_NUM_DEVICES=1",
+   ])
+
+#-------------------------------------------------------------------------------
+# Features
+#-------------------------------------------------------------------------------
+
+if ADC_BOOT_DRIVER:
+   env.Append(CPPDEFINES = [
+      "ADC_BOOT_DRIVER",
+      "ADC_LOG_DISABLED",
+   ])
+
+if ADC_DIAG_SUPPORT:
+   env.Append(CPPDEFINES = [
+      "FEATURE_ADC_DIAG"
+   ])
+
+if ADC_DIAG_LOGGING:
+   env.Append(CPPDEFINES = [
+      "ADC_DIAG_LOGGING"
+   ])
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+
+if ADC_BOOT_DRIVER:
+   ADC_DAL_SOURCES = [
+      '${BUILDPATH}/dalboot/src/AdcLib.c',
+   ]
+else:
+   ADC_WRAPPER_SOURCES = [
+      '${BUILDPATH}/dal/src/adc.c',
+   ]
+
+   ADC_DAL_SOURCES = [
+      '${BUILDPATH}/dal/src/DalAdc.c',
+      '${BUILDPATH}/dal/src/DalAdcFwk.c',
+      '${BUILDPATH}/dal/src/DalAdcInfo.c',
+   ]
+
+VADC_DAL_SOURCES = [
+   '${BUILDPATH}/devices/vadc/src/DalVAdc.c',
+   '${BUILDPATH}/devices/vadc/src/DalVAdcFwk.c',
+   '${BUILDPATH}/devices/vadc/src/DalVAdcInfo.c',
+   '${BUILDPATH}/devices/vadc/src/VAdcHal.c',
+   '${BUILDPATH}/devices/vadc/src/VAdcLog.c',
+   '${BUILDPATH}/devices/vadc/src/VAdcDiag.c',
+]
+
+VADCTM_DAL_SOURCES = [
+   '${BUILDPATH}/devices/vadctm/src/DalVAdcTM.c',
+   '${BUILDPATH}/devices/vadctm/src/DalVAdcTMFwk.c',
+   '${BUILDPATH}/devices/vadctm/src/DalVAdcTMInfo.c',
+   '${BUILDPATH}/devices/vadctm/src/VAdcTMHal.c',
+   '${BUILDPATH}/devices/vadctm/src/VAdcTMLog.c',
+]
+
+ADC_DEVICES_COMMON_SOURCES = [
+   '${BUILDPATH}/devices/common/src/AdcScalingUtil.c',
+   '${BUILDPATH}/devices/common/src/VAdcCommon.c',
+]
+
+ADC_BSP_SOURCES = [
+   '${BUILDPATH}/config/${MSM_ID}/AdcBsp.c',
+   '${BUILDPATH}/config/${MSM_ID}/VAdcBsp.c',
+   '${BUILDPATH}/config/${MSM_ID}/VAdcTMBsp.c',
+]
+
+if ADC_DIAG_SUPPORT:
+   ADC_DIAG_SOURCES = [
+      '${BUILDPATH}/diag/src/AdcDiagDal.c',
+   ]
+
+if ADC_TEST_SUPPORT:
+   ADC_TEST_SOURCES = [
+      '${BUILDPATH}/test/src/AdcTest.c',
+   ]
+
+#-------------------------------------------------------------------------------
+# RCINIT
+#-------------------------------------------------------------------------------
+
+RCINIT_IMAGES = ['CORE_MODEM', 'CORE_APPS']
+
+RCINIT_INIT_FUNC_ADC = {
+   'sequence_group'             : 'RCINIT_GROUP_2',
+   'init_name'                  : 'adc',
+   'init_function'              : 'adc_init',
+   'dependencies'               :  ['pm','npa', 'diag'],
+}
+
+RCINIT_INIT_FUNC_1 = {
+   'sequence_group'             : 'RCINIT_GROUP_2',
+   'init_name'                  : 'adc_diag',
+   'init_function'              : 'adc_diag_init',
+   'dependencies'               :  ['adc'],
+}
+
+RCINIT_INIT_FUNC_2 = {
+   'sequence_group'             : 'RCINIT_GROUP_2',
+   'init_name'                  : 'adc_test',
+   'init_function'              : 'AdcTest_Init',
+   'dependencies'               :  ['adc', 'adc_diag'],
+}
+
+if 'USES_RCINIT' in env:
+   env.AddRCInitFunc(RCINIT_IMAGES, RCINIT_INIT_FUNC_ADC)
+   if env['MSM_ID'] in SUPPORTED_TARGETS:
+      if ADC_DIAG_SUPPORT:
+         env.AddRCInitFunc(RCINIT_IMAGES, RCINIT_INIT_FUNC_1)
+      if ADC_TEST_SUPPORT:
+         env.AddRCInitFunc(RCINIT_IMAGES, RCINIT_INIT_FUNC_2)
+
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+
+ADC_IMAGES = ['CORE_MODEM', 'CORE_APPS', 'ADC_BOOT_DRIVER']
+
+if not ADC_BOOT_DRIVER:
+   env.AddLibrary(ADC_IMAGES,
+                  '${BUILDPATH}/adc_wrapper',
+                  [ADC_WRAPPER_SOURCES])
+
+if env['MSM_ID'] in SUPPORTED_TARGETS:
+   env.AddLibrary(ADC_IMAGES,
+                  '${BUILDPATH}/adc',
+                  [ADC_DAL_SOURCES, ADC_DEVICES_COMMON_SOURCES, VADC_DAL_SOURCES, VADCTM_DAL_SOURCES])
+
+   if ADC_DIAG_SUPPORT:
+      env.AddLibrary(ADC_IMAGES,
+                     '${BUILDPATH}/adc_diag',
+                     [ADC_DIAG_SOURCES])
+
+   if ADC_TEST_SUPPORT:
+      env.AddLibrary(ADC_IMAGES,
+                     '${BUILDPATH}/adc_test',
+                     [ADC_TEST_SOURCES])
+
+#-------------------------------------------------------------------------------
+# Pack files (files to remove)
+#-------------------------------------------------------------------------------
+
+# Remove test files
+ADC_TEST_FILES = env.FindFiles(['*'], '${BUILD_ROOT}/core/hwengines/adc/test/')
+env.CleanPack(ADC_IMAGES, ADC_TEST_FILES)
+
+# Remove scripts
+ADC_SCRIPT_FILES = env.FindFiles(['*'], '${BUILD_ROOT}/core/hwengines/adc/scripts/')
+env.CleanPack(ADC_IMAGES, ADC_SCRIPT_FILES)
+
+# Remove diag files
+if not ADC_DIAG_SUPPORT:
+   ADC_DIAG_FILES = env.FindFiles(['*'], '${BUILD_ROOT}/core/hwengines/adc/diag/')
+   env.CleanPack(ADC_IMAGES, ADC_DIAG_FILES)
+

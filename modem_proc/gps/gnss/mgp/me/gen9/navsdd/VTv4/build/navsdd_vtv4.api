@@ -1,0 +1,34 @@
+#===============================================================================
+#
+# NavSDD VTv4 wrapper script
+#
+# GENERAL DESCRIPTION
+#    build script to declare the NavSDD VTv4 APIs to the rest of GPS
+#
+#  Copyright (c) 2018 Qualcomm Technologies, Inc.
+#  Qualcomm Technologies Confidential and Proprietary. All Rights Reserved. 
+#
+# All Rights Reserved. Qualcomm Confidential and Proprietary
+# Export of this technology or software is regulated by the U.S. Government.
+# Diversion contrary to U.S. law prohibited.
+#
+# All ideas, data and information contained in or disclosed by
+# this document are confidential and proprietary information of
+# Qualcomm Technologies Incorporated and all rights therein are expressly reserved.
+# By anavbbepting this material the recipient agrees that this material
+# and the information contained therein are held in confidence and in
+# trust and will not be used, copied, reproduced in whole or in part,
+# nor its contents revealed in any manner to others without the express
+# written permission of Qualcomm Technologies Incorporated.
+# ---------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/gnss8.mpss/11.1/gnss/mgp/me/gen9/navsdd/VTv4/build/navsdd_vtv4.api#1 $
+#  $DateTime: 2019/10/24 01:30:36 $
+#
+#===============================================================================
+Import('env') # gps_env does not exist at this point
+
+if 'USES_FEATURE_GNSS_NAVBB_VTV4_HW' in env:
+    env.PublishPublicApi('NAVSDD', ["${GPS_ROOT}/gnss/mgp/me/"+env['GPS_ME_FOLDER']+"/navsdd/VTv4/api",
+                                   ])
+    env.LoadAPIUnits()

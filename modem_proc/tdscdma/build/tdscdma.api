@@ -1,0 +1,53 @@
+#===============================================================================
+#
+# Modem TDSCDMA API wrapper script
+#
+# GENERAL DESCRIPTION
+#    build script to load API's for modem/tdscdma
+#
+# Copyright (c) 2012 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header$
+#  $DateTime$
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 10/20/12   mkh     Scons clean up that publishes all sorts of APIs to scons 
+#                    that are not TDSCDMA APIs
+# 07/26/12   fp      Merged the PW team changes for modem refactoring.
+# 05/03/12   jgr     Add moved public files
+# 07/12/12   fp      Add access tdscdma/api headers and changed double-quote to single quote.
+# 05/03/12   jgr     Add moved public files
+# 03/07/11           Initial revision
+#
+#===============================================================================
+Import('env')
+
+if env.PathExists('${BUILD_ROOT}/tdscdma'):
+    env.Replace(TDSCDMA_ROOT = '${INC_ROOT}/tdscdma')
+else:    
+    env.Replace(TDSCDMA_ROOT = '${INC_ROOT}/modem/tdscdma')
+
+
+env.PublishPublicApi('TDSCDMA', ['${TDSCDMA_ROOT}/api',])
+env.PublishPublicApi('PUBLIC',      ['${TDSCDMA_ROOT}/api/public',])
+
+env.PublishRestrictedApi('VIOLATIONS',[
+        '${INC_ROOT}/utils/osys',
+        ])
+
+
+# ------------------------------------------------------------------------------
+# TDSCDMA Subsystem API
+#-------------------------------------------------------------------------------
+
+env.LoadAPIUnits()

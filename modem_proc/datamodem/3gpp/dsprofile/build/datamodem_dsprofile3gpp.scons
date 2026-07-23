@@ -1,0 +1,151 @@
+#===============================================================================
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2012 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/data.mpss/3.5..2.1/3gpp/dsprofile/build/datamodem_dsprofile3gpp.scons#2 $
+#  $DateTime: 2019/10/22 02:53:17 $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 08/31/10   ack     Initial revision
+#===============================================================================
+Import('env')
+
+from glob import glob
+from os.path import join, basename
+
+if 'USES_UMTS' not in env and 'USES_GSM' not in env:
+    Return()
+
+#turn off debug if requested  
+if ARGUMENTS.get('DEBUG_OFF','no') == 'yes':
+    env.Replace(ARM_DBG = "")
+    env.Replace(HEXAGON_DBG = "")
+    env.Replace(GCC_DBG = "")
+
+
+#turn on debug if requested
+if ARGUMENTS.get('DEBUG_ON','no') == 'yes':
+    env.Replace(ARM_DBG = "-g --dwarf2") 
+    env.Replace(HEXAGON_DBG = "-g")  
+    env.Replace(GCC_DBG = "-g")
+	
+#-------------------------------------------------------------------------------
+# Necessary Core Public API's
+#-------------------------------------------------------------------------------
+CORE_PUBLIC_APIS = [
+    'DEBUGTOOLS',
+    'SERVICES',
+    'SYSTEMDRIVERS',
+    'WIREDCONNECTIVITY',
+    'STORAGE',
+    'SECUREMSM',
+    'BUSES',
+
+    # needs to be last also contains wrong comdef.h
+    'KERNEL',
+    ]
+
+env.RequirePublicApi(CORE_PUBLIC_APIS, area='core')
+
+#-------------------------------------------------------------------------------
+# Necessary Modem Public API's
+#-------------------------------------------------------------------------------
+MODEM_PUBLIC_APIS = [
+    'MMODE',
+    'DATAMODEM',
+    'UIM',
+    'MCS',
+    'ONEX',
+    'DATA',
+    'HDR',
+    'WMS',
+    'PBM',
+    'GERAN',
+    'NAS',
+    'UTILS',
+    'WCDMA',
+    'RFA',
+    ]
+
+env.RequirePublicApi(MODEM_PUBLIC_APIS)
+
+#-------------------------------------------------------------------------------
+# Necessary Modem Restricted API's
+#-------------------------------------------------------------------------------
+MODEM_RESTRICTED_APIS = [
+    'MODEM_DATA',
+    'MODEM_DATACOMMON',
+    'MODEM_DATAMODEM',
+    'DATAMODEM',
+    'MCS',
+    'ONEX',
+    'NAS',
+    'HDR',
+    'MMODE',
+    'RFA',
+    'GERAN',
+    'UIM',
+    'WCDMA',
+    'MDSP',
+    'UTILS',
+    ]
+
+env.RequireRestrictedApi(MODEM_RESTRICTED_APIS)
+
+#-------------------------------------------------------------------------------
+# Setup source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = ".."
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Generate the library and add to an image
+#-------------------------------------------------------------------------------
+#code shipped as source
+#DSPROFILE3GPP_FILES = glob(SRCPATH + '/src/*.c')
+#DSPROFILE3GPP_SOURCES = []
+
+#for filename in DSPROFILE3GPP_FILES:
+   #DSPROFILE3GPP_SOURCES.append('${BUILDPATH}/' + filename.replace(SRCPATH,''))
+
+DSPROFILE3GPP_SOURCE_FILES = [
+  '${BUILDPATH}/src/ds_3gpp_profile_api.c',
+  '${BUILDPATH}/src/ds_3gpp_profile_cache_hdlr.c',
+  '${BUILDPATH}/src/ds_3gpp_profile_optimizer.c',
+  '${BUILDPATH}/src/ds_3gpp_profile_validator.c',
+  '${BUILDPATH}/src/ds_profile_3gpp.c',
+  '${BUILDPATH}/src/ds_profile_3gpp_modem.c',
+  '${BUILDPATH}/src/dsumts_subs_mgr.c',
+  '${BUILDPATH}/src/dsumtspdpreg.c',
+  '${BUILDPATH}/src/dsumtspdpregint.c',
+]
+
+DSPROFILE3GPP_SOURCES = []
+
+DSPROFILE3GPP_SOURCES += DSPROFILE3GPP_SOURCE_FILES
+
+env.AddLibrary(['MODEM_MODEM', 'MOB_DATAMODEM' ], '${BUILDPATH}/dsprofile3gpp',[DSPROFILE3GPP_SOURCES, ])
+
+#code shipped as binary library
+LIB_DSPROFILE3GPP_SOURCES = [
+  '${BUILDPATH}/src/ds_3gpp_profile_ex.c',
+]
+
+env.AddBinaryLibrary(['MODEM_MODEM', 'MOB_DATAMODEM',],
+                      '${BUILDPATH}/lib_dsprofile3gpp',
+                      [LIB_DSPROFILE3GPP_SOURCES, ],
+                       pack_exception=['USES_CUSTOMER_GENERATE_LIBS'])

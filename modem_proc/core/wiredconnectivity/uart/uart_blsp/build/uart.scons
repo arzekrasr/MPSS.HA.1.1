@@ -1,0 +1,221 @@
+#===============================================================================
+#
+# UART Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2015 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/wiredconnectivity/uart/uart_blsp/build/uart.scons#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+#
+#===============================================================================
+import os.path
+
+Import('env')
+
+#-------------------------------------------------------------------------------
+#  Publish protected APIs
+#-------------------------------------------------------------------------------
+
+#  There are none.
+
+#-------------------------------------------------------------------------------
+#  Figure out UART_ROOT dynamically.  Look at the usual suspects.
+#-------------------------------------------------------------------------------
+
+SRCPATH = "${BUILD_ROOT}/core/wiredconnectivity/uart/uart_blsp"
+
+env.Replace( UART_ROOT = SRCPATH )
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+#  Publish Private APIs
+#-------------------------------------------------------------------------------
+
+env.PublishPrivateApi('WIREDCONNECTIVITY_UART_API', [
+   "${UART_ROOT}/hal/inc",
+   "${UART_ROOT}/dal/src",
+   "${UART_ROOT}/mdd/inc",
+   "${UART_ROOT}/tal/src",
+])
+
+#-------------------------------------------------------------------------------
+#  CPP defines needed for some old legacy code
+#-------------------------------------------------------------------------------
+
+env.Append(CPPDEFINES = [
+   "FEATURE_FIRST_UART",
+   "FEATURE_SECOND_UART",
+   "FEATURE_THIRD_UART",
+   "FEATURE_CXM_UART"
+])
+
+
+#-------------------------------------------------------------------------------
+# External depends outside CoreBSP
+#-------------------------------------------------------------------------------
+
+env.RequireExternalApi([
+    'DSM',
+    'CS',
+    'BREW',
+    'MODEM_API',
+    'MODEM_MMODE',
+    'MODEM_PMIC',
+    'MODEM_DATA',
+    'MODEM_HDR',
+    'MODEM_1X',
+    'MODEM_RF',
+    'MODEM_SERVICES',
+    'MODEM_NAS',
+    'MODEM_WCDMA',
+    'MODEM_UIM',
+    'MULTIMEDIA_AUDIO',
+    'WCONNECT',
+])
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+
+CBSP_APIS = [
+   'DAL',
+   'BUSES',
+   'DEBUGTOOLS',
+   'HAL',
+   'HWENGINES',
+   'MEMORY',
+   'MPROC',
+   'POWER',
+   'SYSTEMDRIVERS',
+   'SERVICES',
+   'STORAGE',
+   'KERNEL',
+   'WIREDCONNECTIVITY',
+]
+
+env.RequirePublicApi( CBSP_APIS )
+env.RequireRestrictedApi( CBSP_APIS )
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+
+UART_SOURCES = [
+   '${BUILDPATH}/dal/src/DalUart.c',
+   '${BUILDPATH}/dal/src/DalUartDma.c',
+   '${BUILDPATH}/hal/src/HALuart_bam.c',
+   '${BUILDPATH}/mdd/src/uart_circ_buffer.c',
+   '${BUILDPATH}/mdd/src/uart_compat.c',
+   '${BUILDPATH}/mdd/src/uart_debug.c',
+   '${BUILDPATH}/mdd/src/uart_event_queue.c',
+   '${BUILDPATH}/mdd/src/uart_init.c',
+   '${BUILDPATH}/mdd/src/uart_log.c',
+   '${BUILDPATH}/mdd/src/uart_device_props.c',
+   '${BUILDPATH}/mdd/src/siors232_mdd.c',
+   '${BUILDPATH}/mdd/src/siors232_mdd_data.c',
+   '${BUILDPATH}/mdd/src/siors232_mdd_ioctl.c',
+   '${BUILDPATH}/mdd/src/siors232test.c',
+   '${BUILDPATH}/tal/src/tal_clock.c',
+   '${BUILDPATH}/tal/src/tal_dma_bam.c',
+   '${BUILDPATH}/tal/src/tal_tlmm.c',
+   '${BUILDPATH}/tal/src/tal_interrupt.c',
+   '${BUILDPATH}/tal/src/tal_os.c',
+]
+
+IMAGES = ['CORE_MODEM', 'CORE_QDSP6_SW', 'MODEM_IMAGE', 'CBSP_MODEM_IMAGE', 'APPS_IMAGE', 'CBSP_APPS_IMAGE', 'QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE']
+
+uart_obj = env.Object(UART_SOURCES)
+uart_lib = env.Library('${BUILDPATH}/uart', uart_obj)
+env.AddLibsToImage( IMAGES, uart_lib )
+
+#-------------------------------------------------------------------------------
+#  Test code initialization
+#-------------------------------------------------------------------------------
+if 'USES_RCINIT' in env:
+   RCINIT_IMG = ['CORE_MODEM', 'CORE_QDSP6_SW', 'APPS_IMAGE', 'CBSP_APPS_IMAGE']
+   if 0:
+      # Enable the UART loopback test on the first UART port
+      env.AddRCInitFunc(
+       RCINIT_IMG,
+       {
+    'sequence_group'             : 'RCINIT_GROUP_7',
+    'init_name'                  : 'uart_test_loopback',
+    'init_function'              : 'siors232test_echo_init',
+    'dependencies'               : ['sio',]
+       })
+   if 0:
+      # Enable the UART tx-source test on the first UART port
+      env.AddRCInitFunc(
+       RCINIT_IMG,
+       {
+    'sequence_group'             : 'RCINIT_GROUP_7',
+    'init_name'                  : 'uart_test_txsource',
+    'init_function'              : 'uart_test_tx_source_start',
+    'dependencies'               : ['sio',]
+       })
+
+#-------------------------------------------------------------------------------
+# Script to extract all the log lines from source files.
+#-------------------------------------------------------------------------------
+import re
+import os
+
+# Change to the UART main directory.
+os.chdir("..")
+root_dir = os.getcwd()
+
+output_csv_contents = []
+
+for root, sub_folders, files in os.walk(root_dir):
+    if len(files) is not 0:
+        for file_name in files:
+            if re.search(".c",file_name):
+                file_id = 0
+                file_path = os.path.join(root, file_name)
+                source_file = open(file_path,"r")
+
+                lines = source_file.read().split('\n')
+                line_num = 1
+
+                for line in lines:
+                    # Extract the file ID using the definition.
+                    if re.search(r".*UART_TRACE_BUFFER_FILE_ID\s*(\d+)",line):
+                        file_id = re.search(r".*UART_TRACE_BUFFER_FILE_ID\s*(\d+)",line).group(1)
+
+                    # If the file has a valid file ID, extract all the log messages and store them in the
+                    # format "file Id,,file name,,line number,,line content"
+
+                    # Double comma (,,) separated to avoid parsing confusion on delimiter comma and the
+                    # argument separation comma on the log line.
+                    if file_id is not 0:
+                        if re.search(r"\s*(UART_.*LOG(_\d)*(\s*)\(.*)",line):
+                            log_message = re.search(r"\s*(UART_.*LOG(_\d)*(\s*)\(.*)",line).group(1)
+                            msg = str(file_id) + ',,' + file_name + ',,' + str(line_num) + ',,' + log_message
+                            output_csv_contents.append(msg)
+
+                    line_num = line_num + 1
+
+                source_file.close()
+
+csv_file = open(root_dir + os.path.normpath('/mdd/src/log_messages.csv'),"w")
+for msg in output_csv_contents:
+    csv_file.write(msg + "\n")
+csv_file.close()
+
+

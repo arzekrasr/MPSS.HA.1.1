@@ -1,0 +1,1159 @@
+ARM Linker, 5.01 [Build 94] 
+
+==============================================================================
+
+Image Architecture Summary:
+
+Thumb Architecture version: 4.
+Image byte order: Little Endian.
+
+==============================================================================
+
+Removing Unused input sections from the image.
+
+    Removing cpu_comm.o(i._Z25CPU_COMM_GetLastCmdParamsv), (8 bytes).
+        Removing symbol CPU_COMM_GetLastCmdParams().
+    Removing cpu_comm.o(.ARM.exidx), (8 bytes).
+    Removing cpu_comm.o(.ARM.exidx), (8 bytes).
+    Removing cpu_comm.o(.ARM.exidx), (8 bytes).
+    Removing cpu_comm.o(.ARM.exidx), (8 bytes).
+    Removing cpu_comm.o(.ARM.exidx), (8 bytes).
+    Removing cpu_comm.o(.ARM.exidx), (8 bytes).
+    Removing doorbell.o(i._Z22DOORBELL_EnableIntMaskhj), (28 bytes).
+        Removing symbol DOORBELL_EnableIntMask(unsigned char, unsigned).
+    Removing doorbell.o(i._Z23DOORBELL_DisableIntMaskhj), (24 bytes).
+        Removing symbol DOORBELL_DisableIntMask(unsigned char, unsigned).
+    Removing doorbell.o(.ARM.exidx), (8 bytes).
+    Removing doorbell.o(.ARM.exidx), (8 bytes).
+    Removing doorbell.o(.ARM.exidx), (8 bytes).
+    Removing doorbell.o(.ARM.exidx), (8 bytes).
+    Removing doorbell.o(.ARM.exidx), (8 bytes).
+    Removing doorbell.o(.ARM.exidx), (8 bytes).
+    Removing doorbell.o(.ARM.exidx), (8 bytes).
+    Removing doorbell.o(.ARM.exidx), (8 bytes).
+    Removing doorbell.o(.ARM.exidx), (8 bytes).
+    Removing exceptions.o(.ARM.exidx), (8 bytes).
+    Removing main.o(.ARM.exidx), (8 bytes).
+    Removing main.o(.ARM.exidx), (8 bytes).
+    Removing notif_mgr.o(.ARM.exidx), (8 bytes).
+    Removing notif_mgr.o(.ARM.exidx), (8 bytes).
+    Removing notif_mgr.o(.ARM.exidx), (8 bytes).
+    Removing qmb.o(.ARM.exidx), (8 bytes).
+    Removing qmb.o(.ARM.exidx), (8 bytes).
+    Removing qmb.o(.ARM.exidx), (8 bytes).
+    Removing qmb.o(.ARM.exidx), (8 bytes).
+    Removing qmb.o(.ARM.exidx), (8 bytes).
+    Removing qmb.o(.ARM.exidx), (8 bytes).
+    Removing qmb.o(.ARM.exidx), (8 bytes).
+    Removing qmb.o(.ARM.exidx), (8 bytes).
+    Removing ring.o(i._ZN4ring5setPiEj), (20 bytes).
+        Removing symbol ring::setPi(unsigned).
+    Removing ring.o(i._ZN4ring8setWiLsbEj), (30 bytes).
+        Removing symbol ring::setWiLsb(unsigned).
+    Removing ring.o(i._ZNK4ring21convertIndexToPointerEt), (16 bytes).
+        Removing symbol ring::convertIndexToPointer(unsigned short) const.
+    Removing ring.o(.ARM.exidx), (8 bytes).
+    Removing ring.o(.ARM.exidx), (8 bytes).
+    Removing ring.o(.ARM.exidx), (8 bytes).
+    Removing ring.o(.ARM.exidx), (8 bytes).
+    Removing ring.o(.ARM.exidx), (8 bytes).
+    Removing ring.o(.ARM.exidx), (8 bytes).
+    Removing ring.o(.ARM.exidx), (8 bytes).
+    Removing ring.o(.ARM.exidx), (8 bytes).
+    Removing ring.o(.ARM.exidx), (8 bytes).
+    Removing ring.o(.ARM.exidx), (8 bytes).
+    Removing ring.o(.ARM.exidx), (8 bytes).
+    Removing ring.o(.ARM.exidx), (8 bytes).
+    Removing services.o(i._Z35SERVICES_ConvertDeviceToHostAddressj21SERVICES_ADDRESS_TYPEh), (44 bytes).
+        Removing symbol SERVICES_ConvertDeviceToHostAddress(unsigned, SERVICES_ADDRESS_TYPE, unsigned char).
+    Removing services.o(.ARM.exidx), (8 bytes).
+    Removing services.o(.ARM.exidx), (8 bytes).
+    Removing services.o(.ARM.exidx), (8 bytes).
+    Removing services.o(.ARM.exidx), (8 bytes).
+    Removing services.o(.ARM.exidx), (8 bytes).
+    Removing systick.o(.ARM.exidx), (8 bytes).
+    Removing systick.o(.ARM.exidx), (8 bytes).
+    Removing systick.o(.ARM.exidx), (8 bytes).
+    Removing ipa_hw_common.o(.ARM.exidx), (8 bytes).
+    Removing debug_logging.o(.ARM.exidx), (8 bytes).
+    Removing mhi_cpu_comm.o(.data), (1 bytes).
+        Removing symbol gIsEOTCoalEnabled.
+    Removing wdi_cpu_comm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_cpu_comm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_cpu_comm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_cpu_comm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_tx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_tx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_tx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_tx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_tx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_tx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_tx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_tx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_tx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_tx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_tx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_tx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_tx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_tx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_tx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_tx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_tx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_ce_ring_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_ce_ring_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_ce_ring_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_ce_ring_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_ce_ring_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_ce_ring_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_ce_ring_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_ce_ring_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_ce_ring_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_ce_ring_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_ce_ring_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_rx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_rx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_rx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_rx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_rx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_rx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_rx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_rx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_rx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_rx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_rx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_rx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_rx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_rx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_rx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_rx_sm.o(.ARM.exidx), (8 bytes).
+    Removing wdi_rx_sm.o(.ARM.exidx), (8 bytes).
+    Removing ipa_ucp.o(.ARM.exidx), (8 bytes).
+    Removing ipa_ucp.o(.ARM.exidx), (8 bytes).
+    Removing ipa_ucp.o(.ARM.exidx), (8 bytes).
+    Removing ipa_ucp.o(.ARM.exidx), (8 bytes).
+    Removing ipa_ucp.o(.ARM.exidx), (8 bytes).
+    Removing ipa_ucp.o(.ARM.exidx), (8 bytes).
+    Removing ipa_ucp.o(.ARM.exidx), (8 bytes).
+    Removing ipa_ucp.o(.ARM.exidx), (8 bytes).
+    Removing ipa_ucp.o(.ARM.exidx), (8 bytes).
+    Removing ipa_ucp.o(.ARM.exidx), (8 bytes).
+    Removing ipa_ucp.o(.ARM.exidx), (8 bytes).
+    Removing ipa_if.o(.ARM.exidx), (8 bytes).
+    Removing gsi_mgr.o(i._Z13GSI_Core_Initv), (28 bytes).
+        Removing symbol GSI_Core_Init().
+    Removing gsi_mgr.o(i._Z13GSI_IRAM_Initv), (2 bytes).
+        Removing symbol GSI_IRAM_Init().
+    Removing gsi_mgr.o(i._Z21GSI_BackPressure_Initv), (72 bytes).
+        Removing symbol GSI_BackPressure_Init().
+    Removing gsi_mgr.o(.ARM.exidx), (8 bytes).
+    Removing gsi_mgr.o(.ARM.exidx), (8 bytes).
+    Removing gsi_mgr.o(.ARM.exidx), (8 bytes).
+    Removing gsi_mgr.o(.ARM.exidx), (8 bytes).
+    Removing gsi_mgr.o(.ARM.exidx), (8 bytes).
+    Removing gsi_mgr.o(.ARM.exidx), (8 bytes).
+    Removing gsi_mgr.o(.ARM.exidx), (8 bytes).
+    Removing gsi_mgr.o(.ARM.exidx), (8 bytes).
+    Removing gsi_mgr.o(.ARM.exidx), (8 bytes).
+    Removing gsi_mgr.o(.ARM.exidx), (8 bytes).
+    Removing gsi_mgr.o(.ARM.exidx), (8 bytes).
+    Removing gsi_mgr.o(.ARM.exidx), (8 bytes).
+    Removing gsi_mgr.o(.ARM.exidx), (8 bytes).
+    Removing gsi_mgr.o(.ARM.exidx), (8 bytes).
+    Removing gsi_mgr.o(.ARM.exidx), (8 bytes).
+    Removing gsi_mgr.o(.ARM.exidx), (8 bytes).
+    Removing gsi_mgr.o(.ARM.exidx), (8 bytes).
+    Removing gsi_mgr.o(.ARM.exidx), (8 bytes).
+    Removing gsi_mgr.o(.ARM.exidx), (8 bytes).
+    Removing gsi_mgr.o(.ARM.exidx), (8 bytes).
+    Removing gsi_mgr.o(.ARM.exidx), (8 bytes).
+    Removing gsi_mgr.o(.ARM.exidx), (8 bytes).
+    Removing gsi_mgr.o(.ARM.exidx), (8 bytes).
+    Removing gsi_mgr.o(.ARM.exidx), (8 bytes).
+    Removing gsi_mgr.o(.ARM.exidx), (8 bytes).
+    Removing gsi_mgr.o(.ARM.exidx), (8 bytes).
+    Removing gsi_mgr.o(.ARM.exidx), (8 bytes).
+    Removing gsi_mgr.o(.ARM.exidx), (8 bytes).
+    Removing gsi_mgr.o(.ARM.exidx), (8 bytes).
+    Removing gsi_mgr.o(.ARM.exidx), (8 bytes).
+    Removing gsi_mgr.o(.data), (12 bytes).
+        Removing symbol gGsiEvRingAddrArray.
+    Removing gsi_mgr.o(.data), (3 bytes).
+        Removing symbol gGsiIntModCntArray.
+    Removing gsi_mgr.o(.data), (6 bytes).
+        Removing symbol gGsiIntModTimerArray.
+    Removing ipa_ucp.o(.ARM.exidx), (8 bytes).
+
+157 unused section(s) (total 1438 bytes) removed from the image.
+
+14 unused symbol(s) removed from the image.
+
+==============================================================================
+
+Image Stack Usage Information.
+
+Maximum stack usage for Image.
+
+Maximum Stack Usage for __rt_entry_main 0xcc bytes.
+Call chain for maximum stack usage:
+__rt_entry_main => main => NOTIF_Process() => WDI_CPU_COMM_ProcessNotification(notif&) => wdi_tx_sm_init_ch() => GSI_Channel_Init(unsigned char, unsigned char, unsigned char, IPAIF_DIR) => _ZN4ring4initERU8__packedyS1_hS1_h => SERVICES_ConvertHostToDeivceAddress(unsigned long long, SERVICES_ADDRESS_TYPE, unsigned char)
+
+Maximum stack usage per global function.
+
+Maximum Stack Usage for IPAIF_Init() 0x84 bytes.
+Call chain for maximum stack usage:
+IPAIF_Init() => GSI_Init() => GSI_CompletionMgr_Init() => _ZN4ring4initERU8__packedyS1_hS1_h => SERVICES_ConvertHostToDeivceAddress(unsigned long long, SERVICES_ADDRESS_TYPE, unsigned char)
+
+Maximum Stack Usage for NOTIF_Push(const notif&, unsigned) 0x8 bytes.
+Call chain for maximum stack usage:
+NOTIF_Push(const notif&, unsigned)
+
+Maximum Stack Usage for XLAT_v4_v6() 0x30 bytes.
+Call chain for maximum stack usage:
+XLAT_v4_v6()
+
+Maximum Stack Usage for XLAT_v6_v4() 0x30 bytes.
+Call chain for maximum stack usage:
+XLAT_v6_v4()
+
+Maximum Stack Usage for GSI_Int_Hdlr() 0x20 bytes.
+Call chain for maximum stack usage:
+GSI_Int_Hdlr() => NOTIF_Push(const notif&, unsigned)
+
+Maximum Stack Usage for DOORBELL_Init() 0x10 bytes.
+Call chain for maximum stack usage:
+DOORBELL_Init()
+
+Maximum Stack Usage for NOTIF_Process() 0xcc bytes.
+Call chain for maximum stack usage:
+NOTIF_Process() => WDI_CPU_COMM_ProcessNotification(notif&) => wdi_tx_sm_init_ch() => GSI_Channel_Init(unsigned char, unsigned char, unsigned char, IPAIF_DIR) => _ZN4ring4initERU8__packedyS1_hS1_h => SERVICES_ConvertHostToDeivceAddress(unsigned long long, SERVICES_ADDRESS_TYPE, unsigned char)
+
+Maximum Stack Usage for wdi_rx_sm_init() 0x18 bytes.
+Call chain for maximum stack usage:
+wdi_rx_sm_init() => wdi_rx_smi_deinit_ch(unsigned char)
+
+Maximum Stack Usage for wdi_tx_sm_init() 0x18 bytes.
+Call chain for maximum stack usage:
+wdi_tx_sm_init() => wdi_ce_ring_sm_init() => wdi_ce_ring_sm_deinit_ch(unsigned char)
+
+Maximum Stack Usage for L2TP_header_add() 0x14 bytes.
+Call chain for maximum stack usage:
+L2TP_header_add()
+
+Maximum Stack Usage for SysTick_Handler() 0x10 bytes.
+Call chain for maximum stack usage:
+SysTick_Handler() => NOTIF_Push(const notif&, unsigned)
+
+Maximum Stack Usage for ipa0Int_Handler() 0x10 bytes.
+Call chain for maximum stack usage:
+ipa0Int_Handler() => NOTIF_Push(const notif&, unsigned)
+
+Maximum Stack Usage for GSI_Channel_Init(unsigned char, unsigned char, unsigned char, IPAIF_DIR) 0x64 bytes.
+Call chain for maximum stack usage:
+GSI_Channel_Init(unsigned char, unsigned char, unsigned char, IPAIF_DIR) => _ZN4ring4initERU8__packedyS1_hS1_h => SERVICES_ConvertHostToDeivceAddress(unsigned long long, SERVICES_ADDRESS_TYPE, unsigned char)
+
+Maximum Stack Usage for GSI_Channel_Stop(unsigned char) 0x30 bytes.
+Call chain for maximum stack usage:
+GSI_Channel_Stop(unsigned char) => GSI_SendCntxtCmd(GSI_CNTXT_t, unsigned char, GSI_CMD_OPCODE_t, GSI_CH_STATE_t) => GSI_PollForSuccessIndication(unsigned, unsigned, unsigned)
+
+Maximum Stack Usage for GSI_IpaEpToVChID(unsigned char) 0x8 bytes.
+Call chain for maximum stack usage:
+GSI_IpaEpToVChID(unsigned char)
+
+Maximum Stack Usage for GSI_LogFifoState(unsigned char, IpaHwBamStats_t*) 0x4 bytes.
+Call chain for maximum stack usage:
+GSI_LogFifoState(unsigned char, IpaHwBamStats_t*)
+
+Maximum Stack Usage for GSI_SendCntxtCmd(GSI_CNTXT_t, unsigned char, GSI_CMD_OPCODE_t, GSI_CH_STATE_t) 0x30 bytes.
+Call chain for maximum stack usage:
+GSI_SendCntxtCmd(GSI_CNTXT_t, unsigned char, GSI_CMD_OPCODE_t, GSI_CH_STATE_t) => GSI_PollForSuccessIndication(unsigned, unsigned, unsigned)
+
+Maximum Stack Usage for QMB_SendTransfer(unsigned, unsigned, unsigned, QMB_OPERATION, const QmbNotifParams_t&) 0x48 bytes.
+Call chain for maximum stack usage:
+QMB_SendTransfer(unsigned, unsigned, unsigned, QMB_OPERATION, const QmbNotifParams_t&) => qmb_processTransfersInQueue(QMB_OPERATION) => qmb_configTransfer(unsigned, unsigned short, unsigned char, unsigned)
+
+Maximum Stack Usage for mbox1Int_Handler() 0x28 bytes.
+Call chain for maximum stack usage:
+mbox1Int_Handler() => NOTIF_Push(const notif&, unsigned)
+
+Maximum Stack Usage for mbox3Int_Handler() 0x20 bytes.
+Call chain for maximum stack usage:
+mbox3Int_Handler() => NOTIF_Push(const notif&, unsigned)
+
+Maximum Stack Usage for GSI_Channel_Reset(unsigned char) 0x40 bytes.
+Call chain for maximum stack usage:
+GSI_Channel_Reset(unsigned char) => GSI_SendCntxtCmd(GSI_CNTXT_t, unsigned char, GSI_CMD_OPCODE_t, GSI_CH_STATE_t) => GSI_PollForSuccessIndication(unsigned, unsigned, unsigned)
+
+Maximum Stack Usage for GSI_Channel_Start(unsigned char, IPAIF_DIR) 0x30 bytes.
+Call chain for maximum stack usage:
+GSI_Channel_Start(unsigned char, IPAIF_DIR) => GSI_SendCntxtCmd(GSI_CNTXT_t, unsigned char, GSI_CMD_OPCODE_t, GSI_CH_STATE_t) => GSI_PollForSuccessIndication(unsigned, unsigned, unsigned)
+
+Maximum Stack Usage for sw_events_Handler() 0x8 bytes.
+Call chain for maximum stack usage:
+sw_events_Handler()
+
+Maximum Stack Usage for wdi_rx_sm_init_ch() 0x94 bytes.
+Call chain for maximum stack usage:
+wdi_rx_sm_init_ch() => GSI_Channel_Init(unsigned char, unsigned char, unsigned char, IPAIF_DIR) => _ZN4ring4initERU8__packedyS1_hS1_h => SERVICES_ConvertHostToDeivceAddress(unsigned long long, SERVICES_ADDRESS_TYPE, unsigned char)
+
+Maximum Stack Usage for wdi_tx_sm_init_ch() 0x9c bytes.
+Call chain for maximum stack usage:
+wdi_tx_sm_init_ch() => GSI_Channel_Init(unsigned char, unsigned char, unsigned char, IPAIF_DIR) => _ZN4ring4initERU8__packedyS1_hS1_h => SERVICES_ConvertHostToDeivceAddress(unsigned long long, SERVICES_ADDRESS_TYPE, unsigned char)
+
+Maximum Stack Usage for GSI_Channel_Deinit(unsigned char) 0x30 bytes.
+Call chain for maximum stack usage:
+GSI_Channel_Deinit(unsigned char) => GSI_SendCntxtCmd(GSI_CNTXT_t, unsigned char, GSI_CMD_OPCODE_t, GSI_CH_STATE_t) => GSI_PollForSuccessIndication(unsigned, unsigned, unsigned)
+
+Maximum Stack Usage for L2TP_header_remove() 0x14 bytes.
+Call chain for maximum stack usage:
+L2TP_header_remove()
+
+Maximum Stack Usage for SysTickAbs_Handler() 0x10 bytes.
+Call chain for maximum stack usage:
+SysTickAbs_Handler() => NOTIF_Push(const notif&, unsigned)
+
+Maximum Stack Usage for qmbReadInt_Handler() 0x20 bytes.
+Call chain for maximum stack usage:
+qmbReadInt_Handler() => NOTIF_Push(const notif&, unsigned)
+
+Maximum Stack Usage for GSI_EventCntxt_Init() 0x8 bytes.
+Call chain for maximum stack usage:
+GSI_EventCntxt_Init()
+
+Maximum Stack Usage for GSI_EveryBootConfig() 0x8 bytes.
+Call chain for maximum stack usage:
+GSI_EveryBootConfig()
+
+Maximum Stack Usage for qmbWriteInt_Handler() 0x20 bytes.
+Call chain for maximum stack usage:
+qmbWriteInt_Handler() => NOTIF_Push(const notif&, unsigned)
+
+Maximum Stack Usage for wdi_ce_ring_sm_init() 0x10 bytes.
+Call chain for maximum stack usage:
+wdi_ce_ring_sm_init() => wdi_ce_ring_sm_deinit_ch(unsigned char)
+
+Maximum Stack Usage for wdi_rx_sm_deinit_ch(unsigned char) 0x50 bytes.
+Call chain for maximum stack usage:
+wdi_rx_sm_deinit_ch(unsigned char) => GSI_Channel_Reset(unsigned char) => GSI_SendCntxtCmd(GSI_CNTXT_t, unsigned char, GSI_CMD_OPCODE_t, GSI_CH_STATE_t) => GSI_PollForSuccessIndication(unsigned, unsigned, unsigned)
+
+Maximum Stack Usage for wdi_rx_sm_enable_ch(unsigned char) 0x48 bytes.
+Call chain for maximum stack usage:
+wdi_rx_sm_enable_ch(unsigned char) => GSI_Channel_Start(unsigned char, IPAIF_DIR) => GSI_SendCntxtCmd(GSI_CNTXT_t, unsigned char, GSI_CMD_OPCODE_t, GSI_CH_STATE_t) => GSI_PollForSuccessIndication(unsigned, unsigned, unsigned)
+
+Maximum Stack Usage for wdi_rx_sm_resume_ch(unsigned char) 0x40 bytes.
+Call chain for maximum stack usage:
+wdi_rx_sm_resume_ch(unsigned char) => QMB_TransferBlocking(unsigned, unsigned, unsigned, QMB_OPERATION) => qmb_configTransfer(unsigned, unsigned short, unsigned char, unsigned)
+
+Maximum Stack Usage for wdi_tx_sm_deinit_ch(unsigned char) 0x50 bytes.
+Call chain for maximum stack usage:
+wdi_tx_sm_deinit_ch(unsigned char) => GSI_Channel_Reset(unsigned char) => GSI_SendCntxtCmd(GSI_CNTXT_t, unsigned char, GSI_CMD_OPCODE_t, GSI_CH_STATE_t) => GSI_PollForSuccessIndication(unsigned, unsigned, unsigned)
+
+Maximum Stack Usage for wdi_tx_sm_enable_ch(unsigned char) 0x48 bytes.
+Call chain for maximum stack usage:
+wdi_tx_sm_enable_ch(unsigned char) => GSI_Channel_Start(unsigned char, IPAIF_DIR) => GSI_SendCntxtCmd(GSI_CNTXT_t, unsigned char, GSI_CMD_OPCODE_t, GSI_CH_STATE_t) => GSI_PollForSuccessIndication(unsigned, unsigned, unsigned)
+
+Maximum Stack Usage for wdi_tx_sm_resume_ch(unsigned char) 0x20 bytes.
+Call chain for maximum stack usage:
+wdi_tx_sm_resume_ch(unsigned char) => wdi_tx_sm_find_sm_intance(unsigned char)
+
+Maximum Stack Usage for QMB_TransferBlocking(unsigned, unsigned, unsigned, QMB_OPERATION) 0x28 bytes.
+Call chain for maximum stack usage:
+QMB_TransferBlocking(unsigned, unsigned, unsigned, QMB_OPERATION) => qmb_configTransfer(unsigned, unsigned short, unsigned char, unsigned)
+
+Maximum Stack Usage for wdi_rx_sm_disable_ch(unsigned char) 0x48 bytes.
+Call chain for maximum stack usage:
+wdi_rx_sm_disable_ch(unsigned char) => GSI_Channel_Stop(unsigned char) => GSI_SendCntxtCmd(GSI_CNTXT_t, unsigned char, GSI_CMD_OPCODE_t, GSI_CH_STATE_t) => GSI_PollForSuccessIndication(unsigned, unsigned, unsigned)
+
+Maximum Stack Usage for wdi_rx_sm_suspend_ch(unsigned char) 0x20 bytes.
+Call chain for maximum stack usage:
+wdi_rx_sm_suspend_ch(unsigned char) => WDI_CPU_COMM_SetWDIChannelState(unsigned char, unsigned char, IPA_HW_WDI_CHANNEL_STATES, unsigned char, IPA_HW_WDI_CH_ERRORS)
+
+Maximum Stack Usage for wdi_rx_smi_deinit_ch(unsigned char) 0x8 bytes.
+Call chain for maximum stack usage:
+wdi_rx_smi_deinit_ch(unsigned char)
+
+Maximum Stack Usage for wdi_tx_sm_disable_ch(unsigned char) 0x48 bytes.
+Call chain for maximum stack usage:
+wdi_tx_sm_disable_ch(unsigned char) => GSI_Channel_Stop(unsigned char) => GSI_SendCntxtCmd(GSI_CNTXT_t, unsigned char, GSI_CMD_OPCODE_t, GSI_CH_STATE_t) => GSI_PollForSuccessIndication(unsigned, unsigned, unsigned)
+
+Maximum Stack Usage for wdi_tx_sm_suspend_ch(unsigned char) 0x38 bytes.
+Call chain for maximum stack usage:
+wdi_tx_sm_suspend_ch(unsigned char) => wdi_ce_ring_sm_suspend_ch(unsigned char) => wdi_tx_sm_suspend_complete(unsigned char, unsigned char) => WDI_CPU_COMM_SetWDIChannelState(unsigned char, unsigned char, IPA_HW_WDI_CHANNEL_STATES, unsigned char, IPA_HW_WDI_CH_ERRORS)
+
+Maximum Stack Usage for GSI_ChannelCntxt_Init(unsigned char, IPAIF_DIR) 0xc bytes.
+Call chain for maximum stack usage:
+GSI_ChannelCntxt_Init(unsigned char, IPAIF_DIR)
+
+Maximum Stack Usage for ipa_process_rpm_notif(unsigned char) 0x18 bytes.
+Call chain for maximum stack usage:
+ipa_process_rpm_notif(unsigned char) => NOTIF_Push(const notif&, unsigned)
+
+Maximum Stack Usage for GSI_CompletionMgr_Init() 0x74 bytes.
+Call chain for maximum stack usage:
+GSI_CompletionMgr_Init() => _ZN4ring4initERU8__packedyS1_hS1_h => SERVICES_ConvertHostToDeivceAddress(unsigned long long, SERVICES_ADDRESS_TYPE, unsigned char)
+
+Maximum Stack Usage for wdi_ce_ring_sm_init_ch(unsigned char, unsigned char) 0x5c bytes.
+Call chain for maximum stack usage:
+wdi_ce_ring_sm_init_ch(unsigned char, unsigned char) => _ZN4ring4initERU8__packedyS1_hS1_h => SERVICES_ConvertHostToDeivceAddress(unsigned long long, SERVICES_ADDRESS_TYPE, unsigned char)
+
+Maximum Stack Usage for CPU_COMM_ProcessCommand(notif&) 0x50 bytes.
+Call chain for maximum stack usage:
+CPU_COMM_ProcessCommand(notif&) => QMB_TransferBlocking(unsigned, unsigned, unsigned, QMB_OPERATION) => qmb_configTransfer(unsigned, unsigned short, unsigned char, unsigned)
+
+Maximum Stack Usage for QMB_ProcessNotification(notif&) 0x40 bytes.
+Call chain for maximum stack usage:
+QMB_ProcessNotification(notif&) => qmb_processTransfersInQueue(QMB_OPERATION) => qmb_configTransfer(unsigned, unsigned short, unsigned char, unsigned)
+
+Maximum Stack Usage for GSI_ChannelQueueTransfer(unsigned char, unsigned short, unsigned long long, unsigned char) 0x18 bytes.
+Call chain for maximum stack usage:
+GSI_ChannelQueueTransfer(unsigned char, unsigned short, unsigned long long, unsigned char)
+
+Maximum Stack Usage for wdi_ce_ring_sm_deinit_ch(unsigned char) 0x8 bytes.
+Call chain for maximum stack usage:
+wdi_ce_ring_sm_deinit_ch(unsigned char)
+
+Maximum Stack Usage for wdi_rx_sm_handle_bam_int(unsigned char) 0xa8 bytes.
+Call chain for maximum stack usage:
+wdi_rx_sm_handle_bam_int(unsigned char) => wdi_rx_sm_process_re_cache(unsigned char) => wdi_rx_sm_get_ring_elements_to_cache(unsigned char) => QMB_SendTransfer(unsigned, unsigned, unsigned, QMB_OPERATION, const QmbNotifParams_t&) => qmb_processTransfersInQueue(QMB_OPERATION) => qmb_configTransfer(unsigned, unsigned short, unsigned char, unsigned)
+
+Maximum Stack Usage for GSI_HandleMSINotification(notif&) 0x28 bytes.
+Call chain for maximum stack usage:
+GSI_HandleMSINotification(notif&) => NOTIF_Push(const notif&, unsigned)
+
+Maximum Stack Usage for wdi_ce_ring_sm_suspend_ch(unsigned char) 0x28 bytes.
+Call chain for maximum stack usage:
+wdi_ce_ring_sm_suspend_ch(unsigned char) => wdi_tx_sm_suspend_complete(unsigned char, unsigned char) => WDI_CPU_COMM_SetWDIChannelState(unsigned char, unsigned char, IPA_HW_WDI_CHANNEL_STATES, unsigned char, IPA_HW_WDI_CH_ERRORS)
+
+Maximum Stack Usage for wdi_rx_get_num_re_to_read(unsigned char) 0x1c bytes.
+Call chain for maximum stack usage:
+wdi_rx_get_num_re_to_read(unsigned char) => ring::getNumConsecutivePendElem() const
+
+Maximum Stack Usage for wdi_rx_sm_enable_doorbell(unsigned char) 0x34 bytes.
+Call chain for maximum stack usage:
+wdi_rx_sm_enable_doorbell(unsigned char) => wdi_rx_get_num_re_to_read(unsigned char) => ring::getNumConsecutivePendElem() const
+
+Maximum Stack Usage for wdi_rx_sm_find_sm_intance(unsigned char) 0x8 bytes.
+Call chain for maximum stack usage:
+wdi_rx_sm_find_sm_intance(unsigned char)
+
+Maximum Stack Usage for wdi_tx_get_num_re_to_read(unsigned char) 0x1c bytes.
+Call chain for maximum stack usage:
+wdi_tx_get_num_re_to_read(unsigned char) => ring::getNumConsecutivePendElem() const
+
+Maximum Stack Usage for wdi_tx_sm_enable_doorbell(unsigned char) 0x34 bytes.
+Call chain for maximum stack usage:
+wdi_tx_sm_enable_doorbell(unsigned char) => wdi_tx_get_num_re_to_read(unsigned char) => ring::getNumConsecutivePendElem() const
+
+Maximum Stack Usage for wdi_tx_sm_find_sm_intance(unsigned char) 0x8 bytes.
+Call chain for maximum stack usage:
+wdi_tx_sm_find_sm_intance(unsigned char)
+
+Maximum Stack Usage for wdi_rx_sm_process_doorbell(unsigned char) 0x70 bytes.
+Call chain for maximum stack usage:
+wdi_rx_sm_process_doorbell(unsigned char) => wdi_rx_sm_get_ring_elements_to_cache(unsigned char) => QMB_SendTransfer(unsigned, unsigned, unsigned, QMB_OPERATION, const QmbNotifParams_t&) => qmb_processTransfersInQueue(QMB_OPERATION) => qmb_configTransfer(unsigned, unsigned short, unsigned char, unsigned)
+
+Maximum Stack Usage for wdi_rx_sm_process_re_cache(unsigned char) 0x88 bytes.
+Call chain for maximum stack usage:
+wdi_rx_sm_process_re_cache(unsigned char) => wdi_rx_sm_get_ring_elements_to_cache(unsigned char) => QMB_SendTransfer(unsigned, unsigned, unsigned, QMB_OPERATION, const QmbNotifParams_t&) => qmb_processTransfersInQueue(QMB_OPERATION) => qmb_configTransfer(unsigned, unsigned short, unsigned char, unsigned)
+
+Maximum Stack Usage for wdi_tx_sm_process_doorbell(unsigned char) 0x70 bytes.
+Call chain for maximum stack usage:
+wdi_tx_sm_process_doorbell(unsigned char) => wdi_tx_sm_get_ring_elements_to_cache(unsigned char) => QMB_SendTransfer(unsigned, unsigned, unsigned, QMB_OPERATION, const QmbNotifParams_t&) => qmb_processTransfersInQueue(QMB_OPERATION) => qmb_configTransfer(unsigned, unsigned short, unsigned char, unsigned)
+
+Maximum Stack Usage for wdi_tx_sm_process_re_cache(unsigned char) 0x80 bytes.
+Call chain for maximum stack usage:
+wdi_tx_sm_process_re_cache(unsigned char) => wdi_tx_sm_get_ring_elements_to_cache(unsigned char) => QMB_SendTransfer(unsigned, unsigned, unsigned, QMB_OPERATION, const QmbNotifParams_t&) => qmb_processTransfersInQueue(QMB_OPERATION) => qmb_configTransfer(unsigned, unsigned short, unsigned char, unsigned)
+
+Maximum Stack Usage for GSI_PollForSuccessIndication(unsigned, unsigned, unsigned) 0x20 bytes.
+Call chain for maximum stack usage:
+GSI_PollForSuccessIndication(unsigned, unsigned, unsigned)
+
+Maximum Stack Usage for wdi_ce_ring_sm_handle_bam_int(unsigned char) 0x88 bytes.
+Call chain for maximum stack usage:
+wdi_ce_ring_sm_handle_bam_int(unsigned char) => wdi_ce_ring_sm_process_bam_desc(unsigned char) => QMB_SendTransfer(unsigned, unsigned, unsigned, QMB_OPERATION, const QmbNotifParams_t&) => qmb_processTransfersInQueue(QMB_OPERATION) => qmb_configTransfer(unsigned, unsigned short, unsigned char, unsigned)
+
+Maximum Stack Usage for wdi_ce_ring_sm_handle_qmb_int(unsigned char) 0x98 bytes.
+Call chain for maximum stack usage:
+wdi_ce_ring_sm_handle_qmb_int(unsigned char) => wdi_ce_ring_sm_process_bam_desc(unsigned char) => QMB_SendTransfer(unsigned, unsigned, unsigned, QMB_OPERATION, const QmbNotifParams_t&) => qmb_processTransfersInQueue(QMB_OPERATION) => qmb_configTransfer(unsigned, unsigned short, unsigned char, unsigned)
+
+Maximum Stack Usage for wdi_rx_sm_process_ext_cfg_req() 0x8 bytes.
+Call chain for maximum stack usage:
+wdi_rx_sm_process_ext_cfg_req()
+
+Maximum Stack Usage for GSI_HandleInterruptNotification(notif&) 0x30 bytes.
+Call chain for maximum stack usage:
+GSI_HandleInterruptNotification(notif&) => NOTIF_Push(const notif&, unsigned)
+
+Maximum Stack Usage for WDI_CPU_COMM_SetWDIChannelState(unsigned char, unsigned char, IPA_HW_WDI_CHANNEL_STATES, unsigned char, IPA_HW_WDI_CH_ERRORS) 0x8 bytes.
+Call chain for maximum stack usage:
+WDI_CPU_COMM_SetWDIChannelState(unsigned char, unsigned char, IPA_HW_WDI_CHANNEL_STATES, unsigned char, IPA_HW_WDI_CH_ERRORS)
+
+Maximum Stack Usage for wdi_ce_ring_sm_process_bam_desc(unsigned char) 0x80 bytes.
+Call chain for maximum stack usage:
+wdi_ce_ring_sm_process_bam_desc(unsigned char) => QMB_SendTransfer(unsigned, unsigned, unsigned, QMB_OPERATION, const QmbNotifParams_t&) => qmb_processTransfersInQueue(QMB_OPERATION) => qmb_configTransfer(unsigned, unsigned short, unsigned char, unsigned)
+
+Maximum Stack Usage for Ethernet_Bridging_802_3_To_802_3() 0x10 bytes.
+Call chain for maximum stack usage:
+Ethernet_Bridging_802_3_To_802_3()
+
+Maximum Stack Usage for GSI_ChannelGetNextCompletionInfo(unsigned char) 0x8 bytes.
+Call chain for maximum stack usage:
+GSI_ChannelGetNextCompletionInfo(unsigned char)
+
+Maximum Stack Usage for WDI_CPU_COMM_ProcessNotification(notif&) 0xb4 bytes.
+Call chain for maximum stack usage:
+WDI_CPU_COMM_ProcessNotification(notif&) => wdi_tx_sm_init_ch() => GSI_Channel_Init(unsigned char, unsigned char, unsigned char, IPAIF_DIR) => _ZN4ring4initERU8__packedyS1_hS1_h => SERVICES_ConvertHostToDeivceAddress(unsigned long long, SERVICES_ADDRESS_TYPE, unsigned char)
+
+Maximum Stack Usage for wdi_rx_sm_process_qmb_completion(unsigned char) 0x90 bytes.
+Call chain for maximum stack usage:
+wdi_rx_sm_process_qmb_completion(unsigned char) => wdi_rx_sm_process_re_cache(unsigned char) => wdi_rx_sm_get_ring_elements_to_cache(unsigned char) => QMB_SendTransfer(unsigned, unsigned, unsigned, QMB_OPERATION, const QmbNotifParams_t&) => qmb_processTransfersInQueue(QMB_OPERATION) => qmb_configTransfer(unsigned, unsigned short, unsigned char, unsigned)
+
+Maximum Stack Usage for wdi_tx_sm_handle_bam_avail_notif(unsigned char) 0x90 bytes.
+Call chain for maximum stack usage:
+wdi_tx_sm_handle_bam_avail_notif(unsigned char) => wdi_tx_sm_process_re_cache(unsigned char) => wdi_tx_sm_get_ring_elements_to_cache(unsigned char) => QMB_SendTransfer(unsigned, unsigned, unsigned, QMB_OPERATION, const QmbNotifParams_t&) => qmb_processTransfersInQueue(QMB_OPERATION) => qmb_configTransfer(unsigned, unsigned short, unsigned char, unsigned)
+
+Maximum Stack Usage for wdi_tx_sm_process_qmb_completion(unsigned char) 0x88 bytes.
+Call chain for maximum stack usage:
+wdi_tx_sm_process_qmb_completion(unsigned char) => wdi_tx_sm_process_re_cache(unsigned char) => wdi_tx_sm_get_ring_elements_to_cache(unsigned char) => QMB_SendTransfer(unsigned, unsigned, unsigned, QMB_OPERATION, const QmbNotifParams_t&) => qmb_processTransfersInQueue(QMB_OPERATION) => qmb_configTransfer(unsigned, unsigned short, unsigned char, unsigned)
+
+Maximum Stack Usage for Ethernet_Bridging_802_3_To_ETH_II() 0x10 bytes.
+Call chain for maximum stack usage:
+Ethernet_Bridging_802_3_To_ETH_II()
+
+Maximum Stack Usage for Ethernet_Bridging_ETH_II_To_802_3() 0x10 bytes.
+Call chain for maximum stack usage:
+Ethernet_Bridging_ETH_II_To_802_3()
+
+Maximum Stack Usage for Ethernet_Bridging_ETH_II_To_ETH_II() 0x10 bytes.
+Call chain for maximum stack usage:
+Ethernet_Bridging_ETH_II_To_ETH_II()
+
+Maximum Stack Usage for SERVICES_ConvertHostToDeivceAddress(unsigned long long, SERVICES_ADDRESS_TYPE, unsigned char) 0xc bytes.
+Call chain for maximum stack usage:
+SERVICES_ConvertHostToDeivceAddress(unsigned long long, SERVICES_ADDRESS_TYPE, unsigned char)
+
+Maximum Stack Usage for wdi_rx_sm_get_ring_elements_to_cache(unsigned char) 0x60 bytes.
+Call chain for maximum stack usage:
+wdi_rx_sm_get_ring_elements_to_cache(unsigned char) => QMB_SendTransfer(unsigned, unsigned, unsigned, QMB_OPERATION, const QmbNotifParams_t&) => qmb_processTransfersInQueue(QMB_OPERATION) => qmb_configTransfer(unsigned, unsigned short, unsigned char, unsigned)
+
+Maximum Stack Usage for wdi_tx_sm_get_ring_elements_to_cache(unsigned char) 0x60 bytes.
+Call chain for maximum stack usage:
+wdi_tx_sm_get_ring_elements_to_cache(unsigned char) => QMB_SendTransfer(unsigned, unsigned, unsigned, QMB_OPERATION, const QmbNotifParams_t&) => qmb_processTransfersInQueue(QMB_OPERATION) => qmb_configTransfer(unsigned, unsigned short, unsigned char, unsigned)
+
+Maximum Stack Usage for GSI_Init() 0x84 bytes.
+Call chain for maximum stack usage:
+GSI_Init() => GSI_CompletionMgr_Init() => _ZN4ring4initERU8__packedyS1_hS1_h => SERVICES_ConvertHostToDeivceAddress(unsigned long long, SERVICES_ADDRESS_TYPE, unsigned char)
+
+Maximum Stack Usage for UCP_Init() 0x8 bytes.
+Call chain for maximum stack usage:
+UCP_Init()
+
+Maximum Stack Usage for ring::logRingState(unsigned, IpaHwRingStats_t*) 0x8 bytes.
+Call chain for maximum stack usage:
+ring::logRingState(unsigned, IpaHwRingStats_t*)
+
+Maximum Stack Usage for _ZN4ring4initERU8__packedyS1_hS1_h 0x34 bytes.
+Call chain for maximum stack usage:
+_ZN4ring4initERU8__packedyS1_hS1_h => SERVICES_ConvertHostToDeivceAddress(unsigned long long, SERVICES_ADDRESS_TYPE, unsigned char)
+
+Maximum Stack Usage for ring::getNumConsecutivePendElem() const 0xc bytes.
+Call chain for maximum stack usage:
+ring::getNumConsecutivePendElem() const
+
+Maximum Stack Usage for ring::getNumConsecutiveWritableElem() const 0xc bytes.
+Call chain for maximum stack usage:
+ring::getNumConsecutiveWritableElem() const
+
+Maximum Stack Usage for main 0xcc bytes.
+Call chain for maximum stack usage:
+main => NOTIF_Process() => WDI_CPU_COMM_ProcessNotification(notif&) => wdi_tx_sm_init_ch() => GSI_Channel_Init(unsigned char, unsigned char, unsigned char, IPAIF_DIR) => _ZN4ring4initERU8__packedyS1_hS1_h => SERVICES_ConvertHostToDeivceAddress(unsigned long long, SERVICES_ADDRESS_TYPE, unsigned char)
+
+Maximum Stack Usage for EXCEPTIONS_Init() 0x8 bytes.
+Call chain for maximum stack usage:
+EXCEPTIONS_Init()
+
+Maximum Stack Usage for initCode() 0x94 bytes.
+Call chain for maximum stack usage:
+initCode() => IPAIF_Init() => GSI_Init() => GSI_CompletionMgr_Init() => _ZN4ring4initERU8__packedyS1_hS1_h => SERVICES_ConvertHostToDeivceAddress(unsigned long long, SERVICES_ADDRESS_TYPE, unsigned char)
+
+Maximum Stack Usage for QMB_Init() 0x40 bytes.
+Call chain for maximum stack usage:
+QMB_Init() => QMB_TransferBlocking(unsigned, unsigned, unsigned, QMB_OPERATION) => qmb_configTransfer(unsigned, unsigned short, unsigned char, unsigned)
+
+Maximum Stack Usage for sysTick_invoke_abs() 0x8 bytes.
+Call chain for maximum stack usage:
+sysTick_invoke_abs()
+
+Maximum Stack Usage for sysTick_invoke() 0x18 bytes.
+Call chain for maximum stack usage:
+sysTick_invoke()
+
+Maximum Stack Usage for wdi_tx_sm_suspend_complete(unsigned char, unsigned char) 0x20 bytes.
+Call chain for maximum stack usage:
+wdi_tx_sm_suspend_complete(unsigned char, unsigned char) => WDI_CPU_COMM_SetWDIChannelState(unsigned char, unsigned char, IPA_HW_WDI_CHANNEL_STATES, unsigned char, IPA_HW_WDI_CH_ERRORS)
+
+Stack Usage for functions.
+
+Stack Usage for IPAIF_Init() 0x0 bytes.
+Stack Usage for NOTIF_Push(const notif&, unsigned) 0x8 bytes.
+Stack Usage for XLAT_v4_v6() 0x30 bytes.
+Stack Usage for XLAT_v6_v4() 0x30 bytes.
+Stack Usage for uCBusySpin(unsigned) 0x0 bytes.
+Stack Usage for GSI_Int_Hdlr() 0x18 bytes.
+Stack Usage for DOORBELL_Init() 0x10 bytes.
+Stack Usage for NOTIF_Process() 0x18 bytes.
+Stack Usage for GSI_ConfigIRQs() 0x0 bytes.
+Stack Usage for GSI_GetChState(unsigned char) 0x0 bytes.
+Stack Usage for UCP_handle_irq() 0x0 bytes.
+Stack Usage for wdi_rx_sm_init() 0x10 bytes.
+Stack Usage for wdi_tx_sm_init() 0x8 bytes.
+Stack Usage for L2TP_header_add() 0x14 bytes.
+Stack Usage for SysTick_Handler() 0x8 bytes.
+Stack Usage for XLAT_v6_v4_clat(unsigned*, unsigned char*, unsigned char, unsigned char) 0x0 bytes.
+Stack Usage for ipa0Int_Handler() 0x8 bytes.
+Stack Usage for GSI_Channel_Init(unsigned char, unsigned char, unsigned char, IPAIF_DIR) 0x30 bytes.
+Stack Usage for GSI_Channel_Stop(unsigned char) 0x0 bytes.
+Stack Usage for GSI_IpaEpToVChID(unsigned char) 0x8 bytes.
+Stack Usage for GSI_LogFifoState(unsigned char, IpaHwBamStats_t*) 0x4 bytes.
+Stack Usage for GSI_SendCntxtCmd(GSI_CNTXT_t, unsigned char, GSI_CMD_OPCODE_t, GSI_CH_STATE_t) 0x10 bytes.
+Stack Usage for QMB_SendTransfer(unsigned, unsigned, unsigned, QMB_OPERATION, const QmbNotifParams_t&) 0x20 bytes.
+Stack Usage for mbox1Int_Handler() 0x20 bytes.
+Stack Usage for mbox3Int_Handler() 0x18 bytes.
+Stack Usage for DOORBELL_GetValue(unsigned char, unsigned char) 0x0 bytes.
+Stack Usage for DOORBELL_SetValue(unsigned char, unsigned char, unsigned) 0x0 bytes.
+Stack Usage for GSI_Channel_Reset(unsigned char) 0x10 bytes.
+Stack Usage for GSI_Channel_Start(unsigned char, IPAIF_DIR) 0x0 bytes.
+Stack Usage for WDI_CPU_COMM_Init() 0x0 bytes.
+Stack Usage for sw_events_Handler() 0x8 bytes.
+Stack Usage for wdi_rx_sm_init_ch() 0x30 bytes.
+Stack Usage for wdi_tx_sm_init_ch() 0x38 bytes.
+Stack Usage for DEBUG_SendDbgEvent() 0x0 bytes.
+Stack Usage for DOORBELL_EnableInt(unsigned char, unsigned, unsigned char) 0x0 bytes.
+Stack Usage for GSI_Channel_Deinit(unsigned char) 0x0 bytes.
+Stack Usage for L2TP_header_remove() 0x14 bytes.
+Stack Usage for SysTickAbs_Handler() 0x8 bytes.
+Stack Usage for qmbReadInt_Handler() 0x18 bytes.
+Stack Usage for CPU_COMM_WriteEvent(unsigned char, unsigned) 0x0 bytes.
+Stack Usage for DOORBELL_DisableInt(unsigned char, unsigned) 0x0 bytes.
+Stack Usage for GSI_EventCntxt_Init() 0x8 bytes.
+Stack Usage for GSI_EveryBootConfig() 0x8 bytes.
+Stack Usage for qmbWriteInt_Handler() 0x18 bytes.
+Stack Usage for wdi_ce_ring_sm_init() 0x8 bytes.
+Stack Usage for wdi_rx_sm_deinit_ch(unsigned char) 0x10 bytes.
+Stack Usage for wdi_rx_sm_enable_ch(unsigned char) 0x18 bytes.
+Stack Usage for wdi_rx_sm_resume_ch(unsigned char) 0x18 bytes.
+Stack Usage for wdi_tx_sm_deinit_ch(unsigned char) 0x10 bytes.
+Stack Usage for wdi_tx_sm_enable_ch(unsigned char) 0x18 bytes.
+Stack Usage for wdi_tx_sm_resume_ch(unsigned char) 0x18 bytes.
+Stack Usage for GSI_ChannelMgr_Alloc(unsigned char, unsigned char, unsigned char) 0x0 bytes.
+Stack Usage for QMB_TransferBlocking(unsigned, unsigned, unsigned, QMB_OPERATION) 0x20 bytes.
+Stack Usage for wdi_rx_sm_disable_ch(unsigned char) 0x18 bytes.
+Stack Usage for wdi_rx_sm_suspend_ch(unsigned char) 0x18 bytes.
+Stack Usage for wdi_rx_smi_deinit_ch(unsigned char) 0x8 bytes.
+Stack Usage for wdi_tx_sm_disable_ch(unsigned char) 0x18 bytes.
+Stack Usage for wdi_tx_sm_suspend_ch(unsigned char) 0x10 bytes.
+Stack Usage for wdi_tx_smi_deinit_ch(unsigned char) 0x0 bytes.
+Stack Usage for CPU_COMM_UpdateUcWarn(IPA_HW_WARNINGS) 0x0 bytes.
+Stack Usage for GSI_ChannelCntxt_Init(unsigned char, IPAIF_DIR) 0xc bytes.
+Stack Usage for ipa_process_rpm_notif(unsigned char) 0x10 bytes.
+Stack Usage for CPU_COMM_WriteResponse(unsigned char, unsigned, unsigned char) 0x0 bytes.
+Stack Usage for GSI_CompletionMgr_Init() 0x40 bytes.
+Stack Usage for wdi_ce_ring_sm_init_ch(unsigned char, unsigned char) 0x28 bytes.
+Stack Usage for CPU_COMM_ProcessCommand(notif&) 0x28 bytes.
+Stack Usage for QMB_ProcessNotification(notif&) 0x18 bytes.
+Stack Usage for GSI_ChannelQueueTransfer(unsigned char, unsigned short, unsigned long long, unsigned char) 0x18 bytes.
+Stack Usage for wdi_ce_ring_sm_deinit_ch(unsigned char) 0x8 bytes.
+Stack Usage for wdi_ce_ring_sm_enable_ch(unsigned char) 0x0 bytes.
+Stack Usage for wdi_ce_ring_sm_resume_ch(unsigned char) 0x0 bytes.
+Stack Usage for wdi_rx_sm_handle_bam_int(unsigned char) 0x20 bytes.
+Stack Usage for GSI_Event_TriggerDoorbell(unsigned char) 0x0 bytes.
+Stack Usage for GSI_HandleMSINotification(notif&) 0x20 bytes.
+Stack Usage for wdi_ce_ring_sm_disable_ch(unsigned char) 0x0 bytes.
+Stack Usage for wdi_ce_ring_sm_suspend_ch(unsigned char) 0x8 bytes.
+Stack Usage for wdi_rx_get_num_re_to_read(unsigned char) 0x10 bytes.
+Stack Usage for wdi_rx_sm_enable_doorbell(unsigned char) 0x18 bytes.
+Stack Usage for wdi_rx_sm_find_sm_intance(unsigned char) 0x8 bytes.
+Stack Usage for wdi_tx_get_num_re_to_read(unsigned char) 0x10 bytes.
+Stack Usage for wdi_tx_sm_enable_doorbell(unsigned char) 0x18 bytes.
+Stack Usage for wdi_tx_sm_find_sm_intance(unsigned char) 0x8 bytes.
+Stack Usage for SERVICES_RoundRobinArbiter(unsigned, unsigned) 0x0 bytes.
+Stack Usage for wdi_generate_channel_error(unsigned char, IPA_HW_WDI_CH_ERRORS) 0x0 bytes.
+Stack Usage for wdi_rx_sm_process_doorbell(unsigned char) 0x10 bytes.
+Stack Usage for wdi_rx_sm_process_re_cache(unsigned char) 0x28 bytes.
+Stack Usage for wdi_tx_sm_process_doorbell(unsigned char) 0x10 bytes.
+Stack Usage for wdi_tx_sm_process_re_cache(unsigned char) 0x20 bytes.
+Stack Usage for GSI_Channel_TriggerDoorbell(unsigned char) 0x0 bytes.
+Stack Usage for GSI_PollForSuccessIndication(unsigned, unsigned, unsigned) 0x20 bytes.
+Stack Usage for wdi_ce_ring_store_bam_handle(unsigned char, unsigned char) 0x0 bytes.
+Stack Usage for wdi_ce_ring_sm_handle_bam_int(unsigned char) 0x8 bytes.
+Stack Usage for wdi_ce_ring_sm_handle_qmb_int(unsigned char) 0x18 bytes.
+Stack Usage for wdi_rx_sm_process_ext_cfg_req() 0x8 bytes.
+Stack Usage for GSI_HandleInterruptNotification(notif&) 0x28 bytes.
+Stack Usage for WDI_CPU_COMM_SetWDIChannelState(unsigned char, unsigned char, IPA_HW_WDI_CHANNEL_STATES, unsigned char, IPA_HW_WDI_CH_ERRORS) 0x8 bytes.
+Stack Usage for wdi_ce_ring_sm_process_bam_desc(unsigned char) 0x38 bytes.
+Stack Usage for Ethernet_Bridging_802_3_To_802_3() 0x10 bytes.
+Stack Usage for GSI_ChannelGetNextCompletionInfo(unsigned char) 0x8 bytes.
+Stack Usage for WDI_CPU_COMM_ProcessNotification(notif&) 0x18 bytes.
+Stack Usage for wdi_rx_sm_process_qmb_completion(unsigned char) 0x8 bytes.
+Stack Usage for wdi_tx_sm_handle_bam_avail_notif(unsigned char) 0x10 bytes.
+Stack Usage for wdi_tx_sm_process_qmb_completion(unsigned char) 0x8 bytes.
+Stack Usage for Ethernet_Bridging_802_3_To_ETH_II() 0x10 bytes.
+Stack Usage for Ethernet_Bridging_ETH_II_To_802_3() 0x10 bytes.
+Stack Usage for GSI_ProcessCompletionNotification(notif&) 0x0 bytes.
+Stack Usage for Ethernet_Bridging_ETH_II_To_ETH_II() 0x10 bytes.
+Stack Usage for GSI_ChannelGetNumPendingDescriptors(unsigned char) 0x0 bytes.
+Stack Usage for SERVICES_ConvertHostToDeivceAddress(unsigned long long, SERVICES_ADDRESS_TYPE, unsigned char) 0xc bytes.
+Stack Usage for wdi_rx_sm_get_ring_elements_to_cache(unsigned char) 0x18 bytes.
+Stack Usage for wdi_tx_sm_get_ring_elements_to_cache(unsigned char) 0x18 bytes.
+Stack Usage for GSI_ChannelGetNumAvailableDescriptors(unsigned char) 0x0 bytes.
+Stack Usage for GSI_Init() 0x10 bytes.
+Stack Usage for UCP_Init() 0x8 bytes.
+Stack Usage for ring::logRingState(unsigned, IpaHwRingStats_t*) 0x8 bytes.
+Stack Usage for _ZN4ring4initERU8__packedyS1_hS1_h 0x28 bytes.
+Stack Usage for ring::setRi(unsigned) 0x0 bytes.
+Stack Usage for ring::setWi(unsigned) 0x0 bytes.
+Stack Usage for ring::advancePi(unsigned) 0x0 bytes.
+Stack Usage for ring::advanceRi(unsigned) 0x0 bytes.
+Stack Usage for ring::advanceWi(unsigned) 0x0 bytes.
+Stack Usage for ring::getNumConsecutivePendElem() const 0xc bytes.
+Stack Usage for ring::getNumConsecutiveWritableElem() const 0xc bytes.
+Stack Usage for main 0x0 bytes.
+Stack Usage for __main 0x0 bytes.
+Stack Usage for __scatterload unknown bytes.
+Stack Usage for __scatterload_rt2 unknown bytes.
+Stack Usage for __scatterload_rt2_thumb_only unknown bytes.
+Stack Usage for __scatterload_null unknown bytes.
+Stack Usage for __scatterload_zeroinit unknown bytes.
+Stack Usage for __rt_lib_init unknown bytes.
+Stack Usage for __rt_lib_init_alloca_1 unknown bytes.
+Stack Usage for __rt_lib_init_argv_1 unknown bytes.
+Stack Usage for __rt_lib_init_atexit_1 unknown bytes.
+Stack Usage for __rt_lib_init_clock_1 unknown bytes.
+Stack Usage for __rt_lib_init_cpp_1 unknown bytes.
+Stack Usage for __rt_lib_init_exceptions_1 unknown bytes.
+Stack Usage for __rt_lib_init_fp_1 unknown bytes.
+Stack Usage for __rt_lib_init_fp_trap_1 unknown bytes.
+Stack Usage for __rt_lib_init_getenv_1 unknown bytes.
+Stack Usage for __rt_lib_init_heap_1 unknown bytes.
+Stack Usage for __rt_lib_init_lc_collate_1 unknown bytes.
+Stack Usage for __rt_lib_init_lc_ctype_1 unknown bytes.
+Stack Usage for __rt_lib_init_lc_monetary_1 unknown bytes.
+Stack Usage for __rt_lib_init_lc_numeric_1 unknown bytes.
+Stack Usage for __rt_lib_init_lc_time_1 unknown bytes.
+Stack Usage for __rt_lib_init_rand_1 unknown bytes.
+Stack Usage for __rt_lib_init_return unknown bytes.
+Stack Usage for __rt_lib_init_signal_1 unknown bytes.
+Stack Usage for __rt_lib_init_stdio_1 unknown bytes.
+Stack Usage for __rt_lib_init_user_alloc_1 unknown bytes.
+Stack Usage for __rt_lib_shutdown unknown bytes.
+Stack Usage for __rt_lib_shutdown_fp_trap_1 unknown bytes.
+Stack Usage for __rt_lib_shutdown_heap_1 unknown bytes.
+Stack Usage for __rt_lib_shutdown_return unknown bytes.
+Stack Usage for __rt_lib_shutdown_signal_1 unknown bytes.
+Stack Usage for __rt_lib_shutdown_stdio_1 unknown bytes.
+Stack Usage for __rt_lib_shutdown_user_alloc_1 unknown bytes.
+Stack Usage for __rt_entry unknown bytes.
+Stack Usage for __rt_entry_presh_1 unknown bytes.
+Stack Usage for __rt_entry_sh unknown bytes.
+Stack Usage for __rt_entry_li unknown bytes.
+Stack Usage for __rt_entry_postsh_1 unknown bytes.
+Stack Usage for __rt_entry_main unknown bytes.
+Stack Usage for __rt_entry_postli_1 unknown bytes.
+Stack Usage for __rt_exit unknown bytes.
+Stack Usage for __rt_exit_ls unknown bytes.
+Stack Usage for __rt_exit_prels_1 unknown bytes.
+Stack Usage for __rt_exit_exit unknown bytes.
+Stack Usage for abort_isr() 0x0 bytes.
+Stack Usage for EXCEPTIONS_Init() 0x8 bytes.
+Stack Usage for NVIC_EnableIrq(unsigned char) 0x0 bytes.
+Stack Usage for NVIC_DisableIrq(unsigned char) 0x0 bytes.
+Stack Usage for NVIC_ClearIrq(unsigned char) 0x0 bytes.
+Stack Usage for initCode() 0x10 bytes.
+Stack Usage for HardFault_Handler() 0x0 bytes.
+Stack Usage for NOTIF_HandleSystemError(unsigned char, unsigned, unsigned) 0x0 bytes.
+Stack Usage for assert_ex(unsigned char) 0x0 bytes.
+Stack Usage for HardFault_Handler_ex(unsigned*) 0x0 bytes.
+Stack Usage for QMB_Init() 0x18 bytes.
+Stack Usage for SERVICES_InitAddressConversion(const ServicesAddressInfo_t*) 0xc bytes.
+Stack Usage for SERVICES_GetDB(SERVICES_ADDRESS_TYPE) 0x0 bytes.
+Stack Usage for MemClear(unsigned, unsigned) 0x0 bytes.
+Stack Usage for SYSTICK_Init() 0x0 bytes.
+Stack Usage for sysTick_schedule_abs(unsigned, void(*)(unsigned), unsigned) 0x8 bytes.
+Stack Usage for sysTick_cancel_abs() 0x0 bytes.
+Stack Usage for sysTick_schedule(unsigned, void(*)(unsigned), scheduleType::e, unsigned) 0x14 bytes.
+Stack Usage for sysTick_cancel(unsigned) 0xc bytes.
+Stack Usage for sysTick_invoke_abs() 0x8 bytes.
+Stack Usage for sysTick_invoke() 0x18 bytes.
+Stack Usage for wdi_tx_sm_suspend_complete(unsigned char, unsigned char) 0x18 bytes.
+Stack Usage for __aeabi_llsr 0x0 bytes.
+Stack Usage for _ll_ushift_r 0x0 bytes.
+Stack Usage for __aeabi_memclr4 0x4 bytes.
+Stack Usage for __aeabi_memclr8 0x4 bytes.
+Stack Usage for __rt_memclr_w 0x4 bytes.
+Stack Usage for _memset_w unknown bytes.
+Stack Usage for exit 0x0 bytes.
+Stack Usage for __I$use$semihosting 0x0 bytes.
+Stack Usage for __use_no_semihosting_swi 0x0 bytes.
+Stack Usage for __semihosting_library_function 0x0 bytes.
+Stack Usage for _sys_exit 0x0 bytes.
+Stack Usage for qmb_configTransfer(unsigned, unsigned short, unsigned char, unsigned) 0x8 bytes.
+Stack Usage for qmb_processTransfersInQueue(QMB_OPERATION) 0x20 bytes.
+
+Potential Stack Usage Inaccuracies.
+
+Untraceable function pointers.
+
+ * XLAT_v4_v6() from ipa_ucp.o(i._Z10XLAT_v4_v6v) referenced 3 times from ipa_ucp.o(.data)
+ * XLAT_v6_v4() from ipa_ucp.o(i._Z10XLAT_v6_v4v) referenced 3 times from ipa_ucp.o(.data)
+ * GSI_Int_Hdlr() from gsi_mgr.o(i._Z12GSI_Int_Hdlrv) referenced from exceptions.o(.ARM.__AT_0x00000000)
+ * L2TP_header_add() from ipa_ucp.o(i._Z15L2TP_header_addv) referenced from ipa_ucp.o(.data)
+ * SysTick_Handler() from systick.o(i._Z15SysTick_Handlerv) referenced from exceptions.o(.ARM.__AT_0x00000000)
+ * ipa0Int_Handler() from cpu_comm.o(i._Z15ipa0Int_Handlerv) referenced from exceptions.o(.ARM.__AT_0x00000000)
+ * mbox1Int_Handler() from doorbell.o(i._Z16mbox1Int_Handlerv) referenced from exceptions.o(.ARM.__AT_0x00000000)
+ * mbox3Int_Handler() from doorbell.o(i._Z16mbox3Int_Handlerv) referenced from exceptions.o(.ARM.__AT_0x00000000)
+ * HardFault_Handler() from notif_mgr.o(.slow_code) referenced from exceptions.o(.ARM.__AT_0x00000000)
+ * sw_events_Handler() from ipa_ucp.o(i._Z17sw_events_Handlerv) referenced from exceptions.o(.ARM.__AT_0x00000000)
+ * L2TP_header_remove() from ipa_ucp.o(i._Z18L2TP_header_removev) referenced from ipa_ucp.o(.data)
+ * SysTickAbs_Handler() from systick.o(i._Z18SysTickAbs_Handlerv) referenced from exceptions.o(.ARM.__AT_0x00000000)
+ * qmbReadInt_Handler() from qmb.o(i._Z18qmbReadInt_Handlerv) referenced from exceptions.o(.ARM.__AT_0x00000000)
+ * qmbWriteInt_Handler() from qmb.o(i._Z19qmbWriteInt_Handlerv) referenced from exceptions.o(.ARM.__AT_0x00000000)
+ * Ethernet_Bridging_802_3_To_802_3() from ipa_ucp.o(i._Z32Ethernet_Bridging_802_3_To_802_3v) referenced from ipa_ucp.o(.data)
+ * Ethernet_Bridging_802_3_To_ETH_II() from ipa_ucp.o(i._Z33Ethernet_Bridging_802_3_To_ETH_IIv) referenced from ipa_ucp.o(.data)
+ * Ethernet_Bridging_ETH_II_To_802_3() from ipa_ucp.o(i._Z33Ethernet_Bridging_ETH_II_To_802_3v) referenced from ipa_ucp.o(.data)
+ * Ethernet_Bridging_ETH_II_To_ETH_II() from ipa_ucp.o(i._Z34Ethernet_Bridging_ETH_II_To_ETH_IIv) referenced from ipa_ucp.o(.data)
+ * abort_isr() from exceptions.o(.slow_code) referenced 14 times from exceptions.o(.ARM.__AT_0x00000000)
+ * __main from __main.o(!!!main) referenced from exceptions.o(.ARM.__AT_0x00000000)
+
+==============================================================================
+
+Memory Map of the image
+
+  Image Entry point : 0x00004001
+
+  Load Region UC_IRAM_LOAD (Base: 0x00000000, Size: 0x00002f20, Max: 0x00004000, ABSOLUTE)
+
+    Execution Region IRAM_EXEC (Base: 0x00000000, Size: 0x00002f20, Max: 0x00004000, ABSOLUTE)
+
+    Base Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x00000000   0x0000007c   Data   RO          256    .ARM.__AT_0x00000000  exceptions.o
+    0x0000007c   0x00000004   Code   RO         1225    i._Z10IPAIF_Initv   ipa_if.o
+    0x00000080   0x0000004c   Code   RO          374    i._Z10NOTIF_PushRK5notifj  notif_mgr.o
+    0x000000cc   0x00000200   Code   RO         1114    i._Z10XLAT_v4_v6v   ipa_ucp.o
+    0x000002cc   0x00000108   Code   RO         1115    i._Z10XLAT_v6_v4v   ipa_ucp.o
+    0x000003d4   0x0000000e   Code   RO          591    i._Z10uCBusySpinj   services.o
+    0x000003e2   0x00000002   PAD
+    0x000003e4   0x00000088   Code   RO         1238    i._Z12GSI_Int_Hdlrv  gsi_mgr.o
+    0x0000046c   0x00000044   Code   RO          173    i._Z13DOORBELL_Initv  doorbell.o
+    0x000004b0   0x0000016c   Code   RO          375    i._Z13NOTIF_Processv  notif_mgr.o
+    0x0000061c   0x00000040   Code   RO         1241    i._Z14GSI_ConfigIRQsv  gsi_mgr.o
+    0x0000065c   0x00000014   Code   RO         1242    i._Z14GSI_GetChStateh  gsi_mgr.o
+    0x00000670   0x00000028   Code   RO         1116    i._Z14UCP_handle_irqv  ipa_ucp.o
+    0x00000698   0x00000058   Code   RO          980    i._Z14wdi_rx_sm_initv  wdi_rx_sm.o
+    0x000006f0   0x00000018   Code   RO          755    i._Z14wdi_tx_sm_initv  wdi_tx_sm.o
+    0x00000708   0x00000094   Code   RO         1117    i._Z15L2TP_header_addv  ipa_ucp.o
+    0x0000079c   0x0000001c   Code   RO          637    i._Z15SysTick_Handlerv  systick.o
+    0x000007b8   0x00000048   Code   RO         1206    i._Z15XLAT_v6_v4_clatPjPhhh  ipa_ucp.o
+    0x00000800   0x00000058   Code   RO           65    i._Z15ipa0Int_Handlerv  cpu_comm.o
+    0x00000858   0x00000070   Code   RO         1243    i._Z16GSI_Channel_Inithhh9IPAIF_DIR  gsi_mgr.o
+    0x000008c8   0x0000000c   Code   RO         1244    i._Z16GSI_Channel_Stoph  gsi_mgr.o
+    0x000008d4   0x0000002c   Code   RO         1245    i._Z16GSI_IpaEpToVChIDh  gsi_mgr.o
+    0x00000900   0x00000040   Code   RO         1246    i._Z16GSI_LogFifoStatehP15IpaHwBamStats_t  gsi_mgr.o
+    0x00000940   0x00000034   Code   RO         1247    i._Z16GSI_SendCntxtCmd11GSI_CNTXT_th16GSI_CMD_OPCODE_t14GSI_CH_STATE_t  gsi_mgr.o
+    0x00000974   0x00000068   Code   RO          438    i._Z16QMB_SendTransferjjj13QMB_OPERATIONRK16QmbNotifParams_t  qmb.o
+    0x000009dc   0x00000068   Code   RO          174    i._Z16mbox1Int_Handlerv  doorbell.o
+    0x00000a44   0x00000050   Code   RO          175    i._Z16mbox3Int_Handlerv  doorbell.o
+    0x00000a94   0x0000000e   Code   RO          176    i._Z17DOORBELL_GetValuehh  doorbell.o
+    0x00000aa2   0x0000000e   Code   RO          177    i._Z17DOORBELL_SetValuehhj  doorbell.o
+    0x00000ab0   0x0000003c   Code   RO         1248    i._Z17GSI_Channel_Reseth  gsi_mgr.o
+    0x00000aec   0x0000000c   Code   RO         1249    i._Z17GSI_Channel_Starth9IPAIF_DIR  gsi_mgr.o
+    0x00000af8   0x00000018   Code   RO          718    i._Z17WDI_CPU_COMM_Initv  wdi_cpu_comm.o
+    0x00000b10   0x00000008   Code   RO         1118    i._Z17sw_events_Handlerv  ipa_ucp.o
+    0x00000b18   0x000000dc   Code   RO          981    i._Z17wdi_rx_sm_init_chv  wdi_rx_sm.o
+    0x00000bf4   0x00000120   Code   RO          756    i._Z17wdi_tx_sm_init_chv  wdi_tx_sm.o
+    0x00000d14   0x0000000c   Code   RO          694    i._Z18DEBUG_SendDbgEventv  debug_logging.o
+    0x00000d20   0x00000024   Code   RO          178    i._Z18DOORBELL_EnableInthjh  doorbell.o
+    0x00000d44   0x0000001c   Code   RO         1250    i._Z18GSI_Channel_Deinith  gsi_mgr.o
+    0x00000d60   0x00000054   Code   RO         1119    i._Z18L2TP_header_removev  ipa_ucp.o
+    0x00000db4   0x00000018   Code   RO          638    i._Z18SysTickAbs_Handlerv  systick.o
+    0x00000dcc   0x0000005c   Code   RO          439    i._Z18qmbReadInt_Handlerv  qmb.o
+    0x00000e28   0x0000002c   Code   RO          440    i._Z18qmb_configTransferjthj  qmb.o
+    0x00000e54   0x00000018   Code   RO           66    i._Z19CPU_COMM_WriteEventhj  cpu_comm.o
+    0x00000e6c   0x0000001c   Code   RO          179    i._Z19DOORBELL_DisableInthj  doorbell.o
+    0x00000e88   0x00000088   Code   RO         1251    i._Z19GSI_EventCntxt_Initv  gsi_mgr.o
+    0x00000f10   0x00000030   Code   RO         1252    i._Z19GSI_EveryBootConfigv  gsi_mgr.o
+    0x00000f40   0x0000005c   Code   RO          441    i._Z19qmbWriteInt_Handlerv  qmb.o
+    0x00000f9c   0x00000014   Code   RO          888    i._Z19wdi_ce_ring_sm_initv  wdi_ce_ring_sm.o
+    0x00000fb0   0x00000078   Code   RO          982    i._Z19wdi_rx_sm_deinit_chh  wdi_rx_sm.o
+    0x00001028   0x00000070   Code   RO          983    i._Z19wdi_rx_sm_enable_chh  wdi_rx_sm.o
+    0x00001098   0x000000a0   Code   RO          984    i._Z19wdi_rx_sm_resume_chh  wdi_rx_sm.o
+    0x00001138   0x0000007c   Code   RO          757    i._Z19wdi_tx_sm_deinit_chh  wdi_tx_sm.o
+    0x000011b4   0x00000078   Code   RO          758    i._Z19wdi_tx_sm_enable_chh  wdi_tx_sm.o
+    0x0000122c   0x0000009c   Code   RO          759    i._Z19wdi_tx_sm_resume_chh  wdi_tx_sm.o
+    0x000012c8   0x00000014   Code   RO         1253    i._Z20GSI_ChannelMgr_Allochhh  gsi_mgr.o
+    0x000012dc   0x0000005c   Code   RO          442    i._Z20QMB_TransferBlockingjjj13QMB_OPERATION  qmb.o
+    0x00001338   0x000000b0   Code   RO          985    i._Z20wdi_rx_sm_disable_chh  wdi_rx_sm.o
+    0x000013e8   0x00000070   Code   RO          986    i._Z20wdi_rx_sm_suspend_chh  wdi_rx_sm.o
+    0x00001458   0x00000054   Code   RO          987    i._Z20wdi_rx_smi_deinit_chh  wdi_rx_sm.o
+    0x000014ac   0x0000009c   Code   RO          760    i._Z20wdi_tx_sm_disable_chh  wdi_tx_sm.o
+    0x00001548   0x00000070   Code   RO          761    i._Z20wdi_tx_sm_suspend_chh  wdi_tx_sm.o
+    0x000015b8   0x00000044   Code   RO          762    i._Z20wdi_tx_smi_deinit_chh  wdi_tx_sm.o
+    0x000015fc   0x00000020   Code   RO           67    i._Z21CPU_COMM_UpdateUcWarn15IPA_HW_WARNINGS  cpu_comm.o
+    0x0000161c   0x000000a4   Code   RO         1255    i._Z21GSI_ChannelCntxt_Inith9IPAIF_DIR  gsi_mgr.o
+    0x000016c0   0x00000058   Code   RO          676    i._Z21ipa_process_rpm_notifh  ipa_hw_common.o
+    0x00001718   0x0000001c   Code   RO           68    i._Z22CPU_COMM_WriteResponsehjh  cpu_comm.o
+    0x00001734   0x0000009c   Code   RO         1256    i._Z22GSI_CompletionMgr_Initv  gsi_mgr.o
+    0x000017d0   0x00000084   Code   RO          889    i._Z22wdi_ce_ring_sm_init_chhh  wdi_ce_ring_sm.o
+    0x00001854   0x000000d0   Code   RO           69    i._Z23CPU_COMM_ProcessCommandR5notif  cpu_comm.o
+    0x00001924   0x000000ac   Code   RO          443    i._Z23QMB_ProcessNotificationR5notif  qmb.o
+    0x000019d0   0x00000088   Code   RO         1257    i._Z24GSI_ChannelQueueTransferhtyh  gsi_mgr.o
+    0x00001a58   0x00000048   Code   RO          890    i._Z24wdi_ce_ring_sm_deinit_chh  wdi_ce_ring_sm.o
+    0x00001aa0   0x00000018   Code   RO          891    i._Z24wdi_ce_ring_sm_enable_chh  wdi_ce_ring_sm.o
+    0x00001ab8   0x00000018   Code   RO          892    i._Z24wdi_ce_ring_sm_resume_chh  wdi_ce_ring_sm.o
+    0x00001ad0   0x00000140   Code   RO          988    i._Z24wdi_rx_sm_handle_bam_inth  wdi_rx_sm.o
+    0x00001c10   0x0000002c   Code   RO         1258    i._Z25GSI_Event_TriggerDoorbellh  gsi_mgr.o
+    0x00001c3c   0x00000058   Code   RO         1259    i._Z25GSI_HandleMSINotificationR5notif  gsi_mgr.o
+    0x00001c94   0x00000018   Code   RO          893    i._Z25wdi_ce_ring_sm_disable_chh  wdi_ce_ring_sm.o
+    0x00001cac   0x00000038   Code   RO          894    i._Z25wdi_ce_ring_sm_suspend_chh  wdi_ce_ring_sm.o
+    0x00001ce4   0x00000044   Code   RO          989    i._Z25wdi_rx_get_num_re_to_readh  wdi_rx_sm.o
+    0x00001d28   0x0000007c   Code   RO          990    i._Z25wdi_rx_sm_enable_doorbellh  wdi_rx_sm.o
+    0x00001da4   0x00000030   Code   RO          991    i._Z25wdi_rx_sm_find_sm_intanceh  wdi_rx_sm.o
+    0x00001dd4   0x00000048   Code   RO          763    i._Z25wdi_tx_get_num_re_to_readh  wdi_tx_sm.o
+    0x00001e1c   0x00000080   Code   RO          764    i._Z25wdi_tx_sm_enable_doorbellh  wdi_tx_sm.o
+    0x00001e9c   0x00000034   Code   RO          765    i._Z25wdi_tx_sm_find_sm_intanceh  wdi_tx_sm.o
+    0x00001ed0   0x0000001c   Code   RO          592    i._Z26SERVICES_RoundRobinArbiterjj  services.o
+    0x00001eec   0x00000018   Code   RO          719    i._Z26wdi_generate_channel_errorh20IPA_HW_WDI_CH_ERRORS  wdi_cpu_comm.o
+    0x00001f04   0x0000004c   Code   RO          992    i._Z26wdi_rx_sm_process_doorbellh  wdi_rx_sm.o
+    0x00001f50   0x00000198   Code   RO          993    i._Z26wdi_rx_sm_process_re_cacheh  wdi_rx_sm.o
+    0x000020e8   0x00000050   Code   RO          766    i._Z26wdi_tx_sm_process_doorbellh  wdi_tx_sm.o
+    0x00002138   0x000000c0   Code   RO          767    i._Z26wdi_tx_sm_process_re_cacheh  wdi_tx_sm.o
+    0x000021f8   0x00000028   Code   RO         1260    i._Z27GSI_Channel_TriggerDoorbellh  gsi_mgr.o
+    0x00002220   0x00000100   Code   RO          444    i._Z27qmb_processTransfersInQueue13QMB_OPERATION  qmb.o
+    0x00002320   0x00000052   Code   RO         1261    i._Z28GSI_PollForSuccessIndicationjjj  gsi_mgr.o
+    0x00002372   0x00000002   PAD
+    0x00002374   0x00000018   Code   RO          895    i._Z28wdi_ce_ring_store_bam_handlehh  wdi_ce_ring_sm.o
+    0x0000238c   0x00000044   Code   RO          896    i._Z29wdi_ce_ring_sm_handle_bam_inth  wdi_ce_ring_sm.o
+    0x000023d0   0x00000088   Code   RO          897    i._Z29wdi_ce_ring_sm_handle_qmb_inth  wdi_ce_ring_sm.o
+    0x00002458   0x00000064   Code   RO          994    i._Z29wdi_rx_sm_process_ext_cfg_reqv  wdi_rx_sm.o
+    0x000024bc   0x0000010c   Code   RO         1262    i._Z31GSI_HandleInterruptNotificationR5notif  gsi_mgr.o
+    0x000025c8   0x00000028   Code   RO          720    i._Z31WDI_CPU_COMM_SetWDIChannelStatehh25IPA_HW_WDI_CHANNEL_STATESh20IPA_HW_WDI_CH_ERRORS  wdi_cpu_comm.o
+    0x000025f0   0x00000140   Code   RO          898    i._Z31wdi_ce_ring_sm_process_bam_desch  wdi_ce_ring_sm.o
+    0x00002730   0x00000038   Code   RO         1120    i._Z32Ethernet_Bridging_802_3_To_802_3v  ipa_ucp.o
+    0x00002768   0x00000054   Code   RO         1263    i._Z32GSI_ChannelGetNextCompletionInfoh  gsi_mgr.o
+    0x000027bc   0x00000130   Code   RO          721    i._Z32WDI_CPU_COMM_ProcessNotificationR5notif  wdi_cpu_comm.o
+    0x000028ec   0x00000030   Code   RO          995    i._Z32wdi_rx_sm_process_qmb_completionh  wdi_rx_sm.o
+    0x0000291c   0x00000054   Code   RO          768    i._Z32wdi_tx_sm_handle_bam_avail_notifh  wdi_tx_sm.o
+    0x00002970   0x00000034   Code   RO          769    i._Z32wdi_tx_sm_process_qmb_completionh  wdi_tx_sm.o
+    0x000029a4   0x00000038   Code   RO         1121    i._Z33Ethernet_Bridging_802_3_To_ETH_IIv  ipa_ucp.o
+    0x000029dc   0x00000038   Code   RO         1122    i._Z33Ethernet_Bridging_ETH_II_To_802_3v  ipa_ucp.o
+    0x00002a14   0x00000018   Code   RO         1264    i._Z33GSI_ProcessCompletionNotificationR5notif  gsi_mgr.o
+    0x00002a2c   0x00000038   Code   RO         1123    i._Z34Ethernet_Bridging_ETH_II_To_ETH_IIv  ipa_ucp.o
+    0x00002a64   0x00000020   Code   RO         1265    i._Z35GSI_ChannelGetNumPendingDescriptorsh  gsi_mgr.o
+    0x00002a84   0x00000030   Code   RO          594    i._Z35SERVICES_ConvertHostToDeivceAddressy21SERVICES_ADDRESS_TYPEh  services.o
+    0x00002ab4   0x00000084   Code   RO          996    i._Z36wdi_rx_sm_get_ring_elements_to_cacheh  wdi_rx_sm.o
+    0x00002b38   0x00000084   Code   RO          770    i._Z36wdi_tx_sm_get_ring_elements_to_cacheh  wdi_tx_sm.o
+    0x00002bbc   0x00000024   Code   RO         1266    i._Z37GSI_ChannelGetNumAvailableDescriptorsh  gsi_mgr.o
+    0x00002be0   0x00000080   Code   RO         1267    i._Z8GSI_Initv      gsi_mgr.o
+    0x00002c60   0x00000040   Code   RO         1124    i._Z8UCP_Initv      ipa_ucp.o
+    0x00002ca0   0x0000005a   Code   RO          512    i._ZN4ring12logRingStateEjP16IpaHwRingStats_t  ring.o
+    0x00002cfa   0x0000009a   Code   RO          513    i._ZN4ring4initERU8__packedyS1_hS1_h  ring.o
+    0x00002d94   0x00000014   Code   RO          515    i._ZN4ring5setRiEj  ring.o
+    0x00002da8   0x00000014   Code   RO          516    i._ZN4ring5setWiEj  ring.o
+    0x00002dbc   0x00000016   Code   RO          518    i._ZN4ring9advancePiEj  ring.o
+    0x00002dd2   0x00000016   Code   RO          519    i._ZN4ring9advanceRiEj  ring.o
+    0x00002de8   0x00000016   Code   RO          520    i._ZN4ring9advanceWiEj  ring.o
+    0x00002dfe   0x0000005a   Code   RO          522    i._ZNK4ring25getNumConsecutivePendElemEv  ring.o
+    0x00002e58   0x00000060   Code   RO          523    i._ZNK4ring29getNumConsecutiveWritableElemEv  ring.o
+    0x00002eb8   0x00000028   Code   RO          289    i.main              main.o
+    0x00002ee0   0x0000000c   Data   RO          192    .constdata          doorbell.o
+    0x00002eec   0x00000004   Data   RO          643    .constdata          systick.o
+    0x00002ef0   0x00000004   Data   RO          679    .constdata          ipa_hw_common.o
+    0x00002ef4   0x0000000c   Data   RO          789    .constdata          wdi_tx_sm.o
+    0x00002f00   0x00000008   Data   RO          911    .constdata          wdi_ce_ring_sm.o
+    0x00002f08   0x0000000c   Data   RO         1015    .constdata          wdi_rx_sm.o
+    0x00002f14   0x0000000c   Data   RO         1299    .constdata          gsi_mgr.o
+
+
+
+  Load Region UC_DRAM_LOAD (Base: 0x00004000, Size: 0x00000770, Max: 0x00001e00, ABSOLUTE)
+
+    Execution Region DRAM_EXEC (Base: 0x00004000, Size: 0x0000121c, Max: 0x00001400, ABSOLUTE)
+
+    Base Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x00004000   0x00000008   Code   RO         1478  * !!!main             c_w.l(__main.o)
+    0x00004008   0x00000034   Code   RO         1639    !!!scatter          c_w.l(__scatter.o)
+    0x0000403c   0x0000001c   Code   RO         1641    !!handler_zi        c_w.l(__scatter_zi.o)
+    0x00004058   0x00000002   Code   RO         1510    .ARM.Collect$$libinit$$00000000  c_w.l(libinit.o)
+    0x0000405a   0x00000000   Code   RO         1519    .ARM.Collect$$libinit$$00000002  c_w.l(libinit2.o)
+    0x0000405a   0x00000000   Code   RO         1522    .ARM.Collect$$libinit$$00000008  c_w.l(libinit2.o)
+    0x0000405a   0x00000000   Code   RO         1524    .ARM.Collect$$libinit$$0000000A  c_w.l(libinit2.o)
+    0x0000405a   0x00000000   Code   RO         1526    .ARM.Collect$$libinit$$0000000C  c_w.l(libinit2.o)
+    0x0000405a   0x00000000   Code   RO         1529    .ARM.Collect$$libinit$$0000000F  c_w.l(libinit2.o)
+    0x0000405a   0x00000000   Code   RO         1531    .ARM.Collect$$libinit$$00000011  c_w.l(libinit2.o)
+    0x0000405a   0x00000000   Code   RO         1533    .ARM.Collect$$libinit$$00000013  c_w.l(libinit2.o)
+    0x0000405a   0x00000000   Code   RO         1535    .ARM.Collect$$libinit$$00000015  c_w.l(libinit2.o)
+    0x0000405a   0x00000000   Code   RO         1537    .ARM.Collect$$libinit$$00000017  c_w.l(libinit2.o)
+    0x0000405a   0x00000000   Code   RO         1539    .ARM.Collect$$libinit$$00000019  c_w.l(libinit2.o)
+    0x0000405a   0x00000000   Code   RO         1541    .ARM.Collect$$libinit$$0000001B  c_w.l(libinit2.o)
+    0x0000405a   0x00000000   Code   RO         1543    .ARM.Collect$$libinit$$0000001D  c_w.l(libinit2.o)
+    0x0000405a   0x00000000   Code   RO         1545    .ARM.Collect$$libinit$$0000001F  c_w.l(libinit2.o)
+    0x0000405a   0x00000000   Code   RO         1547    .ARM.Collect$$libinit$$00000021  c_w.l(libinit2.o)
+    0x0000405a   0x00000000   Code   RO         1549    .ARM.Collect$$libinit$$00000023  c_w.l(libinit2.o)
+    0x0000405a   0x00000000   Code   RO         1553    .ARM.Collect$$libinit$$0000002A  c_w.l(libinit2.o)
+    0x0000405a   0x00000000   Code   RO         1555    .ARM.Collect$$libinit$$0000002C  c_w.l(libinit2.o)
+    0x0000405a   0x00000000   Code   RO         1557    .ARM.Collect$$libinit$$0000002E  c_w.l(libinit2.o)
+    0x0000405a   0x00000000   Code   RO         1559    .ARM.Collect$$libinit$$00000030  c_w.l(libinit2.o)
+    0x0000405a   0x00000002   Code   RO         1560    .ARM.Collect$$libinit$$00000031  c_w.l(libinit2.o)
+    0x0000405c   0x00000002   Code   RO         1583    .ARM.Collect$$libshutdown$$00000000  c_w.l(libshutdown.o)
+    0x0000405e   0x00000000   Code   RO         1594    .ARM.Collect$$libshutdown$$00000003  c_w.l(libshutdown2.o)
+    0x0000405e   0x00000000   Code   RO         1597    .ARM.Collect$$libshutdown$$00000006  c_w.l(libshutdown2.o)
+    0x0000405e   0x00000000   Code   RO         1600    .ARM.Collect$$libshutdown$$00000009  c_w.l(libshutdown2.o)
+    0x0000405e   0x00000000   Code   RO         1602    .ARM.Collect$$libshutdown$$0000000B  c_w.l(libshutdown2.o)
+    0x0000405e   0x00000000   Code   RO         1605    .ARM.Collect$$libshutdown$$0000000E  c_w.l(libshutdown2.o)
+    0x0000405e   0x00000002   Code   RO         1606    .ARM.Collect$$libshutdown$$0000000F  c_w.l(libshutdown2.o)
+    0x00004060   0x00000000   Code   RO         1480    .ARM.Collect$$rtentry$$00000000  c_w.l(rtentry.o)
+    0x00004060   0x00000000   Code   RO         1482    .ARM.Collect$$rtentry$$00000002  c_w.l(rtentry2.o)
+    0x00004060   0x00000004   Code   RO         1496    .ARM.Collect$$rtentry$$00000007  c_w.l(rtentry7.o)
+    0x00004064   0x00000000   Code   RO         1484    .ARM.Collect$$rtentry$$00000009  c_w.l(rtentry2.o)
+    0x00004064   0x00000004   Code   RO         1485    .ARM.Collect$$rtentry$$0000000A  c_w.l(rtentry2.o)
+    0x00004068   0x00000000   Code   RO         1487    .ARM.Collect$$rtentry$$0000000C  c_w.l(rtentry2.o)
+    0x00004068   0x00000008   Code   RO         1488    .ARM.Collect$$rtentry$$0000000D  c_w.l(rtentry2.o)
+    0x00004070   0x00000004   Code   RO         1497    .ARM.Collect$$rtentry$$00002718  c_w.l(rtentry7.o)
+    0x00004074   0x00000002   Code   RO         1516    .ARM.Collect$$rtexit$$00000000  c_w.l(rtexit.o)
+    0x00004076   0x00000000   Code   RO         1565    .ARM.Collect$$rtexit$$00000002  c_w.l(rtexit2.o)
+    0x00004076   0x00000004   Code   RO         1566    .ARM.Collect$$rtexit$$00000003  c_w.l(rtexit2.o)
+    0x0000407a   0x00000006   Code   RO         1567    .ARM.Collect$$rtexit$$00000004  c_w.l(rtexit2.o)
+    0x00004080   0x000000a0   Code   RO          255    .slow_code          exceptions.o
+    0x00004120   0x000000e4   Code   RO          288    .slow_code          main.o
+    0x00004204   0x00000008   Code   RO          372    .slow_code          notif_mgr.o
+    0x0000420c   0x0000012c   Code   RO          373    .slow_code          notif_mgr.o
+    0x00004338   0x000000ac   Code   RO          437    .slow_code          qmb.o
+    0x000043e4   0x00000040   Code   RO          590    .slow_code          services.o
+    0x00004424   0x00000124   Code   RO          636    .slow_code          systick.o
+    0x00004548   0x0000003e   Code   RO          754    .slow_code          wdi_tx_sm.o
+    0x00004586   0x00000026   Code   RO         1474    .text               c_w.l(llushr.o)
+    0x000045ac   0x0000004e   Code   RO         1476    .text               c_w.l(rt_memclr_w.o)
+    0x000045fa   0x0000000c   Code   RO         1503    .text               c_w.l(exit.o)
+    0x00004606   0x00000002   Code   RO         1561    .text               c_w.l(use_no_semi.o)
+    0x00004608   0x00000000   Code   RO         1563    .text               c_w.l(indicate_semi.o)
+    0x00004608   0x0000000c   Code   RO         1575    .text               c_w.l(sys_exit.o)
+    0x00004614   0x00000010   Data   RO         1637    Region$$Table       anon$$obj.o
+    0x00004624   0x00000014   Data   RW           78    .data               cpu_comm.o
+    0x00004638   0x00000004   Data   RW          193    .data               doorbell.o
+    0x0000463c   0x00000020   Data   RW          380    .data               notif_mgr.o
+    0x0000465c   0x00000010   Data   RW          454    .data               qmb.o
+    0x0000466c   0x00000004   Data   RW          601    .data               services.o
+    0x00004670   0x0000001c   Data   RW          644    .data               systick.o
+    0x0000468c   0x00000034   Data   RW         1137    .data               ipa_ucp.o
+    0x000046c0   0x000000b0   Data   RW         1300    .data               gsi_mgr.o
+    0x00004770   0x0000004c   Zero   RW           77    .bss                cpu_comm.o
+    0x000047bc   0x0000001c   Zero   RW          191    .bss                doorbell.o
+    0x000047d8   0x00000114   Zero   RW          379    .bss                notif_mgr.o
+    0x000048ec   0x00000134   Zero   RW          453    .bss                qmb.o
+    0x00004a20   0x00000020   Zero   RW          600    .bss                services.o
+    0x00004a40   0x00000050   Zero   RW          642    .bss                systick.o
+    0x00004a90   0x00000050   Zero   RW          678    .bss                ipa_hw_common.o
+    0x00004ae0   0x0000001f   Zero   RW          726    .bss                wdi_cpu_comm.o
+    0x00004aff   0x00000001   PAD
+    0x00004b00   0x000000c4   Zero   RW          788    .bss                wdi_tx_sm.o
+    0x00004bc4   0x000000b0   Zero   RW          910    .bss                wdi_ce_ring_sm.o
+    0x00004c74   0x000001a4   Zero   RW         1014    .bss                wdi_rx_sm.o
+    0x00004e18   0x00000280   Zero   RW         1136    .bss                ipa_ucp.o
+    0x00005098   0x00000184   Zero   RW         1298    .bss                gsi_mgr.o
+
+
+    Execution Region ARM_LIB_STACK (Base: 0x00005c00, Size: 0x00000200, Max: 0x00000200, ABSOLUTE, UNINIT)
+
+    Base Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x00005c00   0x00000200   Zero   RW            1    ARM_LIB_STACK.bss   anon$$obj.o
+
+
+==============================================================================
+
+Image component sizes
+
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
+
+         0          0          0          0          0      15033   channelSM.o
+       380         76          0         20         76      20373   cpu_comm.o
+        12          4          0          0          0        357   debug_logging.o
+       344         38         12          4         28       5121   doorbell.o
+       160          0        124          0          0       1897   exceptions.o
+      2090        224         12        176        388      27589   gsi_mgr.o
+        88          8          4          0         80       2241   ipa_hw_common.o
+         4          0          0          0          0        329   ipa_if.o
+      1416        116          0         52        640      14102   ipa_ucp.o
+       268         42          0          0          0       7148   main.o
+       748        102          0         32        276       7835   notif_mgr.o
+      1024         78          0         16        308       8723   qmb.o
+       536          0          0          0          0       5264   ring.o
+       154         12          0          4         32       3514   services.o
+       344         28          4         28         80       4128   systick.o
+       900         62          8          0        176       9741   wdi_ce_ring_sm.o
+       392         28          0          0         31       4126   wdi_cpu_comm.o
+      2396        120         12          0        420      16345   wdi_rx_sm.o
+      1902        104         12          0        196      14732   wdi_tx_sm.o
+
+    ----------------------------------------------------------------------
+     13162       1042        204        332       3244     168598   Object Totals
+         0          0         16          0        512          0   (incl. Generated)
+         4          0          0          0          1          0   (incl. Padding)
+
+    ----------------------------------------------------------------------
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Member Name
+
+         8          0          0          0          0         68   __main.o
+        52          8          0          0          0          0   __scatter.o
+        28          0          0          0          0          0   __scatter_zi.o
+        12          0          0          0          0         72   exit.o
+         0          0          0          0          0          0   indicate_semi.o
+         2          0          0          0          0          0   libinit.o
+         2          0          0          0          0          0   libinit2.o
+         2          0          0          0          0          0   libshutdown.o
+         2          0          0          0          0          0   libshutdown2.o
+        38          0          0          0          0         68   llushr.o
+        78          0          0          0          0         80   rt_memclr_w.o
+         0          0          0          0          0          0   rtentry.o
+        12          0          0          0          0          0   rtentry2.o
+         8          4          0          0          0          0   rtentry7.o
+         2          0          0          0          0          0   rtexit.o
+        10          0          0          0          0          0   rtexit2.o
+        12          4          0          0          0         68   sys_exit.o
+         2          0          0          0          0         68   use_no_semi.o
+
+    ----------------------------------------------------------------------
+       270         16          0          0          0        424   Library Totals
+         0          0          0          0          0          0   (incl. Padding)
+
+    ----------------------------------------------------------------------
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Name
+
+       270         16          0          0          0        424   c_w.l
+
+    ----------------------------------------------------------------------
+       270         16          0          0          0        424   Library Totals
+
+    ----------------------------------------------------------------------
+
+==============================================================================
+
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
+
+     13432       1058        204        332       3244     162962   Grand Totals
+     13432       1058        204        332       3244     162962   ELF Image Totals
+     13432       1058        204        332          0          0   ROM Totals
+
+==============================================================================
+
+    Total RO  Size (Code + RO Data)                13636 (  13.32kB)
+    Total RW  Size (RW Data + ZI Data)              3576 (   3.49kB)
+    Total ROM Size (Code + RO Data + RW Data)      13968 (  13.64kB)
+
+==============================================================================
+
+Program Size: Code=13432 RO-data=204 RW-data=332 ZI-data=3244  

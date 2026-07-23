@@ -1,0 +1,57 @@
+#===============================================================================
+#
+# Core AU
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2009 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/dataims.mpss/5.5/ps_media/build/ps_media.scons#1 $
+#  $DateTime: 2021/06/30 03:57:39 $
+#  $Author: pwbldsvc $
+#  $Change: 31576690 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+#
+#===============================================================================
+Import('env')
+
+env.Append(CCFLAGS = ' -fno-common ')
+if 'USES_PSMEDIA' not in env:
+	Return()
+	
+# We enable the top controlling flag at this point in media
+# enabling the MEDIA_MBRESYNC feature
+env.AddUsesFlags('USES_MEDIA_MBRESYNC',True)
+
+if not 'USES_IMS_RTP' in env and 'USES_MEDIA_MBRESYNC' in env:
+   env.Append(CPPDEFINES = ["MEDIA_MBRESYNC",])	
+   
+if 'USES_IMS_RTP' in env:
+  env.Append(CPPDEFINES = ["FEATURE_QMI_MEDIA_SERVICE_EXT",])
+  env.Append(CPPDEFINES = ["MEDIA_MBRESYNC",])
+  env.PrintDebugInfo('any',"USES_IMS_RTP in env")
+elif 'USES_IMS_LE_TARGET' not in env:
+  env.Append(CPPDEFINES = ["FEATURE_IMS_MEDIA_VT",])
+  env.Append(CPPDEFINES = ["FEATURE_IMS_MEDIA_METRICS",])
+  env.PrintDebugInfo('any',"USES_IMS_RTP, USES_IMS_LE_TARGET NOT in env")
+else:
+  env.PrintDebugInfo('any',"USES_IMS_RTP NOT in env, USES_IMS_LE_TARGET in env")
+
+if 'USES_CUST2_VOLTE' in env:
+  env.Append(CPPDEFINES = ["FEATURE_QMI_MEDIA_SERVICE_EXT_VOLTE"])
+  
+env.LoadSoftwareUnits()
+
+# Treat compiler warnings as errors
+#env.Append(HEXAGON_WARN = ' -Wno-inline-new-delete -Wno-error-inline-new-delete -Werror -Werror-all')

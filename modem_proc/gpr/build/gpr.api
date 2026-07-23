@@ -1,0 +1,61 @@
+#===============================================================================
+#
+# GPR APIs
+#
+# GENERAL DESCRIPTION
+#    build script
+# 
+# Copyright (c) 2018-2021 Qualcomm Technologies, Inc.
+# All Rights Reserved.  
+# Confidential and Proprietary - Qualcomm Technologies, Inc. 
+#-------------------------------------------------------------------------------
+#                      EDIT HISTORY FOR FILE              
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#  
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+#04/11/18    np      Created file.
+#===============================================================================
+Import('env')
+
+if env.PathExists('${BUILD_ROOT}/gpr'):
+   env.Replace(GPR_ROOT = '${BUILD_ROOT}/gpr')
+else:    
+   env.Replace(GPR_ROOT = '${INC_ROOT}/multimedia/gpr')
+
+
+env.PublishPublicApi('GPR', [
+   "${GPR_ROOT}/api",
+   "${GPR_ROOT}/api/private",
+   "${GPR_ROOT}/platform/qurt/osal/api",
+   "${GPR_ROOT}/datalinks/gpr_csmd/inc",
+   "${GPR_ROOT}/datalinks/gpr_glink/inc",
+   "${GPR_ROOT}/datalinks/gpr_local/inc",
+   "${GPR_ROOT}/platform/qurt/osal/src/logging/inc",
+])
+
+env.PublishProtectedApi('GPR', [
+   "${GPR_ROOT}/core/inc",
+])
+
+#config_path = '${INC_ROOT}/multimedia/gpr/custom/inc'
+#config_path += env.get('MULTIMEDIA_CONFIG', 'none')
+#
+#env.PublishRestrictedApi('GPR', [
+#   "${INC_ROOT}/multimedia/gpr/inc",
+#   "${INC_ROOT}/multimedia/gpr/api",
+#   "${INC_ROOT}/multimedia/gpr/datalink/gpr_smdl/inc",
+#   "${INC_ROOT}/multimedia/gpr/datalink/diag/inc",
+#   "${INC_ROOT}/multimedia/gpr/platform/qurt/osal/api",
+#   "${INC_ROOT}/multimedia/gpr/domain/inc",
+#   "${INC_ROOT}/multimedia/gpr/custom/inc",
+#   config_path,
+#])
+#
+#env.PublishProtectedApi('GPR', [
+#   "${INC_ROOT}/multimedia/gpr/datalink/gpr_smdl/inc",
+#   "${INC_ROOT}/multimedia/gpr/datalink/diag/inc",
+#])
+
+env.LoadAPIUnits()

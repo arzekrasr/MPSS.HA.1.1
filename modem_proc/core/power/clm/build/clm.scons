@@ -1,0 +1,133 @@
+#===============================================================================
+#
+# CLM build script
+#
+# GENERAL DESCRIPTION
+#    Builds the CLM libraries for all target.
+#
+#    Copyright (c) 2016-2017 Qualcomm Technologies, Inc. (QTI).
+#    All Rights Reserved.
+#    Qualcomm Confidential and Proprietary.
+#    Export of this technology or software is regulated by the U.S. Government.
+#    Diversion contrary to U.S. law prohibited.
+#-------------------------------------------------------------------------------
+#  $Header: //components/rel/core.mpss/10.0/power/clm/build/clm.scons#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#===============================================================================
+import os
+Import('env')
+
+env = env.Clone()
+env.Append(CFLAGS = ' -Wno-unused-function')
+CLM_ROOT = "${BUILD_ROOT}/core/power/clm"
+INC_PATH = CLM_ROOT + '/inc'
+SRC_PATH = CLM_ROOT + '/src'
+
+env.VariantDir('${BUILDPATH}', SRC_PATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Determine if target specific files need to be used
+#-------------------------------------------------------------------------------
+
+TGT_CFG_FILE = 'CLM_tgt' + "${MSM_ID}" + '.h'
+TGT_CFG_FILEPATH = INC_PATH + '/' + TGT_CFG_FILE
+
+if (os.path.isfile(TGT_CFG_FILEPATH)):
+   env.Append(CPPDEFINES = [('CLM_TARGET_H', '\\"' + TGT_CFG_FILE + '\\"' )])
+else:
+   env.Append(CPPDEFINES = [('CLM_TARGET_H','\\"CLM_Target_Default.h\\"')])
+
+#-------------------------------------------------------------------------------
+# Determine which target specific HWIO file needs to be included
+#-------------------------------------------------------------------------------
+# Set HWIO target based dir path
+HWIO_TARGET = env['MSM_ID']
+HWIO_DIR_ROOT = os.path.join(env['BUILD_ROOT'], 'core/power/clm/inc')
+
+# Check if HWIO target directory exists, if not use default target
+if not os.path.isfile(os.path.join(HWIO_DIR_ROOT, 'CLM_hwio' + HWIO_TARGET + '.h')):
+  env.PrintWarning('CLM HWIO target ' + HWIO_TARGET + ' not found, using default')
+  HWIO_TARGET = env['PWR_TARGET_DFLT']
+
+env.PrintInfo("CLM using HWIO target: " + HWIO_TARGET)
+
+TGT_HWIO_FILE = 'CLM_hwio' + HWIO_TARGET + '.h'
+TGT_HWIO_FILEPATH = INC_PATH + '/' + TGT_HWIO_FILE
+
+env.Append(CPPDEFINES = [('CLM_HWIO_H', '\\"' + TGT_HWIO_FILE + '\\"' )])
+
+#-------------------------------------------------------------------------------
+# Clean Pack Rules
+#-------------------------------------------------------------------------------
+# Remove target specific files
+ALL_TGT_CFG_FILES = env.FindFiles(['CLM_tgt*'], '${INC_PATH}')
+ALL_TGT_HWIO_FILES = env.FindFiles(['CLM_hwio*'], '${INC_PATH}')
+ALL_TARGET_FILES = list(set(ALL_TGT_CFG_FILES) | set(ALL_TGT_HWIO_FILES))
+
+MY_TARGET_FILES = [TGT_CFG_FILE,TGT_HWIO_FILE]
+
+env.PrintInfo("CLM my target files " + ', '.join(MY_TARGET_FILES)+"CLM all target files "+', '.join(ALL_TARGET_FILES))
+
+PACK_TARGET_FILES = list(set(ALL_TARGET_FILES) - set(MY_TARGET_FILES))
+env.CleanPack(['CORE_MODEM'], PACK_TARGET_FILES)
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_API = [
+   'BOOT',
+   'DAL',
+   'DEBUGTOOLS',
+   'HAL',
+   'MPROC',
+   'BUSES',
+   'POWER',
+   'SERVICES',
+   'SYSTEMDRIVERS',
+   'WIREDCONNECTIVITY',
+   'KERNEL',
+]
+
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_API)
+env.PublishPrivateApi('CLM',[INC_PATH])
+
+#-------------------------------------------------------------------------------
+# Run Sleep LPR tool to create a LPRM definition for CLM.
+#-------------------------------------------------------------------------------
+#if env.has_key('USES_CORESLEEP_TOOL') :
+#if 'USES_CORESLEEP_TOOL' in env:
+#   xml_file = SRC_PATH + '/common/lpr_definition_CLM.xml'
+#   env.AddCoreSleepLPR('CBSP_QDSP6_SW_IMAGE', {'sleep_lpr_xml' : [xml_file]})
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+
+CLM_SOURCES = [
+    '${BUILDPATH}/common/CLM_Client.c',
+    '${BUILDPATH}/common/CLM_Engine.c',
+  ]
+
+#-----------------------------------------------------------------------------
+# Add Libraries to image
+#-----------------------------------------------------------------------------
+env.AddLibrary(
+  ['MODEM_IMAGE', 'CBSP_MODEM_IMAGE', 'QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE'],
+  '${BUILDPATH}/clm', CLM_SOURCES)
+
+#-----------------------------------------------------------------------------
+# Register with RCINIT framework so that it can call our init function.
+#-----------------------------------------------------------------------------
+if 'USES_RCINIT' in env:
+  RCINIT_IMG = ['CORE_MODEM', 'CORE_QDSP6_SW']
+  env.AddRCInitFunc(
+    RCINIT_IMG,
+    {
+      'sequence_group'             : 'RCINIT_GROUP_6',
+      'init_name'                  : 'CLM',
+      'init_function'              : 'CLM_Initialize',
+      'dependencies'               : ['clk_regime','dalsys','sleep'],
+      'policy_optin'               : ['default', 'ftm', ],
+    })
+

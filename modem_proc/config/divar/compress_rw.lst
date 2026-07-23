@@ -1,0 +1,181 @@
+/* List of files to compress for CLADE2 */
+
+/* RODATA */
+. = ALIGN(64);
+__clade2_rodata_start__ = .;
+
+*modem_proc/rftech_lte/rf/nv*: (.rodata .rodata.*)
+*modem_proc/dataims*: (.rodata .rodata.*)
+*modem_proc/datamodem*: (EXCLUDE_FILE(Logger_types_autogen.o ps_utils_qtrace.o) .rodata EXCLUDE_FILE(Logger_types_autogen.o ps_utils_qtrace.o) .rodata.*)
+*modem_proc/gps*: (EXCLUDE_FILE(cgps_ext.o cc_dmov.o cc_dp_uimage.o cc_task.o) .rodata EXCLUDE_FILE(cgps_ext.o cc_dmov.o cc_dp_uimage.o cc_task.o) .rodata.*)
+
+*modem_proc/rfdevice*: (.rodata .rodata.*)
+
+*modem_proc/rfa*: (.rodata .rodata.*)
+
+*modem_proc/rflm/meas*: (.rodata .rodata.* )
+*modem_proc/rflm/rftech*: (.rodata .rodata.* )
+*modem_proc/rflm/rxagc*: (.rodata .rodata.* )
+*modem_proc/rflm/txagc*: (.rodata .rodata.* )
+
+*modem_proc/rftech_lte/rf/nv*: (.rodata .rodata.*)
+*modem_proc/rftech_lte/rf/rfc*: (.rodata .rodata.*)
+
+*modem_proc/tdscdma/rrc*: (.rodata .rodata.*)
+*modem_proc/tdscdma/rlc*: (.rodata .rodata.*)
+
+*modem_proc/wcdma/rrc*: (.rodata .rodata.*)
+/* *modem_proc/wcdma/rlc*: (.rodata .rodata.*) */
+
+
+*modem_proc/lte/RRC*: (.rodata .rodata.*)
+*modem_proc/lte/l2*: (.rodata .rodata.*)
+*modem_proc/lte/ML1*: (.rodata .rodata.*)
+
+*modem_proc/mmcp*: (.rodata .rodata.*)
+*modem_proc/uim*: (.rodata .rodata.*)
+
+*modem_proc/1x/cp*:(.rodata .rodata.*)
+*modem_proc/1x/srch*:(.rodata .rodata.*)
+
+*modem_proc/hdr/cp*:(.rodata .rodata.*)
+*modem_proc/hdr/srch*:(.rodata .rodata.*)
+
+*modem_proc/geran/grr*:(EXCLUDE_FILE(rr_general.o rr_main.o) .rodata EXCLUDE_FILE(rr_general.o rr_main.o) .rodata.*)
+*modem_proc/geran/gl1*:(.rodata .rodata.*)
+
+*modem_proc/core/services/compression*:(.rodata .rodata.*)
+*modem_proc/core/services/nv*:(*COMMON .rodata .rodata.*)
+
+/* *modem_proc/mcs*: (.rodata .rodata.* ) */
+*modem_proc/mcs/limitsmgr*: (.rodata .rodata.* )
+*modem_proc/mcs/cfcm*: (.rodata .rodata.* )
+
+*modem_proc/mpower/test*:(.rodata .rodata.* )
+/* *modem_proc/wcdma/test*:(.rodata .rodata.* ) */
+
+. = ALIGN(64);
+__clade2_rodata_end__ = .;
+
+
+/* DATA */
+. = ALIGN(64);
+__clade2_data_start__ = .;
+
+*modem_proc/rftech_lte/rf/nv*: (.data .data.*)
+*modem_proc/dataims*: (.data .data.*)
+*modem_proc/datamodem*: (EXCLUDE_FILE(Logger_types_autogen.o ps_utils_qtrace.o) .data EXCLUDE_FILE(Logger_types_autogen.o ps_utils_qtrace.o) .data.*)
+*modem_proc/gps*: (EXCLUDE_FILE(cgps_ext.o cc_dmov.o cc_dp_uimage.o cc_task.o) .data EXCLUDE_FILE(cgps_ext.o cc_dmov.o cc_dp_uimage.o cc_task.o) .data.*)
+
+*modem_proc/rfdevice*: (.data .data.*)
+
+*modem_proc/rfa*: (.data .data.*)
+
+*modem_proc/rflm/meas*: (.data .data.* )
+*modem_proc/rflm/rftech*: (.data .data.* )
+*modem_proc/rflm/rxagc*: (.data .data.* )
+*modem_proc/rflm/txagc*: (.data .data.* )
+
+*modem_proc/rftech_lte/rf/nv*: (.data .data.*)
+*modem_proc/rftech_lte/rf/rfc*: (.data .data.*)
+
+*modem_proc/tdscdma/rrc*: (.data .data.*)
+*modem_proc/tdscdma/rlc*: (.data .data.*)
+
+*modem_proc/wcdma/rrc*: (.data .data.*)
+/* *modem_proc/wcdma/rlc*: (.data .data.*) */
+
+*modem_proc/lte/RRC*: (.data .data.*)
+*modem_proc/lte/l2*: (.data .data.*)
+*modem_proc/lte/ML1*: (.data .data.*)
+
+*modem_proc/mmcp*: (.data .data.*)
+*modem_proc/uim*: (.data .data.*)
+
+*modem_proc/1x/cp*:(.data .data.*)
+*modem_proc/1x/srch*:(.data .data.*)
+
+*modem_proc/hdr/cp*:(.data .data.*)
+*modem_proc/hdr/srch*:(.data .data.*)
+
+*modem_proc/geran/grr*:(EXCLUDE_FILE(rr_general.o rr_main.o) .data EXCLUDE_FILE(rr_general.o rr_main.o) .data.*)
+*modem_proc/geran/gl1*:(.data .data.*)
+
+*modem_proc/core/services/compression*:(.data .data.*)
+*modem_proc/core/services/nv*:(.data .data.*)
+
+/* *modem_proc/mcs*: (.data .data.* ) */
+*modem_proc/mcs/limitsmgr*: (.data .data.* )
+*modem_proc/mcs/cfcm*: (.data .data.* )
+
+/* *modem_proc/core/storage/efs*:(.data .data.*) */
+
+
+*modem_proc/mpower/test*:(.data .data.* )
+/* *modem_proc/wcdma/test*:(.data .data.* ) */
+
+. = ALIGN(64);
+__clade2_data_end__ = .;
+
+/* BSS */
+. = ALIGN(64);
+__clade2_bss_start__ = .;
+
+*modem_proc/rftech_lte/rf/nv*: (*COMMON .bss .bss.*)
+*modem_proc/dataims*: (*COMMON .bss .bss.*)
+*modem_proc/datamodem*: (EXCLUDE_FILE(Logger_types_autogen.o ps_utils_qtrace.o) *COMMON EXCLUDE_FILE(Logger_types_autogen.o ps_utils_qtrace.o) .bss EXCLUDE_FILE(Logger_types_autogen.o ps_utils_qtrace.o) .bss.*)
+*modem_proc/gps*: (EXCLUDE_FILE(cgps_ext.o cc_dmov.o cc_dp_uimage.o cc_task.o) *COMMON EXCLUDE_FILE(cgps_ext.o cc_dmov.o cc_dp_uimage.o cc_task.o) .bss EXCLUDE_FILE(cgps_ext.o cc_dmov.o cc_dp_uimage.o cc_task.o) .bss.*)
+
+*modem_proc/perf/clade_heap*:(*COMMON .bss .bss.*)
+*modem_proc/rfdevice*: (*COMMON .bss .bss.*)
+
+*modem_proc/rfa*: (*COMMON .bss .bss.*)
+
+*modem_proc/rflm/meas*: ( *COMMON  .bss .bss.* )
+*modem_proc/rflm/rftech*: ( *COMMON  .bss .bss.* )
+*modem_proc/rflm/rxagc*: ( *COMMON  .bss .bss.* )
+*modem_proc/rflm/txagc*: ( *COMMON  .bss .bss.* )
+
+*modem_proc/rftech_lte/rf/nv*: (*COMMON .bss .bss.*)
+*modem_proc/rftech_lte/rf/rfc*: (*COMMON .bss .bss.*)
+
+*modem_proc/tdscdma/rrc*: (*COMMON .bss .bss.*)
+*modem_proc/tdscdma/rlc*: (*COMMON .bss .bss.*)
+
+*modem_proc/wcdma/rrc*: (*COMMON .bss .bss.*)
+/* *modem_proc/wcdma/rlc*: (*COMMON .bss .bss.*) */
+
+*modem_proc/lte/RRC*: (*COMMON .bss .bss.*)
+*modem_proc/lte/l2*: (*COMMON .bss .bss.*)
+*modem_proc/lte/ML1*: (*COMMON .bss .bss.*)
+
+*modem_proc/mmcp*: (*COMMON .bss .bss.*)
+*modem_proc/uim*: (*COMMON .bss .bss.*)
+
+*modem_proc/1x/cp*:(*COMMON .bss .bss.*)
+*modem_proc/1x/srch*:(*COMMON .bss .bss.*)
+
+*modem_proc/hdr/cp*:(*COMMON .bss .bss.*)
+*modem_proc/hdr/srch*:(*COMMON .bss .bss.*)
+
+*modem_proc/geran/grr*:(EXCLUDE_FILE(rr_general.o rr_main.o) *COMMON EXCLUDE_FILE(rr_general.o rr_main.o) .bss EXCLUDE_FILE(rr_general.o rr_main.o) .bss.*)
+*modem_proc/geran/gl1*:(*COMMON .bss .bss.*)
+
+*modem_proc/core/services/compression*:(*COMMON .bss .bss.*)
+*modem_proc/core/services/nv*:(*COMMON .bss .bss.*)
+
+/* *modem_proc/mcs*: (*COMMON .bss .bss.*) */
+*modem_proc/mcs/limitsmgr*: (*COMMON .bss .bss.*)
+*modem_proc/mcs/cfcm*: (*COMMON .bss .bss.*)
+
+/* *modem_proc/core/storage/efs*:(*COMMON .bss .bss.*) */
+
+
+*modem_proc/core/storage/remotefs*remotefs_cli*:(*COMMON .bss .bss.*)
+*modem_proc/mpower/test*:(*COMMON .bss .bss.*)
+/* *modem_proc/wcdma/test*:(*COMMON .bss .bss.*) */
+. = ALIGN(64);
+__clade2_bss_end__ = .;
+
+
+

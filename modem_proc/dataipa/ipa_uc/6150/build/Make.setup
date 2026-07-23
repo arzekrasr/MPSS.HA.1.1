@@ -1,0 +1,77 @@
+#-*-makefile-*-
+# Setup for IU build.
+# This must be included first from a Makefile, then user-configurable
+# options can be set.
+# TARGET is a required input.
+
+# Include guard, for sub-makes
+ifeq ($(MAKEFILE_SETUP),)
+export MAKEFILE_SETUP := 1
+
+#--------------------------------------------------
+# Target options and paths.
+#--------------------------------------------------
+
+export IU_ARCH = v600
+
+export IU_TOOLS_PATH := /pkg/qct/software/iu/releases/tools/1.1/
+
+export IU_TOOLS_BIN := $(IU_TOOLS_PATH)/Tools/bin
+
+export PYTHON := /pkg/qct/software/python/2.6.8c/bin/python
+export PYTHONDONTWRITEBYTECODE := 1
+export PERL := /pkg/qct/software/perl/q4_06/bin/perl
+
+
+# Target-specific options
+ifeq ($(LINK_TARGET)A,A)
+$(error "Missing or unrecognized LINK_TARGET=$(LINK_TARGET)")
+endif
+
+
+
+#--------------------------------------------------
+# Compilation flags.
+#--------------------------------------------------
+
+# DEFINES is a list of preprocessor defines.
+# User makefiles can add to this.
+# Do not add the -D prefix.
+export DEFINES =
+
+# INCLUDES is a list of include directories
+# User makefiles can add to this.
+# Do not add the -I prefix.
+export INCLUDES =
+
+# User-configurable compile flags.
+# CPPFLAGS: Preprocessor options.
+# CFLAGS: C options
+# LDFLAGS: Linker options
+export CPPFLAGS = 
+#export CFLAGS = -Os -g -Wall 
+#export CFLAGS = -Os -g -Wall -fdata-sections -ffunction-sections -fshort-enums -fno-integrated-as -Wa,-mreloc-size=small -Wa,-filetype=obj
+export CFLAGS = -Os -g -Wall -fdata-sections -ffunction-sections -fshort-enums -fno-integrated-as -Wa,-mreloc-size=small -Wa,-filetype=obj -D$(TARG_PROC)
+export LDFLAGS = -nostdlib --fatal-warnings --gc-sections
+#export LDFLAGS = -nostdlib --fatal-warnings 
+
+
+#--------------------------------------------------
+# Source paths.
+#--------------------------------------------------
+
+# Pathname of this Makefile
+export BUILD_DIR := $(abspath $(dir $(firstword $(MAKEFILE_LIST))))/obj
+export IMG_DIR := $(abspath $(dir $(firstword $(MAKEFILE_LIST))))/img
+
+# Determine the path of the current makefile.
+export makefile_path = $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
+
+# Common makefiles path (path of this file)
+export IU_BUILD_PATH := $(call makefile_path)
+
+export IU_COMMON_PATH := $(abspath $(IU_BUILD_PATH)/..)
+
+export FW_PATH := $(abspath $(IU_COMMON_PATH)/fw)
+
+endif

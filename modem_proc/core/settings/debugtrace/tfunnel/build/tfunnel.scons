@@ -1,0 +1,95 @@
+#===============================================================================
+#
+# GENERAL DESCRIPTION
+#    Build script for HAL QDSS-STM Library.
+#
+# Copyright (c) 2009-2010,2017,2020-2021 by QUALCOMM Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/settings/debugtrace/tfunnel/build/tfunnel.scons#5 $
+# EDIT HISTORY FOR MODULE
+# ---------------------------------------------------------------------------
+#
+# when         who         what, where, why
+# ----------   -------     -----------------
+# 06/30/17     rs          Added support for both sdm845 and sdm670 in this file.
+# ---------------------------------------------------------------------------
+
+Import('env')
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "../config"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+
+
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_APIS = [
+   'DEBUGTRACE',
+   'SERVICES',
+   'HAL',
+   'DAL'
+]
+
+env.RequirePublicApi(CBSP_APIS)
+env.RequireRestrictedApi(CBSP_APIS)
+env.RequireProtectedApi(['DEBUGTRACE'])
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+
+
+if 'USES_DEVCFG' in env:
+   DEVCFG_IMG = ['DAL_DEVCFG_IMG']
+   env.AddDevCfgInfo(DEVCFG_IMG, 
+   {
+      '845_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tfunnel/config/sdm845/daltfunnel.xml',
+                    '${BUILDPATH}/sdm845/tfunnel_config.c'],
+		    
+      '670_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tfunnel/config/sdm670/daltfunnel.xml',
+                    '${BUILDPATH}/sdm670/tfunnel_config.c'],
+      '6150_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tfunnel/config/sm6150/daltfunnel.xml',
+                    '${BUILDPATH}/sm6150/tfunnel_config.c'],
+      'nicobar_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tfunnel/config/nicobar/daltfunnel.xml',
+                    '${BUILDPATH}/nicobar/tfunnel_config.c'],
+      'kamorta_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tfunnel/config/kamorta/daltfunnel.xml',
+                    '${BUILDPATH}/kamorta/tfunnel_config.c'],
+      'agatti_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tfunnel/config/agatti/daltfunnel.xml',
+                    '${BUILDPATH}/agatti/tfunnel_config.c'],
+      'divar_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tfunnel/config/divar/daltfunnel.xml',
+                     '${BUILDPATH}/divar/tfunnel_config.c'],
+      '7150_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tfunnel/config/sm7150/daltfunnel.xml',
+                    '${BUILDPATH}/sm7150/tfunnel_config.c'],
+
+   })
+
+   if 'USES_WLAN_PD' in env:
+      env.AddDevCfgInfo(['DAL_DEVCFG_WLAN_PD_IMG','DEVCFG_CORE_WLAN_MPSS_USER'],      {
+            '845_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tfunnel/config/sdm845/daltfunnel.xml',
+                          '${BUILD_ROOT}/core/settings/debugtrace/tfunnel/config/sdm845/tfunnel_config.c'],
+			  
+            '670_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tfunnel/config/sdm670/daltfunnel.xml',
+                          '${BUILD_ROOT}/core/settings/debugtrace/tfunnel/config/sdm670/tfunnel_config.c'],
+            '6150_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tfunnel/config/sm6150/daltfunnel.xml',
+                          '${BUILD_ROOT}/core/settings/debugtrace/tfunnel/config/sm6150/tfunnel_config.c'],
+            'nicobar_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tfunnel/config/nicobar/daltfunnel.xml',
+                          '${BUILD_ROOT}/core/settings/debugtrace/tfunnel/config/nicobar/tfunnel_config.c'],
+            'kamorta_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tfunnel/config/kamorta/daltfunnel.xml',
+                          '${BUILDPATH}/kamorta/tfunnel_config.c'],
+            'agatti_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tfunnel/config/agatti/daltfunnel.xml',
+                          '${BUILDPATH}/agatti/tfunnel_config.c'],
+            'divar_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tfunnel/config/divar/daltfunnel.xml',
+                          '${BUILDPATH}/divar/tfunnel_config.c'],
+            '7150_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tfunnel/config/sm7150/daltfunnel.xml',
+                          '${BUILD_ROOT}/core/settings/debugtrace/tfunnel/config/sm7150/tfunnel_config.c'],
+            })

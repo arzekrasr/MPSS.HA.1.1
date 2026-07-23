@@ -1,0 +1,27 @@
+#===============================================================================
+#
+# ADC Settings API Registration
+#
+# GENERAL DESCRIPTION
+#    ADC Settings API Registration
+#
+# Copyright (c) 2017 Qualcomm Technologies, Inc.
+# All Rights Reserved.
+# Qualcomm Technologies Confidential and Proprietary.
+#
+#===============================================================================
+
+Import('env')
+
+#-------------------------------------------------------------------------------
+# Publish Restricted APIs
+#-------------------------------------------------------------------------------
+env.PublishRestrictedApi('ADC_SETTINGS_INTERFACE', [
+   "${INC_ROOT}/core/settings/hwengines/adc/interface",
+])
+
+#--------------------------------------------------------------------------- #
+# Search for additional APIs                                                 #
+#--------------------------------------------------------------------------- #
+env.LoadAPIUnits()
+

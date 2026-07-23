@@ -1,0 +1,55 @@
+#===============================================================================
+#
+# MPROC INC PATHs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2012,2017-2018 by QUALCOMM Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/mproc/build/paths.sconscript#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#                      EDIT HISTORY FOR FILE
+#                      
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#  
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+#12/09/14    db      removed glink sio api as it will no longer be required
+#                    by SIO layer
+#===============================================================================
+Import('env')
+env = env.Clone()
+
+#-------------------------------------------------------------------------------
+# Publish Public APIs
+# These are accessible internal or external to CoreBSP
+#-------------------------------------------------------------------------------
+env.PublishPublicApi('MPROC', [
+   "${INC_ROOT}/core/api/mproc",
+])
+
+if env.has_key('BUILD_BOOT_CHAIN'):
+  # Publish Protected API, accessible only within MPROC.
+  env.PublishProtectedApi('SMEM_INTERNAL', [
+    "${INC_ROOT}/core/mproc/smem/src",
+  ])
+
+#-------------------------------------------------------------------------------
+# Publish Restricted APIs
+# These are accessible only within CoreBSP
+#-------------------------------------------------------------------------------
+env.PublishRestrictedApi('MPROC', [
+   "${INC_ROOT}/core/mproc/ipc_router/inc",
+   "${INC_ROOT}/core/mproc/qmi/qcsi",
+   "${INC_ROOT}/core/mproc/qmi/common",
+   "${INC_ROOT}/core/mproc/qmi/core_server",
+   "${INC_ROOT}/core/mproc/smem/inc",
+])

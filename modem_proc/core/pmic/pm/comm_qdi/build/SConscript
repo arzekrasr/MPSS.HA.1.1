@@ -1,0 +1,107 @@
+#===============================================================================
+#
+# Time Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2019-2020 by Qualcomm Technologies, Inc.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+
+Import('env')
+
+from glob import glob
+env = env.Clone()
+env.Replace(HEXAGON_WARN = "-Werror -Wall")
+
+#------------------------------------------------------------------------------
+# Source PATH
+#------------------------------------------------------------------------------
+#------------------------------------------------------------------------------
+SRCPATH = "${BUILD_ROOT}/core/pmic/pm/comm_qdi"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#------------------------------------------------------------------------------
+#------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#------------------------------------------------------------------------------
+#------------------------------------------------------------------------------
+env.RequireProtectedApi([      
+    'PMIC_COMM',
+    'PMIC_DRIVERS',
+    'PMIC_DEVICES',
+    'PMIC_FRAMEWORK',
+    'PMIC_NPA',
+    'PMIC_CONFIG',
+    'PMIC_UTILS',
+    ])
+
+env.RequirePublicApi([
+   'DAL',
+   'DEBUGTOOLS',
+   'MPROC',
+   'POWER',
+   'SERVICES',
+   'SYSTEMDRIVERS',
+   'STORAGE',
+   'MEMORY',
+   'KERNEL',
+], area='CORE')
+
+env.RequireRestrictedApi([
+   'SERVICES',
+   'MPROC',
+   'POWER',
+])
+
+env.PublishRestrictedApi('PMIC_COMM_QDI', [
+   '${BUILD_ROOT}/core/pmic/pm/comm_qdi/src',
+   ]
+)
+
+#---------------------------------------
+# PM COMM Client Sources
+#---------------------------------------
+
+PM_COMM_ROOT_SOURCES = [
+   '${BUILDPATH}/src/pm_comm_qdi_srv.c',
+]
+
+PM_COMM_USR_SOURCES = [
+   '${BUILDPATH}/src/pm_comm_qdi_usr.c',
+]
+
+#------------------------------------------------------------------------------
+#------------------------------------------------------------------------------
+# Add Libraries to image
+#------------------------------------------------------------------------------
+#------------------------------------------------------------------------------
+
+if 'CORE_USER_PD' in env:
+    USERPD_IMAGES = ['CORE_USER_PD']
+    env.AddLibrary(USERPD_IMAGES, ('${BUILDPATH}/pm_comm_usr'), PM_COMM_USR_SOURCES)
+    env.AddRCInitFunc(              
+        USERPD_IMAGES,                       
+        {
+             'sequence_group' : 'RCINIT_GROUP_4',                   # required
+             'init_name'      : 'pm_comm_usr',                        # required
+             'init_function'  : 'pm_comm_qdi_usr_init',               # required
+             'dependencies'   : []
+        })    
+else:
+    ROOT_IMG = ['CORE_QDSP6_SW']
+    env.AddLibrary(ROOT_IMG,'${BUILDPATH}/pm_comm_srv', [PM_COMM_ROOT_SOURCES])
+
+
+#------------------------------------------------------------------------------
+#------------------------------------------------------------------------------
+# RCINIT Initializations and Task Entries
+#------------------------------------------------------------------------------
+#------------------------------------------------------------------------------
+
+#-------------------------------------------------------------------------------
+
+

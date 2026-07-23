@@ -1,0 +1,61 @@
+#===============================================================================
+#
+# SSGCCS Common 
+#
+# GENERAL DESCRIPTION
+#    Build scirpt to generate SSGCCS common/shared library.
+#
+# Copyright (c) 2019 by QUALCOMM Technologies, Inc.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: P4 Location
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 01/28/19   ab      Initial version.
+#===============================================================================
+
+Import('env')
+env = env.Clone()
+
+from glob import glob
+from os.path import join, basename
+
+#-------------------------------------------------------------------------------
+# Setup source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "../src"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Necessary Public and Restricted API's
+#-------------------------------------------------------------------------------
+
+env.RequirePublicApi([
+    'COMMON',
+    'SSGCCS'
+    ], area='QMIMSGS')	
+
+env.RequireProtectedApi([
+    'SSGCCS'
+    ])
+
+#-------------------------------------------------------------------------------
+# Generate the library and add to an image
+#-------------------------------------------------------------------------------
+
+SSGCCS_CMN_SOURCES = ['${BUILDPATH}/' + basename(fname)
+                for fname in glob(join(env.subst(SRCPATH), '*.c'))]
+
+# Compile sources and convert to a binary library
+env.AddBinaryLibrary(['MODEM_MODEM'], '${BUILDPATH}/ssgccs_service_cmn', SSGCCS_CMN_SOURCES, pack_exception=['USES_CUSTOMER_GENERATE_LIBS'])
+

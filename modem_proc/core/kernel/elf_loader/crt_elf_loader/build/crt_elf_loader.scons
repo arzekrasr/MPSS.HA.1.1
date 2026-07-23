@@ -1,0 +1,48 @@
+#===============================================================================
+# Copyright (c) 2016 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#===============================================================================
+Import('env')
+import os
+env = env.Clone()
+
+env.RequirePublicApi([
+   'LIBDL',
+  ])
+
+core_public_apis = [
+ 'DAL',
+ 'DEBUGTOOLS',
+ 'SERVICES',
+ 'KERNEL',
+ ]
+
+env.RequirePublicApi(core_public_apis, area='core')
+#define this flag to enable User PD profiling debug
+#env.Append(CPPDEFINES = ["USERPD_PROFILE_DEBUG"])
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "${BUILD_ROOT}/core/kernel/elf_loader/crt_elf_loader/src"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+
+CRT_ELF_LOADER_SOURCES =  [
+   '${BUILDPATH}/crt_elf_loader.S',
+#   '${BUILDPATH}/sys_user_elf_loader.c',
+   ]
+
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+
+if 'ELF_LOADER_IMG' in env['IMAGE_BUILD_TAGS']:
+   crt_elf_loader_obj = env.Object(CRT_ELF_LOADER_SOURCES)
+#   crt_elf_loader_obj = env.AddLibrary(['ELF_LOADER_IMG'], '${BUILDPATH}/kernel',CRT_ELF_LOADER_SOURCES)
+   crt_elf_loader_path = env.RealPath(str(crt_elf_loader_obj[0].path.replace('\\', '/')))
+   env.ReplaceHexagonLinkGroup(1, [crt_elf_loader_path, '${QDSP6_RELEASE_LIB_DIR}/init.o'])
+#-------------------------------------------------------------------------------
+# Load Subunits (sys)
+#-------------------------------------------------------------------------------
+env.LoadSoftwareUnits()

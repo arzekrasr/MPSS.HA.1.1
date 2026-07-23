@@ -1,0 +1,225 @@
+#===============================================================================
+#
+# Utils Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2017, 2019 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //source/qcom/qct/core/bsp/config/mdm9x00/main/latest/services/utils/build/SConscript#1 $
+#  $DateTime: 2009/08/03 19:02:03 $
+#  $Author: wduembeg $
+#  $Change: 986488 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 02/27/19   gn      Remove chipset name dependency for memshare enablement
+# 09/13/16   nk      Made Dynamic heap interface generic
+# 07/24/15   ps      Add support for heap analyzer view in QXDM
+#===============================================================================
+Import('env')
+env = env.Clone()
+env.Replace(HEXAGON_WARN = "-Werror -Wall")
+env.Append(CPPDEFINES=["FEATURE_BLAST"])
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "${BUILD_ROOT}/core/services/utils/src"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# External depends outside CoreBSP
+#-------------------------------------------------------------------------------
+env.RequireExternalApi([
+   'DSM',
+   'BREW',
+   'CS',
+   'MODEM_PMIC',
+   'MULTIMEDIA_DISPLAY',
+])
+
+
+if env.has_key('USES_MBA'):
+    env.Append(CPPDEFINES = ["FEATURE_MBA_MEMHEAP_IMAGE"])
+	
+if ((env.has_key('USES_AUDIO_PD')) or (env.has_key('USES_WLAN_PD'))):
+    env.Append(CPPDEFINES = ["FEATURE_MBA_MEMHEAP_IMAGE", "FEATURE_MEM_DEBUG"])	
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_API = [
+   'BOOT',
+   'BUSES',
+   'DAL',
+   'DEBUGTOOLS',
+   'HAL',
+   'MPROC',
+   'SERVICES',
+   'STORAGE',
+   'SYSTEMDRIVERS',
+   'WIREDCONNECTIVITY',
+   'SECUREMSM',
+   # needs to be last also contains wrong comdef.h
+   'KERNEL',
+]
+
+env.RequirePublicApi(CBSP_API)
+env.RequirePublicApi(['DHMS',], area='QMIMSGS')
+env.RequireRestrictedApi(CBSP_API)
+
+env.PublishPrivateApi('SERVICES_UTILS', "${INC_ROOT}/core/services/utils/src")
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+
+UTILS_SOURCES = [
+   '${BUILDPATH}/bit.c',
+   '${BUILDPATH}/cmd.c',
+   '${BUILDPATH}/crc.c',
+   '${BUILDPATH}/intconv.c',
+   '${BUILDPATH}/list.c',
+   '${BUILDPATH}/md5c.c',
+   '${BUILDPATH}/memheap.c',
+   '${BUILDPATH}/misc.c',
+   '${BUILDPATH}/queue.c',
+   '${BUILDPATH}/qw.c',
+   '${BUILDPATH}/ran.c',   
+   '${BUILDPATH}/heapanalyzer.c',   
+]
+
+UIMAGE_UTILS_SOURCES = [
+   '${BUILDPATH}/uqueue.c',
+]
+
+
+if 'QMIMSGS_MPSS' in env:
+  UTILS_SOURCES += [
+    '${BUILDPATH}/dynamic_heap.c',
+    '${BUILDPATH}/mem_share_qmi_client.c',
+    '${BUILDPATH}/mem_share_qmi_poll_client.c',
+  ]
+
+UTILS_MBA_SOURCES =  [
+   '${BUILDPATH}/${SRC_DIR}/memheap.c',
+   '${BUILDPATH}/amssheap.c',
+   '${BUILDPATH}/memheap_mba_stub.c',
+   '${BUILDPATH}/mba_uncached_heap.c',
+   '${BUILDPATH}/crc.c',
+]
+
+UTILS_ARM_SOURCES = [
+   '${BUILDPATH}/amssheap.c',
+   '${BUILDPATH}/amssheap_debug.c',
+   '${BUILDPATH}/modem_mem.c',
+]
+
+UTILS_ARM_USER_SOURCES = [
+   '${BUILDPATH}/amssheap.c',
+   '${BUILDPATH}/amssheap_debug.c',
+]
+
+UTILS_USER_PD_SOURCES = [   
+   '${BUILDPATH}/memheap.c',
+   '${BUILDPATH}/misc.c',   
+   '${BUILDPATH}/qw.c',
+   '${BUILDPATH}/crc.c',   
+   '${BUILDPATH}/queue.c',
+]
+
+UTILS_QDSP6_SOURCES = [
+   '${BUILDPATH}/qmalloc.c'
+]
+
+UTILS_UMTS_SOURCES = [
+   '${BUILDPATH}/sys_eplmn_list.c'
+]
+
+UTILS_CPP_SOURCES = [
+   '${BUILDPATH}/memutils.cpp'
+]
+
+UTILS_A_SOURCES = [
+   '${BUILDPATH}/miscasm.s'
+]
+
+TOOLS_SOURCES =[
+   '${BUILDPATH}/crc.c',
+]
+
+utils_obj = env.Object([UTILS_SOURCES, UTILS_CPP_SOURCES, UTILS_A_SOURCES, UTILS_ARM_SOURCES])
+
+
+utils_lib = env.Library('${BUILDPATH}/utils', [utils_obj])
+
+utils_umts = env.Library('${BUILDPATH}/utils_umts', UTILS_UMTS_SOURCES)
+
+env.AddObject(['QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE'], 
+   [UTILS_SOURCES, UTILS_CPP_SOURCES, UTILS_ARM_SOURCES])
+  
+env.AddObject([ 'CORE_USER_PD'], 
+   [UTILS_USER_PD_SOURCES,UTILS_ARM_USER_SOURCES])
+   
+env.AddLibrary(['MBA_CORE_SW'],'${BUILDPATH}/utils_mba', UTILS_MBA_SOURCES)   
+
+env.AddObject(['NAND_TOOLS_IMAGE', 'NAND_TOOLS_EXE', 'HOSTDL_IMAGE', 'EHOSTDL_IMAGE',
+   'NAND_UTILS_IMAGE', 'OSBL_BOOT_IMAGE', 'APPSBL_BOOT_IMAGE'], TOOLS_SOURCES)
+
+uimage_utils_lib = env.Library('${BUILDPATH}/uimage_utils_qdsp6', UIMAGE_UTILS_SOURCES)
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+
+env.AddLibsToImage(['QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE'], [uimage_utils_lib])
+if 'USES_ISLAND' in env:
+   env.AddIslandLibrary(['CORE_QDSP6_SW'], uimage_utils_lib)
+
+#-------------------------------------------------------------------------------
+# RCINIT
+#-------------------------------------------------------------------------------
+
+if 'USES_RCINIT' in env:
+   env.Append(CPPDEFINES=["FEATURE_RCINIT"])
+   RCINIT_IMG = ['CORE_MODEM', 'CORE_QDSP6_SW', 'QDSP6_SW_IMAGE', 'QDSP6_SW_IMAGE']
+   env.AddRCInitTask(           # HEAP_ANALYZER
+    RCINIT_IMG,                 # define TMC_RCINIT_REXTASK_HEAP_ANALYZER
+    {
+      'sequence_group'             : 'RCINIT_GROUP_6',                  # required
+      'thread_name'                : 'heap_analyzer',                            # required
+      'thread_entry'               : 'heap_analyzer_task',         
+      'stack_size_bytes'           : '4096',
+      'priority_amss_order'        : 'SHARED_BACKGROUND_PRI_ORDER',
+    })
+    
+## For Mem share qmi polling
+MEM_SHARE_QMI_POLL_RCINIT_IMAGE = []
+
+# Add to RCINIT image
+MEM_SHARE_QMI_POLL_RCINIT_IMAGE.extend(['QDSP6_SW_IMAGE','CBSP_QDSP6_SW_IMAGE'])
+
+if 'USES_RCINIT' in env and env.IsTargetEnable(['QMIMSGS_MPSS']):
+  env.AddRCInitTask(
+    MEM_SHARE_QMI_POLL_RCINIT_IMAGE,
+    {
+      'sequence_group'      : 'RCINIT_GROUP_0',         # required
+      'thread_name'         : 'memshare_qmiclient',     # required
+      'thread_entry'        : 'mem_share_qmi_poll_task',    # NOT AVAILABLE
+      'stack_size_bytes'    : '4096',
+      'priority_amss_order' : 'TC_PRI_ORDER',               # Experimental, TC_PRI_ORDER = 100
+      'cpu_affinity'        : 'REX_ANY_SMT_MASK',
+      'dependencies'               : ['qmi_fw']
+    })
+    
+    

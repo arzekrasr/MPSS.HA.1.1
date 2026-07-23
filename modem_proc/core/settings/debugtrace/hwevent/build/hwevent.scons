@@ -1,0 +1,89 @@
+#===============================================================================
+#
+# GENERAL DESCRIPTION
+#    Build script for HAL QDSS-TMC Library.
+#
+# Copyright (c) 2011-2012,2015,2017,2020,2021 Qualcomm Technologies, Inc.
+# All rights reserved.
+# Confidential and Proprietary - Qualcomm Technologies, Inc
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/settings/debugtrace/hwevent/build/hwevent.scons#5 $
+#
+# EDIT HISTORY FOR MODULE
+# ---------------------------------------------------------------------------
+#
+# when         who         what, where, why
+# ----------   -------     -----------------
+# 06/30/17     rs          Added support for both sdm845 and sdm670 in this file.
+# ---------------------------------------------------------------------------
+
+Import('env')
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+
+SRCPATH = "../config"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+env.RequirePublicApi([
+   'HAL',
+   'DAL',
+   'DEBUGTRACE',
+   'SERVICES',
+   'SYSTEMDRIVERS',
+   'POWER',
+   'KERNEL',
+   ])
+env.RequireRestrictedApi(['DEBUGTRACE'])
+env.RequireProtectedApi(['DEBUGTRACE'])
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+
+
+if 'USES_DEVCFG' in env:
+   DEVCFG_IMG = ['DAL_DEVCFG_IMG']
+   env.AddDevCfgInfo(DEVCFG_IMG,
+   {
+      '845_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/hwevent/config/sdm845/dalhwevent.xml',
+                   '${BUILDPATH}/sdm845/hwevent_config.c'],
+		   
+      '670_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/hwevent/config/sdm670/dalhwevent.xml',
+                   '${BUILDPATH}/sdm670/hwevent_config.c'],      
+      '6150_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/hwevent/config/sm6150/dalhwevent.xml',
+                   '${BUILDPATH}/sm6150/hwevent_config.c'],      
+      'nicobar_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/hwevent/config/nicobar/dalhwevent.xml',
+                   '${BUILDPATH}/nicobar/hwevent_config.c'],     
+      'kamorta_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/hwevent/config/kamorta/dalhwevent.xml',
+                   '${BUILDPATH}/kamorta/hwevent_config.c'],
+      'agatti_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/hwevent/config/agatti/dalhwevent.xml',
+                   '${BUILDPATH}/agatti/hwevent_config.c'],
+      'divar_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/hwevent/config/divar/dalhwevent.xml',
+                     '${BUILDPATH}/divar/hwevent_config.c'],
+      '7150_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/hwevent/config/sm7150/dalhwevent.xml',
+                   '${BUILDPATH}/sm7150/hwevent_config.c'],      
+   })
+   if 'USES_WLAN_PD' in env:
+      env.AddDevCfgInfo(['DAL_DEVCFG_WLAN_PD_IMG','DEVCFG_CORE_WLAN_MPSS_USER'],      {
+            '845_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/hwevent/config/sdm845/dalhwevent.xml',
+                          '${BUILD_ROOT}/core/settings/debugtrace/hwevent/config/sdm845/hwevent_config.c'],
+			  
+            '670_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/hwevent/config/sdm670/dalhwevent.xml',
+                          '${BUILD_ROOT}/core/settings/debugtrace/hwevent/config/sdm670/hwevent_config.c'],			  
+            '6150_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/hwevent/config/sm6150/dalhwevent.xml',
+                          '${BUILD_ROOT}/core/settings/debugtrace/hwevent/config/sm6150/hwevent_config.c'],			  
+            'nicobar_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/hwevent/config/nicobar/dalhwevent.xml',
+                          '${BUILD_ROOT}/core/settings/debugtrace/hwevent/config/nicobar/hwevent_config.c'],
+            'kamorta_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/hwevent/config/kamorta/dalhwevent.xml',
+                          '${BUILDPATH}/kamorta/hwevent_config.c'],						  
+            'agatti_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/hwevent/config/agatti/dalhwevent.xml',
+                          '${BUILDPATH}/agatti/hwevent_config.c'],
+            'divar_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/hwevent/config/divar/dalhwevent.xml',
+                          '${BUILDPATH}/divar/hwevent_config.c'],
+            '7150_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/hwevent/config/sm7150/dalhwevent.xml',
+                          '${BUILD_ROOT}/core/settings/debugtrace/hwevent/config/sm7150/hwevent_config.c'],			  
+            })

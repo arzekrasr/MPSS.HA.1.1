@@ -1,0 +1,4101 @@
+---
+Header:          
+  Architecture:    iu
+  Emulation:       V5
+  AddressSize:     32bit
+VersionInformation: 
+  CompilerVersion: '1.1'
+  LinkerVersion:   '5.0'
+ArchiveRecords:  
+  - Origin:          '/pkg/qct/software/iu/releases/tools/1.1//Tools/target/iu/lib/v600/libiu.a(memset.S.o)'
+    Referred:        '/local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_boot.o (__iu_memset_words)'
+Commons:         
+  - Name:            gCpuCommDb
+    Size:            0x0000001C
+    InputPath:       /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+  - Name:            iu_core_regs
+    Size:            0x000000C4
+    InputPath:       /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+  - Name:            ppb_pc_restore_rd
+    Size:            0x00000004
+    InputPath:       /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+  - Name:            gIPAuCErrorCode
+    Size:            0x00000001
+    InputPath:       /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+  - Name:            notif_q
+    Size:            0x00000078
+    InputPath:       /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+  - Name:            notif_q_data
+    Size:            0x0000000C
+    InputPath:       /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+  - Name:            pDate
+    Size:            0x00000004
+    InputPath:       /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+  - Name:            pTime
+    Size:            0x00000004
+    InputPath:       /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+  - Name:            gQmbDb
+    Size:            0x00000144
+    InputPath:       /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+  - Name:            gReqdUCVmid
+    Size:            0x00000004
+    InputPath:       /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+  - Name:            gVmidmtReadOut
+    Size:            0x00000004
+    InputPath:       /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+  - Name:            gUserFlags
+    Size:            0x00000004
+    InputPath:       /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o
+Inputs:          
+  - 'LOAD /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_custom_vectors.o[V5]'
+  - 'LOAD /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o[V5]'
+  - 'LOAD /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/debug_logging.o[V5]'
+  - 'LOAD /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o[V5]'
+  - 'LOAD /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/fifo.o[V5]'
+  - 'LOAD /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/interrupts.o[V5]'
+  - 'LOAD /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o[V5]'
+  - 'LOAD /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa_hwp_unit_test.o[V5]'
+  - 'LOAD /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/main.o[V5]'
+  - 'LOAD /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o[V5]'
+  - 'LOAD /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o[V5]'
+  - 'LOAD /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o[V5]'
+  - 'LOAD /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_boot.o[V5]'
+  - 'LOAD /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_debug.o[V5]'
+  - 'LOAD /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_error.o[V5]'
+  - 'LOAD /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o[V5]'
+  - 'LOAD /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_wait.o[V5]'
+  - 'LOAD /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_smem.o[V5]'
+  - 'LOAD /pkg/qct/software/iu/releases/tools/1.1//Tools/target/iu/lib/v600/libiu.a(memset.S.o) [V5]'
+InputInfo:       
+  - Path:            ./inc/IPA_4_2/ipa_uc.link
+    Used:            Used
+  - Path:            /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_custom_vectors.o
+    Used:            Used
+  - Path:            /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+    Used:            Used
+  - Path:            /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/debug_logging.o
+    Used:            Used
+  - Path:            /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+    Used:            Used
+  - Path:            /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/fifo.o
+    Used:            Used
+  - Path:            /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/interrupts.o
+    Used:            Used
+  - Path:            /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+    Used:            Used
+  - Path:            /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa_hwp_unit_test.o
+    Used:            Used
+  - Path:            /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/main.o
+    Used:            Used
+  - Path:            /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+    Used:            Used
+  - Path:            /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+    Used:            Used
+  - Path:            /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o
+    Used:            Used
+  - Path:            /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_boot.o
+    Used:            Used
+  - Path:            /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_debug.o
+    Used:            Used
+  - Path:            /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_error.o
+    Used:            Used
+  - Path:            /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+    Used:            Used
+  - Path:            /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_wait.o
+    Used:            Used
+  - Path:            /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_smem.o
+    Used:            Used
+  - Path:            /pkg/qct/software/iu/releases/tools/1.1//Tools/target/iu/lib/v600/libiu.a
+    Used:            Used
+    Members:         
+      - Path:            divsi3.S.o
+        Used:            NotUsed
+      - Path:            memcpy.S.o
+        Used:            NotUsed
+      - Path:            memset.S.o
+        Used:            Used
+      - Path:            modsi3.S.o
+        Used:            NotUsed
+      - Path:            mulsi3.S.o
+        Used:            NotUsed
+      - Path:            udivmodsi4.S.o
+        Used:            NotUsed
+      - Path:            udivsi3.S.o
+        Used:            NotUsed
+      - Path:            umodsi3.S.o
+        Used:            NotUsed
+      - Path:            absvdi2.c.o
+        Used:            NotUsed
+      - Path:            absvsi2.c.o
+        Used:            NotUsed
+      - Path:            absvti2.c.o
+        Used:            NotUsed
+      - Path:            adddf3.c.o
+        Used:            NotUsed
+      - Path:            addsf3.c.o
+        Used:            NotUsed
+      - Path:            addtf3.c.o
+        Used:            NotUsed
+      - Path:            addvdi3.c.o
+        Used:            NotUsed
+      - Path:            addvsi3.c.o
+        Used:            NotUsed
+      - Path:            addvti3.c.o
+        Used:            NotUsed
+      - Path:            apple_versioning.c.o
+        Used:            NotUsed
+      - Path:            ashldi3.c.o
+        Used:            NotUsed
+      - Path:            ashlti3.c.o
+        Used:            NotUsed
+      - Path:            ashrdi3.c.o
+        Used:            NotUsed
+      - Path:            ashrti3.c.o
+        Used:            NotUsed
+      - Path:            bswapdi2.c.o
+        Used:            NotUsed
+      - Path:            bswapsi2.c.o
+        Used:            NotUsed
+      - Path:            clear_cache.c.o
+        Used:            NotUsed
+      - Path:            clzdi2.c.o
+        Used:            NotUsed
+      - Path:            clzsi2.c.o
+        Used:            NotUsed
+      - Path:            clzti2.c.o
+        Used:            NotUsed
+      - Path:            cmpdi2.c.o
+        Used:            NotUsed
+      - Path:            cmpti2.c.o
+        Used:            NotUsed
+      - Path:            comparedf2.c.o
+        Used:            NotUsed
+      - Path:            comparesf2.c.o
+        Used:            NotUsed
+      - Path:            cpu_model.c.o
+        Used:            NotUsed
+      - Path:            ctzdi2.c.o
+        Used:            NotUsed
+      - Path:            ctzsi2.c.o
+        Used:            NotUsed
+      - Path:            ctzti2.c.o
+        Used:            NotUsed
+      - Path:            divdc3.c.o
+        Used:            NotUsed
+      - Path:            divdf3.c.o
+        Used:            NotUsed
+      - Path:            divdi3.c.o
+        Used:            NotUsed
+      - Path:            divmoddi4.c.o
+        Used:            NotUsed
+      - Path:            divmodsi4.c.o
+        Used:            NotUsed
+      - Path:            divsc3.c.o
+        Used:            NotUsed
+      - Path:            divsf3.c.o
+        Used:            NotUsed
+      - Path:            divtc3.c.o
+        Used:            NotUsed
+      - Path:            divti3.c.o
+        Used:            NotUsed
+      - Path:            divtf3.c.o
+        Used:            NotUsed
+      - Path:            divxc3.c.o
+        Used:            NotUsed
+      - Path:            eprintf.c.o
+        Used:            NotUsed
+      - Path:            extendsfdf2.c.o
+        Used:            NotUsed
+      - Path:            extendhfsf2.c.o
+        Used:            NotUsed
+      - Path:            ffsdi2.c.o
+        Used:            NotUsed
+      - Path:            ffssi2.c.o
+        Used:            NotUsed
+      - Path:            ffsti2.c.o
+        Used:            NotUsed
+      - Path:            fixdfdi.c.o
+        Used:            NotUsed
+      - Path:            fixdfsi.c.o
+        Used:            NotUsed
+      - Path:            fixdfti.c.o
+        Used:            NotUsed
+      - Path:            fixsfdi.c.o
+        Used:            NotUsed
+      - Path:            fixsfsi.c.o
+        Used:            NotUsed
+      - Path:            fixsfti.c.o
+        Used:            NotUsed
+      - Path:            fixunsdfdi.c.o
+        Used:            NotUsed
+      - Path:            fixunsdfsi.c.o
+        Used:            NotUsed
+      - Path:            fixunsdfti.c.o
+        Used:            NotUsed
+      - Path:            fixunssfdi.c.o
+        Used:            NotUsed
+      - Path:            fixunssfsi.c.o
+        Used:            NotUsed
+      - Path:            fixunssfti.c.o
+        Used:            NotUsed
+      - Path:            fixunsxfdi.c.o
+        Used:            NotUsed
+      - Path:            fixunsxfsi.c.o
+        Used:            NotUsed
+      - Path:            fixunsxfti.c.o
+        Used:            NotUsed
+      - Path:            fixxfdi.c.o
+        Used:            NotUsed
+      - Path:            fixxfti.c.o
+        Used:            NotUsed
+      - Path:            floatdidf.c.o
+        Used:            NotUsed
+      - Path:            floatdisf.c.o
+        Used:            NotUsed
+      - Path:            floatdixf.c.o
+        Used:            NotUsed
+      - Path:            floatsidf.c.o
+        Used:            NotUsed
+      - Path:            floatsisf.c.o
+        Used:            NotUsed
+      - Path:            floattidf.c.o
+        Used:            NotUsed
+      - Path:            floattisf.c.o
+        Used:            NotUsed
+      - Path:            floattixf.c.o
+        Used:            NotUsed
+      - Path:            floatundidf.c.o
+        Used:            NotUsed
+      - Path:            floatundisf.c.o
+        Used:            NotUsed
+      - Path:            floatundixf.c.o
+        Used:            NotUsed
+      - Path:            floatunsidf.c.o
+        Used:            NotUsed
+      - Path:            floatunsisf.c.o
+        Used:            NotUsed
+      - Path:            floatuntidf.c.o
+        Used:            NotUsed
+      - Path:            floatuntisf.c.o
+        Used:            NotUsed
+      - Path:            floatuntixf.c.o
+        Used:            NotUsed
+      - Path:            int_util.c.o
+        Used:            NotUsed
+      - Path:            lshrdi3.c.o
+        Used:            NotUsed
+      - Path:            lshrti3.c.o
+        Used:            NotUsed
+      - Path:            moddi3.c.o
+        Used:            NotUsed
+      - Path:            modti3.c.o
+        Used:            NotUsed
+      - Path:            muldc3.c.o
+        Used:            NotUsed
+      - Path:            muldf3.c.o
+        Used:            NotUsed
+      - Path:            muldi3.c.o
+        Used:            NotUsed
+      - Path:            mulodi4.c.o
+        Used:            NotUsed
+      - Path:            mulosi4.c.o
+        Used:            NotUsed
+      - Path:            muloti4.c.o
+        Used:            NotUsed
+      - Path:            mulsc3.c.o
+        Used:            NotUsed
+      - Path:            mulsf3.c.o
+        Used:            NotUsed
+      - Path:            multi3.c.o
+        Used:            NotUsed
+      - Path:            multf3.c.o
+        Used:            NotUsed
+      - Path:            mulvdi3.c.o
+        Used:            NotUsed
+      - Path:            mulvsi3.c.o
+        Used:            NotUsed
+      - Path:            mulvti3.c.o
+        Used:            NotUsed
+      - Path:            mulxc3.c.o
+        Used:            NotUsed
+      - Path:            negdf2.c.o
+        Used:            NotUsed
+      - Path:            negdi2.c.o
+        Used:            NotUsed
+      - Path:            negsf2.c.o
+        Used:            NotUsed
+      - Path:            negti2.c.o
+        Used:            NotUsed
+      - Path:            negvdi2.c.o
+        Used:            NotUsed
+      - Path:            negvsi2.c.o
+        Used:            NotUsed
+      - Path:            negvti2.c.o
+        Used:            NotUsed
+      - Path:            os_version_check.c.o
+        Used:            NotUsed
+      - Path:            paritydi2.c.o
+        Used:            NotUsed
+      - Path:            paritysi2.c.o
+        Used:            NotUsed
+      - Path:            parityti2.c.o
+        Used:            NotUsed
+      - Path:            popcountdi2.c.o
+        Used:            NotUsed
+      - Path:            popcountsi2.c.o
+        Used:            NotUsed
+      - Path:            popcountti2.c.o
+        Used:            NotUsed
+      - Path:            powidf2.c.o
+        Used:            NotUsed
+      - Path:            powisf2.c.o
+        Used:            NotUsed
+      - Path:            powitf2.c.o
+        Used:            NotUsed
+      - Path:            powixf2.c.o
+        Used:            NotUsed
+      - Path:            subdf3.c.o
+        Used:            NotUsed
+      - Path:            subsf3.c.o
+        Used:            NotUsed
+      - Path:            subvdi3.c.o
+        Used:            NotUsed
+      - Path:            subvsi3.c.o
+        Used:            NotUsed
+      - Path:            subvti3.c.o
+        Used:            NotUsed
+      - Path:            subtf3.c.o
+        Used:            NotUsed
+      - Path:            trampoline_setup.c.o
+        Used:            NotUsed
+      - Path:            truncdfhf2.c.o
+        Used:            NotUsed
+      - Path:            truncdfsf2.c.o
+        Used:            NotUsed
+      - Path:            truncsfhf2.c.o
+        Used:            NotUsed
+      - Path:            ucmpdi2.c.o
+        Used:            NotUsed
+      - Path:            ucmpti2.c.o
+        Used:            NotUsed
+      - Path:            udivdi3.c.o
+        Used:            NotUsed
+      - Path:            udivmoddi4.c.o
+        Used:            NotUsed
+      - Path:            udivmodti4.c.o
+        Used:            NotUsed
+      - Path:            udivti3.c.o
+        Used:            NotUsed
+      - Path:            umoddi3.c.o
+        Used:            NotUsed
+      - Path:            umodti3.c.o
+        Used:            NotUsed
+      - Path:            emutls.c.o
+        Used:            NotUsed
+      - Path:            enable_execute_stack.c.o
+        Used:            NotUsed
+      - Path:            atomic.c.o
+        Used:            NotUsed
+LinkerScriptsUsed: 
+  - ./inc/IPA_4_2/ipa_uc.link
+  - '	/local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/build//common.link'
+BuildType:       Executable
+OutputFile:      /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/img/ipa_uc.elf
+EntryAddress:    0x0000000000000000
+CommandLine:     '/pkg/qct/software/iu/releases/tools/1.1//Tools/bin/iu-link -L /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/build -T ./inc/IPA_4_2/ipa_uc.link -MapStyle=yaml -Map=/local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/img/ipa_uc.yaml -nostdlib --fatal-warnings --gc-sections -o /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/img/ipa_uc.elf /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_custom_vectors.o /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/debug_logging.o /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/fifo.o /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/interrupts.o /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa_hwp_unit_test.o /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/main.o /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_boot.o /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_debug.o /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_error.o /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_wait.o /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_smem.o /pkg/qct/software/iu/releases/tools/1.1//Tools/target/iu/lib/v600/libiu.a '
+CommandLineDefaults: 
+  - Name:            NoVerify
+    Value:           '1'
+    Description:     Enable Linker verification
+  - Name:            MaxGPSize
+    Value:           '8'
+    Description:     GP Size value for Small Data
+OutputSections:  
+  - Name:            .vectors
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Address:         0x0000000000000000
+    Offset:          0x0000000000001000
+    Size:            0x0000000000000090
+    Contents:        
+      - Name:            .vectors
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    'KEEP (*(.vectors* ))'
+        Offset:          0x0000000000000000
+        Size:            0x000000000000008A
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          _reset
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000004
+            Value:           0x0000000000000000
+          - Symbol:          _vector_table
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000086
+            Value:           0x0000000000000004
+          - Symbol:          _irq_10
+            Type:            [  ]
+            Scope:           1
+            Size:            0x00000000
+            Value:           0x0000000000000088
+          - Symbol:          _irq_11
+            Type:            [  ]
+            Scope:           1
+            Size:            0x00000000
+            Value:           0x0000000000000088
+          - Symbol:          _irq_12
+            Type:            [  ]
+            Scope:           1
+            Size:            0x00000000
+            Value:           0x0000000000000088
+          - Symbol:          _irq_24
+            Type:            [  ]
+            Scope:           1
+            Size:            0x00000000
+            Value:           0x0000000000000088
+          - Symbol:          _irq_1
+            Type:            [  ]
+            Scope:           1
+            Size:            0x00000000
+            Value:           0x0000000000000088
+          - Symbol:          _irq_9
+            Type:            [  ]
+            Scope:           1
+            Size:            0x00000000
+            Value:           0x0000000000000088
+          - Symbol:          _irq_8
+            Type:            [  ]
+            Scope:           1
+            Size:            0x00000000
+            Value:           0x0000000000000088
+          - Symbol:          _irq_4
+            Type:            [  ]
+            Scope:           1
+            Size:            0x00000000
+            Value:           0x0000000000000088
+          - Symbol:          _irq_31
+            Type:            [  ]
+            Scope:           1
+            Size:            0x00000000
+            Value:           0x0000000000000088
+          - Symbol:          _irq_30
+            Type:            [  ]
+            Scope:           1
+            Size:            0x00000000
+            Value:           0x0000000000000088
+          - Symbol:          _irq_3
+            Type:            [  ]
+            Scope:           1
+            Size:            0x00000000
+            Value:           0x0000000000000088
+          - Symbol:          _irq_29
+            Type:            [  ]
+            Scope:           1
+            Size:            0x00000000
+            Value:           0x0000000000000088
+          - Symbol:          _irq_21
+            Type:            [  ]
+            Scope:           1
+            Size:            0x00000000
+            Value:           0x0000000000000088
+          - Symbol:          _irq_22
+            Type:            [  ]
+            Scope:           1
+            Size:            0x00000000
+            Value:           0x0000000000000088
+          - Symbol:          _irq_23
+            Type:            [  ]
+            Scope:           1
+            Size:            0x00000000
+            Value:           0x0000000000000088
+          - Symbol:          _unhandled_irq
+            Type:            [  ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000088
+          - Symbol:          _irq_25
+            Type:            [  ]
+            Scope:           1
+            Size:            0x00000000
+            Value:           0x0000000000000088
+          - Symbol:          _irq_26
+            Type:            [  ]
+            Scope:           1
+            Size:            0x00000000
+            Value:           0x0000000000000088
+          - Symbol:          _irq_27
+            Type:            [  ]
+            Scope:           1
+            Size:            0x00000000
+            Value:           0x0000000000000088
+          - Symbol:          _irq_28
+            Type:            [  ]
+            Scope:           1
+            Size:            0x00000000
+            Value:           0x0000000000000088
+          - Symbol:          _irq_5
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000016
+            Value:           0x00000000000000E0
+          - Symbol:          _irq_2
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000016
+            Value:           0x00000000000000F6
+          - Symbol:          _irq_6
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000016
+            Value:           0x000000000000010C
+          - Symbol:          _irq_7
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000016
+            Value:           0x0000000000000122
+          - Symbol:          _irq_13
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000016
+            Value:           0x0000000000000138
+          - Symbol:          _irq_14
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000016
+            Value:           0x000000000000014E
+          - Symbol:          _irq_15
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000016
+            Value:           0x0000000000000164
+          - Symbol:          _irq_16
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000018
+            Value:           0x000000000000017A
+          - Symbol:          _irq_17
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000018
+            Value:           0x0000000000000192
+          - Symbol:          _irq_18
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000018
+            Value:           0x00000000000001AA
+          - Symbol:          _irq_19
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000018
+            Value:           0x00000000000001C2
+          - Symbol:          _irq_20
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000018
+            Value:           0x00000000000001DA
+  - Name:            .boot
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Address:         0x0000000000000090
+    Offset:          0x0000000000001090
+    Size:            0x0000000000000050
+    Contents:        
+      - Name:            .boot
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.boot* )'
+        Offset:          0x0000000000000000
+        Size:            0x0000000000000038
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_boot.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          _boot
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000038
+            Value:           0x0000000000000090
+  - Name:            .text
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Address:         0x00000000000000E0
+    Offset:          0x00000000000010E0
+    Size:            0x0000000000000D70
+    Contents:        
+      - Name:            .text
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x0000000000000000
+        Size:            0x0000000000000112
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_custom_vectors.o
+        Alignment:       2
+        Symbols:         
+          - Symbol:          _irq_5
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000016
+            Value:           0x00000000000000E0
+          - Symbol:          _irq_2
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000016
+            Value:           0x00000000000000F6
+          - Symbol:          _irq_6
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000016
+            Value:           0x000000000000010C
+          - Symbol:          _irq_7
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000016
+            Value:           0x0000000000000122
+          - Symbol:          _irq_13
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000016
+            Value:           0x0000000000000138
+          - Symbol:          _irq_14
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000016
+            Value:           0x000000000000014E
+          - Symbol:          _irq_15
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000016
+            Value:           0x0000000000000164
+          - Symbol:          _irq_16
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000018
+            Value:           0x000000000000017A
+          - Symbol:          _irq_17
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000018
+            Value:           0x0000000000000192
+          - Symbol:          _irq_18
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000018
+            Value:           0x00000000000001AA
+          - Symbol:          _irq_19
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000018
+            Value:           0x00000000000001C2
+          - Symbol:          _irq_20
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000018
+            Value:           0x00000000000001DA
+      - Name:            .text.ipa0Int_Handler
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x0000000000000112
+        Size:            0x0000000000000034
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.ipa0Int_Handler
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000001F2
+          - Symbol:          ipa0Int_Handler
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x00000034
+            Value:           0x00000000000001F2
+      - Name:            .text.CPU_COMM_Init
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x0000000000000146
+        Size:            0x000000000000002E
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.CPU_COMM_Init
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000226
+          - Symbol:          CPU_COMM_Init
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x0000002E
+            Value:           0x0000000000000226
+      - Name:            .text.CPU_COMM_SRAM_Init
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x0000000000000174
+        Size:            0x0000000000000066
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.CPU_COMM_SRAM_Init
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000254
+          - Symbol:          CPU_COMM_SRAM_Init
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x00000066
+            Value:           0x0000000000000254
+      - Name:            .text.CPU_COMM_WriteEvent
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x00000000000001DA
+        Size:            0x0000000000000014
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.CPU_COMM_WriteEvent
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000002BA
+          - Symbol:          CPU_COMM_WriteEvent
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x00000014
+            Value:           0x00000000000002BA
+      - Name:            .text.CPU_COMM_WriteResponse
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x00000000000001EE
+        Size:            0x0000000000000018
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.CPU_COMM_WriteResponse
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000002CE
+          - Symbol:          CPU_COMM_WriteResponse
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x00000018
+            Value:           0x00000000000002CE
+      - Name:            .text.CPU_COMM_ProcessNotification
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x0000000000000206
+        Size:            0x0000000000000028
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.CPU_COMM_ProcessNotification
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000002E6
+          - Symbol:          CPU_COMM_ProcessNotification
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x00000028
+            Value:           0x00000000000002E6
+      - Name:            .text.CPU_COMM_ProcessCommand
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x000000000000022E
+        Size:            0x0000000000000084
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.CPU_COMM_ProcessCommand
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x000000000000030E
+          - Symbol:          CPU_COMM_ProcessCommand
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x00000084
+            Value:           0x000000000000030E
+      - Name:            .text.CPU_COMM_SetUcState
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x00000000000002B2
+        Size:            0x000000000000001A
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.CPU_COMM_SetUcState
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000392
+          - Symbol:          CPU_COMM_SetUcState
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x0000001A
+            Value:           0x0000000000000392
+      - Name:            .text.DEBUG_SendDbgEvent
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x00000000000002CC
+        Size:            0x0000000000000016
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/debug_logging.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.DEBUG_SendDbgEvent
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000003AC
+          - Symbol:          DEBUG_SendDbgEvent
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x00000016
+            Value:           0x00000000000003AC
+      - Name:            .text.DOORBELL_Init
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x00000000000002E2
+        Size:            0x0000000000000002
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.DOORBELL_Init
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000003C2
+          - Symbol:          DOORBELL_Init
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x00000002
+            Value:           0x00000000000003C2
+      - Name:            .text.ucMailboxInt_Handler
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x00000000000002E4
+        Size:            0x0000000000000002
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.ucMailboxInt_Handler
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000003C4
+          - Symbol:          ucMailboxInt_Handler
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x00000002
+            Value:           0x00000000000003C4
+      - Name:            .text.ucMailbox_0_Int_Handler
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x00000000000002E6
+        Size:            0x0000000000000088
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.ucMailbox_0_Int_Handler
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000003C6
+          - Symbol:          ucMailbox_0_Int_Handler
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x00000088
+            Value:           0x00000000000003C6
+      - Name:            .text.ucMailbox_1_Int_Handler
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x000000000000036E
+        Size:            0x000000000000000C
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.ucMailbox_1_Int_Handler
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x000000000000044E
+          - Symbol:          ucMailbox_1_Int_Handler
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x0000000C
+            Value:           0x000000000000044E
+      - Name:            .text.ucMailbox_2_Int_Handler
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x000000000000037A
+        Size:            0x0000000000000002
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.ucMailbox_2_Int_Handler
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x000000000000045A
+          - Symbol:          ucMailbox_2_Int_Handler
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x00000002
+            Value:           0x000000000000045A
+      - Name:            .text.ucMailbox_3_Int_Handler
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x000000000000037C
+        Size:            0x0000000000000002
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.ucMailbox_3_Int_Handler
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x000000000000045C
+          - Symbol:          ucMailbox_3_Int_Handler
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x00000002
+            Value:           0x000000000000045C
+      - Name:            .text.fifo_init
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x000000000000037E
+        Size:            0x000000000000000E
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/fifo.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.fifo_init
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x000000000000045E
+          - Symbol:          fifo_init
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x0000000E
+            Value:           0x000000000000045E
+      - Name:            .text.fifo_push_element
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x000000000000038C
+        Size:            0x000000000000005A
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/fifo.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.fifo_push_element
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x000000000000046C
+          - Symbol:          fifo_push_element
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x0000005A
+            Value:           0x000000000000046C
+      - Name:            .text.fifo_pop_element
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x00000000000003E6
+        Size:            0x0000000000000038
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/fifo.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.fifo_pop_element
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000004C6
+          - Symbol:          fifo_pop_element
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x00000038
+            Value:           0x00000000000004C6
+      - Name:            .text.NVIC_EnableIrq
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x000000000000041E
+        Size:            0x0000000000000012
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/interrupts.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.NVIC_EnableIrq
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000004FE
+          - Symbol:          NVIC_EnableIrq
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x00000012
+            Value:           0x00000000000004FE
+      - Name:            .text.NVIC_DisableIrq
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x0000000000000430
+        Size:            0x0000000000000012
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/interrupts.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.NVIC_DisableIrq
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000510
+          - Symbol:          NVIC_DisableIrq
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x00000012
+            Value:           0x0000000000000510
+      - Name:            .text.NVIC_ClearIrq
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x0000000000000442
+        Size:            0x000000000000000C
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/interrupts.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.NVIC_ClearIrq
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000522
+          - Symbol:          NVIC_ClearIrq
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x0000000C
+            Value:           0x0000000000000522
+      - Name:            .text.IPA_Init
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x000000000000044E
+        Size:            0x0000000000000026
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.IPA_Init
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x000000000000052E
+          - Symbol:          IPA_Init
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x00000026
+            Value:           0x000000000000052E
+      - Name:            .text.ipa3Int_Handler
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x0000000000000474
+        Size:            0x00000000000000CC
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.ipa3Int_Handler
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000554
+          - Symbol:          ipa3Int_Handler
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x000000CC
+            Value:           0x0000000000000554
+      - Name:            .text.initCode
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x0000000000000540
+        Size:            0x00000000000000A0
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/main.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.initCode
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000620
+          - Symbol:          initCode
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x000000A0
+            Value:           0x0000000000000620
+      - Name:            .text.main
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x00000000000005E0
+        Size:            0x0000000000000012
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/main.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.main
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000006C0
+          - Symbol:          main
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x00000012
+            Value:           0x00000000000006C0
+      - Name:            .text.assert_ex
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x00000000000005F2
+        Size:            0x000000000000001A
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.assert_ex
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000006D2
+          - Symbol:          assert_ex
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x0000001A
+            Value:           0x00000000000006D2
+      - Name:            .text.NOTIF_HandleSystemError
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x000000000000060C
+        Size:            0x000000000000002E
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.NOTIF_HandleSystemError
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000006EC
+          - Symbol:          NOTIF_HandleSystemError
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x0000002E
+            Value:           0x00000000000006EC
+      - Name:            .text.DEBUG_SW_BREAK
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x000000000000063A
+        Size:            0x0000000000000010
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.DEBUG_SW_BREAK
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x000000000000071A
+          - Symbol:          DEBUG_SW_BREAK
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x00000010
+            Value:           0x000000000000071A
+      - Name:            .text.NOTIF_Init
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x000000000000064A
+        Size:            0x000000000000002A
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.NOTIF_Init
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x000000000000072A
+          - Symbol:          NOTIF_Init
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x0000002A
+            Value:           0x000000000000072A
+      - Name:            .text.NOTIF_Push
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x0000000000000674
+        Size:            0x0000000000000058
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.NOTIF_Push
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000754
+          - Symbol:          NOTIF_Push
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x00000058
+            Value:           0x0000000000000754
+      - Name:            .text.NOTIF_Wait
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x00000000000006CC
+        Size:            0x0000000000000016
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.NOTIF_Wait
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000007AC
+          - Symbol:          NOTIF_Wait
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x00000016
+            Value:           0x00000000000007AC
+      - Name:            .text.NOTIF_Process
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x00000000000006E2
+        Size:            0x00000000000000CC
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.NOTIF_Process
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000007C2
+          - Symbol:          NOTIF_Process
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x000000CC
+            Value:           0x00000000000007C2
+      - Name:            .text.qmbReadInt_Handler
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x00000000000007AE
+        Size:            0x0000000000000064
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.qmbReadInt_Handler
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x000000000000088E
+          - Symbol:          qmbReadInt_Handler
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x00000064
+            Value:           0x000000000000088E
+      - Name:            .text.qmbWriteInt_Handler
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x0000000000000812
+        Size:            0x000000000000005A
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.qmbWriteInt_Handler
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000008F2
+          - Symbol:          qmbWriteInt_Handler
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x0000005A
+            Value:           0x00000000000008F2
+      - Name:            .text.QMB_ProcessNotification
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x000000000000086C
+        Size:            0x00000000000001D8
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.QMB_ProcessNotification
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x000000000000094C
+          - Symbol:          QMB_ProcessNotification
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x000001D8
+            Value:           0x000000000000094C
+      - Name:            .text.QMB_Init
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x0000000000000A44
+        Size:            0x00000000000000BA
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.QMB_Init
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000B24
+          - Symbol:          QMB_Init
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x000000BA
+            Value:           0x0000000000000B24
+      - Name:            .text.QMB_TransferBlocking
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x0000000000000AFE
+        Size:            0x000000000000007C
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.QMB_TransferBlocking
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000BDE
+          - Symbol:          QMB_TransferBlocking
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x0000007C
+            Value:           0x0000000000000BDE
+      - Name:            .text.qmb_configTransfer
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x0000000000000B7A
+        Size:            0x000000000000003C
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.qmb_configTransfer
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000C5A
+          - Symbol:          qmb_configTransfer
+            Type:            [ STT_FUNC ]
+            Scope:           2
+            Size:            0x0000003C
+            Value:           0x0000000000000C5A
+      - Name:            .text.SERVICES_RoundRobinArbiter
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x0000000000000BB6
+        Size:            0x0000000000000014
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.SERVICES_RoundRobinArbiter
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000C96
+          - Symbol:          SERVICES_RoundRobinArbiter
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x00000014
+            Value:           0x0000000000000C96
+      - Name:            .text.MemClear
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x0000000000000BCA
+        Size:            0x0000000000000018
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.MemClear
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000CAA
+          - Symbol:          MemClear
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x00000018
+            Value:           0x0000000000000CAA
+      - Name:            .text.uCBusySpin
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x0000000000000BE2
+        Size:            0x000000000000000A
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .text.uCBusySpin
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000CC2
+          - Symbol:          uCBusySpin
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x0000000A
+            Value:           0x0000000000000CC2
+      - Name:            .text
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x0000000000000BF0
+        Size:            0x0000000000000036
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_debug.o
+        Alignment:       16
+        Symbols:         
+          - Symbol:          iu_debug
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x00000036
+            Value:           0x0000000000000CD0
+          - Symbol:          _iu_debug_scratch
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000000
+            Value:           0x0000000000000CF0
+      - Name:            .text
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x0000000000000C26
+        Size:            0x0000000000000096
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_error.o
+        Alignment:       2
+        Symbols:         
+          - Symbol:          iu_exception
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000096
+            Value:           0x0000000000000D06
+          - Symbol:          _iu_exception_breakpoint
+            Type:            [  ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000D0A
+      - Name:            .text
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x0000000000000CBC
+        Size:            0x0000000000000018
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_wait.o
+        Alignment:       2
+        Symbols:         
+          - Symbol:          iu_core_wait
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000018
+            Value:           0x0000000000000D9C
+      - Name:            .text
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+        LinkerScript:    '*(.text* )'
+        Offset:          0x0000000000000CE0
+        Size:            0x000000000000007E
+        Origin:          '/pkg/qct/software/iu/releases/tools/1.1//Tools/target/iu/lib/v600/libiu.a(memset.S.o)'
+        Alignment:       16
+        Symbols:         
+          - Symbol:          .text
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000DC0
+          - Symbol:          memset
+            Type:            [ STT_FUNC ]
+            Scope:           0
+            Size:            0x00000072
+            Value:           0x0000000000000DCC
+          - Symbol:          __iu_memset_aligned
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000000
+            Value:           0x0000000000000DD6
+          - Symbol:          __iu_memset_words
+            Type:            [  ]
+            Scope:           0
+            Size:            0x00000000
+            Value:           0x0000000000000DE0
+  - Name:            .
+    Value:           0x0000000000000E50
+    Text:            'ALIGN( .( 0xe50 ), 16( 0x10 ) )'
+  - Name:            _etext
+    Value:           0x0000000000000E50
+    Text:            '.( 0xe50 )'
+  - Name:            etext
+    Value:           0x0000000000000E50
+    Text:            '.( 0xe50 )'
+  - Name:            __iram_size
+    Value:           0x0000000000000E50
+    Text:            '.( 0xe50 )'
+  - Name:            ASSERT
+    Value:           0x0000000000000001
+    Text:            'ASSERT( __iram_size( 0xe50 ) < IRAM_SIZE( 0x1000 ) )(IRAM exceeded max size)'
+  - Name:            .
+    Value:           0x0000000000001000
+    Text:            'DRAM_START_ADDR( 0x1000 )'
+  - Name:            .rodata
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC ]
+    Address:         0x0000000000001000
+    Offset:          0x0000000000002000
+    Size:            0x0000000000000030
+    Contents:        
+      - Name:            .rodata.ipa0Int_Handler.newNotif
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC ]
+        LinkerScript:    '*(.rodata* )'
+        Offset:          0x0000000000000000
+        Size:            0x000000000000000C
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          .rodata.ipa0Int_Handler.newNotif
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000001000
+          - Symbol:          ipa0Int_Handler.newNotif
+            Type:            [ STT_OBJECT ]
+            Scope:           2
+            Size:            0x0000000C
+            Value:           0x0000000000001000
+      - Name:            .rodata.ucMailbox_0_Int_Handler.newNotif
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC ]
+        LinkerScript:    '*(.rodata* )'
+        Offset:          0x000000000000000C
+        Size:            0x000000000000000C
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          .rodata.ucMailbox_0_Int_Handler.newNotif
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x000000000000100C
+          - Symbol:          ucMailbox_0_Int_Handler.newNotif
+            Type:            [ STT_OBJECT ]
+            Scope:           2
+            Size:            0x0000000C
+            Value:           0x000000000000100C
+      - Name:            .rodata.qmbReadInt_Handler.newNotif
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC ]
+        LinkerScript:    '*(.rodata* )'
+        Offset:          0x0000000000000018
+        Size:            0x000000000000000C
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          .rodata.qmbReadInt_Handler.newNotif
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000001018
+          - Symbol:          qmbReadInt_Handler.newNotif
+            Type:            [ STT_OBJECT ]
+            Scope:           2
+            Size:            0x0000000C
+            Value:           0x0000000000001018
+      - Name:            .rodata.qmbWriteInt_Handler.newNotif
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC ]
+        LinkerScript:    '*(.rodata* )'
+        Offset:          0x0000000000000024
+        Size:            0x000000000000000C
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          .rodata.qmbWriteInt_Handler.newNotif
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000001024
+          - Symbol:          qmbWriteInt_Handler.newNotif
+            Type:            [ STT_OBJECT ]
+            Scope:           2
+            Size:            0x0000000C
+            Value:           0x0000000000001024
+  - Name:            .data
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_WRITE ]
+    Address:         0x0000000000001030
+    Offset:          0x0000000000002030
+    Size:            0x0000000000000068
+    Contents:        
+      - Name:            .data
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_WRITE ]
+        LinkerScript:    '*(.data* )'
+        Offset:          0x0000000000000000
+        Size:            0x0000000000000008
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          gSharedAddress_CMD12
+            Type:            [ STT_OBJECT ]
+            Scope:           0
+            Size:            0x00000008
+            Value:           0x0000000000001030
+      - Name:            .data.iu_debug_info
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_WRITE ]
+        LinkerScript:    '*(.data* )'
+        Offset:          0x0000000000000008
+        Size:            0x0000000000000020
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          iu_debug_info
+            Type:            [ STT_OBJECT ]
+            Scope:           0
+            Size:            0x00000020
+            Value:           0x0000000000001038
+      - Name:            .data
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_WRITE ]
+        LinkerScript:    '*(.data* )'
+        Offset:          0x0000000000000028
+        Size:            0x0000000000000028
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          ipa_power_collapse_marker
+            Type:            [ STT_OBJECT ]
+            Scope:           0
+            Size:            0x00000004
+            Value:           0x0000000000001058
+          - Symbol:          ipa_state_rx_active
+            Type:            [ STT_OBJECT ]
+            Scope:           0
+            Size:            0x00000004
+            Value:           0x000000000000105C
+          - Symbol:          ipa_state_tx0
+            Type:            [ STT_OBJECT ]
+            Scope:           0
+            Size:            0x00000004
+            Value:           0x0000000000001060
+          - Symbol:          num_pc_start
+            Type:            [ STT_OBJECT ]
+            Scope:           0
+            Size:            0x00000004
+            Value:           0x0000000000001064
+          - Symbol:          ipa_state_chk
+            Type:            [ STT_OBJECT ]
+            Scope:           0
+            Size:            0x00000004
+            Value:           0x0000000000001068
+          - Symbol:          debug_bus_val
+            Type:            [ STT_OBJECT ]
+            Scope:           0
+            Size:            0x00000004
+            Value:           0x000000000000106C
+          - Symbol:          debug_qmb
+            Type:            [ STT_OBJECT ]
+            Scope:           0
+            Size:            0x00000004
+            Value:           0x0000000000001070
+          - Symbol:          num_pc_restore
+            Type:            [ STT_OBJECT ]
+            Scope:           0
+            Size:            0x00000004
+            Value:           0x0000000000001074
+          - Symbol:          pc_cookie
+            Type:            [ STT_OBJECT ]
+            Scope:           0
+            Size:            0x00000004
+            Value:           0x0000000000001078
+          - Symbol:          reg_read_check_cookie
+            Type:            [ STT_OBJECT ]
+            Scope:           0
+            Size:            0x00000004
+            Value:           0x000000000000107C
+      - Name:            .data.gCompileDate
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_WRITE ]
+        LinkerScript:    '*(.data* )'
+        Offset:          0x0000000000000050
+        Size:            0x000000000000000C
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          gCompileDate
+            Type:            [ STT_OBJECT ]
+            Scope:           0
+            Size:            0x0000000C
+            Value:           0x0000000000001080
+      - Name:            .data.gCompileTime
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_WRITE ]
+        LinkerScript:    '*(.data* )'
+        Offset:          0x000000000000005C
+        Size:            0x000000000000000C
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          gCompileTime
+            Type:            [ STT_OBJECT ]
+            Scope:           0
+            Size:            0x0000000C
+            Value:           0x000000000000108C
+  - Name:            .
+    Value:           0x0000000000001098
+    Text:            'ALIGN( .( 0x1098 ), 8( 0x8 ) )'
+  - Name:            .stack
+    Type:            [ SHT_NOBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_WRITE ]
+    Address:         0x0000000000001098
+    Offset:          0x0000000000002098
+    Size:            0x00000000000001F8
+    Contents:        
+  - Name:            .
+    Value:           0x0000000000001290
+    Text:            'ALIGN( .( 0x1290 ), 8( 0x8 ) )'
+  - Name:            __stack_end
+    Value:           0x0000000000001290
+    Text:            '.( 0x1290 )'
+  - Name:            _reset_stack_ptr
+    Value:           0x0000000000001290
+    Text:            '.( 0x1290 )'
+  - Name:            _edata
+    Value:           0x0000000000001290
+    Text:            '.( 0x1290 )'
+  - Name:            edata
+    Value:           0x0000000000001290
+    Text:            '.( 0x1290 )'
+  - Name:            .bss
+    Type:            [ SHT_NOBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_WRITE ]
+    Address:         0x0000000000001290
+    Offset:          0x0000000000003290
+    Size:            0x00000000000002E8
+    Contents:        
+      - Name:            __bss_start
+        Value:           0x0000000000001290
+        Text:            '.( 0x1290 )'
+      - Name:            .bss.gDoorbellDb
+        Type:            [ SHT_NOBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_WRITE ]
+        LinkerScript:    '*(.bss* )'
+        Offset:          0x0000000000000000
+        Size:            0x000000000000001C
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          gDoorbellDb
+            Type:            [ STT_OBJECT ]
+            Scope:           0
+            Size:            0x0000001C
+            Value:           0x0000000000001290
+      - Name:            __bss_start
+        Value:           0x0000000000001290
+        Text:            '.( 0x1290 )'
+      - Name:            .bss.ucMailbox_1_Int_Handler_entered
+        Type:            [ SHT_NOBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_WRITE ]
+        LinkerScript:    '*(.bss* )'
+        Offset:          0x000000000000001C
+        Size:            0x0000000000000004
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          ucMailbox_1_Int_Handler_entered
+            Type:            [ STT_OBJECT ]
+            Scope:           0
+            Size:            0x00000004
+            Value:           0x00000000000012AC
+      - Name:            __bss_start
+        Value:           0x0000000000001290
+        Text:            '.( 0x1290 )'
+      - Name:            .bss.gIpaSramEventOpcode_Addr
+        Type:            [ SHT_NOBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_WRITE ]
+        LinkerScript:    '*(.bss* )'
+        Offset:          0x0000000000000020
+        Size:            0x0000000000000004
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/main.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          gIpaSramEventOpcode_Addr
+            Type:            [ STT_OBJECT ]
+            Scope:           0
+            Size:            0x00000004
+            Value:           0x00000000000012B0
+      - Name:            ''
+        Type:            [ SHT_NOBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_WRITE ]
+        LinkerScript:    '*(COMMON )'
+        Offset:          0x0000000000000024
+        Size:            0x000000000000001C
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          gCpuCommDb
+            Type:            [ STT_OBJECT ]
+            Scope:           0
+            Size:            0x0000001C
+            Value:           0x00000000000012B4
+      - Name:            ''
+        Type:            [ SHT_NOBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_WRITE ]
+        LinkerScript:    '*(COMMON )'
+        Offset:          0x0000000000000040
+        Size:            0x00000000000000C4
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          iu_core_regs
+            Type:            [ STT_OBJECT ]
+            Scope:           0
+            Size:            0x000000C4
+            Value:           0x00000000000012D0
+      - Name:            ''
+        Type:            [ SHT_NOBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_WRITE ]
+        LinkerScript:    '*(COMMON )'
+        Offset:          0x0000000000000104
+        Size:            0x0000000000000004
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          ppb_pc_restore_rd
+            Type:            [ STT_OBJECT ]
+            Scope:           0
+            Size:            0x00000004
+            Value:           0x0000000000001394
+      - Name:            ''
+        Type:            [ SHT_NOBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_WRITE ]
+        LinkerScript:    '*(COMMON )'
+        Offset:          0x0000000000000108
+        Size:            0x0000000000000001
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          gIPAuCErrorCode
+            Type:            [ STT_OBJECT ]
+            Scope:           0
+            Size:            0x00000001
+            Value:           0x0000000000001398
+      - Name:            ''
+        Type:            [ SHT_NOBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_WRITE ]
+        LinkerScript:    '*(COMMON )'
+        Offset:          0x000000000000010C
+        Size:            0x0000000000000078
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          notif_q
+            Type:            [ STT_OBJECT ]
+            Scope:           0
+            Size:            0x00000078
+            Value:           0x000000000000139C
+      - Name:            ''
+        Type:            [ SHT_NOBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_WRITE ]
+        LinkerScript:    '*(COMMON )'
+        Offset:          0x0000000000000184
+        Size:            0x000000000000000C
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          notif_q_data
+            Type:            [ STT_OBJECT ]
+            Scope:           0
+            Size:            0x0000000C
+            Value:           0x0000000000001414
+      - Name:            ''
+        Type:            [ SHT_NOBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_WRITE ]
+        LinkerScript:    '*(COMMON )'
+        Offset:          0x0000000000000190
+        Size:            0x0000000000000004
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          pDate
+            Type:            [ STT_OBJECT ]
+            Scope:           0
+            Size:            0x00000004
+            Value:           0x0000000000001420
+      - Name:            ''
+        Type:            [ SHT_NOBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_WRITE ]
+        LinkerScript:    '*(COMMON )'
+        Offset:          0x0000000000000194
+        Size:            0x0000000000000004
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          pTime
+            Type:            [ STT_OBJECT ]
+            Scope:           0
+            Size:            0x00000004
+            Value:           0x0000000000001424
+      - Name:            ''
+        Type:            [ SHT_NOBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_WRITE ]
+        LinkerScript:    '*(COMMON )'
+        Offset:          0x0000000000000198
+        Size:            0x0000000000000144
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          gQmbDb
+            Type:            [ STT_OBJECT ]
+            Scope:           0
+            Size:            0x00000144
+            Value:           0x0000000000001428
+      - Name:            ''
+        Type:            [ SHT_NOBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_WRITE ]
+        LinkerScript:    '*(COMMON )'
+        Offset:          0x00000000000002DC
+        Size:            0x0000000000000004
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          gReqdUCVmid
+            Type:            [ STT_OBJECT ]
+            Scope:           0
+            Size:            0x00000004
+            Value:           0x000000000000156C
+      - Name:            ''
+        Type:            [ SHT_NOBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_WRITE ]
+        LinkerScript:    '*(COMMON )'
+        Offset:          0x00000000000002E0
+        Size:            0x0000000000000004
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          gVmidmtReadOut
+            Type:            [ STT_OBJECT ]
+            Scope:           0
+            Size:            0x00000004
+            Value:           0x0000000000001570
+      - Name:            ''
+        Type:            [ SHT_NOBITS ]
+        Permissions:     [ SHF_ALLOC, SHF_WRITE ]
+        LinkerScript:    '*(COMMON )'
+        Offset:          0x00000000000002E4
+        Size:            0x0000000000000004
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          gUserFlags
+            Type:            [ STT_OBJECT ]
+            Scope:           0
+            Size:            0x00000004
+            Value:           0x0000000000001574
+  - Name:            __bss_end
+    Value:           0x0000000000001578
+    Text:            '.( 0x1578 )'
+  - Name:            .
+    Value:           0x0000000000001580
+    Text:            'ALIGN( .( 0x1578 ), 16( 0x10 ) )'
+  - Name:            _end
+    Value:           0x0000000000001580
+    Text:            '.( 0x1580 )'
+  - Name:            end
+    Value:           0x0000000000001580
+    Text:            '.( 0x1580 )'
+  - Name:            __dram_size
+    Value:           0x0000000000000580
+    Text:            '.( 0x1580 ) - DRAM_START_ADDR( 0x1000 )'
+  - Name:            ASSERT
+    Value:           0x0000000000000001
+    Text:            'ASSERT( __dram_size( 0x580 ) < DRAM_SIZE( 0xe00 ) )(DRAM exceeded max size)'
+  - Name:            .comment
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_MERGE, SHF_STRINGS ]
+    Address:         0x0000000000000000
+    Offset:          0x0000000000003290
+    Size:            0x0000000000000067
+    Contents:        
+  - Name:            .debug
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [  ]
+    Address:         0x0000000000000000
+    Offset:          0x00000000000032F7
+    Size:            0x0000000000000000
+    Contents:        
+  - Name:            .line
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [  ]
+    Address:         0x0000000000000000
+    Offset:          0x00000000000032F7
+    Size:            0x0000000000000000
+    Contents:        
+  - Name:            .debug_srcinfo
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [  ]
+    Address:         0x0000000000000000
+    Offset:          0x00000000000032F7
+    Size:            0x0000000000000000
+    Contents:        
+  - Name:            .debug_sfnames
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [  ]
+    Address:         0x0000000000000000
+    Offset:          0x00000000000032F7
+    Size:            0x0000000000000000
+    Contents:        
+  - Name:            .debug_aranges
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [  ]
+    Address:         0x0000000000000000
+    Offset:          0x00000000000032F7
+    Size:            0x0000000000000000
+    Contents:        
+  - Name:            .debug_pubnames
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [  ]
+    Address:         0x0000000000000000
+    Offset:          0x00000000000032F7
+    Size:            0x00000000000009B4
+    Contents:        
+  - Name:            .debug_info
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [  ]
+    Address:         0x0000000000000000
+    Offset:          0x0000000000003CAB
+    Size:            0x00000000000029ED
+    Contents:        
+      - Name:            .debug_info
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_info .gnu.linkonce.wi.* )'
+        Offset:          0x0000000000000000
+        Size:            0x000000000000069B
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_info
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000000
+      - Name:            .debug_info
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_info .gnu.linkonce.wi.* )'
+        Offset:          0x000000000000069B
+        Size:            0x000000000000004F
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/debug_logging.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_info
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x000000000000069B
+      - Name:            .debug_info
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_info .gnu.linkonce.wi.* )'
+        Offset:          0x00000000000006EA
+        Size:            0x000000000000041C
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_info
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000006EA
+      - Name:            .debug_info
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_info .gnu.linkonce.wi.* )'
+        Offset:          0x0000000000000B06
+        Size:            0x000000000000019D
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/fifo.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_info
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000B06
+      - Name:            .debug_info
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_info .gnu.linkonce.wi.* )'
+        Offset:          0x0000000000000CA3
+        Size:            0x00000000000004A1
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/interrupts.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_info
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000CA3
+      - Name:            .debug_info
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_info .gnu.linkonce.wi.* )'
+        Offset:          0x0000000000001144
+        Size:            0x00000000000004DC
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_info
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000001144
+      - Name:            .debug_info
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_info .gnu.linkonce.wi.* )'
+        Offset:          0x0000000000001620
+        Size:            0x00000000000002A3
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/main.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_info
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000001620
+      - Name:            .debug_info
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_info .gnu.linkonce.wi.* )'
+        Offset:          0x00000000000018C3
+        Size:            0x000000000000054A
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_info
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000018C3
+      - Name:            .debug_info
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_info .gnu.linkonce.wi.* )'
+        Offset:          0x0000000000001E0D
+        Size:            0x000000000000078E
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_info
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000001E0D
+      - Name:            .debug_info
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_info .gnu.linkonce.wi.* )'
+        Offset:          0x000000000000259B
+        Size:            0x00000000000003DF
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_info
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x000000000000259B
+      - Name:            .debug_info
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_info .gnu.linkonce.wi.* )'
+        Offset:          0x000000000000297A
+        Size:            0x0000000000000073
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_smem.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_info
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x000000000000297A
+  - Name:            .debug_abbrev
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [  ]
+    Address:         0x0000000000000000
+    Offset:          0x0000000000006698
+    Size:            0x0000000000000D80
+    Contents:        
+      - Name:            .debug_abbrev
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_abbrev )'
+        Offset:          0x0000000000000000
+        Size:            0x00000000000001E2
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_abbrev
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000000
+      - Name:            .debug_abbrev
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_abbrev )'
+        Offset:          0x00000000000001E2
+        Size:            0x0000000000000040
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/debug_logging.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_abbrev
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000001E2
+      - Name:            .debug_abbrev
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_abbrev )'
+        Offset:          0x0000000000000222
+        Size:            0x00000000000001DB
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_abbrev
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000222
+      - Name:            .debug_abbrev
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_abbrev )'
+        Offset:          0x00000000000003FD
+        Size:            0x00000000000000B0
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/fifo.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_abbrev
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000003FD
+      - Name:            .debug_abbrev
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_abbrev )'
+        Offset:          0x00000000000004AD
+        Size:            0x0000000000000108
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/interrupts.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_abbrev
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000004AD
+      - Name:            .debug_abbrev
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_abbrev )'
+        Offset:          0x00000000000005B5
+        Size:            0x0000000000000129
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_abbrev
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000005B5
+      - Name:            .debug_abbrev
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_abbrev )'
+        Offset:          0x00000000000006DE
+        Size:            0x0000000000000142
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/main.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_abbrev
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000006DE
+      - Name:            .debug_abbrev
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_abbrev )'
+        Offset:          0x0000000000000820
+        Size:            0x0000000000000197
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_abbrev
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000820
+      - Name:            .debug_abbrev
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_abbrev )'
+        Offset:          0x00000000000009B7
+        Size:            0x000000000000020A
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_abbrev
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000009B7
+      - Name:            .debug_abbrev
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_abbrev )'
+        Offset:          0x0000000000000BC1
+        Size:            0x0000000000000167
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_abbrev
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000BC1
+      - Name:            .debug_abbrev
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_abbrev )'
+        Offset:          0x0000000000000D28
+        Size:            0x0000000000000058
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_smem.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_abbrev
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000D28
+  - Name:            .debug_line
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [  ]
+    Address:         0x0000000000000000
+    Offset:          0x0000000000007418
+    Size:            0x00000000000015EB
+    Contents:        
+      - Name:            .debug_line
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_line )'
+        Offset:          0x0000000000000000
+        Size:            0x0000000000000302
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_line
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000000
+      - Name:            .debug_line
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_line )'
+        Offset:          0x0000000000000302
+        Size:            0x0000000000000071
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/debug_logging.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_line
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000302
+      - Name:            .debug_line
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_line )'
+        Offset:          0x0000000000000373
+        Size:            0x0000000000000249
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_line
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000373
+      - Name:            .debug_line
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_line )'
+        Offset:          0x00000000000005BC
+        Size:            0x00000000000001A2
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/fifo.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_line
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000005BC
+      - Name:            .debug_line
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_line )'
+        Offset:          0x000000000000075E
+        Size:            0x00000000000001AC
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/interrupts.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_line
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x000000000000075E
+      - Name:            .debug_line
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_line )'
+        Offset:          0x000000000000090A
+        Size:            0x00000000000001BF
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_line
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x000000000000090A
+      - Name:            .debug_line
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_line )'
+        Offset:          0x0000000000000AC9
+        Size:            0x000000000000015C
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/main.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_line
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000AC9
+      - Name:            .debug_line
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_line )'
+        Offset:          0x0000000000000C25
+        Size:            0x00000000000002C8
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_line
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000C25
+      - Name:            .debug_line
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_line )'
+        Offset:          0x0000000000000EED
+        Size:            0x00000000000003E1
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_line
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000EED
+      - Name:            .debug_line
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_line )'
+        Offset:          0x00000000000012CE
+        Size:            0x000000000000024B
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_line
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000012CE
+      - Name:            .debug_line
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_line )'
+        Offset:          0x0000000000001519
+        Size:            0x00000000000000D2
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_smem.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_line
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000001519
+  - Name:            .debug_frame
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [  ]
+    Address:         0x0000000000000000
+    Offset:          0x0000000000008A03
+    Size:            0x0000000000000470
+    Contents:        
+      - Name:            .debug_frame
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_frame )'
+        Offset:          0x0000000000000000
+        Size:            0x00000000000000A0
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          .debug_frame
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000000
+      - Name:            .debug_frame
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_frame )'
+        Offset:          0x00000000000000A0
+        Size:            0x0000000000000020
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/debug_logging.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          .debug_frame
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000000A0
+      - Name:            .debug_frame
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_frame )'
+        Offset:          0x00000000000000C0
+        Size:            0x00000000000000D0
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          .debug_frame
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000000C0
+      - Name:            .debug_frame
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_frame )'
+        Offset:          0x0000000000000190
+        Size:            0x0000000000000040
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/fifo.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          .debug_frame
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000190
+      - Name:            .debug_frame
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_frame )'
+        Offset:          0x00000000000001D0
+        Size:            0x0000000000000070
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/interrupts.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          .debug_frame
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000001D0
+      - Name:            .debug_frame
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_frame )'
+        Offset:          0x0000000000000240
+        Size:            0x0000000000000050
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          .debug_frame
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000240
+      - Name:            .debug_frame
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_frame )'
+        Offset:          0x0000000000000290
+        Size:            0x0000000000000030
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/main.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          .debug_frame
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000290
+      - Name:            .debug_frame
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_frame )'
+        Offset:          0x00000000000002C0
+        Size:            0x0000000000000080
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          .debug_frame
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000002C0
+      - Name:            .debug_frame
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_frame )'
+        Offset:          0x0000000000000340
+        Size:            0x0000000000000070
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          .debug_frame
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000340
+      - Name:            .debug_frame
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_frame )'
+        Offset:          0x00000000000003B0
+        Size:            0x00000000000000A0
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          .debug_frame
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000003B0
+      - Name:            .debug_frame
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_frame )'
+        Offset:          0x0000000000000450
+        Size:            0x0000000000000020
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_smem.o
+        Alignment:       4
+        Symbols:         
+          - Symbol:          .debug_frame
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000450
+  - Name:            .debug_str
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_MERGE, SHF_STRINGS ]
+    Address:         0x0000000000000000
+    Offset:          0x0000000000008E73
+    Size:            0x0000000000001A79
+    Contents:        
+      - Name:            .debug_str
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [ SHF_MERGE, SHF_STRINGS ]
+        LinkerScript:    '*(.debug_str )'
+        Offset:          0x0000000000000000
+        Size:            0x0000000000000040
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_str
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000000
+          - Symbol:          .debug_str
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000000
+          - Symbol:          .debug_str
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000000
+          - Symbol:          .debug_str
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000000
+          - Symbol:          .debug_str
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000000
+          - Symbol:          .debug_str
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000000
+          - Symbol:          .debug_str
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000000
+          - Symbol:          .debug_str
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000000
+          - Symbol:          .debug_str
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000000
+          - Symbol:          .debug_str
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000000
+          - Symbol:          .debug_str
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000000
+  - Name:            .debug_loc
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [  ]
+    Address:         0x0000000000000000
+    Offset:          0x000000000000A8EC
+    Size:            0x0000000000000A52
+    Contents:        
+      - Name:            .debug_loc
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_loc )'
+        Offset:          0x0000000000000000
+        Size:            0x00000000000000EB
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_loc
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000000
+      - Name:            .debug_loc
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_loc )'
+        Offset:          0x00000000000000EB
+        Size:            0x000000000000017C
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_loc
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000000EB
+      - Name:            .debug_loc
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_loc )'
+        Offset:          0x0000000000000267
+        Size:            0x0000000000000092
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/fifo.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_loc
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000267
+      - Name:            .debug_loc
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_loc )'
+        Offset:          0x00000000000002F9
+        Size:            0x0000000000000135
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/interrupts.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_loc
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000002F9
+      - Name:            .debug_loc
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_loc )'
+        Offset:          0x000000000000042E
+        Size:            0x000000000000007C
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_loc
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x000000000000042E
+      - Name:            .debug_loc
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_loc )'
+        Offset:          0x00000000000004AA
+        Size:            0x0000000000000019
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/main.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_loc
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000004AA
+      - Name:            .debug_loc
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_loc )'
+        Offset:          0x00000000000004C3
+        Size:            0x00000000000000C4
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_loc
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000004C3
+      - Name:            .debug_loc
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_loc )'
+        Offset:          0x0000000000000587
+        Size:            0x00000000000002BF
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_loc
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000587
+      - Name:            .debug_loc
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_loc )'
+        Offset:          0x0000000000000846
+        Size:            0x000000000000020C
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_loc
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000846
+  - Name:            .debug_macinfo
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [  ]
+    Address:         0x0000000000000000
+    Offset:          0x000000000000B33E
+    Size:            0x000000000000000B
+    Contents:        
+  - Name:            .debug_ranges
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [  ]
+    Address:         0x0000000000000000
+    Offset:          0x000000000000B349
+    Size:            0x0000000000000218
+    Contents:        
+      - Name:            .debug_ranges
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_ranges )'
+        Offset:          0x0000000000000000
+        Size:            0x0000000000000050
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_ranges
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000000
+      - Name:            .debug_ranges
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_ranges )'
+        Offset:          0x0000000000000050
+        Size:            0x0000000000000068
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_ranges
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000050
+      - Name:            .debug_ranges
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_ranges )'
+        Offset:          0x00000000000000B8
+        Size:            0x0000000000000020
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/fifo.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_ranges
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000000B8
+      - Name:            .debug_ranges
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_ranges )'
+        Offset:          0x00000000000000D8
+        Size:            0x0000000000000038
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/interrupts.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_ranges
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000000D8
+      - Name:            .debug_ranges
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_ranges )'
+        Offset:          0x0000000000000110
+        Size:            0x0000000000000028
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_ranges
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000110
+      - Name:            .debug_ranges
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_ranges )'
+        Offset:          0x0000000000000138
+        Size:            0x0000000000000018
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/main.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_ranges
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000138
+      - Name:            .debug_ranges
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_ranges )'
+        Offset:          0x0000000000000150
+        Size:            0x0000000000000040
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_ranges
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000150
+      - Name:            .debug_ranges
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_ranges )'
+        Offset:          0x0000000000000190
+        Size:            0x0000000000000038
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_ranges
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x0000000000000190
+      - Name:            .debug_ranges
+        Type:            [ SHT_PROGBITS ]
+        Permissions:     [  ]
+        LinkerScript:    '*(.debug_ranges )'
+        Offset:          0x00000000000001C8
+        Size:            0x0000000000000050
+        Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o
+        Alignment:       1
+        Symbols:         
+          - Symbol:          .debug_ranges
+            Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+            Scope:           2
+            Size:            0x00000000
+            Value:           0x00000000000001C8
+  - Name:            .debug_pubtypes
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [  ]
+    Address:         0x0000000000000000
+    Offset:          0x000000000000B561
+    Size:            0x00000000000008ED
+    Contents:        
+  - Name:            .note.GNU-stack
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [  ]
+    Address:         0x0000000000000000
+    Offset:          0x000000000000BE4E
+    Size:            0x0000000000000000
+    Contents:        
+  - Name:            .lisadesc
+    Type:            [ SHT_NOBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_WRITE ]
+    Address:         0x0000000000000000
+    Offset:          0x000000000000BE4E
+    Size:            0x0000000000000000
+    Contents:        
+  - Name:            .lisadescstr
+    Type:            [ SHT_NOBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_WRITE ]
+    Address:         0x0000000000000000
+    Offset:          0x000000000000BE4E
+    Size:            0x0000000000000000
+    Contents:        
+  - Name:            __unrecognized_start__
+    Value:           0x0000000000000000
+    Text:            '.( 0x0 )'
+  - Name:            .unrecognized
+    Type:            [ SHT_NOBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_WRITE ]
+    Address:         0x0000000000000000
+    Offset:          0x000000000000BE4E
+    Size:            0x0000000000000000
+    Contents:        
+  - Name:            __unrecognized_end__
+    Value:           0x0000000000000000
+    Text:            '.( 0x0 )'
+  - Name:            ASSERT
+    Value:           0x0000000000000001
+    Text:            'ASSERT( __unrecognized_end__( 0x0 ) == __unrecognized_start__( 0x0 ) )(Unrecognized sections - see linker script)'
+  - Name:            .shstrtab
+    Type:            [ SHT_PROGBITS, SHT_SYMTAB, SHT_STRTAB ]
+    Permissions:     [  ]
+    Address:         0x0000000000000000
+    Offset:          0x000000000000BE4E
+    Size:            0x00000000000000D9
+    Contents:        
+  - Name:            .symtab
+    Type:            [ SHT_SYMTAB ]
+    Permissions:     [  ]
+    Address:         0x0000000000000001
+    Offset:          0x000000000000BF28
+    Size:            0x0000000000000AC0
+    Contents:        
+  - Name:            .strtab
+    Type:            [ SHT_PROGBITS, SHT_SYMTAB, SHT_STRTAB ]
+    Permissions:     [  ]
+    Address:         0x0000000000000011
+    Offset:          0x000000000000C9E8
+    Size:            0x0000000000000950
+    Contents:        
+DiscardedSections: 
+  - Name:            .text
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x0000000000000000
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+    Alignment:       2
+  - Name:            .text.CPU_COMM_GetLastCmdParams
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x0000000000000006
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+    Alignment:       1
+    Symbols:         
+      - Symbol:          .text.CPU_COMM_GetLastCmdParams
+        Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+        Scope:           2
+        Size:            0x00000000
+        Value:           0x0000000000000000
+      - Symbol:          CPU_COMM_GetLastCmdParams
+        Type:            [ STT_FUNC ]
+        Scope:           0
+        Size:            0x00000006
+        Value:           0x0000000000000000
+  - Name:            .text
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x0000000000000000
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/debug_logging.o
+    Alignment:       2
+  - Name:            .text
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x0000000000000000
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+    Alignment:       2
+  - Name:            .text.DOORBELL_DisableInt
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x0000000000000016
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+    Alignment:       1
+    Symbols:         
+      - Symbol:          .text.DOORBELL_DisableInt
+        Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+        Scope:           2
+        Size:            0x00000000
+        Value:           0x0000000000000000
+      - Symbol:          DOORBELL_DisableInt
+        Type:            [ STT_FUNC ]
+        Scope:           0
+        Size:            0x00000016
+        Value:           0x0000000000000000
+  - Name:            .text.DOORBELL_EnableInt
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x000000000000002A
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+    Alignment:       1
+    Symbols:         
+      - Symbol:          .text.DOORBELL_EnableInt
+        Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+        Scope:           2
+        Size:            0x00000000
+        Value:           0x0000000000000000
+      - Symbol:          DOORBELL_EnableInt
+        Type:            [ STT_FUNC ]
+        Scope:           0
+        Size:            0x0000002A
+        Value:           0x0000000000000000
+  - Name:            .text.DOORBELL_GetValue
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x0000000000000012
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+    Alignment:       1
+    Symbols:         
+      - Symbol:          .text.DOORBELL_GetValue
+        Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+        Scope:           2
+        Size:            0x00000000
+        Value:           0x0000000000000000
+      - Symbol:          DOORBELL_GetValue
+        Type:            [ STT_FUNC ]
+        Scope:           0
+        Size:            0x00000012
+        Value:           0x0000000000000000
+  - Name:            .text.DOORBELL_SetValue
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x0000000000000012
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+    Alignment:       1
+    Symbols:         
+      - Symbol:          .text.DOORBELL_SetValue
+        Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+        Scope:           2
+        Size:            0x00000000
+        Value:           0x0000000000000000
+      - Symbol:          DOORBELL_SetValue
+        Type:            [ STT_FUNC ]
+        Scope:           0
+        Size:            0x00000012
+        Value:           0x0000000000000000
+  - Name:            .text.DOORBELL_EnableIntMask
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x0000000000000024
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+    Alignment:       1
+    Symbols:         
+      - Symbol:          .text.DOORBELL_EnableIntMask
+        Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+        Scope:           2
+        Size:            0x00000000
+        Value:           0x0000000000000000
+      - Symbol:          DOORBELL_EnableIntMask
+        Type:            [ STT_FUNC ]
+        Scope:           0
+        Size:            0x00000024
+        Value:           0x0000000000000000
+  - Name:            .text.DOORBELL_DisableIntMask
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x0000000000000018
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+    Alignment:       1
+    Symbols:         
+      - Symbol:          .text.DOORBELL_DisableIntMask
+        Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+        Scope:           2
+        Size:            0x00000000
+        Value:           0x0000000000000000
+      - Symbol:          DOORBELL_DisableIntMask
+        Type:            [ STT_FUNC ]
+        Scope:           0
+        Size:            0x00000018
+        Value:           0x0000000000000000
+  - Name:            .text
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x0000000000000000
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/fifo.o
+    Alignment:       2
+  - Name:            .text
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x0000000000000000
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/interrupts.o
+    Alignment:       2
+  - Name:            .text.NVIC_DisableIrqs
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x0000000000000010
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/interrupts.o
+    Alignment:       1
+    Symbols:         
+      - Symbol:          .text.NVIC_DisableIrqs
+        Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+        Scope:           2
+        Size:            0x00000000
+        Value:           0x0000000000000000
+      - Symbol:          NVIC_DisableIrqs
+        Type:            [ STT_FUNC ]
+        Scope:           0
+        Size:            0x00000010
+        Value:           0x0000000000000000
+  - Name:            .text.NVIC_ClearIrqs
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x0000000000000008
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/interrupts.o
+    Alignment:       1
+    Symbols:         
+      - Symbol:          .text.NVIC_ClearIrqs
+        Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+        Scope:           2
+        Size:            0x00000000
+        Value:           0x0000000000000000
+      - Symbol:          NVIC_ClearIrqs
+        Type:            [ STT_FUNC ]
+        Scope:           0
+        Size:            0x00000008
+        Value:           0x0000000000000000
+  - Name:            .text.ucIpaInt_Handler
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x0000000000000002
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/interrupts.o
+    Alignment:       1
+    Symbols:         
+      - Symbol:          .text.ucIpaInt_Handler
+        Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+        Scope:           2
+        Size:            0x00000000
+        Value:           0x0000000000000000
+      - Symbol:          ucIpaInt_Handler
+        Type:            [ STT_FUNC ]
+        Scope:           0
+        Size:            0x00000002
+        Value:           0x0000000000000000
+  - Name:            .text
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x0000000000000000
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+    Alignment:       2
+  - Name:            .text.ipa_query_pc_restore_rd_reg
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x000000000000000C
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+    Alignment:       1
+    Symbols:         
+      - Symbol:          .text.ipa_query_pc_restore_rd_reg
+        Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+        Scope:           2
+        Size:            0x00000000
+        Value:           0x0000000000000000
+      - Symbol:          ipa_query_pc_restore_rd_reg
+        Type:            [ STT_FUNC ]
+        Scope:           0
+        Size:            0x0000000C
+        Value:           0x0000000000000000
+  - Name:            .text.assert_hdl
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x000000000000005C
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+    Alignment:       1
+    Symbols:         
+      - Symbol:          .text.assert_hdl
+        Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+        Scope:           2
+        Size:            0x00000000
+        Value:           0x0000000000000000
+      - Symbol:          assert_hdl
+        Type:            [ STT_FUNC ]
+        Scope:           0
+        Size:            0x0000005C
+        Value:           0x0000000000000000
+  - Name:            .text
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x0000000000000000
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa_hwp_unit_test.o
+    Alignment:       2
+  - Name:            .text
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x0000000000000000
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/main.o
+    Alignment:       2
+  - Name:            .text
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x0000000000000000
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+    Alignment:       2
+  - Name:            .text
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x0000000000000000
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+    Alignment:       2
+  - Name:            .text
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x0000000000000000
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o
+    Alignment:       2
+  - Name:            .text.SERVICES_InitAddressConversion
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x0000000000000028
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o
+    Alignment:       1
+    Symbols:         
+      - Symbol:          .text.SERVICES_InitAddressConversion
+        Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+        Scope:           2
+        Size:            0x00000000
+        Value:           0x0000000000000000
+      - Symbol:          SERVICES_InitAddressConversion
+        Type:            [ STT_FUNC ]
+        Scope:           0
+        Size:            0x00000028
+        Value:           0x0000000000000000
+  - Name:            .text.SERVICES_GetDB
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x0000000000000010
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o
+    Alignment:       1
+    Symbols:         
+      - Symbol:          .text.SERVICES_GetDB
+        Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+        Scope:           2
+        Size:            0x00000000
+        Value:           0x0000000000000000
+      - Symbol:          SERVICES_GetDB
+        Type:            [ STT_FUNC ]
+        Scope:           0
+        Size:            0x00000010
+        Value:           0x0000000000000000
+  - Name:            .text.SERVICES_ConvertHostToDeivceAddress
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x000000000000003A
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o
+    Alignment:       1
+    Symbols:         
+      - Symbol:          .text.SERVICES_ConvertHostToDeivceAddress
+        Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+        Scope:           2
+        Size:            0x00000000
+        Value:           0x0000000000000000
+      - Symbol:          SERVICES_ConvertHostToDeivceAddress
+        Type:            [ STT_FUNC ]
+        Scope:           0
+        Size:            0x0000003A
+        Value:           0x0000000000000000
+  - Name:            .text.SERVICES_ConvertDeviceToHostAddress
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x0000000000000034
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o
+    Alignment:       1
+    Symbols:         
+      - Symbol:          .text.SERVICES_ConvertDeviceToHostAddress
+        Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+        Scope:           2
+        Size:            0x00000000
+        Value:           0x0000000000000000
+      - Symbol:          SERVICES_ConvertDeviceToHostAddress
+        Type:            [ STT_FUNC ]
+        Scope:           0
+        Size:            0x00000034
+        Value:           0x0000000000000000
+  - Name:            .text.MemWcopy
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x0000000000000018
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o
+    Alignment:       1
+    Symbols:         
+      - Symbol:          .text.MemWcopy
+        Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+        Scope:           2
+        Size:            0x00000000
+        Value:           0x0000000000000000
+      - Symbol:          MemWcopy
+        Type:            [ STT_FUNC ]
+        Scope:           0
+        Size:            0x00000018
+        Value:           0x0000000000000000
+  - Name:            .text.MemCmp
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x000000000000002C
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o
+    Alignment:       1
+    Symbols:         
+      - Symbol:          .text.MemCmp
+        Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+        Scope:           2
+        Size:            0x00000000
+        Value:           0x0000000000000000
+      - Symbol:          MemCmp
+        Type:            [ STT_FUNC ]
+        Scope:           0
+        Size:            0x0000002C
+        Value:           0x0000000000000000
+  - Name:            .bss.gServicesDb
+    Type:            [ SHT_NOBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_WRITE ]
+    Size:            0x0000000000000020
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o
+    Alignment:       8
+    Symbols:         
+      - Symbol:          gServicesDb
+        Type:            [ STT_OBJECT ]
+        Scope:           2
+        Size:            0x00000020
+        Value:           0x0000000000000000
+      - Symbol:          .bss.gServicesDb
+        Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+        Scope:           2
+        Size:            0x00000000
+        Value:           0x0000000000000000
+  - Name:            .text
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x0000000000000000
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_boot.o
+    Alignment:       2
+  - Name:            .text
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x0000000000000000
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+    Alignment:       2
+  - Name:            .text
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x0000000000000000
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_smem.o
+    Alignment:       2
+  - Name:            .text.iu_smem_register
+    Type:            [ SHT_PROGBITS ]
+    Permissions:     [ SHF_ALLOC, SHF_EXECINSTR ]
+    Size:            0x0000000000000002
+    Origin:          /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_smem.o
+    Alignment:       1
+    Symbols:         
+      - Symbol:          .text.iu_smem_register
+        Type:            [ STT_OBJECT, STT_FUNC, STT_SECT ]
+        Scope:           2
+        Size:            0x00000000
+        Value:           0x0000000000000000
+      - Symbol:          iu_smem_register
+        Type:            [ STT_FUNC ]
+        Scope:           0
+        Size:            0x00000002
+        Value:           0x0000000000000000
+LoadRegions:     
+  - Name:            TEXT
+    Type:            [ PT_LOAD ]
+    Permissions:     [ READ, EXECUTE ]
+    FileOffset:      0x0000000000001000
+    VirtualAddress:  0x0000000000000000
+    PhysicalAddress: 0x0000000000000000
+    FileSize:        0x0000000000001030
+    MemorySize:      0x0000000000001030
+    Alignment:       4096
+    Sections:        
+      - .vectors
+      - .boot
+      - .text
+      - .rodata
+  - Name:            DATA
+    Type:            [ PT_LOAD ]
+    Permissions:     [ READ, WRITE ]
+    FileOffset:      0x0000000000002030
+    VirtualAddress:  0x0000000000001030
+    PhysicalAddress: 0x0000000000001030
+    FileSize:        0x0000000000000068
+    MemorySize:      0x0000000000000068
+    Alignment:       4096
+    Sections:        
+      - .data
+  - Name:            STACK
+    Type:            [ PT_LOAD ]
+    Permissions:     [ READ, WRITE ]
+    FileOffset:      0x0000000000002098
+    VirtualAddress:  0x0000000000001098
+    PhysicalAddress: 0x0000000000001098
+    FileSize:        0x0000000000000000
+    MemorySize:      0x00000000000001F8
+    Alignment:       4096
+    Sections:        
+      - .stack
+  - Name:            BSS
+    Type:            [ PT_LOAD ]
+    Permissions:     [ READ, WRITE ]
+    FileOffset:      0x0000000000003290
+    VirtualAddress:  0x0000000000001290
+    PhysicalAddress: 0x0000000000001290
+    FileSize:        0x0000000000000000
+    MemorySize:      0x00000000000002E8
+    Alignment:       4096
+    Sections:        
+      - .bss
+CrossReference:  
+  - Symbol:          CPU_COMM_GetLastCmdParams
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+  - Symbol:          CPU_COMM_Init
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/main.o
+  - Symbol:          CPU_COMM_ProcessCommand
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+  - Symbol:          CPU_COMM_ProcessNotification
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+  - Symbol:          CPU_COMM_SRAM_Init
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/main.o
+  - Symbol:          CPU_COMM_SetUcState
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+  - Symbol:          CPU_COMM_WriteEvent
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/debug_logging.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+  - Symbol:          CPU_COMM_WriteResponse
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/main.o
+  - Symbol:          DEBUG_SW_BREAK
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+  - Symbol:          DEBUG_SendDbgEvent
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/debug_logging.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/main.o
+  - Symbol:          DOORBELL_DisableInt
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+  - Symbol:          DOORBELL_DisableIntMask
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+  - Symbol:          DOORBELL_EnableInt
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+  - Symbol:          DOORBELL_EnableIntMask
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+  - Symbol:          DOORBELL_GetValue
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+  - Symbol:          DOORBELL_Init
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/main.o
+  - Symbol:          DOORBELL_SetValue
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+  - Symbol:          IPA_Init
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/main.o
+  - Symbol:          MemClear
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/main.o
+  - Symbol:          MemCmp
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o
+  - Symbol:          MemWcopy
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o
+  - Symbol:          NOTIF_HandleSystemError
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+  - Symbol:          NOTIF_Init
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/main.o
+  - Symbol:          NOTIF_Process
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/main.o
+  - Symbol:          NOTIF_Push
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+  - Symbol:          NOTIF_Wait
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/main.o
+  - Symbol:          NVIC_ClearIrq
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/interrupts.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+  - Symbol:          NVIC_ClearIrqs
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/interrupts.o
+  - Symbol:          NVIC_DisableIrq
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/interrupts.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+  - Symbol:          NVIC_DisableIrqs
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/interrupts.o
+  - Symbol:          NVIC_EnableIrq
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/interrupts.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+  - Symbol:          QMB_Init
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/main.o
+  - Symbol:          QMB_ProcessNotification
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+  - Symbol:          QMB_TransferBlocking
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+  - Symbol:          SERVICES_ConvertDeviceToHostAddress
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o
+  - Symbol:          SERVICES_ConvertHostToDeivceAddress
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o
+  - Symbol:          SERVICES_GetDB
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o
+  - Symbol:          SERVICES_InitAddressConversion
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o
+  - Symbol:          SERVICES_RoundRobinArbiter
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+  - Symbol:          __bss_end
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_boot.o
+  - Symbol:          __bss_start
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_boot.o
+  - Symbol:          __iu_memset_aligned
+    ReferencedBy:    
+      - '/pkg/qct/software/iu/releases/tools/1.1//Tools/target/iu/lib/v600/libiu.a(memset.S.o)'
+  - Symbol:          __iu_memset_words
+    ReferencedBy:    
+      - '/pkg/qct/software/iu/releases/tools/1.1//Tools/target/iu/lib/v600/libiu.a(memset.S.o)'
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_boot.o
+  - Symbol:          _boot
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_boot.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _irq_1
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _irq_10
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _irq_11
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _irq_12
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _irq_13
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_custom_vectors.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _irq_14
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_custom_vectors.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _irq_15
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_custom_vectors.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _irq_16
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_custom_vectors.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _irq_17
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_custom_vectors.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _irq_18
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_custom_vectors.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _irq_19
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_custom_vectors.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _irq_2
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_custom_vectors.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _irq_20
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_custom_vectors.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _irq_21
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _irq_22
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _irq_23
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _irq_24
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _irq_25
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _irq_26
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _irq_27
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _irq_28
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _irq_29
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _irq_3
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _irq_30
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _irq_31
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _irq_4
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _irq_5
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_custom_vectors.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _irq_6
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_custom_vectors.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _irq_7
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_custom_vectors.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _irq_8
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _irq_9
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _iu_debug_scratch
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_debug.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+  - Symbol:          _reset
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          _reset_stack_ptr
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_boot.o
+  - Symbol:          _stack
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_boot.o
+  - Symbol:          _vector_table
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_boot.o
+  - Symbol:          assert_ex
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+  - Symbol:          assert_hdl
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+  - Symbol:          debug_bus_val
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+  - Symbol:          debug_qmb
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+  - Symbol:          fifo_init
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/fifo.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+  - Symbol:          fifo_pop_element
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/fifo.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+  - Symbol:          fifo_push_element
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/fifo.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+  - Symbol:          gCompileDate
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+  - Symbol:          gCompileTime
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+  - Symbol:          gCpuCommDb
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+  - Symbol:          gDoorbellDb
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+  - Symbol:          gIPAuCErrorCode
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+  - Symbol:          gIpaSramEventOpcode_Addr
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/main.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_error.o
+  - Symbol:          gQmbDb
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+  - Symbol:          gReqdUCVmid
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+  - Symbol:          gSharedAddress_CMD12
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+  - Symbol:          gUserFlags
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o
+  - Symbol:          gVmidmtReadOut
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+  - Symbol:          initCode
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/main.o
+  - Symbol:          ipa0Int_Handler
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_custom_vectors.o
+  - Symbol:          ipa3Int_Handler
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_custom_vectors.o
+  - Symbol:          ipa_power_collapse_marker
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/main.o
+  - Symbol:          ipa_query_pc_restore_rd_reg
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+  - Symbol:          ipa_state_chk
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+  - Symbol:          ipa_state_rx_active
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+  - Symbol:          ipa_state_tx0
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+  - Symbol:          iu_core_regs
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_debug.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_error.o
+  - Symbol:          iu_core_wait
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_wait.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+  - Symbol:          iu_debug
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_debug.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_error.o
+  - Symbol:          iu_debug_info
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+  - Symbol:          iu_exception
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_error.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_vectors.o
+  - Symbol:          iu_smem_register
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_smem.o
+  - Symbol:          main
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/main.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_boot.o
+  - Symbol:          memset
+    ReferencedBy:    
+      - '/pkg/qct/software/iu/releases/tools/1.1//Tools/target/iu/lib/v600/libiu.a(memset.S.o)'
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/cpu_comm.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o
+  - Symbol:          notif_q
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+  - Symbol:          notif_q_data
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+  - Symbol:          num_pc_restore
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+  - Symbol:          num_pc_start
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+  - Symbol:          pDate
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+  - Symbol:          pTime
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/notif_mgr.o
+  - Symbol:          pc_cookie
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+  - Symbol:          ppb_pc_restore_rd
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+  - Symbol:          qmbReadInt_Handler
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_custom_vectors.o
+  - Symbol:          qmbWriteInt_Handler
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_custom_vectors.o
+  - Symbol:          reg_read_check_cookie
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/ipa.o
+  - Symbol:          uCBusySpin
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/services.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/qmb.o
+  - Symbol:          ucIpaInt_Handler
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/interrupts.o
+  - Symbol:          ucMailboxInt_Handler
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_custom_vectors.o
+  - Symbol:          ucMailbox_0_Int_Handler
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_custom_vectors.o
+  - Symbol:          ucMailbox_1_Int_Handler
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_custom_vectors.o
+  - Symbol:          ucMailbox_1_Int_Handler_entered
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+  - Symbol:          ucMailbox_2_Int_Handler
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_custom_vectors.o
+  - Symbol:          ucMailbox_3_Int_Handler
+    ReferencedBy:    
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/doorbell.o
+      - /local/mnt/workspace/Anurag/uC/Nicobar/cr2451654/nicobar/ipa/obj/iu_custom_vectors.o
+...

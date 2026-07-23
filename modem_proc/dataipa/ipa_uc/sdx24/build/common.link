@@ -1,0 +1,117 @@
+/* Common linker script */
+
+ENTRY(_reset)
+
+PHDRS
+{
+  TEXT     PT_LOAD;
+  DATA     PT_LOAD;
+  STACK    PT_LOAD;
+  BSS      PT_LOAD;
+}
+
+SECTIONS
+{
+  /* 0xFEF0FEF0 - r_trap 0xF */
+
+  . = 0;
+
+  .vectors : { 
+    KEEP(*(.vectors*));
+    . = ALIGN(16);
+  } :TEXT =0xFEF0FEF0
+
+  .boot : { 
+    *(.boot*) 
+    . += 16;
+    . = ALIGN(16);
+  } :TEXT = 0xFEF0FEF0
+
+  .text : { 
+    *(.text*) 
+    KEEP(*(.keep_text))
+    /* Prefetch goes 128b past last instruction, leave padding */
+    . += 16;
+    . = ALIGN(16);
+  } :TEXT =0xFEF0FEF0
+
+
+  /* XXX Make sure we pad with non-VU instructions in all sections */
+
+  . = ALIGN(16);
+  _etext = .;
+  PROVIDE(etext = .);
+
+  __iram_size = .;
+  ASSERT(__iram_size < IRAM_SIZE, "IRAM exceeded max size")
+
+  . = DRAM_START_ADDR;
+
+  .rodata : { 
+    *(.rodata*) 
+  } :TEXT
+
+  .data : { 
+    *(.data*) 
+    KEEP(*(.keep_data))
+  } :DATA
+
+
+  . = ALIGN(8);
+  .stack : {
+    __stack_start = .;
+    _stack = .;
+      . += STACK_SIZE;
+      . = ALIGN(8);
+  } :STACK
+  . = ALIGN(8);
+  __stack_end = .;
+  _reset_stack_ptr = .;
+
+  _edata = .;
+  PROVIDE(edata = .);
+
+  .bss :
+  { 
+    __bss_start = .;
+    *(.bss*)
+    *(COMMON)
+  } :BSS
+  __bss_end = .;
+
+  . = ALIGN(16);
+  _end = .;
+  PROVIDE(end = .);
+
+  __dram_size = . - DRAM_START_ADDR;
+  ASSERT(__dram_size < DRAM_SIZE, "DRAM exceeded max size")
+
+  /* Debug sections */
+  .comment        0 : { *(.comment) }
+  .debug          0 : { *(.debug) }
+  .line           0 : { *(.line) }
+  .debug_srcinfo  0 : { *(.debug_srcinfo) }
+  .debug_sfnames  0 : { *(.debug_sfnames) }
+  .debug_aranges  0 : { *(.debug_aranges) }
+  .debug_pubnames 0 : { *(.debug_pubnames) }
+  .debug_info     0 : { *(.debug_info .gnu.linkonce.wi.*) }
+  .debug_abbrev   0 : { *(.debug_abbrev) }
+  .debug_line     0 : { *(.debug_line) }
+  .debug_frame    0 : { *(.debug_frame) }
+  .debug_str      0 : { *(.debug_str) }
+  .debug_loc      0 : { *(.debug_loc) }
+  .debug_macinfo  0 : { *(.debug_macinfo) }
+  .debug_ranges   0 : { *(.debug_ranges) }
+  .debug_pubtypes 0 : { *(.debug_pubtypes) }
+  .note.GNU-stack 0 : { *(.note.GNU-stack) }
+  .lisadesc       0 : { *(.lisadesc) }
+  .lisadescstr    0 : { *(.lisadescstr) }
+
+  /* Group all remaining sections here, and generate an error if there are any. */
+  __unrecognized_start__ = . ;
+  .unrecognized : { *(*) }
+  __unrecognized_end__ = . ;
+  ASSERT(__unrecognized_end__ == __unrecognized_start__ , "Unrecognized sections - see linker script")
+
+}
+

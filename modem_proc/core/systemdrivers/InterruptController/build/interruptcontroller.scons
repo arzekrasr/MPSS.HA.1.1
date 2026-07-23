@@ -1,0 +1,130 @@
+#===============================================================================
+#                    Copyright 2009-2015 Qualcomm Technologies Incorporated.
+#                           All Rights Reserved.
+#                      Qualcomm Confidential and Proprietary
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/systemdrivers/InterruptController/build/interruptcontroller.scons#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#
+#===============================================================================
+# DAL InterruptController Lib
+#-------------------------------------------------------------------------------
+Import('env')
+env = env.Clone()
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "${BUILD_ROOT}/core/systemdrivers/InterruptController"
+SRCPATHSCRIPTS = env['BUILD_ROOT']+'/core/systemdrivers/InterruptController/scripts'
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0) 
+
+#-------------------------------------------------------------------------------
+# Source Code
+#-------------------------------------------------------------------------------
+if (('USES_AUDIO_PD' in env) or ('USES_AUDIO_IMG' in env) or ('USES_WLAN_PD' in env)):
+  env.PublishPrivateApi('DAL_INTERRUPTCONTROLLER', [
+   "${INC_ROOT}/core/api/kernel/libstd/stringl",
+   "${INC_ROOT}/core/api/kernel/qurt",
+   "${INC_ROOT}/core/systemdrivers/InterruptController/src",
+   "${INC_ROOT}/core/systemdrivers/InterruptController/inc",
+   "${INC_ROOT}/core/systemdrivers/InterruptController/src/qurt/user",
+   "${INC_ROOT}/core/power/mpm/inc/dal",
+  ])
+else:
+  env.PublishPrivateApi('DAL_INTERRUPTCONTROLLER', [
+   "${INC_ROOT}/core/api/kernel/libstd/stringl",
+   "${INC_ROOT}/core/api/kernel/qurt",
+   "${INC_ROOT}/core/systemdrivers/InterruptController/src",
+   "${INC_ROOT}/core/systemdrivers/InterruptController/inc",
+   "${INC_ROOT}/core/systemdrivers/InterruptController/src/qurt/kernel",
+   "${INC_ROOT}/core/systemdrivers/InterruptController/src/qurt/kernel/uimage",
+   "${INC_ROOT}/core/power/mpm/inc/dal",
+  ])
+
+if env.has_key('QDSP6_PROC'):
+   env.Replace(SRC_DIR='qurt')
+   env.Append(CPPDEFINES = ["DALINTERRUPT_LOG"])
+   env.Append(CPPDEFINES = ["INTERRUPT_LOG_ENTRIES=2048"])
+   env.Append(CPPPATH = [
+      "${INC_ROOT}/core/api/kernel/qurt",
+    ])
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_API = [
+   'DAL',
+   'SERVICES',
+   'SYSTEMDRIVERS',
+   'INTERRUPTCONTROLLER_DEVCFG_INTERFACE',
+   'DEBUGTOOLS',
+   'MPROC',
+   'POWER',
+   # needs to be last also contains wrong comdef.h      
+   'KERNEL',   
+   'POWER_MPM',
+]
+
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_API)
+
+
+#-------------------------------------------------------------------------------
+# Source Code
+#-------------------------------------------------------------------------------
+DALINT_CNTRL_KERNEL_SOURCES = [
+   '${BUILDPATH}/src/DALInterruptControllerInfo.c',
+   '${BUILDPATH}/src/qurt/kernel/DALInterruptControllerFwk.c',
+   '${BUILDPATH}/src/qurt/kernel/DALInterruptController.c',
+   '${BUILDPATH}/src/utils/DALInterruptController_utils.c'
+]
+
+DALINT_CNTRL_USER_SOURCES = [
+   '${BUILDPATH}/src/DALInterruptControllerInfo.c',
+   '${BUILDPATH}/src/qurt/user/DALInterruptControllerUserFwk.c',
+   '${BUILDPATH}/src/qurt/user/DALInterruptControllerUser.c',
+   '${BUILDPATH}/src/utils/DALInterruptController_utils.c'
+]
+
+env.AddLibrary(['CORE_USER_PD'], '${BUILDPATH}/DALInterruptController/user', DALINT_CNTRL_USER_SOURCES)
+#env.AddLibrary(['CBSP_QDSP6_SW_IMAGE'], '${BUILDPATH}/DALInterruptController/kernel', DALINT_CNTRL_KERNEL_SOURCES)
+env.AddLibrary(['CBSP_QDSP6_SW_IMAGE'], '${BUILDPATH}/DALInterruptController/kernel', DALINT_CNTRL_KERNEL_SOURCES)
+
+#if 'USES_ISLAND_FEATURE' in env:
+INTERRUPT_UIMAGE = [
+  '${BUILDPATH}/src/qurt/kernel/uimage/uInterruptController.c',
+]
+INTERRUPT_ISLAND_UIMAGE = [
+  '${BUILDPATH}/src/qurt/kernel/uimage/uInterruptControllerIsland.c',
+]  
+uint_island_lib = env.AddLibrary(['CBSP_QDSP6_SW_IMAGE', 'CORE_USER_PD'],
+                                   '${BUILDPATH}/InterruptController/kernel/uimage/uintkernelIsland',
+                                   INTERRUPT_ISLAND_UIMAGE)
+if 'USES_ISLAND' in env:                                   
+  env.AddIslandLibrary(['CBSP_QDSP6_SW_IMAGE', 'CORE_USER_PD'], uint_island_lib)
+env.AddLibrary(['CBSP_QDSP6_SW_IMAGE', 'CORE_USER_PD'],
+               '${BUILDPATH}/InterruptController/kernel/uimage/uintkernel',
+               INTERRUPT_UIMAGE)
+#else:
+#  INTERRUPT_UIMAGE = [
+#    '${BUILDPATH}/src/qurt/kernel/uimage/uInterruptControllerStub.c'
+#  ]
+#  env.AddLibrary(['CBSP_QDSP6_SW_IMAGE', 'CORE_USER_PD'],
+#                 '${BUILDPATH}/InterruptController/kernel/uimage/uintkernel',
+#                 INTERRUPT_UIMAGE)
+
+
+try:
+  if env['IMAGE_NAME'] in ['MODEM_PROC','MBA']:
+  	env.AddCMMScripts ('MPSS', [SRCPATHSCRIPTS], { 'InterruptController.cmm' : ' Interrupt Controller', 'InterruptLog.cmm' : ' Interrupt Log' }, 'DAL')
+  elif env['IMAGE_NAME'] in ['ADSP_PROC']:
+    env.AddCMMScripts ('ADSP', [SRCPATHSCRIPTS], { 'InterruptController.cmm' : ' Interrupt Controller', 'InterruptLog.cmm' : ' Interrupt Log' }, 'DAL')
+  elif env['IMAGE_NAME'] in ['WCNSS_PROC']:
+  	env.AddCMMScripts ('WCNSS', [SRCPATHSCRIPTS], { 'InterruptController.cmm' : ' Interrupt Controller', 'InterruptLog.cmm' : ' Interrupt Log' }, 'DAL')
+except:
+  pass
+

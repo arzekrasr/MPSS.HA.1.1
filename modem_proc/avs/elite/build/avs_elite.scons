@@ -1,0 +1,20 @@
+#===============================================================================
+# AVS (AU Level)
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2018, 2022 Qualcomm Technologies, Inc.
+# All Rights Reserved.
+# Qualcomm Technologies, Inc. Confidential and Proprietary.
+#===============================================================================
+Import('env')
+
+if "USES_AUDIO_GPR" in env:
+	print("skipping for elite")
+	Return()
+else:
+	if 'USES_NO_VS_AGENT' in env:
+		env.PrintInfo("Returning from avs")
+		Return()
+	env.LoadSoftwareUnits()

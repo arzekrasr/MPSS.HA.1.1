@@ -1,0 +1,58 @@
+#===============================================================================
+#
+# GENERAL DESCRIPTION
+#    Build script for DAL QDSS-STM Library.
+#
+# Copyright (c) 2009-2010,2015 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //source/qcom/qct/core/debugtools/sandbox/users/prasads/qdss/hal/stm/build/stmhal.scons#2 $
+
+Import('env')
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "../src"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Publish Private APIs
+#-------------------------------------------------------------------------------
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_APIS = [
+   'DEBUGTRACE',
+   'SERVICES',
+   'HAL',
+   'DAL',
+   'SYSTEMDRIVERS',
+   'POWER',
+   'KERNEL'
+]
+
+env.RequirePublicApi(CBSP_APIS)
+env.RequireRestrictedApi(CBSP_APIS)
+env.RequireProtectedApi(['DEBUGTRACE'])
+
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+STM_DAL_SRC = [
+   '${BUILDPATH}/common/DalSTMCfg.c',
+   '${BUILDPATH}/common/DalSTMTrace.c'
+   ]
+
+env.AddLibrary(['RPM_IMAGE','MODEM_IMAGE','QDSP6_SW_IMAGE','CBSP_QDSP6_SW_IMAGE','CORE_QDSP6_WLAN_PD','CORE_WLAN_MPSS_USER','CORE_GSS','CORE_QDSP6_AUDIO_PD','CORE_MODEM','CORE_QDSP6_WLAN_PD','CORE_WLAN_MPSS_USER'],
+   '${BUILDPATH}/stm_dal',STM_DAL_SRC)
+
+
+
+
+

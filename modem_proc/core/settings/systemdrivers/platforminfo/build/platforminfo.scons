@@ -1,0 +1,35 @@
+#=============================================================================
+# PLATFORMINFO Settings
+#
+# Target:    All
+# Processor: All
+#
+#=============================================================================
+# $Header: //components/rel/core.mpss/10.0/settings/systemdrivers/platforminfo/build/platforminfo.scons#2 $
+#=============================================================================
+#               Copyright 2017 QUALCOMM Technologies, Incorporated.
+#                           All Rights Reserved.
+#                         QUALCOMM Proprietary/GTDR
+#=============================================================================
+
+import os
+
+Import('env')
+
+#-----------------------------------------------------------------------------
+# Define paths
+#-----------------------------------------------------------------------------
+
+SRCPATH = "../config"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# DEVCFG 
+#-------------------------------------------------------------------------------
+
+if 'USES_DEVCFG' in env:
+  env.AddDevCfgInfo(['DAL_DEVCFG_IMG'],
+   {
+     'soc_xml' : env.FindFiles(['*'], SRCPATH)
+  })

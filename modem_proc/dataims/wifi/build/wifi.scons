@@ -1,0 +1,40 @@
+#===============================================================================
+#
+# wifi Scons
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2010 - 2018 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/dataims.mpss/5.5/wifi/build/wifi.scons#1 $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+#===============================================================================
+Import('env')
+
+env.Append(CCFLAGS = ' -fno-common ')
+
+if 'USES_IMS_WIFI' not in env:
+		Return()
+	
+if 'USES_IMS_RCS' not in env:
+	Return()
+	
+env = env.Clone()
+#env.Replace(HEXAGONCC_OPT = "${HEXAGON_OPT_2}")
+
+#-------------------------------------------------------------------------------
+# Continue loading software units
+#-------------------------------------------------------------------------------
+env.LoadSoftwareUnits()

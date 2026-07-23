@@ -1,0 +1,52 @@
+#===============================================================================
+#
+# GENERAL DESCRIPTION
+#    Build script for HAL QDSS-TPDA Library.
+#
+# Copyright (c) 2015 QUALCOMM Technolgies Inc.
+# All rights reserved.
+# Qualcomm Confidential and Proprietary
+#
+#-------------------------------------------------------------------------------
+#
+# $Header: //components/rel/core.mpss/10.0/debugtrace/tpda/dal/build/tpdadal.scons#1 $
+#
+
+Import('env')
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "../src"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_APIS = [
+   'DEBUGTRACE',
+   'SERVICES',
+   'HAL',
+   'DAL',
+   'SYSTEMDRIVERS',
+   'KERNEL'
+]
+
+
+env.RequirePublicApi(CBSP_APIS)
+env.RequireRestrictedApi(CBSP_APIS)
+env.RequireProtectedApi(['DEBUGTRACE'])
+
+
+
+TPDA_DAL_SRC=['${BUILDPATH}/DalTPDA.c']
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+env.AddLibrary(['APPS_PROC','CORE_MODEM','CORE_MODEM','CORE_QDSP6_WLAN_PD','CORE_WLAN_MPSS_USER'],
+   '${BUILDPATH}/tpdm_dal',TPDA_DAL_SRC)
+
+

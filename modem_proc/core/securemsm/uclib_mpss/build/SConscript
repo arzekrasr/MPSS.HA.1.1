@@ -1,0 +1,32 @@
+#===============================================================================
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2020 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary
+#
+#-------------------------------------------------------------------------------
+
+Import('env')
+env = env.Clone()
+
+#-------------------------------------------------------------------------------
+# Load sub scripts
+#-------------------------------------------------------------------------------
+env.LoadSoftwareUnits()
+
+RCINIT_IMG = ['CORE_MODEM', 'CORE_QDSP6_SW']
+
+if 'USES_CORESLEEP_TOOL' in env:
+    xml_file = env['BUILD_ROOT'] + '/core/securemsm/uclib_mpss/mpss/legacy/ce/src/lpr_crypto_nav_bcr_hm.xml'
+    env.AddCoreSleepLPR('CBSP_QDSP6_SW_IMAGE', {'sleep_lpr_xml' : [xml_file]})
+
+if 'USES_RCINIT' in env:
+    env.AddRCInitFunc( RCINIT_IMG,
+    {
+      'sequence_group'             : 'RCINIT_GROUP_1',                       # required
+      'init_name'                  : 'crypto_sleep_init',                    # required
+      'init_function'              : 'CeELBamSleepinit',                     # opt
+     })

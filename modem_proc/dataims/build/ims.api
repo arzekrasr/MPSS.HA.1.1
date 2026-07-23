@@ -1,0 +1,235 @@
+#===============================================================================
+#
+# Core APIs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2009 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/dataims.mpss/5.5/build/ims.api#1 $
+#  $DateTime: 2021/06/30 03:57:39 $
+#  $Author: pwbldsvc $
+#  $Change: 31576690 $
+#                      EDIT HISTORY FOR FILE
+#                      
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#  
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 14-Mar-2014  Prashanth M E     Publishing Public APIs to external modules - 'IMSPUBLIC'
+# -----------------------------------------------------------------------------
+# 03-Apr-2014  Prashanth M E     Updating Public APIs - 'IMSPUBLIC'
+#
+#===============================================================================
+Import('env')
+
+# ------------------------------------------------------------------------------
+# Update IMS ROOT with COMPONENT ROOT
+#-------------------------------------------------------------------------------
+env.Replace(IMS_ROOT = env.subst("${COMPONENT_ROOT}"))
+
+# set GLOBAL_DATAMODEM_ROOT so it can be used by other components
+env.SetGlobalVar('GLOBAL_DATAIMS_ROOT', '${IMS_ROOT}')
+
+# ------------------------------------------------------------------------------
+# Debug
+#-------------------------------------------------------------------------------
+env.PrintDebugInfo('any', "Current Component Path: " + '${COMPONENT_ROOT}')
+env.PrintDebugInfo('any', "Current IMS Component Path: " + '${IMS_ROOT}')
+
+# ------------------------------------------------------------------------------
+# Publish API Paths
+#-------------------------------------------------------------------------------
+image_env = env.get('IMAGE_ENV')
+if image_env:
+    # IMAGE_ENV will not be found when doing --listapis, so don't crash if it
+    # isn't present
+    if 'IMS_GLOBALS' not in image_env:
+        image_env.Replace(IMS_GLOBALS = dict())
+    ims_globals = image_env.get('IMS_GLOBALS')
+    ims_globals['IMS_ROOT'] = env.get('IMS_ROOT')
+
+#Start public VIOLATIONS
+# env.PublishRestrictedApi('IMS_VIOLATIONS',[
+#     '${INC_ROOT}/apr/osal/inc',
+#     '${INC_ROOT}/apr/utils/inc',
+#     ])
+
+env.PublishRestrictedApi('IMS_DPL', [ 
+])
+
+env.PublishRestrictedApi('IMS_FRAMEWORK', [ 
+])
+
+if 'USES_IMS_RTP' in env:
+    env.PublishPublicApi('MEDIA_SERVICE_EXT_API',[
+        "${IMS_ROOT}/api",
+		], area="DATAIMS")
+		
+env.PublishPublicApi('PS_MEDIA_MSGR',[
+        "${IMS_ROOT}/api",
+		], area="DATAIMS")	
+	
+# env.PublishRestrictedApi('IMS',[
+#         '${INC_ROOT}/core/api/kernel/blast',
+#         '${INC_ROOT}/core/api/services',
+#         '${INC_ROOT}/datamodem/api/public',
+#         '${IMS_ROOT}/protocols/sip/inc',
+#         '${INC_ROOT}/core/api/kernel/qube',
+#         '${INC_ROOT}/mmcp/api/public',
+#         '${IMS_ROOT}/dpl/inc',
+#         '${INC_ROOT}/core/api/dal',
+#         '${IMS_ROOT}/framework/inc',
+#         '${INC_ROOT}/core/api/memory',
+#         '${IMS_ROOT}/cust/inc',
+#         '${INC_ROOT}/core/api/kernel/rex',
+#         '${INC_ROOT}/core/api/debugtools',
+#         '${INC_ROOT}/core/api/systemdrivers',
+#         '${IMS_ROOT}/imscore/inc',
+#         '${IMS_ROOT}/ps_media/rtp_core/inc',
+# 		'${IMS_ROOT}/ps_media/rtp_sl/inc',
+#         '${IMS_ROOT}/variation/inc',
+#         '${INC_ROOT}/core/api/kernel/rex/os/blast',
+#         '${IMS_ROOT}/qipcall/inc',
+#         '${IMS_ROOT}/qipcall/ism/inc',
+# 		'${IMS_ROOT}/wifi/common/inc',
+# 		'${IMS_ROOT}/wifi/imm/inc',
+# 		'${IMS_ROOT}/wifi/utils/inc',
+#         '${INC_ROOT}/hdr/api/public',
+#         '${IMS_ROOT}/protocols/sigcomp/inc',
+#         '${INC_ROOT}/uim/api',
+#         '${INC_ROOT}/uim/api/public',
+#         '${INC_ROOT}/apr/api',
+#         '${IMS_ROOT}/Presence/inc',
+#         '${IMS_ROOT}/regmanager/src',
+#         '${IMS_ROOT}/ps_media/SDP/src',
+#         '${IMS_ROOT}/protocols/imscore/sipcore/src',
+#         '${IMS_ROOT}/ps_media/SDP/inc',
+#         '${IMS_ROOT}/ps_media/rtp_audio/inc',
+#         '${IMS_ROOT}/ps_media/common/inc',
+#         '${INC_ROOT}/core/api/mproc',
+#         '${INC_ROOT}/core/api/storage',
+#         '${IMS_ROOT}/imsprocess/inc',
+#         '${IMS_ROOT}/dpl/src',
+#         '${INC_ROOT}/mcs/api',
+#         '${IMS_ROOT}/ps_media/rtp_profile/inc',
+#         '${IMS_ROOT}/ps_media/rtp_audio/src',
+#         '${INC_ROOT}/sec/api/ipsec',
+#         '${INC_ROOT}/core/api/kernel/libstd/stringl',
+#         '${IMS_ROOT}/imsqmi/inc',
+#         '${IMS_ROOT}/ps_media/rtp_profile/src',
+#         '${IMS_ROOT}/ps_media/rtp_core/src',
+# 		'${IMS_ROOT}/ps_media/rtp_sl/src',
+#         '${INC_ROOT}/avs/api/cvd',
+#         '${IMS_ROOT}/settings/src/amss',
+#         '${INC_ROOT}/avs/api/mvs',
+#         '${IMS_ROOT}/protocols/sip/src',
+#         '${INC_ROOT}/mmcp/api',
+#         '${INC_ROOT}/core/api/securemsm/smecom',
+#         '${IMS_ROOT}/framework/coreutils/src',
+#         '${INC_ROOT}/apr/osal/inc',
+#         '${INC_ROOT}/apr/utils/inc',
+#         '${INC_ROOT}/wcdma/api/public',
+#         '${INC_ROOT}/geran/api/public',
+#         '${IMS_ROOT}/framework/maf/src',
+#         '${IMS_ROOT}/regmanager/src/amss',
+#         '${INC_ROOT}/api/imsa',
+#         '${INC_ROOT}/api/imsp',
+#         '${INC_ROOT}/api/imss',
+#         '${INC_ROOT}/api/loc',
+#         '${INC_ROOT}/api/imsvt',
+#         '${INC_ROOT}/core/api/securemsm/crypto',
+#         '${IMS_ROOT}/ps_media/qdj/inc',
+#         '${IMS_ROOT}/ps_media/rtp_jitter_buffer/inc',
+#         '${IMS_ROOT}/ps_media/rtp_jitter_buffer/src',
+#         '${INC_ROOT}/avs/api/mmutils',
+# 		    '${INC_ROOT}/avs/api/voicemem',
+# 			'${INC_ROOT}/avs/api/voicelog',
+# 		'${INC_ROOT}/avs/api/common',
+#         '${IMS_ROOT}/optionsmanager/inc',
+        
+#         #update 19-July
+#         '${INC_ROOT}/core/api/kernel/blast',
+#         '${INC_ROOT}/core/api/services',
+#         '${INC_ROOT}/datamodem/api/public',
+#         '${IMS_ROOT}/protocols/sip/inc',
+#         '${INC_ROOT}/core/api/kernel/qube',
+#         '${INC_ROOT}/mmcp/api/public',
+#         '${IMS_ROOT}/dpl/inc',
+#         '${INC_ROOT}/core/api/dal',
+#         '${IMS_ROOT}/framework/inc',
+#         '${INC_ROOT}/core/api/memory',
+#         '${IMS_ROOT}/cust/inc',
+#         '${INC_ROOT}/core/api/kernel/rex',
+#         '${INC_ROOT}/core/api/debugtools',
+#         '${INC_ROOT}/core/api/systemdrivers',
+#         '${IMS_ROOT}/imscore/inc',
+#         '${IMS_ROOT}/ps_media/rtp_core/inc',
+# 		'${IMS_ROOT}/ps_media/rtp_sl/inc',
+#         '${IMS_ROOT}/variation/inc',
+#         '${IMS_ROOT}/qipcall/inc',
+#         '${IMS_ROOT}/qipcall/ism/inc',
+# 		'${IMS_ROOT}/wifi/common/inc',
+# 		'${IMS_ROOT}/wifi/imm/inc',
+# 		'${IMS_ROOT}/wifi/utils/inc',
+#         '${INC_ROOT}/core/api/kernel/rex/os/blast',
+#         '${IMS_ROOT}/protocols/sigcomp/inc',
+#         '${INC_ROOT}/hdr/api/public',
+#         '${INC_ROOT}/uim/api',
+#         '${INC_ROOT}/uim/api/public',
+#         '${INC_ROOT}/apr/api',
+#         '${IMS_ROOT}/Presence/inc',
+#         '${IMS_ROOT}/regmanager/src',
+#         '${IMS_ROOT}/ps_media/SDP/src',
+#         '${IMS_ROOT}/protocols/imscore/sipcore/src',
+#         '${IMS_ROOT}/ps_media/SDP/inc',
+#         '${IMS_ROOT}/ps_media/rtp_audio/inc',
+#         '${IMS_ROOT}/ps_media/common/inc',
+#         '${INC_ROOT}/core/api/mproc',
+#         '${INC_ROOT}/core/api/storage',
+#         '${IMS_ROOT}/imsprocess/inc',
+#         '${INC_ROOT}/mcs/api',
+#         '${IMS_ROOT}/dpl/src',
+#         '${IMS_ROOT}/ps_media/rtp_profile/inc',
+#         '${INC_ROOT}/sec/api/ipsec',
+#         '${INC_ROOT}/core/api/kernel/libstd/stringl',
+#         '${IMS_ROOT}/imsqmi/inc',
+#         '${IMS_ROOT}/ps_media/rtp_profile/src',
+#         '${IMS_ROOT}/ps_media/rtp_core/src',
+# 	    "${IMS_ROOT}/ps_media/rtp_sl/src",
+#         '${INC_ROOT}/avs/api/cvd',
+#         '${IMS_ROOT}/settings/src/amss',
+#         '${IMS_ROOT}/protocols/sip/src',
+#         '${INC_ROOT}/mmcp/api',
+#         '${INC_ROOT}/core/api/securemsm/smecom',
+#         '${IMS_ROOT}/framework/coreutils/src',
+#         '${INC_ROOT}/apr/osal/inc',
+#         '${INC_ROOT}/apr/utils/inc',
+#         '${INC_ROOT}/geran/api/public',
+#         '${IMS_ROOT}/ps_media/rtp_audio/src',
+#         '${IMS_ROOT}/framework/maf/src',
+#         '${IMS_ROOT}/regmanager/src/amss',
+#         '${INC_ROOT}/wcdma/api/public',
+#         '${INC_ROOT}/api/imsa/api',
+#         '${INC_ROOT}/api/imsp/api',
+#         '${INC_ROOT}/api/imss/api',
+#         '${INC_ROOT}/api/loc/api',
+#         '${INC_ROOT}/api/imsvt/api',
+#         '${INC_ROOT}/core/api/securemsm/crypto',
+#         '${INC_ROOT}/avs/api/mmutils',
+#         '${IMS_ROOT}/api',
+#         '${INC_ROOT}/lte/api',
+#         '${INC_ROOT}/avs/api/voicemem',
+# 		'${INC_ROOT}/avs/api/voicelog',
+#         '${INC_ROOT}/avs/api/common',
+#         '${INC_ROOT}/avs/api/vs',
+#         '${IMS_ROOT}/optionsmanager/inc',
+#         ])
+
+env.LoadAPIUnits()

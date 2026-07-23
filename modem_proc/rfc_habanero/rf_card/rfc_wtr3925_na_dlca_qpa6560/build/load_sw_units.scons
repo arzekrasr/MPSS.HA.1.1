@@ -1,0 +1,66 @@
+#===============================================================================
+#
+#
+# GENERAL DESCRIPTION
+#
+# Copyright (c) 2013 Qualcomm Technologies Incorporated. All Rights Reserved
+#
+# Qualcomm Proprietary
+#
+# Export of this technology or software is regulated by the U.S. Government.
+# Diversion contrary to U.S. law prohibited.
+#
+# All ideas, data and information contained in or disclosed by
+# this document are confidential and proprietary information of
+# Qualcomm Technologies Incorporated and all rights therein are expressly reserved.
+# By accepting this material the recipient agrees that this material
+# and the information contained therein are held in confidence and in
+# trust and will not be used, copied, reproduced in whole or in part,
+# nor its contents revealed in any manner to others without the express
+# written permission of Qualcomm Technologies Incorporated.
+#
+#-------------------------------------------------------------------------------
+#
+# $Header: //components/rel/rfc_habanero.mpss/1.11/rf_card/rfc_wtr3925_na_dlca_qpa6560/build/load_sw_units.scons#1 $
+# $DateTime: 2021/03/09 05:26:23 $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 08/28/19   sd      Add tech inc paths for compilation
+# 08/28/19   sd      Initial Revision
+#===============================================================================
+
+Import('env')
+
+if 'USES_FEATURE_RFA_TP_CARDS' in env:
+  Return()
+
+if 'USES_GNSS_ONLY_NO_WWAN' in env:
+  Return()
+
+env.RequireRestrictedApi([
+    'RFDEVICE_INTERFACE',
+    'RFA',
+    'RFDEVICE',
+    ])
+
+env.Replace(RFC_WTR3925_NA_DLCA_QPA6560_ROOT = '${RFC_ROOT}/rf_card/rfc_wtr3925_na_dlca_qpa6560');
+
+env.PublishProtectedApi( 'RFC_WTR3925_NA_DLCA_QPA6560_INC', [
+    '${RFC_WTR3925_NA_DLCA_QPA6560_ROOT}/cdma/inc',
+    '${RFC_WTR3925_NA_DLCA_QPA6560_ROOT}/gnss/inc',
+    '${RFC_WTR3925_NA_DLCA_QPA6560_ROOT}/gsm/inc',
+    '${RFC_WTR3925_NA_DLCA_QPA6560_ROOT}/lte/inc',
+    '${RFC_WTR3925_NA_DLCA_QPA6560_ROOT}/wcdma/inc',
+    ])
+
+env.RequireProtectedApi(['RFC_WTR3925_NA_DLCA_QPA6560_INC'])
+
+env.AddRfCard('RF_HW_WTR3925_NA_DLCA_QPA6560', 'rfc_wtr3925_na_dlca_qpa6560_cmn_ag.h', 'rfc_wtr3925_na_dlca_qpa6560_cmn_ag')
+
+env.LoadSoftwareUnits( )

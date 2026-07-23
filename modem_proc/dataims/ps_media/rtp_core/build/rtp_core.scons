@@ -1,0 +1,145 @@
+﻿#===============================================================================
+#
+# TMC Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2009 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/dataims.mpss/5.5/ps_media/rtp_core/build/rtp_core.scons#1 $
+#  $DateTime: 2021/06/30 03:57:39 $
+#  $Author: pwbldsvc $
+#  $Change: 31576690 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+#
+#===============================================================================
+Import('env')
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = '../src'
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Internal depends within IMS
+#-------------------------------------------------------------------------------
+IMS_API = ['IMS_DPL',
+           'IMS_FRAMEWORK',
+		  ]
+
+env.RequireProtectedApi(IMS_API)
+
+#-------------------------------------------------------------------------------
+# Necessary Multimedia Public API's
+#-------------------------------------------------------------------------------
+MM_PUBLIC_APIS = [
+  'AUDIO',
+	'MMUTILS',
+	'VOICEMEM',	
+	'VOICELOG',	
+	'COMMON',
+	'VOICECFG',
+]
+
+
+env.RequirePublicApi(MM_PUBLIC_APIS, area='multimedia')
+IMS_API_PUB = [
+	'IMS_PS_MEDIA_COMMON_INC',
+	'IMS_PS_MEDIA_QDJ',
+	'IMS_PS_MEDIA_RTP_PROFILE',
+	'IMS_PS_MEDIA_RTP_JITTER_BUFFER',
+	'IMS_PS_MEDIA_RTP_CORE',
+	'IMS_PROCESS',
+	'IMS_PS_MEDIA_RTP_SL',
+	'IMS_PS_MEDIA_RTP_SL_QC',
+	'IMS_PS_MEDIA_RTP_AUDIO',
+	'IMS_PS_MEDIA_MEDIA_SERVICE_QMI_API',
+	'IMS_RTP_CLIENT_INC',
+	'IMS_PS_MEDIA_RTP_SL_API'
+
+]
+
+env.RequireProtectedApi(IMS_API_PUB)
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+QVP_RTP_LIB_C_SOURCES=[
+	'${BUILDPATH}/qvp_rtcp.c',
+	'${BUILDPATH}/qvp_rtp_task.c',
+	'${BUILDPATH}/qvp_rtp_packet.c',
+	'${BUILDPATH}/qvp_rtp_buf.c',
+	'${BUILDPATH}/qvp_rtp_stubs.c',
+	'${BUILDPATH}/qvp_rtp_nw_ds.c',
+	'${BUILDPATH}/qvp_rtp_log.c',
+	'${BUILDPATH}/qvp_rtp_service.c',
+	'${BUILDPATH}/qvp_rtp_codec_txt.c',
+	'${BUILDPATH}/qvp_rtp_metrics.c',
+	'${BUILDPATH}/qvp_rtp_app_cmd.c',
+	'${BUILDPATH}/qvp_rtp_srvc_port.c',
+	'${BUILDPATH}/qvp_rtp_pem.c',
+]
+
+if 'USES_IMS_RTP' in env or 'USES_MEDIA_MBRESYNC' in env:
+	QVP_RTP_LIB_C_SOURCES += [
+		'${BUILDPATH}/qvp_rtp_cdrx.c',
+		'${BUILDPATH}/qvp_rtp_twt.c',
+]
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+QVP_RTP_LIB_CPP_SOURCES=[
+	'${BUILDPATH}/qvp_rtp_dpl.cpp'
+]
+
+
+#-------------------------------------------------------------------------------
+# Create the library with the specified name and path with the list of objects to be added to that library
+# and add the library to the Modem Image
+#-------------------------------------------------------------------------------
+
+env.AddBinaryLibrary(['MODEM_MODEM'], '${BUILDPATH}/qvp_rtpcore', [QVP_RTP_LIB_C_SOURCES,QVP_RTP_LIB_CPP_SOURCES])
+
+# Build image for which this task belongs
+RCINIT_RTP = ['MODEM_MODEM']
+
+# RC Init Function Dictionary
+RCINIT_INIT_RTP = {
+            'sequence_group'      : env.subst('$MODEM_UPPERLAYER'),
+            'init_name'           : 'rtp_task_init',
+            'init_function'       : 'qvp_rtp_task_init',            
+    }	
+
+# RC Init Task Dictionary
+RCINIT_TASK_RTP = {
+            'thread_name'          : 'qvp_rtp',
+            'sequence_group'       : env.subst('$MODEM_UPPERLAYER'),
+            'stack_size_bytes'     : env.subst('$QVP_RTP_STKSZ'),
+            'priority_amss_order'  : 'QVP_RTP_PRI_ORDER',
+            'stack_name'           : 'qvp_rtp_stack',
+            'thread_entry'         : 'qvp_rtp_task',
+           #'tcb_name'             : 'qvp_rtp_tcb',
+            'cpu_affinity'         : 'REX_ANY_CPU_AFFINITY_MASK'
+}
+
+# Add init function to RCInit
+if 'USES_MODEM_RCINIT' in env:
+ env.AddRCInitFunc(RCINIT_RTP, RCINIT_INIT_RTP)
+ env.AddRCInitTask(RCINIT_RTP , RCINIT_TASK_RTP)
+
+ # Treat compiler warnings as errors
+#env.Append(HEXAGON_WARN = ' -Wno-inline-new-delete -Wno-error-inline-new-delete -Werror -Werror-all')

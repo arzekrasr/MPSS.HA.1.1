@@ -1,0 +1,1118 @@
+/*Symbols worth 182k */
+
+*( .text.lte_ml1_schdlr2_mode_get_arb_mode .text.cold.lte_ml1_schdlr2_mode_get_arb_mode ) /* hotness=641.67 */
+
+*( .text._ZN10HandlePool13get_meta_infoElP21rflm_dm_handle_meta_s .text.cold._ZN10HandlePool13get_meta_infoElP21rflm_dm_handle_meta_s ) /* hotness=433.94 */
+
+*( .text.rflm_dm_get_handle_info .text.cold.rflm_dm_get_handle_info ) /* hotness=349.94 */
+
+*( .text.gsi_gpi_submit_8_bytes_res .text.cold.gsi_gpi_submit_8_bytes_res ) /* hotness=102.71 */
+
+*( .text.lte_ml1_schdlr2_systime_get_sf_now .text.cold.lte_ml1_schdlr2_systime_get_sf_now ) /* hotness=81.46 */
+
+*( .text.schdlr_arb_free_list .text.cold.schdlr_arb_free_list ) /* hotness=68.02 */
+
+*( .text.lte_ml1_schdlr2_ll_add_to_tail .text.cold.lte_ml1_schdlr2_ll_add_to_tail ) /* hotness=62.76 */
+
+*( .text.lte_ml1_schdlr2_obj_get_state_at_time .text.cold.lte_ml1_schdlr2_obj_get_state_at_time ) /* hotness=62.27 */
+
+*( .text.ipa_util_imm_cmd_write_descs .text.cold.ipa_util_imm_cmd_write_descs ) /* hotness=62.13 */
+
+*( .text.lte_ml1_schdlr2_ll_remove .text.cold.lte_ml1_schdlr2_ll_remove ) /* hotness=56.84 */
+
+*( .text.lte_ml1_schdlr2_ll_node_exists .text.cold.lte_ml1_schdlr2_ll_node_exists ) /* hotness=55.80 */
+
+*( .text.lte_ml1_mgr_get_as_id .text.cold.lte_ml1_mgr_get_as_id ) /* hotness=51.50 */
+
+*( .text.rf_common_leave_critical_section .text.cold.rf_common_leave_critical_section ) /* hotness=49.25 */
+
+*( .text.schdlr_arb_populate_iter_list .text.cold.schdlr_arb_populate_iter_list ) /* hotness=48.39 */
+
+*( .text.rf_common_enter_critical_section .text.cold.rf_common_enter_critical_section ) /* hotness=47.00 */
+
+*( .text.ps_flowi_get_phys_link .text.cold.ps_flowi_get_phys_link ) /* hotness=44.17 */
+
+*( .text.lte_ml1_schdlr_get_gm_dynamic_deinit_start .text.cold.lte_ml1_schdlr_get_gm_dynamic_deinit_start ) /* hotness=40.75 */
+
+*( .text.linear_to_log_binary_search .text.cold.linear_to_log_binary_search ) /* hotness=40.30 */
+
+*( .text.lte_pdcpul_get_rb_cb .text.cold.lte_pdcpul_get_rb_cb ) /* hotness=38.14 */
+
+*( .text.lte_ml1_schdlr2_cswitch_in_progress .text.cold.lte_ml1_schdlr2_cswitch_in_progress ) /* hotness=38.08 */
+
+*( .text.lte_ml1_schdlr2_systime_get_systime .text.cold.lte_ml1_schdlr2_systime_get_systime ) /* hotness=35.14 */
+
+*( .text.gsi_gpi_ch_refresh_rp .text.cold.gsi_gpi_ch_refresh_rp ) /* hotness=32.58 */
+
+*( .text.lte_ml1_schdlr2_mode_get_running_mode .text.cold.lte_ml1_schdlr2_mode_get_running_mode ) /* hotness=26.08 */
+
+*( .text.ipa_dl_prod_log_stts_pkt .text.cold.ipa_dl_prod_log_stts_pkt ) /* hotness=24.33 */
+
+*( .text.lte_pdcpul_get_ps_pdcp_buffer_size .text.cold.lte_pdcpul_get_ps_pdcp_buffer_size ) /* hotness=22.84 */
+
+*( .text.msgr_init_hdr_variant .text.cold.msgr_init_hdr_variant ) /* hotness=22.71 */
+
+*( .text.lte_ml1_schdlr_get_current_systime_info .text.cold.lte_ml1_schdlr_get_current_systime_info ) /* hotness=22.64 */
+
+*( .text.ipa_dl_cnsmr_dma_task_cache_update .text.cold.ipa_dl_cnsmr_dma_task_cache_update ) /* hotness=22.57 */
+
+*( .text.lte_ml1_schdlr2_get_group_monitoring .text.cold.lte_ml1_schdlr2_get_group_monitoring ) /* hotness=22.06 */
+
+*( .text.ipa_wan_pdcp_tag_cipher_params .text.cold.ipa_wan_pdcp_tag_cipher_params ) /* hotness=21.30 */
+
+*( .text.ps_find_set_bits .text.cold.ps_find_set_bits ) /* hotness=20.44 */
+
+*( .text.lte_pdcpul_get_ps_pdcp_wm .text.cold.lte_pdcpul_get_ps_pdcp_wm ) /* hotness=20.38 */
+
+*( .text.lte_ml1_schdlr2_ll_insert_sort .text.cold.lte_ml1_schdlr2_ll_insert_sort ) /* hotness=20.17 */
+
+*( .text.lte_pdcpul_flow_enabled .text.cold.lte_pdcpul_flow_enabled ) /* hotness=20.14 */
+
+*( .text.lte_pdcp_comp_get_ps_pdcpcomp_buffer_size .text.cold.lte_pdcp_comp_get_ps_pdcpcomp_buffer_size ) /* hotness=20.08 */
+
+*( .text.lte_ml1_schdlr_arb_arbitrate .text.cold.lte_ml1_schdlr_arb_arbitrate ) /* hotness=19.84 */
+
+*( .text.lte_ml1_gm_log_status_internal .text.cold.lte_ml1_gm_log_status_internal ) /* hotness=18.93 */
+
+*( .text.lte_dsmi_extract_1byte .text.cold.lte_dsmi_extract_1byte ) /* hotness=18.89 */
+
+*( .text.lte_ml1_memcpy .text.cold.lte_ml1_memcpy ) /* hotness=18.89 */
+
+*( .text.lte_ml1_schdlr2_systime_scell_is_ccell .text.cold.lte_ml1_schdlr2_systime_scell_is_ccell ) /* hotness=18.25 */
+
+*( .text.lte_ml1_common_nv_get .text.cold.lte_ml1_common_nv_get ) /* hotness=17.16 */
+
+*( .text.lte_ml1_schdlr_log_add .text.cold.lte_ml1_schdlr_log_add ) /* hotness=16.66 */
+
+*( .text.ipa_dl_prod_status_proc .text.cold.ipa_dl_prod_status_proc ) /* hotness=16.23 */
+
+*( .text.rflm_lte_get_ul_carr_idx .text.cold.rflm_lte_get_ul_carr_idx ) /* hotness=15.75 */
+
+*( .text.ipa_wan_find_dl_wan_map_valid_entry .text.cold.ipa_wan_find_dl_wan_map_valid_entry ) /* hotness=15.61 */
+
+*( .text.lte_rlcdl_cfg_get_ctrl_blk .text.cold.lte_rlcdl_cfg_get_ctrl_blk ) /* hotness=15.53 */
+
+*( .text.ipa_dl_cnsmr_write_iovec_list .text.cold.ipa_dl_cnsmr_write_iovec_list ) /* hotness=15.12 */
+
+*( .text.lte_l2_common_get_3_4_ms_diff .text.cold.lte_l2_common_get_3_4_ms_diff ) /* hotness=14.62 */
+
+*( .text.lte_rlcdl_get_ctrl_pdu_size .text.cold.lte_rlcdl_get_ctrl_pdu_size ) /* hotness=14.43 */
+
+*( .text.ps_mem_dup .text.cold.ps_mem_dup ) /* hotness=14.42 */
+
+*( .text.lte_ml1_schdlr2_obj_list_get_priority_at_time .text.cold.lte_ml1_schdlr2_obj_list_get_priority_at_time ) /* hotness=14.35 */
+
+*( .text.lte_ml1_schdlr2_systime_get_scell_sf_now .text.cold.lte_ml1_schdlr2_systime_get_scell_sf_now ) /* hotness=13.64 */
+
+*( .text.lte_ml1_schdlr_log_event_obj_change .text.cold.lte_ml1_schdlr_log_event_obj_change ) /* hotness=13.58 */
+
+*( .text.lte_pdcpul_tx_win_stall .text.cold.lte_pdcpul_tx_win_stall ) /* hotness=13.42 */
+
+*( .text.lte_ml1_schdlr2_event_list_execute_event .text.cold.lte_ml1_schdlr2_event_list_execute_event ) /* hotness=13.40 */
+
+*( .text.msgr_get_receive_delay .text.cold.msgr_get_receive_delay ) /* hotness=13.31 */
+
+*( .text.lte_ml1_schdlr_get_sys_sfn .text.cold.lte_ml1_schdlr_get_sys_sfn ) /* hotness=13.25 */
+
+*( .text.schdlr_event_list_get_cdw_priority .text.cold.schdlr_event_list_get_cdw_priority ) /* hotness=13.18 */
+
+*( .text.lte_dsmi_extract_3byte .text.cold.lte_dsmi_extract_3byte ) /* hotness=12.98 */
+
+*( .text.lte_ml1_schdlr2_obj_get_group_id .text.cold.lte_ml1_schdlr2_obj_get_group_id ) /* hotness=12.89 */
+
+*( .text.ps_flow_get_capability .text.cold.ps_flow_get_capability ) /* hotness=12.88 */
+
+*( .text.lte_ml1_schdlr_event_list_get_highest_priority_at_time .text.cold.lte_ml1_schdlr_event_list_get_highest_priority_at_time ) /* hotness=12.75 */
+
+*( .text.ps_mem_free .text.cold.ps_mem_free ) /* hotness=12.65 */
+
+*( .text.lte_ml1_schdlr2_group_process .text.cold.lte_ml1_schdlr2_group_process ) /* hotness=12.57 */
+
+*( .text.lte_l2_common_send_msg_with_variant .text.cold.lte_l2_common_send_msg_with_variant ) /* hotness=12.54 */
+
+*( .text.stm2_get_state_name .text.cold.stm2_get_state_name ) /* hotness=12.30 */
+
+*( .text.schdlr_arb_populate_obj_list_info .text.cold.schdlr_arb_populate_obj_list_info ) /* hotness=12.28 */
+
+*( .text.lte_ml1_common_nv_cfg_get_plt_enabled .text.cold.lte_ml1_common_nv_cfg_get_plt_enabled ) /* hotness=11.50 */
+
+*( .text.rflm_dm_get_autopin_buf_ptr .text.cold.rflm_dm_get_autopin_buf_ptr ) /* hotness=11.22 */
+
+*( .text.rflm_lte_approx_dB_to_ulin_linlut8 .text.cold.rflm_lte_approx_dB_to_ulin_linlut8 ) /* hotness=11.12 */
+
+*( .text.a2_taskq_hal_status_set_rd_ptr .text.cold.a2_taskq_hal_status_set_rd_ptr ) /* hotness=11.00 */
+
+*( .text.rflm_ccs_rffe_clk_rate .text.cold.rflm_ccs_rffe_clk_rate ) /* hotness=10.79 */
+
+*( .text.lte_rlcul_tx_max_pdcp_pdus_limit_reached .text.cold.lte_rlcul_tx_max_pdcp_pdus_limit_reached ) /* hotness=10.63 */
+
+*( .text.lte_rlcdli_sdu_chain_append .text.cold.lte_rlcdli_sdu_chain_append ) /* hotness=10.37 */
+
+*( .text.ipa_ipfltr_dl_lookup_pkt_low_lat .text.cold.ipa_ipfltr_dl_lookup_pkt_low_lat ) /* hotness=10.30 */
+
+*( .text.lte_ml1_schdlr_profile_get_time .text.cold.lte_ml1_schdlr_profile_get_time ) /* hotness=10.12 */
+
+*( .text.lte_ml1_schdlr2_obj_is_mode_friendly .text.cold.lte_ml1_schdlr2_obj_is_mode_friendly ) /* hotness=10.03 */
+
+*( .text.lte_rlculi_dsm_chain_enqueue .text.cold.lte_rlculi_dsm_chain_enqueue ) /* hotness=9.93 */
+
+*( .text.ipa_dl_cnsmr_prg_pdcp_pkt_ciphrd_bridged .text.cold.ipa_dl_cnsmr_prg_pdcp_pkt_ciphrd_bridged ) /* hotness=9.90 */
+
+*( .text.lte_pdcpul_tag_each_pkt .text.cold.lte_pdcpul_tag_each_pkt ) /* hotness=9.86 */
+
+*( .text.ipa_ul_handle_deaggregation .text.cold.ipa_ul_handle_deaggregation ) /* hotness=9.79 */
+
+*( .text.ps_rm_task .text.cold.ps_rm_task ) /* hotness=9.50 */
+
+*( .text.lte_circ_q_get_read_pointer .text.cold.lte_circ_q_get_read_pointer ) /* hotness=9.21 */
+
+*( .text.rflm_dm_get_populated_flag .text.cold.rflm_dm_get_populated_flag ) /* hotness=9.20 */
+
+*( .text.lte_ml1_gm_tdd_get_ul_dl_cfg .text.cold.lte_ml1_gm_tdd_get_ul_dl_cfg ) /* hotness=9.10 */
+
+*( .text.lte_ml1_schdlr2_group_set_runnable .text.cold.lte_ml1_schdlr2_group_set_runnable ) /* hotness=9.03 */
+
+*( .text.lte_ml1_schdlr2_event_list_get_cdw_priority .text.cold.lte_ml1_schdlr2_event_list_get_cdw_priority ) /* hotness=9.01 */
+
+*( .text.lte_ml1_common_stm_update_debug_trace .text.cold.lte_ml1_common_stm_update_debug_trace ) /* hotness=8.86 */
+
+*( .text.ipa_wani_pdcp_tag_cipher_params .text.cold.ipa_wani_pdcp_tag_cipher_params ) /* hotness=8.82 */
+
+*( .text.a2_common_tasks_dma_ciph_write_iovec_list .text.cold.a2_common_tasks_dma_ciph_write_iovec_list ) /* hotness=8.75 */
+
+*( .text.lte_ml1_schdlr_get_mutex .text.cold.lte_ml1_schdlr_get_mutex ) /* hotness=8.62 */
+
+*( .text.lte_ml1_msgr_init_hdr .text.cold.lte_ml1_msgr_init_hdr ) /* hotness=8.38 */
+
+*( .text.lte_ml1_mdb_linear_log_conversion_table_binary_search .text.cold.lte_ml1_mdb_linear_log_conversion_table_binary_search ) /* hotness=8.22 */
+
+*( .text.lte_ml1_common_get_dl_pl .text.cold.lte_ml1_common_get_dl_pl ) /* hotness=8.17 */
+
+*( .text.lte_ml1_send .text.cold.lte_ml1_send ) /* hotness=8.12 */
+
+*( .text.lte_ml1_schdlr2_event_list_drop_event .text.cold.lte_ml1_schdlr2_event_list_drop_event ) /* hotness=8.05 */
+
+*( .text.lte_rlcul_get_rb_mutex_info .text.cold.lte_rlcul_get_rb_mutex_info ) /* hotness=7.94 */
+
+*( .text.lte_ml1_schdlr2_obj_set_pre_arb .text.cold.lte_ml1_schdlr2_obj_set_pre_arb ) /* hotness=7.88 */
+
+*( .text.lte_rlculi_set_wm_latency_stats .text.cold.lte_rlculi_set_wm_latency_stats ) /* hotness=7.80 */
+
+*( .text.lte_ml1_mgr_log_outgoing_msg .text.cold.lte_ml1_mgr_log_outgoing_msg ) /* hotness=7.63 */
+
+*( .text.rflm_dm_get_script_buf_ptr .text.cold.rflm_dm_get_script_buf_ptr ) /* hotness=7.62 */
+
+*( .text.lte_ml1_schdlr_profile_msg .text.cold.lte_ml1_schdlr_profile_msg ) /* hotness=7.52 */
+
+*( .text.schdlr_event_list_execute_event .text.cold.schdlr_event_list_execute_event ) /* hotness=7.43 */
+
+*( .text.lte_ml1_gm_cfg_get_txlm_handle .text.cold.lte_ml1_gm_cfg_get_txlm_handle ) /* hotness=7.43 */
+
+*( .text.lte_ml1_schdlr2_systime_gm_get_systime_light .text.cold.lte_ml1_schdlr2_systime_gm_get_systime_light ) /* hotness=7.39 */
+
+*( .text.ipa_dl_prod_debug_eot_proc .text.cold.ipa_dl_prod_debug_eot_proc ) /* hotness=7.38 */
+
+*( .text.ps_iface_get_mtu .text.cold.ps_iface_get_mtu ) /* hotness=7.31 */
+
+*( .text.lte_ml1_gm_cdrx_get_curr_state .text.cold.lte_ml1_gm_cdrx_get_curr_state ) /* hotness=7.19 */
+
+*( .text.lte_ml1_mdb_conv_linear_32U16_to_db .text.cold.lte_ml1_mdb_conv_linear_32U16_to_db ) /* hotness=7.12 */
+
+*( .text.lte_ml1_gm_sm_debug_handler .text.cold.lte_ml1_gm_sm_debug_handler ) /* hotness=7.08 */
+
+*( .text.ipa_dl_prod_wan_status_proc .text.cold.ipa_dl_prod_wan_status_proc ) /* hotness=6.98 */
+
+*( .text.lte_pdcpul_update_data_stats .text.cold.lte_pdcpul_update_data_stats ) /* hotness=6.97 */
+
+*( .text.lte_ml1_schdlr2_cswitch_get_unknown_timeline_flag .text.cold.lte_ml1_schdlr2_cswitch_get_unknown_timeline_flag ) /* hotness=6.94 */
+
+*( .text.lte_ml1_common_nv_cfg_get_conn_extended_debug_enabled .text.cold.lte_ml1_common_nv_cfg_get_conn_extended_debug_enabled ) /* hotness=6.88 */
+
+*( .text.ipa_ctl_fc_is_cfm_flow_enabled .text.cold.ipa_ctl_fc_is_cfm_flow_enabled ) /* hotness=6.75 */
+
+*( .text.lte_ml1_dlm_qsh_dbg_update_total_trblk_pass .text.cold.lte_ml1_dlm_qsh_dbg_update_total_trblk_pass ) /* hotness=6.75 */
+
+*( .text.ds_eps_bearer_cntxt_pdp_ip_tx_um_data_cb .text.cold.ds_eps_bearer_cntxt_pdp_ip_tx_um_data_cb ) /* hotness=6.71 */
+
+*( .text.lte_pdcpdl_log_set_ciph_pdu_fields .text.cold.lte_pdcpdl_log_set_ciph_pdu_fields ) /* hotness=6.61 */
+
+*( .text.lte_ml1_schdlr2_obj_drop_object_event .text.cold.lte_ml1_schdlr2_obj_drop_object_event ) /* hotness=6.51 */
+
+*( .text.lte_ml1_schdlr_is_multi_sched_active .text.cold.lte_ml1_schdlr_is_multi_sched_active ) /* hotness=6.50 */
+
+*( .text.lte_mac_qos_working_ptr .text.cold.lte_mac_qos_working_ptr ) /* hotness=6.44 */
+
+*( .text.lte_rlc_get_buffer_status .text.cold.lte_rlc_get_buffer_status ) /* hotness=6.40 */
+
+*( .text.lte_ml1_gm_log_last_inmsg_done_time .text.cold.lte_ml1_gm_log_last_inmsg_done_time ) /* hotness=6.31 */
+
+*( .text.lte_ml1_mdb_get_serv_cell .text.cold.lte_ml1_mdb_get_serv_cell ) /* hotness=6.28 */
+
+*( .text.lte_ml1_schdlr2_obj_add_object_event .text.cold.lte_ml1_schdlr2_obj_add_object_event ) /* hotness=6.24 */
+
+*( .text.lte_ml1_schdlr2_systime_get_target_cell_sf_now .text.cold.lte_ml1_schdlr2_systime_get_target_cell_sf_now ) /* hotness=6.15 */
+
+*( .text.ipa_util_msg_receive .text.cold.ipa_util_msg_receive ) /* hotness=6.08 */
+
+*( .text.schdlr_ll_insert_before .text.cold.schdlr_ll_insert_before ) /* hotness=6.05 */
+
+*( .text.lte_ml1_gm_cb_prof_end .text.cold.lte_ml1_gm_cb_prof_end ) /* hotness=6.04 */
+
+*( .text.ps_ifacei_default_tx_cmd .text.cold.ps_ifacei_default_tx_cmd ) /* hotness=6.03 */
+
+*( .text.msgr_set_hdr_variant .text.cold.msgr_set_hdr_variant ) /* hotness=6.02 */
+
+*( .text.lte_ml1_schdlr_stm_process_input .text.cold.lte_ml1_schdlr_stm_process_input ) /* hotness=6.02 */
+
+*( .text.ipa_ipfltr_ul_lookup_pkt_dest_attr .text.cold.ipa_ipfltr_ul_lookup_pkt_dest_attr ) /* hotness=6.01 */
+
+*( .text.ps_iface_addr_family_is_v4 .text.cold.ps_iface_addr_family_is_v4 ) /* hotness=5.89 */
+
+*( .text.lte_ml1_common_nv_cfg_is_lte_ns_mode .text.cold.lte_ml1_common_nv_cfg_is_lte_ns_mode ) /* hotness=5.84 */
+
+*( .text.lte_rlcul_tx_add_li .text.cold.lte_rlcul_tx_add_li ) /* hotness=5.84 */
+
+*( .text.lte_ml1_gm_get_task_info .text.cold.lte_ml1_gm_get_task_info ) /* hotness=5.83 */
+
+*( .text.lte_rlcul_tx_assign_allotment .text.cold.lte_rlcul_tx_assign_allotment ) /* hotness=5.77 */
+
+*( .text.a2_ul_phyi_write_fill_task .text.cold.a2_ul_phyi_write_fill_task ) /* hotness=5.62 */
+
+*( .text.lte_pdcpdl_process_data_ind .text.cold.lte_pdcpdl_process_data_ind ) /* hotness=5.60 */
+
+*( .text.lte_ml1_ll1_sequence_id_gen .text.cold.lte_ml1_ll1_sequence_id_gen ) /* hotness=5.57 */
+
+*( .text.rfcommon_asdiv_get_current_position .text.cold.rfcommon_asdiv_get_current_position ) /* hotness=5.57 */
+
+*( .text.lte_ml1_dlm_qsh_dbg_update_total_trblk .text.cold.lte_ml1_dlm_qsh_dbg_update_total_trblk ) /* hotness=5.56 */
+
+*( .text.ipa_dl_cnsmr_gen_msgr_hdlr .text.cold.ipa_dl_cnsmr_gen_msgr_hdlr ) /* hotness=5.25 */
+
+*( .text.lte_ml1_schdlr_log_event_sanity_check .text.cold.lte_ml1_schdlr_log_event_sanity_check ) /* hotness=5.23 */
+
+*( .text.lte_ml1_dlm_qsh_dbg_update_total_tb_size .text.cold.lte_ml1_dlm_qsh_dbg_update_total_tb_size ) /* hotness=5.21 */
+
+*( .text.ipa_util_msg_send .text.cold.ipa_util_msg_send ) /* hotness=5.14 */
+
+*( .text.lte_ml1_gm_diag_get_up3_capture_status .text.cold.lte_ml1_gm_diag_get_up3_capture_status ) /* hotness=5.12 */
+
+*( .text.a2_ul_phyi_write_dsm_gather_task_with_ciph .text.cold.a2_ul_phyi_write_dsm_gather_task_with_ciph ) /* hotness=5.11 */
+
+*( .text.lte_ml1_dlm_get_dlm_data .text.cold.lte_ml1_dlm_get_dlm_data ) /* hotness=5.11 */
+
+*( .text.lte_ml1_schdlr2_event_list_add_event .text.cold.lte_ml1_schdlr2_event_list_add_event ) /* hotness=5.07 */
+
+*( .text.lte_ml1_mdb_get_carrier_serv_cell .text.cold.lte_ml1_mdb_get_carrier_serv_cell ) /* hotness=5.06 */
+
+*( .text.lte_ml1_common_stm_log_state_change .text.cold.lte_ml1_common_stm_log_state_change ) /* hotness=4.93 */
+
+*( .text.lte_rlcul_tx_get_new_sdu_info .text.cold.lte_rlcul_tx_get_new_sdu_info ) /* hotness=4.93 */
+
+*( .text.ipa_ul_deaggr_state_fn_qmap_hdr_process .text.cold.ipa_ul_deaggr_state_fn_qmap_hdr_process ) /* hotness=4.88 */
+
+*( .text.gsi_core_ev_get_rp .text.cold.gsi_core_ev_get_rp ) /* hotness=4.82 */
+
+*( .text.gsi_core_ch_set_db .text.cold.gsi_core_ch_set_db ) /* hotness=4.71 */
+
+*( .text.lte_rlcdl_cfg_get_rf_available_ind .text.cold.lte_rlcdl_cfg_get_rf_available_ind ) /* hotness=4.69 */
+
+*( .text.lte_rlculi_get_ctrl_blk_by_lc_id .text.cold.lte_rlculi_get_ctrl_blk_by_lc_id ) /* hotness=4.66 */
+
+*( .text.rflm_txagc_compute_iq_gain_adj_val .text.cold.rflm_txagc_compute_iq_gain_adj_val ) /* hotness=4.65 */
+
+*( .text.gsi_core_ev_set_db .text.cold.gsi_core_ev_set_db ) /* hotness=4.65 */
+
+*( .text.lte_rlcdl_hdr_update_derived_info .text.cold.lte_rlcdl_hdr_update_derived_info ) /* hotness=4.54 */
+
+*( .text.ipa_ul_deaggr_state_fn_payload_separation .text.cold.ipa_ul_deaggr_state_fn_payload_separation ) /* hotness=4.54 */
+
+*( .text.lte_rlcul_tx_write_a2_tasks .text.cold.lte_rlcul_tx_write_a2_tasks ) /* hotness=4.52 */
+
+*( .text.lte_ml1_schdlr2_obj_list_get_list .text.cold.lte_ml1_schdlr2_obj_list_get_list ) /* hotness=4.46 */
+
+*( .text.lte_ml1_coex_update_prbs .text.cold.lte_ml1_coex_update_prbs ) /* hotness=4.42 */
+
+*( .text.stm2_get_last_input_name .text.cold.stm2_get_last_input_name ) /* hotness=4.39 */
+
+*( .text.lte_ml1_schdlr2_ll_reset .text.cold.lte_ml1_schdlr2_ll_reset ) /* hotness=4.39 */
+
+*( .text.ipa_ul_deaggr_state_fn_payload_process .text.cold.ipa_ul_deaggr_state_fn_payload_process ) /* hotness=4.39 */
+
+*( .text.lte_ml1_is_cell_srs_sub_fn .text.cold.lte_ml1_is_cell_srs_sub_fn ) /* hotness=4.28 */
+
+*( .text.coex_db_check_tx_schd .text.cold.coex_db_check_tx_schd ) /* hotness=4.27 */
+
+*( .text._Z21rflm_ccs_rf_seq_flushP26_rflm_ccs_rf_seq_context_s .text.cold._Z21rflm_ccs_rf_seq_flushP26_rflm_ccs_rf_seq_context_s ) /* hotness=4.27 */
+
+*( .text.lte_rlcul_tx_init_curr_pdu_info .text.cold.lte_rlcul_tx_init_curr_pdu_info ) /* hotness=4.25 */
+
+*( .text.lte_ml1_schdlr2_systime_scell_is_target_cell .text.cold.lte_ml1_schdlr2_systime_scell_is_target_cell ) /* hotness=4.24 */
+
+*( .text.lte_dsmi_extract_2byte .text.cold.lte_dsmi_extract_2byte ) /* hotness=4.21 */
+
+*( .text.gsi_gpi_er_process .text.cold.gsi_gpi_er_process ) /* hotness=4.08 */
+
+*( .text.lte_ml1_get_current_time .text.cold.lte_ml1_get_current_time ) /* hotness=4.00 */
+
+*( .text.lte_ml1_get_current_time_since_power_up_ms .text.cold.lte_ml1_get_current_time_since_power_up_ms ) /* hotness=4.00 */
+
+*( .text.lte_ml1_schdlr2_event_list_get_list .text.cold.lte_ml1_schdlr2_event_list_get_list ) /* hotness=3.99 */
+
+*( .text.schdlr_arb_populate_req_list_info .text.cold.schdlr_arb_populate_req_list_info ) /* hotness=3.95 */
+
+*( .text.gsi_gpi_ch_get_cons_free_count .text.cold.gsi_gpi_ch_get_cons_free_count ) /* hotness=3.93 */
+
+*( .text.ipa_ul_deaggr_state_fn_status_process .text.cold.ipa_ul_deaggr_state_fn_status_process ) /* hotness=3.90 */
+
+*( .text.rflm_lte_txagc_populate_logging_info .text.cold.rflm_lte_txagc_populate_logging_info ) /* hotness=3.89 */
+
+*( .text.schdlr_abort_sleep .text.cold.schdlr_abort_sleep ) /* hotness=3.88 */
+
+*( .text.lte_rlcdli_signal_pdcp .text.cold.lte_rlcdli_signal_pdcp ) /* hotness=3.88 */
+
+*( .text.lte_ml1_schdlr2_cswitch_x2l_ho_prep_in_progress .text.cold.lte_ml1_schdlr2_cswitch_x2l_ho_prep_in_progress ) /* hotness=3.85 */
+
+*( .text.lte_ml1_schdlr2_obj_set_resource_info .text.cold.lte_ml1_schdlr2_obj_set_resource_info ) /* hotness=3.78 */
+
+*( .text.ps_dpmi_sio_rx_non_empty_cback .text.cold.ps_dpmi_sio_rx_non_empty_cback ) /* hotness=3.75 */
+
+*( .text.schdlr_arb_populate .text.cold.schdlr_arb_populate ) /* hotness=3.73 */
+
+*( .text.gsi_gpi_ch_set_db .text.cold.gsi_gpi_ch_set_db ) /* hotness=3.73 */
+
+*( .text.lte_ml1_mgr_get_manager_data .text.cold.lte_ml1_mgr_get_manager_data ) /* hotness=3.68 */
+
+*( .text.lte_ml1_schdlr_same_thread_service_req .text.cold.lte_ml1_schdlr_same_thread_service_req ) /* hotness=3.66 */
+
+*( .text.lte_ml1_schdlr2_req_list_get_list .text.cold.lte_ml1_schdlr2_req_list_get_list ) /* hotness=3.62 */
+
+*( .text.lte_ml1_schdlr_log_service_request .text.cold.lte_ml1_schdlr_log_service_request ) /* hotness=3.58 */
+
+*( .text.lte_rlcul_am_build_new_pdus .text.cold.lte_rlcul_am_build_new_pdus ) /* hotness=3.54 */
+
+*( .text.lte_ml1_common_get_duplex_mode .text.cold.lte_ml1_common_get_duplex_mode ) /* hotness=3.50 */
+
+*( .text.ipa_dl_cnsmr_send_msg_frm_wan .text.cold.ipa_dl_cnsmr_send_msg_frm_wan ) /* hotness=3.50 */
+
+*( .text.lte_ml1_schdlr_log_event_callback .text.cold.lte_ml1_schdlr_log_event_callback ) /* hotness=3.46 */
+
+*( .text.lte_ml1_common_fc_get_pucch_cancel_state .text.cold.lte_ml1_common_fc_get_pucch_cancel_state ) /* hotness=3.44 */
+
+*( .text.lte_ml1_gm_log_incoming_msg .text.cold.lte_ml1_gm_log_incoming_msg ) /* hotness=3.43 */
+
+*( .text.gsi_gpi_ch_get_free_count .text.cold.gsi_gpi_ch_get_free_count ) /* hotness=3.39 */
+
+*( .text.ps_phys_link_tx_cmd .text.cold.ps_phys_link_tx_cmd ) /* hotness=3.35 */
+
+*( .text.lte_ml1_gm_is_tput_est_enabled .text.cold.lte_ml1_gm_is_tput_est_enabled ) /* hotness=3.35 */
+
+*( .text.stm2_get_instance_num .text.cold.stm2_get_instance_num ) /* hotness=3.35 */
+
+*( .text.lte_rlcdl_rx_proc_pdus .text.cold.lte_rlcdl_rx_proc_pdus ) /* hotness=3.31 */
+
+*( .text.lte_ml1_hp_get_ul_timing_offset .text.cold.lte_ml1_hp_get_ul_timing_offset ) /* hotness=3.30 */
+
+*( .text.lte_pdcpul_update_delay_stats .text.cold.lte_pdcpul_update_delay_stats ) /* hotness=3.30 */
+
+*( .text.get_rf_timetick64_difference .text.cold.get_rf_timetick64_difference ) /* hotness=3.30 */
+
+*( .text.lte_ml1_gm_csf_reset_tx_info .text.cold.lte_ml1_gm_csf_reset_tx_info ) /* hotness=3.25 */
+
+*( .text.a2_timetick_diff .text.cold.a2_timetick_diff ) /* hotness=3.25 */
+
+*( .text.lte_ml1_sm_stm_debug_handler .text.cold.lte_ml1_sm_stm_debug_handler ) /* hotness=3.25 */
+
+*( .text.lte_rlc_build_pdus .text.cold.lte_rlc_build_pdus ) /* hotness=3.24 */
+
+*( .text.lte_pdcpdl_enqueue_pkt_chain_to_wm .text.cold.lte_pdcpdl_enqueue_pkt_chain_to_wm ) /* hotness=3.20 */
+
+*( .text.rflte_core_txpl_get_max_tx_power_nv_based_on_ue_power_class .text.cold.rflte_core_txpl_get_max_tx_power_nv_based_on_ue_power_class ) /* hotness=3.18 */
+
+*( .text.lte_ml1_gm_phr_save_cell_pwr_bkf .text.cold.lte_ml1_gm_phr_save_cell_pwr_bkf ) /* hotness=3.17 */
+
+*( .text.lte_circ_q_update_read_pointer .text.cold.lte_circ_q_update_read_pointer ) /* hotness=3.15 */
+
+*( .text.lte_ml1_schdlr2_obj_list_object_exists .text.cold.lte_ml1_schdlr2_obj_list_object_exists ) /* hotness=3.14 */
+
+*( .text.schdlr_check_tick_ind .text.cold.schdlr_check_tick_ind ) /* hotness=3.12 */
+
+*( .text.lte_ml1_coex_get_rrc_state .text.cold.lte_ml1_coex_get_rrc_state ) /* hotness=3.08 */
+
+*( .text.lte_rlcdli_set_sfn .text.cold.lte_rlcdli_set_sfn ) /* hotness=3.08 */
+
+*( .text.lte_ml1_gm_pwr_cntrl_save_ca_tx_pwr_record .text.cold.lte_ml1_gm_pwr_cntrl_save_ca_tx_pwr_record ) /* hotness=3.07 */
+
+*( .text.lte_ml1_afc_get_curr_freq_errors_in_hz_for_ul_carriers .text.cold.lte_ml1_afc_get_curr_freq_errors_in_hz_for_ul_carriers ) /* hotness=3.04 */
+
+*( .text.lte_ml1_schdlr_service_req_init .text.cold.lte_ml1_schdlr_service_req_init ) /* hotness=3.01 */
+
+*( .text.lte_ml1_schdlr2_obj_list_add_object .text.cold.lte_ml1_schdlr2_obj_list_add_object ) /* hotness=3.00 */
+
+*( .text.lte_rlcul_update_pdu_payload_info .text.cold.lte_rlcul_update_pdu_payload_info ) /* hotness=2.95 */
+
+*( .text.lte_rlcdli_flush_elem .text.cold.lte_rlcdli_flush_elem ) /* hotness=2.93 */
+
+*( .text.lte_ml1_schdlr2_obj_list_drop_object .text.cold.lte_ml1_schdlr2_obj_list_drop_object ) /* hotness=2.90 */
+
+*( .text.ipa_dl_opt_lte_ext_refresh_gsi_free_res .text.cold.ipa_dl_opt_lte_ext_refresh_gsi_free_res ) /* hotness=2.89 */
+
+*( .text.lte_ml1_gm_populate_freq_err_to_rfsw .text.cold.lte_ml1_gm_populate_freq_err_to_rfsw ) /* hotness=2.88 */
+
+*( .text._ZN3rfanwEj .text.cold._ZN3rfanwEj ) /* hotness=2.88 */
+
+*( .text.a2_dl_phyi_get_data .text.cold.a2_dl_phyi_get_data ) /* hotness=2.88 */
+
+*( .text.lte_ml1_mgr_fw_setup_is_active .text.cold.lte_ml1_mgr_fw_setup_is_active ) /* hotness=2.88 */
+
+*( .text.lte_ml1_gm_pwr_cntrl_calc_delta_f .text.cold.lte_ml1_gm_pwr_cntrl_calc_delta_f ) /* hotness=2.77 */
+
+*( .text.ipa_ul_deaggr_state_fn_eot_table_process .text.cold.ipa_ul_deaggr_state_fn_eot_table_process ) /* hotness=2.76 */
+
+*( .text.a2_crit_sect_leave .text.cold.a2_crit_sect_leave ) /* hotness=2.75 */
+
+*( .text.a2_crit_sect_enter .text.cold.a2_crit_sect_enter ) /* hotness=2.75 */
+
+*( .text.lte_ml1_sleepmgr_usleep_update_ftl_snr .text.cold.lte_ml1_sleepmgr_usleep_update_ftl_snr ) /* hotness=2.73 */
+
+*( .text.lte_ml1_schdlr2_obj_check_for_reschedule .text.cold.lte_ml1_schdlr2_obj_check_for_reschedule ) /* hotness=2.72 */
+
+*( .text.gsi_gpi_submit_res .text.cold.gsi_gpi_submit_res ) /* hotness=2.67 */
+
+*( .text.schdlr_get_request_start_time .text.cold.schdlr_get_request_start_time ) /* hotness=2.67 */
+
+*( .text.lte_ml1_schdlr2_cswitch_clear_event_act_time_adjusted_flag .text.cold.lte_ml1_schdlr2_cswitch_clear_event_act_time_adjusted_flag ) /* hotness=2.65 */
+
+*( .text.coex_db_snr_info_populate .text.cold.coex_db_snr_info_populate ) /* hotness=2.65 */
+
+*( .text.lte_rlc_switch_curr_index .text.cold.lte_rlc_switch_curr_index ) /* hotness=2.62 */
+
+*( .text.lte_l2_timer_cb .text.cold.lte_l2_timer_cb ) /* hotness=2.60 */
+
+*( .text.rfcommon_core_sar_get_state .text.cold.rfcommon_core_sar_get_state ) /* hotness=2.58 */
+
+*( .text.lte_ml1_gm_init_phychan_sched_p_max .text.cold.lte_ml1_gm_init_phychan_sched_p_max ) /* hotness=2.57 */
+
+*( .text.lte_mac_ul_data_build_mac_sdu .text.cold.lte_mac_ul_data_build_mac_sdu ) /* hotness=2.51 */
+
+*( .text.lte_ml1_schdlr2_systime_update_on_tick .text.cold.lte_ml1_schdlr2_systime_update_on_tick ) /* hotness=2.49 */
+
+*( .text.ipa_dl_task_main .text.cold.ipa_dl_task_main ) /* hotness=2.48 */
+
+*( .text.lte_ml1_common_nv_cfg_ulca_tx_pwr_configured .text.cold.lte_ml1_common_nv_cfg_ulca_tx_pwr_configured ) /* hotness=2.48 */
+
+*( .text.lte_ml1_schdlr2_req_list_drop_request .text.cold.lte_ml1_schdlr2_req_list_drop_request ) /* hotness=2.47 */
+
+*( .text.ipa_utili_bam_dsm_chain_eot_split .text.cold.ipa_utili_bam_dsm_chain_eot_split ) /* hotness=2.46 */
+
+*( .text.lte_ml1_hp_schdlr_cntrl_info_tx_cb .text.cold.lte_ml1_hp_schdlr_cntrl_info_tx_cb ) /* hotness=2.45 */
+
+*( .text.ipa_ul_pipe_isr_callback .text.cold.ipa_ul_pipe_isr_callback ) /* hotness=2.44 */
+
+*( .text.lte_ml1_schdlr2_obj_set_min_act_pended .text.cold.lte_ml1_schdlr2_obj_set_min_act_pended ) /* hotness=2.42 */
+
+*( .text.lte_ml1_hp_is_mtpl_skipped .text.cold.lte_ml1_hp_is_mtpl_skipped ) /* hotness=2.40 */
+
+*( .text.lte_ml1_dlm_log_pdsch_stat_ind .text.cold.lte_ml1_dlm_log_pdsch_stat_ind ) /* hotness=2.38 */
+
+*( .text.ipa_dl_prod_eot_isr_proc .text.cold.ipa_dl_prod_eot_isr_proc ) /* hotness=2.38 */
+
+*( .text.lte_ml1_dlm_sm_debug_handler .text.cold.lte_ml1_dlm_sm_debug_handler ) /* hotness=2.38 */
+
+*( .text.lte_circ_q_get_write_pointer .text.cold.lte_circ_q_get_write_pointer ) /* hotness=2.35 */
+
+*( .text.lte_ml1_dlm_qsh_handle_pdsch_ind .text.cold.lte_ml1_dlm_qsh_handle_pdsch_ind ) /* hotness=2.35 */
+
+*( .text.lte_ml1_common_rssi_cmapi_update_tx_info .text.cold.lte_ml1_common_rssi_cmapi_update_tx_info ) /* hotness=2.31 */
+
+*( .text.ipa_dl_cnsmr_send_pkt_proc_msg .text.cold.ipa_dl_cnsmr_send_pkt_proc_msg ) /* hotness=2.31 */
+
+*( .text.lte_ml1_mgr_log_incoming_msg .text.cold.lte_ml1_mgr_log_incoming_msg ) /* hotness=2.30 */
+
+*( .text.lte_ml1_common_rssi_get_ul_modulation .text.cold.lte_ml1_common_rssi_get_ul_modulation ) /* hotness=2.30 */
+
+*( .text.lte_ml1_sm_conn_tl_mgr_stm_get_impacted_mask_all .text.cold.lte_ml1_sm_conn_tl_mgr_stm_get_impacted_mask_all ) /* hotness=2.29 */
+
+*( .text.ipa_utili_bam_dsm_chain_fill .text.cold.ipa_utili_bam_dsm_chain_fill ) /* hotness=2.29 */
+
+*( .text.lte_rlcul_tx_update_harq_2_pdu_fields .text.cold.lte_rlcul_tx_update_harq_2_pdu_fields ) /* hotness=2.26 */
+
+*( .text.lte_ml1_schdlr2_obj_list_count .text.cold.lte_ml1_schdlr2_obj_list_count ) /* hotness=2.23 */
+
+*( .text.lte_mac_ul_data_main_handler .text.cold.lte_mac_ul_data_main_handler ) /* hotness=2.22 */
+
+*( .text.mpssperf_default_timer_callback_function .text.cold.mpssperf_default_timer_callback_function ) /* hotness=2.21 */
+
+*( .text.lte_ml1_schdlr2_obj_list_get_priority .text.cold.lte_ml1_schdlr2_obj_list_get_priority ) /* hotness=2.20 */
+
+*( .text.lte_ml1_hm_init_grant_info_db .text.cold.lte_ml1_hm_init_grant_info_db ) /* hotness=2.19 */
+
+*( .text.lte_rlcul_tx_update_mac_data_info .text.cold.lte_rlcul_tx_update_mac_data_info ) /* hotness=2.19 */
+
+*( .text.lte_ml1_gm_srs_aper_is_enabled .text.cold.lte_ml1_gm_srs_aper_is_enabled ) /* hotness=2.13 */
+
+*( .text.lte_mac_qos_set_working_entity .text.cold.lte_mac_qos_set_working_entity ) /* hotness=2.12 */
+
+*( .text.ipa_ul_generate_eot_table .text.cold.ipa_ul_generate_eot_table ) /* hotness=2.08 */
+
+*( .text.lte_ml1_gm_pwr_cntrl_save_chan_tx_pwr_record .text.cold.lte_ml1_gm_pwr_cntrl_save_chan_tx_pwr_record ) /* hotness=2.05 */
+
+*( .text.lte_rlculi_get_active_rb_info .text.cold.lte_rlculi_get_active_rb_info ) /* hotness=2.00 */
+
+*( .text.rflte_core_compute_mtpl_per_sf .text.cold.rflte_core_compute_mtpl_per_sf ) /* hotness=1.98 */
+
+*( .text.lte_ml1_schdlr_gm_pre_arb_service_req .text.cold.lte_ml1_schdlr_gm_pre_arb_service_req ) /* hotness=1.98 */
+
+*( .text.lte_ml1_hp_populate_first_tx_info .text.cold.lte_ml1_hp_populate_first_tx_info ) /* hotness=1.97 */
+
+*( .text.lte_ml1_coex_db_tx_info_populate .text.cold.lte_ml1_coex_db_tx_info_populate ) /* hotness=1.95 */
+
+*( .text.lte_ml1_gapmgr_data_get_allocated_gap_time_info .text.cold.lte_ml1_gapmgr_data_get_allocated_gap_time_info ) /* hotness=1.95 */
+
+*( .text.lte_ml1_gm_taw_db_is_valid .text.cold.lte_ml1_gm_taw_db_is_valid ) /* hotness=1.92 */
+
+*( .text.lte_mac_qos_main_handler .text.cold.lte_mac_qos_main_handler ) /* hotness=1.92 */
+
+*( .text.lte_ml1_schdlr2_stm_sctl_tick_cmd .text.cold.lte_ml1_schdlr2_stm_sctl_tick_cmd ) /* hotness=1.90 */
+
+*( .text.msgri_rex_send .text.cold.msgri_rex_send ) /* hotness=1.89 */
+
+*( .text.lte_ml1_hp_save_phychan_sched_req .text.cold.lte_ml1_hp_save_phychan_sched_req ) /* hotness=1.88 */
+
+*( .text.lte_pdcpul_get_pdcp_hdr_cipher_info .text.cold.lte_pdcpul_get_pdcp_hdr_cipher_info ) /* hotness=1.87 */
+
+*( .text.gsi_gpi_xfer_completion_callback .text.cold.gsi_gpi_xfer_completion_callback ) /* hotness=1.87 */
+
+*( .text.lte_ml1_common_band_is_dl_earfcn_valid .text.cold.lte_ml1_common_band_is_dl_earfcn_valid ) /* hotness=1.85 */
+
+*( .text.lte_ml1_schdlr2_event_list_get_time_available .text.cold.lte_ml1_schdlr2_event_list_get_time_available ) /* hotness=1.84 */
+
+*( .text.schdlr_schedule_request .text.cold.schdlr_schedule_request ) /* hotness=1.78 */
+
+*( .text._ZN4txlm12get_instanceEv .text.cold._ZN4txlm12get_instanceEv ) /* hotness=1.77 */
+
+*( .text.lte_ml1_common_nv_cfg_is_coex_enabled .text.cold.lte_ml1_common_nv_cfg_is_coex_enabled ) /* hotness=1.76 */
+
+*( .text.a2_ul_phy_process_status .text.cold.a2_ul_phy_process_status ) /* hotness=1.76 */
+
+*( .text.rflm_txagc_sync_data_buffer .text.cold.rflm_txagc_sync_data_buffer ) /* hotness=1.75 */
+
+*( .text.lte_ml1_common_rssi_cmapi_update_rx_info_mcs .text.cold.lte_ml1_common_rssi_cmapi_update_rx_info_mcs ) /* hotness=1.75 */
+
+*( .text._ZN3rfaC2Ev .text.cold._ZN3rfaC2Ev ) /* hotness=1.75 */
+
+*( .text.a2_taskq_two_word_link_commit_write_ptr .text.cold.a2_taskq_two_word_link_commit_write_ptr ) /* hotness=1.74 */
+
+*( .text.lte_mac_rach_set_working_entity .text.cold.lte_mac_rach_set_working_entity ) /* hotness=1.73 */
+
+*( .text.fws_smem_get_interface .text.cold.fws_smem_get_interface ) /* hotness=1.71 */
+
+*( .text.lte_ml1_gm_coex_is_on_dur_ext .text.cold.lte_ml1_gm_coex_is_on_dur_ext ) /* hotness=1.71 */
+
+*( .text.lte_mac_dl_a2_dl_phy_cb .text.cold.lte_mac_dl_a2_dl_phy_cb ) /* hotness=1.71 */
+
+*( .text.lte_ml1_common_qsh_populate_tx_mcs .text.cold.lte_ml1_common_qsh_populate_tx_mcs ) /* hotness=1.69 */
+
+*( .text.lte_ml1_hm_populate_ul_grant_info .text.cold.lte_ml1_hm_populate_ul_grant_info ) /* hotness=1.67 */
+
+*( .text.rflm_slot_schedule_thread .text.cold.rflm_slot_schedule_thread ) /* hotness=1.66 */
+
+*( .text.lte_pdcpul_encap_pdcp_hdr .text.cold.lte_pdcpul_encap_pdcp_hdr ) /* hotness=1.66 */
+
+*( .text.lte_pdcpdl_log_process_pdu .text.cold.lte_pdcpdl_log_process_pdu ) /* hotness=1.66 */
+
+*( .text.lte_mac_ul_data_get_access_ptr .text.cold.lte_mac_ul_data_get_access_ptr ) /* hotness=1.62 */
+
+*( .text.a2_ul_phyi_reserve_gather_task .text.cold.a2_ul_phyi_reserve_gather_task ) /* hotness=1.62 */
+
+*( .text.lte_rlcul_tx_set_pdu_tx_time .text.cold.lte_rlcul_tx_set_pdu_tx_time ) /* hotness=1.62 */
+
+*( .text.lte_ml1_schdlr_dog_check_late_message .text.cold.lte_ml1_schdlr_dog_check_late_message ) /* hotness=1.62 */
+
+*( .text.lte_ml1_common_band_get_array_idx_from_dl_earfcn .text.cold.lte_ml1_common_band_get_array_idx_from_dl_earfcn ) /* hotness=1.62 */
+
+*( .text.lte_ml1_gm_pwr_cntrl_accum_g_i .text.cold.lte_ml1_gm_pwr_cntrl_accum_g_i ) /* hotness=1.61 */
+
+*( .text.rflm_lte_txagc_setting .text.cold.rflm_lte_txagc_setting ) /* hotness=1.61 */
+
+*( .text.rflm_time_profile_meas_mark_end .text.cold.rflm_time_profile_meas_mark_end ) /* hotness=1.60 */
+
+*( .text.ipa_util_imm_cmd_threshold_check .text.cold.ipa_util_imm_cmd_threshold_check ) /* hotness=1.60 */
+
+*( .text.gsi_core_isr .text.cold.gsi_core_isr ) /* hotness=1.60 */
+
+*( .text.lte_ml1_hp_update_ta_records .text.cold.lte_ml1_hp_update_ta_records ) /* hotness=1.59 */
+
+*( .text.lte_ml1_gm_pwr_cntrl_calc_p0_pusch_j .text.cold.lte_ml1_gm_pwr_cntrl_calc_p0_pusch_j ) /* hotness=1.59 */
+
+*( .text.schdlr_handle_tick .text.cold.schdlr_handle_tick ) /* hotness=1.58 */
+
+*( .text.a2_taskq_write_task .text.cold.a2_taskq_write_task ) /* hotness=1.58 */
+
+*( .text.rf_buffer_create .text.cold.rf_buffer_create ) /* hotness=1.58 */
+
+*( .text.a2_taskq_alloc_task .text.cold.a2_taskq_alloc_task ) /* hotness=1.56 */
+
+*( .text.lte_ml1_common_nv_cfg_get_dlm_cfg_app_mask .text.cold.lte_ml1_common_nv_cfg_get_dlm_cfg_app_mask ) /* hotness=1.56 */
+
+*( .text.lte_mac_dl_process_transport_block .text.cold.lte_mac_dl_process_transport_block ) /* hotness=1.55 */
+
+*( .text.lte_mac_ul_data_build_mac_pdu .text.cold.lte_mac_ul_data_build_mac_pdu ) /* hotness=1.55 */
+
+*( .text.lte_ml1_cdrx_enable_pdcch_for_retx_ul_grant .text.cold.lte_ml1_cdrx_enable_pdcch_for_retx_ul_grant ) /* hotness=1.54 */
+
+*( .text.a2_ul_phyi_write_crc_init_task .text.cold.a2_ul_phyi_write_crc_init_task ) /* hotness=1.54 */
+
+*( .text.a2_ul_phyi_commit_write_ptr .text.cold.a2_ul_phyi_commit_write_ptr ) /* hotness=1.52 */
+
+*( .text.lte_circ_q_update_write_pointer .text.cold.lte_circ_q_update_write_pointer ) /* hotness=1.50 */
+
+*( .text.lte_ml1_common_nv_cfg_is_lte_default_mode .text.cold.lte_ml1_common_nv_cfg_is_lte_default_mode ) /* hotness=1.50 */
+
+*( .text.lte_ml1_mgr_log_last_inmsg_done_time .text.cold.lte_ml1_mgr_log_last_inmsg_done_time ) /* hotness=1.50 */
+
+*( .text.rflm_lte_txagc_digital_settings .text.cold.rflm_lte_txagc_digital_settings ) /* hotness=1.47 */
+
+*( .text.lte_ml1_gm_schdlr_group_cb .text.cold.lte_ml1_gm_schdlr_group_cb ) /* hotness=1.47 */
+
+*( .text.lte_mac_common_get_write_ptr .text.cold.lte_mac_common_get_write_ptr ) /* hotness=1.46 */
+
+*( .text.lte_ml1_sm_conn_tl_mgr_stm_in_normal_state .text.cold.lte_ml1_sm_conn_tl_mgr_stm_in_normal_state ) /* hotness=1.45 */
+
+*( .text.a2_ul_phyi_write_first_gather_task_to_specified_addr .text.cold.a2_ul_phyi_write_first_gather_task_to_specified_addr ) /* hotness=1.43 */
+
+*( .text.a2_ul_phyi_write_gather_task_to_specified_addr .text.cold.a2_ul_phyi_write_gather_task_to_specified_addr ) /* hotness=1.42 */
+
+*( .text.ipa_ul_handle_eot .text.cold.ipa_ul_handle_eot ) /* hotness=1.42 */
+
+*( .text.lte_ml1_hp_schedule_process_obj .text.cold.lte_ml1_hp_schedule_process_obj ) /* hotness=1.42 */
+
+*( .text.lte_mac_fc_set_working_entity .text.cold.lte_mac_fc_set_working_entity ) /* hotness=1.42 */
+
+*( .text.lte_ml1_hp_populate_harq_info .text.cold.lte_ml1_hp_populate_harq_info ) /* hotness=1.42 */
+
+*( .text.lte_ml1_coex_sar_tx_power_calc .text.cold.lte_ml1_coex_sar_tx_power_calc ) /* hotness=1.41 */
+
+*( .text.lte_mac_ul_data_get_qos_prep_info .text.cold.lte_mac_ul_data_get_qos_prep_info ) /* hotness=1.41 */
+
+*( .text.lte_ml1_coex_populate_priority .text.cold.lte_ml1_coex_populate_priority ) /* hotness=1.41 */
+
+*( .text.schdlr_systime_adjust_on_bjump .text.cold.schdlr_systime_adjust_on_bjump ) /* hotness=1.41 */
+
+*( .text.lte_ml1_gm_pwr_cntrl_increment_record_cnt .text.cold.lte_ml1_gm_pwr_cntrl_increment_record_cnt ) /* hotness=1.41 */
+
+*( .text.lte_ml1_coex_metrics_rb_stats .text.cold.lte_ml1_coex_metrics_rb_stats ) /* hotness=1.40 */
+
+*( .text.cfcm_cfg_cpu_monitor_client_cmd_status .text.cold.cfcm_cfg_cpu_monitor_client_cmd_status ) /* hotness=1.39 */
+
+*( .text.lte_ml1_gm_pwr_cntrl_get_pusch_pwr .text.cold.lte_ml1_gm_pwr_cntrl_get_pusch_pwr ) /* hotness=1.39 */
+
+*( .text.lte_ml1_hp_send_phychan_sched_req .text.cold.lte_ml1_hp_send_phychan_sched_req ) /* hotness=1.38 */
+
+*( .text.rflm_txagc_get_data .text.cold.rflm_txagc_get_data ) /* hotness=1.37 */
+
+*( .text.lte_mac_dl_process_mac_pdu .text.cold.lte_mac_dl_process_mac_pdu ) /* hotness=1.37 */
+
+*( .text.lte_ml1_gm_proc_pdcch_phich_ind .text.cold.lte_ml1_gm_proc_pdcch_phich_ind ) /* hotness=1.36 */
+
+*( .text.lte_ml1_hm_interpret_riv .text.cold.lte_ml1_hm_interpret_riv ) /* hotness=1.36 */
+
+*( .text.lte_ml1_dlm_tput_estm_send_tick_info_ind .text.cold.lte_ml1_dlm_tput_estm_send_tick_info_ind ) /* hotness=1.35 */
+
+*( .text.lte_mac_common_get_read_ptr .text.cold.lte_mac_common_get_read_ptr ) /* hotness=1.35 */
+
+*( .text.a2_ul_phyi_write_crc_task .text.cold.a2_ul_phyi_write_crc_task ) /* hotness=1.34 */
+
+*( .text.a2_ul_phyi_write_done_task .text.cold.a2_ul_phyi_write_done_task ) /* hotness=1.31 */
+
+*( .text.rflm_lte_txagc_handle_afc .text.cold.rflm_lte_txagc_handle_afc ) /* hotness=1.30 */
+
+*( .text.ipa_dl_task_indicate_activity .text.cold.ipa_dl_task_indicate_activity ) /* hotness=1.30 */
+
+*( .text.lte_ml1_gm_pwr_cntrl_save_current_f_i .text.cold.lte_ml1_gm_pwr_cntrl_save_current_f_i ) /* hotness=1.30 */
+
+*( .text.lte_ml1_convert_bw_to_bw_index .text.cold.lte_ml1_convert_bw_to_bw_index ) /* hotness=1.29 */
+
+*( .text.ipa_dl_cnsmr_wan_non_empty_wmk_cb .text.cold.ipa_dl_cnsmr_wan_non_empty_wmk_cb ) /* hotness=1.28 */
+
+*( .text.lte_rlcdl_hdr_parse_am .text.cold.lte_rlcdl_hdr_parse_am ) /* hotness=1.27 */
+
+*( .text.rflte_core_temp_comp_get_update_ready .text.cold.rflte_core_temp_comp_get_update_ready ) /* hotness=1.26 */
+
+*( .text.ipa_dl_send_msg_frm_eot_isr .text.cold.ipa_dl_send_msg_frm_eot_isr ) /* hotness=1.26 */
+
+*( .text.lte_rlc_dbg_get .text.cold.lte_rlc_dbg_get ) /* hotness=1.25 */
+
+*( .text.a2_ul_phyi_reserve_first_gather_task .text.cold.a2_ul_phyi_reserve_first_gather_task ) /* hotness=1.25 */
+
+*( .text.lte_ml1_schdlr_query_status .text.cold.lte_ml1_schdlr_query_status ) /* hotness=1.25 */
+
+*( .text.lte_mac_ul_data_set_working_entity .text.cold.lte_mac_ul_data_set_working_entity ) /* hotness=1.23 */
+
+*( .text.schdlr_arb_execute_event .text.cold.schdlr_arb_execute_event ) /* hotness=1.22 */
+
+*( .text.lte_ml1_common_band_get_freq_100KHz_from_dl_earfcn .text.cold.lte_ml1_common_band_get_freq_100KHz_from_dl_earfcn ) /* hotness=1.22 */
+
+*( .text.lte_ml1_hp_nlic_update_database .text.cold.lte_ml1_hp_nlic_update_database ) /* hotness=1.21 */
+
+*( .text.ipa_sio_quota_monitor .text.cold.ipa_sio_quota_monitor ) /* hotness=1.21 */
+
+*( .text.lte_mac_qos_enable_sr_request .text.cold.lte_mac_qos_enable_sr_request ) /* hotness=1.21 */
+
+*( .text.lte_rlc_reset_scratch_harq_info .text.cold.lte_rlc_reset_scratch_harq_info ) /* hotness=1.19 */
+
+*( .text.lte_ml1_coex_db_tx_info_write .text.cold.lte_ml1_coex_db_tx_info_write ) /* hotness=1.19 */
+
+*( .text.lte_rlcdl_log_pdu .text.cold.lte_rlcdl_log_pdu ) /* hotness=1.19 */
+
+*( .text.lte_ml1_gh_process_pdcch_phich_ind .text.cold.lte_ml1_gh_process_pdcch_phich_ind ) /* hotness=1.18 */
+
+*( .text.lte_ml1_schdlr_profile_record_action_time .text.cold.lte_ml1_schdlr_profile_record_action_time ) /* hotness=1.18 */
+
+*( .text.lte_rlcdl_am_proc_pdu .text.cold.lte_rlcdl_am_proc_pdu ) /* hotness=1.17 */
+
+*( .text.lte_ml1_coex_populate_tx_info .text.cold.lte_ml1_coex_populate_tx_info ) /* hotness=1.17 */
+
+*( .text.lte_ml1_common_qsh_populate_tx_pwr .text.cold.lte_ml1_common_qsh_populate_tx_pwr ) /* hotness=1.17 */
+
+*( .text.lte_ml1_gm_process_ll_msg .text.cold.lte_ml1_gm_process_ll_msg ) /* hotness=1.16 */
+
+*( .text.lte_ml1_cdrx_process_new_grant .text.cold.lte_ml1_cdrx_process_new_grant ) /* hotness=1.15 */
+
+*( .text.lte_ml1_gm_srs_is_ue_occasion_valid .text.cold.lte_ml1_gm_srs_is_ue_occasion_valid ) /* hotness=1.14 */
+
+*( .text.msgr_send_direct .text.cold.msgr_send_direct ) /* hotness=1.13 */
+
+*( .text.ipa_dl_cnsmr_commit_timer_mode .text.cold.ipa_dl_cnsmr_commit_timer_mode ) /* hotness=1.12 */
+
+*( .text.lte_ml1_coex_metrics_bler_stats .text.cold.lte_ml1_coex_metrics_bler_stats ) /* hotness=1.11 */
+
+*( .text.lte_ml1_schdlr2_cswitch_process_tick .text.cold.lte_ml1_schdlr2_cswitch_process_tick ) /* hotness=1.11 */
+
+*( .text.rflte_core_txpl_get_ns_flag_for_logging .text.cold.rflte_core_txpl_get_ns_flag_for_logging ) /* hotness=1.09 */
+
+*( .text.ipa_acc_dpl_ul_notify .text.cold.ipa_acc_dpl_ul_notify ) /* hotness=1.08 */
+
+*( .text.lte_mac_ul_data_build_mac_sdu_header .text.cold.lte_mac_ul_data_build_mac_sdu_header ) /* hotness=1.08 */
+
+*( .text.lte_ml1_schdlr2_req_list_update_on_tick .text.cold.lte_ml1_schdlr2_req_list_update_on_tick ) /* hotness=1.05 */
+
+*( .text.lte_rlcul_tx_update_tx_win .text.cold.lte_rlcul_tx_update_tx_win ) /* hotness=1.05 */
+
+*( .text.lte_ml1_hp_schdlr_tx_cb .text.cold.lte_ml1_hp_schdlr_tx_cb ) /* hotness=1.04 */
+
+*( .text.rflm_lte_update_ul_ca_tx_sf .text.cold.rflm_lte_update_ul_ca_tx_sf ) /* hotness=1.02 */
+
+*( .text.ipa_dl_prod_eot_proc .text.cold.ipa_dl_prod_eot_proc ) /* hotness=1.02 */
+
+*( .text.lte_ml1_mgr_main .text.cold.lte_ml1_mgr_main ) /* hotness=1.01 */
+
+*( .text.lte_ml1_dlm_stm_pdsch_stat_ind .text.cold.lte_ml1_dlm_stm_pdsch_stat_ind ) /* hotness=1.01 */
+
+*( .text.rfcommon_core_txlin_get_log_data .text.cold.rfcommon_core_txlin_get_log_data ) /* hotness=1.01 */
+
+*( .text.lte_ml1_gapmgr_get_distance_to_next_gap .text.cold.lte_ml1_gapmgr_get_distance_to_next_gap ) /* hotness=1.00 */
+
+*( .text.a2_ul_phyi_harq_init .text.cold.a2_ul_phyi_harq_init ) /* hotness=1.00 */
+
+*( .text.lte_ml1_common_nv_cfg_rf_call_threshold_configured .text.cold.lte_ml1_common_nv_cfg_rf_call_threshold_configured ) /* hotness=0.99 */
+
+*( .text.lte_ml1_coex_srs_present .text.cold.lte_ml1_coex_srs_present ) /* hotness=0.99 */
+
+*( .text.lte_ml1_gm_sr_grant_received .text.cold.lte_ml1_gm_sr_grant_received ) /* hotness=0.99 */
+
+*( .text.lte_mac_common_update_write_status .text.cold.lte_mac_common_update_write_status ) /* hotness=0.98 */
+
+*( .text.lte_ml1_gm_task_main .text.cold.lte_ml1_gm_task_main ) /* hotness=0.96 */
+
+*( .text.lte_mac_common_update_read_status .text.cold.lte_mac_common_update_read_status ) /* hotness=0.96 */
+
+*( .text.lte_mac_ul_data_prep_build_bsr .text.cold.lte_mac_ul_data_prep_build_bsr ) /* hotness=0.96 */
+
+*( .text.lte_ml1_hp_schedule_tx .text.cold.lte_ml1_hp_schedule_tx ) /* hotness=0.95 */
+
+*( .text.ipa_dl_prod_task_main .text.cold.ipa_dl_prod_task_main ) /* hotness=0.95 */
+
+*( .text.lte_ml1_schdlr2_obj_get_min_act_pended .text.cold.lte_ml1_schdlr2_obj_get_min_act_pended ) /* hotness=0.95 */
+
+*( .text.msgr_init_hdr_attach .text.cold.msgr_init_hdr_attach ) /* hotness=0.95 */
+
+*( .text.lte_ml1_gm_schdlr_group_cb_fill_srs_info .text.cold.lte_ml1_gm_schdlr_group_cb_fill_srs_info ) /* hotness=0.95 */
+
+*( .text.lte_ml1_schdlr_log_write_log .text.cold.lte_ml1_schdlr_log_write_log ) /* hotness=0.94 */
+
+*( .text.lte_ml1_common_qsh_populate_cphy_msg .text.cold.lte_ml1_common_qsh_populate_cphy_msg ) /* hotness=0.93 */
+
+*( .text.lte_ml1_msg_filter_msg_reroute_needed .text.cold.lte_ml1_msg_filter_msg_reroute_needed ) /* hotness=0.93 */
+
+*( .text.lte_ml1_sm_conn_tl_mgr_stm_scc_is_ucell .text.cold.lte_ml1_sm_conn_tl_mgr_stm_scc_is_ucell ) /* hotness=0.90 */
+
+*( .text.lte_ml1_gm_cdrx_process_pdsch_stat_ind .text.cold.lte_ml1_gm_cdrx_process_pdsch_stat_ind ) /* hotness=0.89 */
+
+*( .text.lte_ml1_common_nv_cfg_get_bimc_snoc_cfg .text.cold.lte_ml1_common_nv_cfg_get_bimc_snoc_cfg ) /* hotness=0.89 */
+
+*( .text.cfcm_cpu_monitor_process_load_percentage .text.cold.cfcm_cpu_monitor_process_load_percentage ) /* hotness=0.88 */
+
+*( .text.lte_ml1_gm_update_tx_power_for_gps .text.cold.lte_ml1_gm_update_tx_power_for_gps ) /* hotness=0.87 */
+
+*( .text.ipa_ul_task_main .text.cold.ipa_ul_task_main ) /* hotness=0.87 */
+
+*( .text.lte_ml1_hm_prune_payload_per_cc .text.cold.lte_ml1_hm_prune_payload_per_cc ) /* hotness=0.86 */
+
+*( .text.lte_mac_log_qos_update_ul_tx_stats .text.cold.lte_mac_log_qos_update_ul_tx_stats ) /* hotness=0.86 */
+
+*( .text.ipa_util_msg_cnt .text.cold.ipa_util_msg_cnt ) /* hotness=0.85 */
+
+*( .text.lte_mac_ul_data_build_mac_padding_sdu .text.cold.lte_mac_ul_data_build_mac_padding_sdu ) /* hotness=0.84 */
+
+*( .text.lte_ml1_hp_process_new_ul_grant_in_non_msg3_state .text.cold.lte_ml1_hp_process_new_ul_grant_in_non_msg3_state ) /* hotness=0.83 */
+
+*( .text.ipa_ul_task_indicate_activity .text.cold.ipa_ul_task_indicate_activity ) /* hotness=0.82 */
+
+*( .text.rflm_lte_txagc_settings_slot2_srs .text.cold.rflm_lte_txagc_settings_slot2_srs ) /* hotness=0.81 */
+
+*( .text.lte_mac_log_ctrl_periodic_log_processing .text.cold.lte_mac_log_ctrl_periodic_log_processing ) /* hotness=0.81 */
+
+*( .text.lte_ml1_hp_finish_group_cb_processing .text.cold.lte_ml1_hp_finish_group_cb_processing ) /* hotness=0.81 */
+
+*( .text.lte_ml1_sm_conn_tl_mgr_stm_get_gap_cfg .text.cold.lte_ml1_sm_conn_tl_mgr_stm_get_gap_cfg ) /* hotness=0.80 */
+
+*( .text.lte_ml1_mdb_adaptive_l3_filter .text.cold.lte_ml1_mdb_adaptive_l3_filter ) /* hotness=0.78 */
+
+*( .text.coex_notify_event_cb .text.cold.coex_notify_event_cb ) /* hotness=0.78 */
+
+*( .text.lte_ml1_gm_phr_sent_timers_restart .text.cold.lte_ml1_gm_phr_sent_timers_restart ) /* hotness=0.77 */
+
+*( .text.rflm_lte_external_txagc_diag_log_subpacket .text.cold.rflm_lte_external_txagc_diag_log_subpacket ) /* hotness=0.77 */
+
+*( .text.lte_ml1_schdlr_log_event_tick .text.cold.lte_ml1_schdlr_log_event_tick ) /* hotness=0.76 */
+
+*( .text.lte_ml1_gm_dispatch .text.cold.lte_ml1_gm_dispatch ) /* hotness=0.76 */
+
+*( .text.lte_ml1_sm_conn_tl_mgr_stm_is_cdrx_with_gaps_wakeup .text.cold.lte_ml1_sm_conn_tl_mgr_stm_is_cdrx_with_gaps_wakeup ) /* hotness=0.75 */
+
+*( .text.lte_ml1_sm_conn_tl_mgr_stm_in_cdrx_state .text.cold.lte_ml1_sm_conn_tl_mgr_stm_in_cdrx_state ) /* hotness=0.75 */
+
+*( .text.lte_l2_common_get_read_buf .text.cold.lte_l2_common_get_read_buf ) /* hotness=0.75 */
+
+*( .text.lte_l2_common_get_write_buf .text.cold.lte_l2_common_get_write_buf ) /* hotness=0.75 */
+
+*( .text.lte_rlcdl_cfg_update_rx_pdu_bytes .text.cold.lte_rlcdl_cfg_update_rx_pdu_bytes ) /* hotness=0.72 */
+
+*( .text.lte_ml1_common_qsh_populate_dl_layers .text.cold.lte_ml1_common_qsh_populate_dl_layers ) /* hotness=0.72 */
+
+*( .text.lte_ml1_schdlr_query .text.cold.lte_ml1_schdlr_query ) /* hotness=0.69 */
+
+*( .text.lte_mac_log_dl_tb_save_mac_hdr .text.cold.lte_mac_log_dl_tb_save_mac_hdr ) /* hotness=0.69 */
+
+*( .text.lte_ml1_schdlr2_req_list_pending_q_priority .text.cold.lte_ml1_schdlr2_req_list_pending_q_priority ) /* hotness=0.68 */
+
+*( .text.lte_ml1_common_qsh_populate_bler .text.cold.lte_ml1_common_qsh_populate_bler ) /* hotness=0.68 */
+
+*( .text.lte_mac_ul_data_process_bsr .text.cold.lte_mac_ul_data_process_bsr ) /* hotness=0.67 */
+
+*( .text.lte_ml1_sm_conn_tl_mgr_stm_scell_config_done_mask .text.cold.lte_ml1_sm_conn_tl_mgr_stm_scell_config_done_mask ) /* hotness=0.67 */
+
+*( .text.a2_dl_phy_ist_cb .text.cold.a2_dl_phy_ist_cb ) /* hotness=0.66 */
+
+*( .text.lte_mac_dl_extract_mac_sub_payload .text.cold.lte_mac_dl_extract_mac_sub_payload ) /* hotness=0.66 */
+
+*( .text.lte_ml1_hm_process_ul_grant .text.cold.lte_ml1_hm_process_ul_grant ) /* hotness=0.65 */
+
+*( .text.lte_ml1_schdlr_service_req .text.cold.lte_ml1_schdlr_service_req ) /* hotness=0.63 */
+
+*( .text.lte_ml1_hp_schedule_process .text.cold.lte_ml1_hp_schedule_process ) /* hotness=0.63 */
+
+*( .text.lte_ml1_hp_copy_and_update_process .text.cold.lte_ml1_hp_copy_and_update_process ) /* hotness=0.61 */
+
+*( .text.lte_ml1_gh_process_dl_grant_info .text.cold.lte_ml1_gh_process_dl_grant_info ) /* hotness=0.60 */
+
+*( .text.lte_ml1_common_qsh_populate_ul_grant .text.cold.lte_ml1_common_qsh_populate_ul_grant ) /* hotness=0.59 */
+
+*( .text.lte_ml1_hp_check_pre_qta_blanking_sfn .text.cold.lte_ml1_hp_check_pre_qta_blanking_sfn ) /* hotness=0.57 */
+
+*( .text.lte_ml1_hp_process_ul_grant .text.cold.lte_ml1_hp_process_ul_grant ) /* hotness=0.56 */
+
+*( .text.lte_mac_log_dl_tb_save_dl_tb .text.cold.lte_mac_log_dl_tb_save_dl_tb ) /* hotness=0.56 */
+
+*( .text.lte_cphy_test_update_pdsch_stats .text.cold.lte_cphy_test_update_pdsch_stats ) /* hotness=0.55 */
+
+*( .text.lte_ml1_gm_phr_get_phr_val .text.cold.lte_ml1_gm_phr_get_phr_val ) /* hotness=0.54 */
+
+*( .text.ipa_ul_task_process_message .text.cold.ipa_ul_task_process_message ) /* hotness=0.54 */
+
+*( .text.lte_ml1_hm_copy_dci0_info .text.cold.lte_ml1_hm_copy_dci0_info ) /* hotness=0.51 */
+
+*( .text.slpc_get_tick .text.cold.slpc_get_tick ) /* hotness=0.50 */
+
+*( .text.lte_ml1_gm_pwr_cntrl_qta_freeze_harq_update .text.cold.lte_ml1_gm_pwr_cntrl_qta_freeze_harq_update ) /* hotness=0.50 */
+
+*( .text.lte_ml1_hp_ul_grant_is_present .text.cold.lte_ml1_hp_ul_grant_is_present ) /* hotness=0.49 */
+
+*( .text.lte_ml1_hm_process_aper_cqi_req .text.cold.lte_ml1_hm_process_aper_cqi_req ) /* hotness=0.49 */
+
+*( .text.afc_convert_hz_to_afc_units .text.cold.afc_convert_hz_to_afc_units ) /* hotness=0.48 */
+
+*( .text.lte_ml1_schdlr_profile_record_arb_time .text.cold.lte_ml1_schdlr_profile_record_arb_time ) /* hotness=0.48 */
+
+*( .text.lte_ml1_mdb_ca_get_earfcn_cc_ml_id .text.cold.lte_ml1_mdb_ca_get_earfcn_cc_ml_id ) /* hotness=0.46 */
+
+*( .text.lte_ml1_gh_check_last_pdcch_processed .text.cold.lte_ml1_gh_check_last_pdcch_processed ) /* hotness=0.46 */
+
+*( .text.lte_ml1_common_band_get_band_from_dl_earfcn_with_inst .text.cold.lte_ml1_common_band_get_band_from_dl_earfcn_with_inst ) /* hotness=0.46 */
+
+*( .text.lte_mac_ctrl_get_state .text.cold.lte_mac_ctrl_get_state ) /* hotness=0.45 */
+
+*( .text.lte_ml1_schdlr_profile_record_group_time .text.cold.lte_ml1_schdlr_profile_record_group_time ) /* hotness=0.44 */
+
+*( .text.lte_rlcul_um_free_txed_pdus .text.cold.lte_rlcul_um_free_txed_pdus ) /* hotness=0.44 */
+
+*( .text.gsi_core_ch_get_rp .text.cold.gsi_core_ch_get_rp ) /* hotness=0.43 */
+
+*( .text.lte_rlculi_periodic_timer_exp_handler .text.cold.lte_rlculi_periodic_timer_exp_handler ) /* hotness=0.43 */
+
+*( .text.lte_rlcul_tx_free_txed_pdu_info .text.cold.lte_rlcul_tx_free_txed_pdu_info ) /* hotness=0.42 */
+
+*( .text.ipa_util_imm_cmd_check_copy_write .text.cold.ipa_util_imm_cmd_check_copy_write ) /* hotness=0.42 */
+
+*( .text.lte_ml1_common_nv_cfg_ext_dbg_enabled .text.cold.lte_ml1_common_nv_cfg_ext_dbg_enabled ) /* hotness=0.42 */
+
+*( .text.gsi_gpi_ch_8_byte_set_db .text.cold.gsi_gpi_ch_8_byte_set_db ) /* hotness=0.41 */
+
+*( .text.lte_ml1_hp_compute_freq_hop_params .text.cold.lte_ml1_hp_compute_freq_hop_params ) /* hotness=0.41 */
+
+*( .text.fws_diag_process_log .text.cold.fws_diag_process_log ) /* hotness=0.40 */
+
+*( .text.rflm_lte_txagc_issue_seq_sf_done_cb .text.cold.rflm_lte_txagc_issue_seq_sf_done_cb ) /* hotness=0.40 */
+
+*( .text.lte_ml1_cdrx_enable_short_pdcch_monitor_for_retx_ul_grant .text.cold.lte_ml1_cdrx_enable_short_pdcch_monitor_for_retx_ul_grant ) /* hotness=0.40 */
+
+*( .text.lte_rlcdli_flush_am .text.cold.lte_rlcdli_flush_am ) /* hotness=0.40 */
+
+*( .text.lte_ml1_gm_calc_achievable_tput .text.cold.lte_ml1_gm_calc_achievable_tput ) /* hotness=0.39 */
+
+*( .text.lte_ml1_msg_filter_allow_msg .text.cold.lte_ml1_msg_filter_allow_msg ) /* hotness=0.39 */
+
+*( .text.lte_ml1_sm_conn_tl_mgr_stm_in_deact_state .text.cold.lte_ml1_sm_conn_tl_mgr_stm_in_deact_state ) /* hotness=0.39 */
+
+*( .text.lte_ml1_hp_check_blank_tx_occasion .text.cold.lte_ml1_hp_check_blank_tx_occasion ) /* hotness=0.38 */
+
+*( .text.lte_l2_common_switch_rw_index .text.cold.lte_l2_common_switch_rw_index ) /* hotness=0.38 */
+
+*( .text.lte_rlcul_tx_get_txed_pdu_info .text.cold.lte_rlcul_tx_get_txed_pdu_info ) /* hotness=0.38 */
+
+*( .text.lte_rlcdl_cfg_timer_expire .text.cold.lte_rlcdl_cfg_timer_expire ) /* hotness=0.37 */
+
+*( .text.lte_mac_ctrl_task_main .text.cold.lte_mac_ctrl_task_main ) /* hotness=0.37 */
+
+*( .text.lte_ml1_schdlr2_obj_get_time_available .text.cold.lte_ml1_schdlr2_obj_get_time_available ) /* hotness=0.36 */
+
+*( .text.lte_ml1_schdlr_query_data_init .text.cold.lte_ml1_schdlr_query_data_init ) /* hotness=0.36 */
+
+*( .text.stm_call_state_exit .text.cold.stm_call_state_exit ) /* hotness=0.34 */
+
+*( .text.calc_adj_periodicity .text.cold.calc_adj_periodicity ) /* hotness=0.34 */
+
+*( .text.msgr_rex_free_msg_buf .text.cold.msgr_rex_free_msg_buf ) /* hotness=0.33 */
+
+*( .text.lte_ml1_schdlr2_mode_get_schedule_asap .text.cold.lte_ml1_schdlr2_mode_get_schedule_asap ) /* hotness=0.33 */
+
+*( .text.rflm_slot1_srs_schedule .text.cold.rflm_slot1_srs_schedule ) /* hotness=0.33 */
+
+*( .text.lte_ml1_hp_get_pusch_tx_timing .text.cold.lte_ml1_hp_get_pusch_tx_timing ) /* hotness=0.33 */
+
+*( .text.lte_ml1_schdlr_log_snapshot .text.cold.lte_ml1_schdlr_log_snapshot ) /* hotness=0.32 */
+
+*( .text.afc_convert_afc_to_hz_units .text.cold.afc_convert_afc_to_hz_units ) /* hotness=0.32 */
+
+*( .text.lte_mac_log_qos_ul_qos_logging .text.cold.lte_mac_log_qos_ul_qos_logging ) /* hotness=0.32 */
+
+*( .text.lte_mac_dl_task_main .text.cold.lte_mac_dl_task_main ) /* hotness=0.32 */
+
+*( .text.lte_rlcul_am_update_t_poll_retx_counter .text.cold.lte_rlcul_am_update_t_poll_retx_counter ) /* hotness=0.31 */
+
+*( .text.lte_ml1_sm_con_stm_forward_msg_to_tl_mgr_stm .text.cold.lte_ml1_sm_con_stm_forward_msg_to_tl_mgr_stm ) /* hotness=0.31 */
+
+*( .text.lte_ml1_gm_pwr_cntrl_qta_within_freeze .text.cold.lte_ml1_gm_pwr_cntrl_qta_within_freeze ) /* hotness=0.30 */
+
+*( .text.lte_ml1_sm_conn_wb_stm_init_enter .text.cold.lte_ml1_sm_conn_wb_stm_init_enter ) /* hotness=0.30 */
+
+*( .text.ipa_dl_cnsmr_program_eof .text.cold.ipa_dl_cnsmr_program_eof ) /* hotness=0.29 */
+
+*( .text.lte_pdcpul_log_pdu .text.cold.lte_pdcpul_log_pdu ) /* hotness=0.28 */
+
+*( .text.handle_wb_meas_cleanup .text.cold.handle_wb_meas_cleanup ) /* hotness=0.28 */
+
+*( .text.lte_ml1_cdrx_is_sf_for_csf_active .text.cold.lte_ml1_cdrx_is_sf_for_csf_active ) /* hotness=0.27 */
+
+*( .text.lte_ml1_sm_conn_tl_mgr_stm_get_wb_activities .text.cold.lte_ml1_sm_conn_tl_mgr_stm_get_wb_activities ) /* hotness=0.27 */
+
+*( .text.lte_mac_ul_task_main .text.cold.lte_mac_ul_task_main ) /* hotness=0.27 */
+
+*( .text.lte_ml1_gm_coex_extend_cdrx_on_dur .text.cold.lte_ml1_gm_coex_extend_cdrx_on_dur ) /* hotness=0.27 */
+
+*( .text.lte_ml1_common_qsh_populate_rsrp_per_ant .text.cold.lte_ml1_common_qsh_populate_rsrp_per_ant ) /* hotness=0.27 */
+
+*( .text.lte_ml1_sm_conn_tl_mgr_stm_send_msgr_msg .text.cold.lte_ml1_sm_conn_tl_mgr_stm_send_msgr_msg ) /* hotness=0.27 */
+
+*( .text.lte_ml1_sm_conn_meas_intra_eval_swrp_results .text.cold.lte_ml1_sm_conn_meas_intra_eval_swrp_results ) /* hotness=0.26 */
+
+*( .text.lte_rlcdl_cfg_check_rx_win_threshold .text.cold.lte_rlcdl_cfg_check_rx_win_threshold ) /* hotness=0.26 */
+
+*( .text.lte_ml1_gm_rach_detect_collision .text.cold.lte_ml1_gm_rach_detect_collision ) /* hotness=0.26 */
+
+*( .text.lte_ml1_is_ho_pre_start_in_progress .text.cold.lte_ml1_is_ho_pre_start_in_progress ) /* hotness=0.25 */
+
+*( .text.lte_rlcdl_task_main .text.cold.lte_rlcdl_task_main ) /* hotness=0.23 */
+
+*( .text.lte_ml1_common_band_get_sys_type_from_dl_earfcn .text.cold.lte_ml1_common_band_get_sys_type_from_dl_earfcn ) /* hotness=0.23 */
+
+*( .text.lte_ml1_mdb_get_lte_cell .text.cold.lte_ml1_mdb_get_lte_cell ) /* hotness=0.23 */
+
+*( .text.lte_ml1_sm_conn_wb_stm_last_wb_meas_time .text.cold.lte_ml1_sm_conn_wb_stm_last_wb_meas_time ) /* hotness=0.23 */
+
+*( .text.lte_ml1_hp_process_ul_ctrl_info .text.cold.lte_ml1_hp_process_ul_ctrl_info ) /* hotness=0.23 */
+
+*( .text.schedule_wb_meas_obj .text.cold.schedule_wb_meas_obj ) /* hotness=0.23 */
+
+*( .text.lte_ml1_schdlr2_req_list_get_pending_schedule .text.cold.lte_ml1_schdlr2_req_list_get_pending_schedule ) /* hotness=0.23 */
+
+*( .text._ZN4rxlm12get_instanceEv .text.cold._ZN4rxlm12get_instanceEv ) /* hotness=0.23 */
+
+*( .text.lte_ml1_sm_conn_wb_stm_start_ind .text.cold.lte_ml1_sm_conn_wb_stm_start_ind ) /* hotness=0.22 */
+
+*( .text.lte_ml1_common_timer_start .text.cold.lte_ml1_common_timer_start ) /* hotness=0.21 */
+
+*( .text.lte_ml1_common_qsh_populate_rsrq_per_ant .text.cold.lte_ml1_common_qsh_populate_rsrq_per_ant ) /* hotness=0.21 */
+
+*( .text.get_wb_meas_periodicity .text.cold.get_wb_meas_periodicity ) /* hotness=0.21 */
+
+*( .text.rfc_lte_get_device .text.cold.rfc_lte_get_device ) /* hotness=0.21 */
+
+*( .text.lte_mac_log_ul_data_tb_logging .text.cold.lte_mac_log_ul_data_tb_logging ) /* hotness=0.20 */
+
+*( .text.lte_ml1_common_qsh_populate_sinr .text.cold.lte_ml1_common_qsh_populate_sinr ) /* hotness=0.20 */
+
+*( .text.lte_ml1_gm_proc_bler_ind .text.cold.lte_ml1_gm_proc_bler_ind ) /* hotness=0.20 */
+
+*( .text.lte_ml1_hp_handle_harq_result .text.cold.lte_ml1_hp_handle_harq_result ) /* hotness=0.20 */
+
+*( .text.lte_ml1_common_qsh_populate_sinr_per_ant .text.cold.lte_ml1_common_qsh_populate_sinr_per_ant ) /* hotness=0.19 */
+
+*( .text.lte_ml1_common_qsh_populate_rssi_per_ant .text.cold.lte_ml1_common_qsh_populate_rssi_per_ant ) /* hotness=0.19 */
+
+*( .text.lte_ml1_sm_conn_advrx_stm_num_ic_cells_per_carrier .text.cold.lte_ml1_sm_conn_advrx_stm_num_ic_cells_per_carrier ) /* hotness=0.19 */
+
+*( .text.lte_ml1_sm_exec_stm .text.cold.lte_ml1_sm_exec_stm ) /* hotness=0.19 */
+
+*( .text.lte_ml1_sm_conn_wb_stm_last_wb_meas_ic_time .text.cold.lte_ml1_sm_conn_wb_stm_last_wb_meas_ic_time ) /* hotness=0.19 */
+
+*( .text.lte_ml1_common_hst_get_hst_db_ptr .text.cold.lte_ml1_common_hst_get_hst_db_ptr ) /* hotness=0.19 */
+
+*( .text.lte_rlcdl_timer_proc_status_prohibit .text.cold.lte_rlcdl_timer_proc_status_prohibit ) /* hotness=0.19 */
+
+*( .text.lte_ml1_sm_con_meas_handle_msg .text.cold.lte_ml1_sm_con_meas_handle_msg ) /* hotness=0.19 */
+
+*( .text.rflm_txagc_get_active_enh_buff_ptr .text.cold.rflm_txagc_get_active_enh_buff_ptr ) /* hotness=0.19 */
+
+*( .text.lte_ml1_schdlr_log_event_abort .text.cold.lte_ml1_schdlr_log_event_abort ) /* hotness=0.19 */
+

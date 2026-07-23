@@ -1,0 +1,53 @@
+#===============================================================================
+#
+# SSGCCS Service scon script.
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2019 by QUALCOMM Technologies, Inc.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/ssgccs.mpss/1.0.2.0/service/build/ssgccs_service.scons#1 $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 01/27/19   ab      Intial version.
+#
+#===============================================================================
+
+Import('env')
+env = env.Clone()
+
+from glob import glob
+from os.path import join, basename
+
+#-----------------------------------------------------------------------------
+# Define paths
+#-----------------------------------------------------------------------------
+
+SRCPATH = "../"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+# Convert warnings to errors in all MCPM sub-system.
+# Add flag to convert all build errors due to deprecated APIs to warnings
+# TODO : Remove deprecated flag once all deprecated APIs are removed in MPSS builds. 
+import os
+env.Append(HEXAGON_WARN = " -Werror -Wno-error=deprecated-declarations ")
+  
+#-------------------------------------------------------------------------------
+# Invoke sub build files
+#-------------------------------------------------------------------------------
+env.LoadSoftwareUnits()
+
+
+
+

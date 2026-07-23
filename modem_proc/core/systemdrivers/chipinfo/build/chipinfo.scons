@@ -1,0 +1,105 @@
+#===============================================================================
+#
+# CHIP INFO LIBRARY
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2011-2016 Qualcomm Technologies Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/systemdrivers/chipinfo/build/chipinfo.scons#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#
+#===============================================================================
+
+import os
+Import('env')
+env = env.Clone()
+
+#-----------------------------------------------------------------------------
+# Define paths
+#-----------------------------------------------------------------------------
+
+SRCPATH = "${BUILD_ROOT}/core/systemdrivers/chipinfo"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+CHIPINFO_BUILD_ROOT = os.getcwd()
+
+#-------------------------------------------------------------------------------
+# Convert warnings to errors - do not remove this flag!
+#-------------------------------------------------------------------------------
+
+env.Append(CFLAGS = "-Werror ")
+env.Append(CFLAGS = "-Wall ")
+
+#-------------------------------------------------------------------------------
+# External depends outside CoreBSP
+#-------------------------------------------------------------------------------
+
+env.RequireExternalApi([
+   'CS'        # AEEStd.h
+])
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+
+CBSP_API = [
+   'HAL',
+   'SERVICES',
+   'SYSTEMDRIVERS',
+   'DAL',
+   'MPROC',
+
+   # Must be last due to comdef.h issues
+   'KERNEL'
+]
+
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_API)
+
+#-------------------------------------------------------------------------------
+# Define sources
+#-------------------------------------------------------------------------------
+
+CHIPINFO_SOURCES = [
+   '${BUILDPATH}/src/ChipInfo.c',
+   '${BUILDPATH}/src/ChipInfoCore.c',
+   '${BUILDPATH}/src/DalChipInfoFwk.c',
+   '${BUILDPATH}/src/ChipInfoImage.c',
+]
+
+#-------------------------------------------------------------------------------
+# Add libraries to image
+#-------------------------------------------------------------------------------
+
+env.AddLibrary(
+   ['CORE_MODEM'],
+  '${BUILDPATH}/src/DalChipInfo',
+  CHIPINFO_SOURCES )
+
+#-------------------------------------------------------------------------------
+# Register initialization function and dependencies with rcinit
+#-------------------------------------------------------------------------------
+if 'USES_RCINIT' in env:
+  RCINIT_IMG = ['CORE_MODEM'];
+
+  env.AddRCInitFunc(RCINIT_IMG, {
+    'sequence_group' : 'RCINIT_GROUP_0',
+    'init_name'      : 'chipinfo',
+    'init_function'  : 'ChipInfo_Init',
+    'dependencies'   : ['dalsys', 'smem'],
+  })
+
+#-------------------------------------------------------------------------------
+# Invoke MBA build file
+#-------------------------------------------------------------------------------
+
+env.SConscript('${BUILDPATH}/mba/build/chipinfo_mba.scons', exports='env')
+

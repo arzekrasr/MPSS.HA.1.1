@@ -1,0 +1,120 @@
+#===============================================================================
+#
+# efs_quota Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2016 by QUALCOMM Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/storage/efs_quota/build/SConscript#1 $  $DateTime: 2019/04/24 00:03:26 $  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when        who  what, where, why
+# ----------  ---  -------------------------------------------------------------
+# 2016-04-25  rp   Create
+#===============================================================================
+
+# Import methods to get compile time configuration.
+import sys
+Import('env')
+env = env.Clone()
+efs_scripts_path = env.RealPath('${BUILD_ROOT}/core/storage/efs/build/')
+sys.path.append(efs_scripts_path)
+
+from fs_build_config import *
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "${BUILD_ROOT}/core/storage/efs_quota/src"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# External depends within CoreBSP
+#-------------------------------------------------------------------------------
+env.RequireExternalApi([
+   'DSM',
+   'MODEM_1X',
+   'MODEM_GERAN',
+   'MODEM_PMIC',
+   'MODEM_RF',
+   'MODEM_SERVICES',
+   'MODEM_WCDMA',
+])
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_API = [
+   'BOOT',
+   'DAL',
+   'DEBUGTOOLS',
+   'HAL',
+   'HWENGINES',
+   'MPROC',
+   'SECUREMSM',
+   'SERVICES',
+   'STORAGE',
+   'SYSTEMDRIVERS',
+   'WIREDCONNECTIVITY',
+   'DSM',
+
+   # needs to be last also contains wrong comdef.h
+   'KERNEL',
+]
+
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_API)
+
+#-------------------------------------------------------------------------------
+# Temporarily, exposing these EFS APIs.  Below API needs to be removed once clean
+# up is completed.
+#-------------------------------------------------------------------------------
+FS_DEPRECATED_API = [
+   'FS_DEPRECATED',
+]
+env.RequireRestrictedApi(FS_DEPRECATED_API)
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+
+#-----------------------------------------------------------------------------
+# AMSS source files
+#-----------------------------------------------------------------------------
+EFS_QUOTA_SOURCES = [
+    '${BUILDPATH}/fs_quota.c',
+]
+
+#----------------------------------------------------------------------------
+# Get the build configuration flags and add them to the environment
+#----------------------------------------------------------------------------
+fs_add_cpp_defines (env)
+
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+EFS_QUOTA_IMAGES = [
+	'MODEM_IMAGE',
+	'CBSP_MODEM_IMAGE',
+	'APPS_IMAGE',
+	'CBSP_APPS_IMAGE',
+	'SINGLE_IMAGE',
+	'CBSP_SINGLE_IMAGE',
+	'QDSP6_SW_IMAGE',
+	'CBSP_QDSP6_SW_IMAGE',
+	'CORE_GSS',
+]
+
+if 'USES_EFS_QUOTA_SETUP_FOR_CLIENTS' in env:
+  env.AddLibrary(EFS_QUOTA_IMAGES,'${BUILDPATH}/efs_quota', EFS_QUOTA_SOURCES)

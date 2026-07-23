@@ -1,0 +1,89 @@
+#===============================================================================
+#
+# TMC Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2009 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 09/28/18   ggrewal wifi common module creation
+#===============================================================================
+
+Import('env')
+
+
+#-------------------------------------------------------------------------------
+# Building feature flags based on features being built
+#-------------------------------------------------------------------------------
+
+# Execute the sconsript in which the variables needs to be imported for the Current Script
+# and export the current environment to that script into which the variables will be exported to the it's export list
+
+# Import the required Variables from the export list of the Environment to which the other script file has added
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+
+SRCPATH = '../src'
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Internal depends within IMS
+#-------------------------------------------------------------------------------
+
+IMS_API = [
+   'IMS_DPL',
+   'IMS_DPL_MEDIA',
+   'IMS_SETTINGS_PROCESS_INC',
+   'IMS_PS_MEDIA_SDP',
+   'IMS_PS_MEDIA_QDJ',
+   'IMS_FRAMEWORK',
+   'IMS_SIP',
+   'IMS_IMSCORE',
+   'IMS_REGMGR',
+   'IMS_PS_MEDIA_RTP_CORE',
+   'IMS_PS_MEDIA_RTP_JITTER_BUFFER',
+   'IMS_PS_MEDIA_RTP_PROFILE',
+   'IMS_PS_MEDIA_SDP',
+   'IMS_PS_MEDIA_QDJ',
+   'IMS_PS_MEDIA_COMMON_INC',
+   'IMS_SETTINGS',
+   'IMS_PROCESS',
+   'IMS_XML',
+   'IMS_QIPCALL',
+   'IMS_AUTO_CONFIG',
+   'IMS_REG_PM',
+   'IMS_WIFI_COMMON',
+   'IMS_WIFI_IMM',
+   'IMS_WIFI_UTILS',
+   'IMS_FRAMEWORK_ISH'
+]
+
+env.RequireProtectedApi(IMS_API)
+
+IMS_WIFI_COMMON_LIB_CPP_SOURCES=[
+	'${BUILDPATH}/IMMFactory.cpp',
+	'${BUILDPATH}/IMMSHInterfaceImpl.cpp',
+	'${BUILDPATH}/IMMWiFiCommon.cpp',
+	'${BUILDPATH}/IMMWifiCommonConfigMgr.cpp',
+	'${BUILDPATH}/IMMWiFiLoggingUtility.cpp'
+]
+
+# Create the library with the specified name and path with the list of objects to be added to that library
+# and add the library to the Apps Image
+
+env.AddBinaryLibrary(['MODEM_MODEM'], '${BUILDPATH}/ims_wifi_common', [IMS_WIFI_COMMON_LIB_CPP_SOURCES])

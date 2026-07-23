@@ -1,0 +1,138 @@
+#===============================================================================
+#
+# OSAL Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2015 by QUALCOMM Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //source/qcom/qct/core/bsp/config/msm7x30/main/latest/boot/appsproc/build/msm7x30.sconscript#3 $
+#  $DateTime: 2009/07/19 21:27:25 $
+#  $Author: wduembeg $
+#  $Change: 971778 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 08/12/15   xy      Verified DIAG uimage APIs in island mode
+#===============================================================================
+import os
+Import('env')
+env = env.Clone()
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+
+SRCPATH = "${BUILD_ROOT}/core/services/osal"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_API = [
+   'SERVICES',
+   'MPROC',
+   'SYSTEMDRIVERS',
+   'DEBUGTOOLS',
+   'DAL',
+   
+   # needs to be last also contains wrong comdef.h
+   'KERNEL',
+]
+
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_API)
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+if ('USES_AUDIO_PD' in env) or ('USES_WLAN_PD' in env):
+
+  OSAL_SOURCES = [
+     '${BUILDPATH}/qurt/src/osal_qurt.c',
+  ]
+
+  OSAL_QDSP_SOURCES = [
+     '${BUILDPATH}/qurt/src/osal_qurt.c',
+  ]
+
+  OSAL_MBA_SOURCES =  [
+     '${BUILDPATH}/rex/src/osal_rex.c',
+     '${BUILDPATH}/rex/src/osal_rex_micro.c',
+  ]
+
+else:
+  env.Append(CPPDEFINES=["OSAL_CORE_PD"])
+  
+  OSAL_SOURCES = [
+     '${BUILDPATH}/rex/src/osal_rex.c',
+     '${BUILDPATH}/rex/src/osal_rex_micro.c',
+  ]
+
+  OSAL_QDSP_SOURCES = [
+     '${BUILDPATH}/rex/src/osal_rex.c',
+  ]
+
+  OSAL_MBA_SOURCES =  [
+     '${BUILDPATH}/qurt/src/osal_qurt.c',
+  ]
+  
+  OSAL_QDSP_MICRO_SHARED_SOURCES = [
+     '${BUILDPATH}/rex/src/osal_rex_micro.c',
+  ]
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+OSAL_LIB_IMAGES = [
+	'SINGLE_IMAGE', 
+	'CBSP_SINGLE_IMAGE',
+	'MODEM_IMAGE',  
+	'CBSP_MODEM_IMAGE',
+	'APPS_IMAGE',   
+	'CBSP_APPS_IMAGE',
+	'WCN_IMAGE', 
+	'CORE_GSS',
+    'CORE_USER_PD'
+]
+
+env.AddLibrary(OSAL_LIB_IMAGES,'${BUILDPATH}/osal',OSAL_SOURCES)
+
+
+if 'USES_ISLAND' in env:
+  env.AddLibrary(['QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE'],
+   '${BUILDPATH}/osal_qdsp6',OSAL_QDSP_SOURCES)
+  osal_uimage_full_libs = env.AddLibrary(['QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE'], '${BUILDPATH}/uosal', OSAL_QDSP_MICRO_SHARED_SOURCES)
+  env.AddIslandLibrary(['QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE'], osal_uimage_full_libs )
+else:
+  if ('USES_AUDIO_PD' in env) or ('USES_WLAN_PD' in env):
+    env.AddLibrary(['QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE'],
+         '${BUILDPATH}/osal_qdsp6',OSAL_QDSP_SOURCES)
+  else:
+    env.AddLibrary(['QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE'],
+         '${BUILDPATH}/osal_qdsp6',OSAL_QDSP_SOURCES + OSAL_QDSP_MICRO_SHARED_SOURCES)
+
+env.AddLibrary(['MBA_CORE_SW'],'${BUILDPATH}/osal_mba',OSAL_MBA_SOURCES)
+
+#-------------------------------------------------------------------------------
+# RCINIT Task and Init Fields and Initialization
+#-------------------------------------------------------------------------------
+RCINIT_INIT_OSAL_INIT = {
+  'sequence_group'             : 'RCINIT_GROUP_0',           # required
+  'init_name'                  : 'osal_qurt_init',           # required
+  'init_function'              : 'osal_qurt_init',           # required
+  'dependencies'               : ['timer_client']
+}
+
+if 'USES_RCINIT' in env:
+   RCINIT_IMG = ['CORE_USER_PD']
+   env.AddRCInitFunc( RCINIT_IMG, RCINIT_INIT_OSAL_INIT )

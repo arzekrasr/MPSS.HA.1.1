@@ -1,0 +1,85 @@
+###############################################################################
+# This is the deo_vi_common_file.min specific to the VI-DEO driver.
+# It is called from deo_file.min and add the paths and objects from vi_common.
+# It will call deo_common_file.min if exists and exit with error otherwise.
+#
+# Users should include deo_file.min and not this file.
+#
+# If the file has already been included from a vi-core, then the Build Guard
+# prevents the contents of the file, bracketed by the Build Guard, from
+# being included a second time.
+#
+# __DEO_VI_BUILD_FILE_MIN__ is a build guard:
+#  - Similar behaviour as infdef guard in c header file
+#  - Once it is declared, the file will not be re-included again
+#  - Save the path of the included file and print the actuall pass for 
+#    every other include of this min file
+#  
+# Makefile requires the following files:
+#  - deo_common_file.min     - DEO common objects and paths
+#
+# REVISION HISTORY:
+# -----------------------------------------------------------------------------
+# 02/12/2017 dbaum      Initial creation of deo_file.min
+#
+# =============================================================================
+# * Copyright (c) 2017 QUALCOMM Incorporated.
+# * All Rights Reserved.
+# * Qualcomm Confidential and Proprietary
+# =============================================================================
+m_THISFILE:= $(lastword $(MAKEFILE_LIST))
+m_THISDIR:= $(dir $(m_THISFILE))
+m_Basename:= $(shell basename $(m_THISDIR))
+m_FileName:= $(shell basename $(m_THISFILE))
+
+$(info --- Reading: $(m_THISFILE))
+$(info --- dir: $(m_THISDIR))
+$(info --- basename: $(m_Basename))
+$(info --- filename: $(m_FileName))
+
+#-------------------------------------------------------------------------------
+# Build Guard (Start)             __DEO_VI_BUILD_FILE_MIN__
+#
+# This prevents the CONTENTS of THIS file from being included a second time,
+# if already included from a VI Core similar to ifndef guard in c header file.
+#-------------------------------------------------------------------------------
+ifeq ($(__DEO_VI_BUILD_FILE_MIN__),)
+__DEO_VI_BUILD_FILE_MIN__:=$(m_THISFILE)
+
+# ===========================================================================
+#  Definitions
+# ===========================================================================
+DEO_VI_BUILD_SRC_PATH:=$(m_THISDIR)../src
+DEO_COMMON_FILE_MIN:=$(m_THISDIR)../../../common/build/deo_common_file.min
+
+$(info --- $(m_FileName): DEO_VI_BUILD_SRC_PATH $(DEO_VI_BUILD_SRC_PATH))
+$(info --- $(m_FileName): DEO_COMMON_FILE_MIN $(DEO_COMMON_FILE_MIN))
+
+# ===========================================================================
+#  DEO VI common objects, paths and user flags
+# ===========================================================================
+DEO_DRIVER_OBJS+= \
+      VVDRV_deo_mutex_os.o    \
+      VVDRV_deo_os.o          \
+      VVDRV_deo_time_os.o     
+
+DEO_DRIVER_PATHS+= $(DEO_VI_BUILD_SRC_PATH)
+
+# ===========================================================================
+# Include deo common make file if it exists
+# ===========================================================================
+ifneq ("$(wildcard $(DEO_COMMON_FILE_MIN))","")
+   $(info --- $(m_FileName): Calling DEO_COMMON_FILE_MIN)
+   include $(DEO_COMMON_FILE_MIN)
+else # DEO_COMMON_FILE_MIN
+   $(error --- $(m_FileName) error: Could not find $(DEO_VI_BUILD_FILE_MIN))
+endif # DEO_COMMON_FILE_MIN
+
+#-------------------------------------------------------------------------------
+# Build Guard (End)              __DEO_VI_BUILD_FILE_MIN__
+#-------------------------------------------------------------------------------
+else # __DEO_VI_BUILD_FILE_MIN__
+$(info --- already included: $(__DEO_VI_BUILD_FILE_MIN__))
+endif # __DEO_VI_BUILD_FILE_MIN__
+
+$(info --- Exit: $(m_FileName))

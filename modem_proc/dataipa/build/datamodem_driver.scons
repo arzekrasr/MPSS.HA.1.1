@@ -1,0 +1,86 @@
+#===============================================================================
+#
+# Modem wrapper script
+#
+# GENERAL DESCRIPTION
+#    build script to load modem data software units
+#
+# Copyright (c) 2013 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/dataipa.mpss/3.2/build/datamodem_driver.scons#1 $
+#  $DateTime: 2019/07/05 03:48:36 $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 03/27/13   rp      Initial revision
+#
+#===============================================================================
+import os
+Import('env')
+#-------------------------------------------------------------------------------
+# DataModem IPA config (Disable for non-IPA chipsets)
+#-------------------------------------------------------------------------------
+env.Append(CPPDEFINES = ['FEATURE_DATA_IPA'])
+env.Replace(USES_DATAMODEM_IPA = True)
+ 
+#-------------------------------------------------------------------------------
+# External APIs
+#-------------------------------------------------------------------------------
+env.RequirePublicApi(['PUBLIC','DATAMODEM'], area='DATAMODEM')
+env.RequirePublicApi(['PUBLIC','DATAMODEM'], area='DATAMODEM')
+env.RequirePublicApi(['PUBLIC','MMCP'], area='MMCP')
+env.RequirePublicApi(['PUBLIC','ONEX'], area='ONEX')
+env.RequirePublicApi(['PUBLIC','HDR'], area='HDR')
+env.RequirePublicApi(['PUBLIC','UIM'], area='UIM')
+env.RequirePublicApi(['MCS'], area='MCS')
+env.RequirePublicApi(['MEMORY'], area='CORE')
+env.RequirePublicApi(['LTE'], area='LTE')
+env.RequirePublicApi(['OSYS','A2','PUBLIC','COMMON','FC','PUBLIC', 'QSH'], area='UTILS')
+env.RequirePublicApi(['MVS'], area='AVS')
+env.RequirePublicApi(['WCDMA'], area='FW')
+env.RequirePublicApi(['PUBLIC','WCDMA'], area='WCDMA')
+env.RequirePublicApi(['IPSEC'], area='SEC')
+env.RequirePublicApi(['PUBLIC','GERAN'], area='GERAN')
+env.RequirePublicApi(['PUBLIC','TDSCDMA'], area='TDSCDMA')
+env.RequirePublicApi(['NAS','AUTH','CSVT','DMS','WDA','WDS','OTDT'], area='QMIMSGS')
+env.RequirePublicApi(['MYPS'], area='MYPS')
+#-------------------------------------------------------------------------------
+# TRM/RFLM dependency.
+#-------------------------------------------------------------------------------
+env.RequirePublicApi(['COMMON','CDMA','WCDMA','GNSS','GSM','LTE','MEAS','TDSCDMA',],area='RFA')
+env.RequirePublicApi(['C2K','COMMON','GERAN','LTE','RF','TDSCDMA'],area='FW')                                                     
+env.RequirePublicApi(['RFLM',],area='RFLM')
+
+if 'USES_MOB' in env:
+  env.Append(MSVC_WARN = '/W3 /WX /wd4013 /wd4005')
+  
+#Pull in IPA IDL API
+env.RequirePublicApi(['IPA'], area='QMIMSGS')
+
+#-------------------------------------------------------------------------------
+# Load cleanpack script for pack process to kick in!
+#-------------------------------------------------------------------------------
+if os.path.exists('dataipa_cleanpack.py'):
+   env.LoadToolScript('dataipa_cleanpack.py')
+
+#----------------------------------------------------------------------------#
+# LLVM 8.x! 
+#----------------------------------------------------------------------------#
+if os.environ.get('HEXAGON_RTOS_RELEASE').startswith('8'):
+  #env.Append(CCFLAGS = '-Werror-all')
+  #env.Append(CXXFLAGS = '-Werror-all')
+  env.Append(HEXAGONCXX_WARN = ' -Werror -Werror-all')
+  env.Append(HEXAGONCC_WARN = ' -Werror -Werror-all')
+  env.Append(HEXAGON_WARN = ' -Werror -Werror-all')
+
+#Load IPA driver scons
+env.LoadSoftwareUnits()

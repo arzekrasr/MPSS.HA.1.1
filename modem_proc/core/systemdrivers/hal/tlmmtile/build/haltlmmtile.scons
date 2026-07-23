@@ -1,0 +1,108 @@
+#===============================================================================
+#           Copyright 2015 QUALCOMM Technologies Incorporated.
+#                           All Rights Reserved.
+#                         QUALCOMM Proprietary/GTDR
+#=============================================================================
+# $Header: //components/rel/core.mpss/10.0/systemdrivers/hal/tlmmtile/build/haltlmmtile.scons#1 $
+#===============================================================================
+# HAL TLMM Tile Libs
+#-------------------------------------------------------------------------------
+import os
+Import('env')
+env = env.Clone()
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+
+SRCPATH = ".."
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0) 
+
+CBSP_API = [
+   'DAL',
+   'SERVICES',
+   'SYSTEMDRIVERS',
+   'HALTLMMTILE',
+
+   # needs to be last also contains wrong comdef.h
+   'KERNEL',
+]
+
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_API)
+
+#-------------------------------------------------------------------------------
+# Image Definitions
+#-------------------------------------------------------------------------------
+HALTLMMTILE_KERNEL_IMAGES = ['CORE_MODEM']
+HALTLMMTILE_USER_IMAGES = ['CORE_USER_PD']
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+env.UsesInc([
+   "${HAL_API}",
+   "${SERVICES_API}",
+   "${SYSTEMDRIVERS}",
+   "${SYSTEMDRIVERS_API}",
+   "${KERNEL_API}",
+])
+
+env.UsesInc([
+   "${HAL_LEGACY}",
+   # needs to be last also contains wrong comdef.h
+   "${KERNEL_LEGACY}",
+])
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+
+HALTLMMTILE_SOURCES = [
+   '${BUILDPATH}/src/HALtlmmtile.c'  
+   ]
+
+image_path = os.path.join(os.getcwd(), '..', 'image', env['IMAGE'], 'hw', env['CHIPSET'])
+
+if os.path.exists(image_path):
+    HALTLMMTILE_KERNEL_SOURCES = [
+       '${BUILDPATH}/image/${IMAGE}/hw/${CHIPSET}/kernel/HALtlmmtilePlatform.c',
+       ]
+
+    HALTLMMTILE_USER_SOURCES = [
+       '${BUILDPATH}/image/${IMAGE}/hw/${CHIPSET}/user/HALtlmmtilePlatform.c',
+       ]
+
+else:
+    image_path = os.path.join(os.getcwd(), '..', 'image', 'stub')
+    HALTLMMTILE_KERNEL_SOURCES = [
+       '${BUILDPATH}/image/stub/HALtlmmtilePlatform.c',
+       ]
+
+    HALTLMMTILE_USER_SOURCES = [
+       '${BUILDPATH}/image/stub/HALtlmmtilePlatform.c',
+       ]
+
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+
+env.AddLibrary(HALTLMMTILE_KERNEL_IMAGES, '${BUILDPATH}/HALtlmmtile_kernel', HALTLMMTILE_SOURCES)
+env.AddLibrary(HALTLMMTILE_USER_IMAGES, '${BUILDPATH}/HALtlmmtile_user', HALTLMMTILE_SOURCES)
+env.AddLibrary(HALTLMMTILE_KERNEL_IMAGES, '${BUILDPATH}/HALtlmmtile_kernel_config', HALTLMMTILE_KERNEL_SOURCES)
+env.AddLibrary(HALTLMMTILE_USER_IMAGES, '${BUILDPATH}/HALtlmmtile_user_config', HALTLMMTILE_USER_SOURCES)
+
+#---------------------------------------------------------------------------
+# Pack out target specific files not needed
+#---------------------------------------------------------------------------
+
+# Remove target specific hardware files
+ALL_HW_FILES = env.FindFiles(
+  ['*'],
+  '../image/')
+MY_HW_FILES = env.FindFiles(
+  ['*'],
+  image_path)
+PACK_HW_FILES = list(set(ALL_HW_FILES) - set(MY_HW_FILES))
+env.CleanPack(HALTLMMTILE_KERNEL_IMAGES + HALTLMMTILE_USER_IMAGES, PACK_HW_FILES)

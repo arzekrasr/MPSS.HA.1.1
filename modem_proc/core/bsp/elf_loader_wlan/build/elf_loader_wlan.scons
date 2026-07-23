@@ -1,0 +1,178 @@
+#===============================================================================
+#
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2014, 2019,2020 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 05/20/19   ashokk  Add support for Kamorta
+# 11/24/14   KKO     Created
+#===============================================================================
+import sys
+import os
+from glob import glob
+from sets import Set
+
+Import('env')
+
+#------------------------------------------------------------------------------
+# Check if we need to load this script or just bail-out
+#------------------------------------------------------------------------------
+# alias first alias is always the target then the other possibles
+aliases = ['elf_loader_wlan']
+
+build_tags = ['ELF_LOADER_IMG']
+
+build_tools = [ 'buildspec_builder.py',
+                '${BUILD_ROOT}/core/bsp/build/scripts/dnt_builder.py',
+                '${BUILD_ROOT}/core/bsp/build/scripts/mbn_builder.py',
+                '${BUILD_ROOT}/core/bsp/build/scripts/devcfg_builder.py',
+                '${BUILD_ROOT}/core/bsp/build/scripts/cmm_builder.py',
+                '${BUILD_ROOT}/core/bsp/build/scripts/swe_builder.py'
+				'${BUILD_ROOT}/core/bsp/build/scripts/sleep_lpr_builder.py',
+			  ]
+
+#------------------------------------------------------------------------------
+#import pdb; pdb.set_trace()
+# init environment variables
+env.InitImageVars(
+   alias_list=aliases,               # aliases
+   proc='qdsp6',                     # proc
+   config='qdsp6_sw',                # config type, proc_name
+   plat='qurt',
+   target='ELF_LOADER_IMG_${BUILD_ID}',# target (elf, image file name)
+   build_tags = build_tags,
+   tools = build_tools
+   )
+
+#------------------------------------------------------------------------------
+# Check if we need to load this script or just bail-out
+#------------------------------------------------------------------------------
+if not env.CheckAlias():
+   Return()
+
+#---------------------------------------------------------------------------
+# root PD virtual address
+#---------------------------------------------------------------------------
+env.Replace(HEXAGON_IMAGE_ENTRY = '0x1E400000')
+
+#---------------------------------------------------------------------------
+# Now that we know we need to build something, the first thing we need
+# to do is add our image to BuildProducts.txt, so that tools can verify
+# when our build is successful.  Make sure we append, so that we don't
+# overwrite other images that have written to this file.
+#---------------------------------------------------------------------------
+#---------------------------------------------------------------------------
+# Load in CBSP uses and path variables
+#---------------------------------------------------------------------------
+env.LoadToolScript('build_utils', toolpath = ['${BUILD_ROOT}/build/scripts'])
+env.LoadToolScript('tbc_scripts', toolpath = ['${BUILD_ROOT}/scripts/bsp/build'])
+env.InitQURTBuildConfig()
+env.InitTargetVariation()
+env.InitBuildConfig()
+
+env.Replace(USES_PLATFORM_MINIMAL = True)
+env.Replace(USES_STATIC_USER_PD = 'yes')
+
+
+
+#Remove linker script flag before loading hexagon script
+env.AddUsesFlags('USES_LCS_FILE', add=False)
+
+env.LoadToolScript('hexagon', toolpath = ['${BUILD_ROOT}/tools/build/scons/scripts'])
+env.LoadToolScript('qdsp6_defs', toolpath = ['${BUILD_ROOT}/tools/build/scons/scripts'])
+
+#------------------------------------------------------------------------------
+# Find the location of the config XML for CoreBSP.
+#---------------------- --------------------------------------------------------
+env.Append(LINKFLAGS = "--force-dynamic ")
+env.Append(LINKFLAGS = "-T${BUILD_ROOT}/core/kernel/elf_loader/bsp/elf_loader.lcs ")
+
+# Use --dynamic-list to force some symbols to be exposed for dynamic linking
+# In particular, this list will specify dlopen/dlsym/dlclose, etc. in order
+# for them to be made available to call from WLAN Firmware.
+env.Append(LINKFLAGS = "--dynamic-list=${BUILD_ROOT}/core/bsp/elf_loader_wlan/build/elf_loader_externs.lst ")
+
+# Must avoid using the Small Data area in the ELF Loader image since it will
+# load a main image that has it's own Small Data area. The entry point of
+# the main image will over-write the GP register with the address of it's
+# Small Data Area, thereby rendering any GP-relative addresses in ELF Loader
+# as invalid. Use the -G 0 compiler and linker flags to eliminate the uses
+# of the Small Data Area for the ELF Loader image.
+env.Append(LINKFLAGS = " -G 0 ")
+env.Append(CFLAGS = " -G 0 ")
+
+#---------------------------------------------------------------------------
+# Libs/Objs
+#---------------------------------------------------------------------------
+image_libs = []
+image_objs = []
+#---------------------------------------------------------------------------
+# Libraries Section
+#---------------------------------------------------------------------------
+
+# FILE NAME that main will call dlopen on
+env.Replace(USER_PD_STRIPPED = 'wlanmdsp.mbn')
+
+# Scan kernel to compile qurt/libdl/elfloader
+core_qurt_env = env.Clone()
+core_qurt_env['IMAGE_BUILD_TAGS'].append('USER_PD')
+image_items = core_qurt_env.LoadAreaSoftwareUnits('core', ["kernel"])
+image_libs.extend(image_items['LIBS'])
+image_objs.extend(image_items['OBJS'])
+
+# Scan crt_elf_loader afterwards to overwrite QuRT Editing of linkgroup 1
+image_items = core_qurt_env.LoadAreaSoftwareUnits('core', ["kernel/elf_loader/crt_elf_loader"])
+image_libs.extend(image_items['LIBS'])
+image_objs.extend(image_items['OBJS'])
+
+image_units = [image_libs, image_objs]
+
+#------------------------------------------------------------------------------
+# Putting the image together
+#------------------------------------------------------------------------------
+
+if 'IMAGE_BUILD_LINK' in env:
+
+   image_lf = env.ListFileBuilder(
+      "${SHORT_BUILDPATH}/${TARGET_NAME}.txt",
+      [image_objs, image_libs],
+      relative_path="${BUILD_ROOT}/build/ms", posix=True
+   )
+
+   image_elf = env.AddProgram(
+      "${SHORT_BUILDPATH}/${TARGET_NAME}.elf",         # target name
+      image_objs,                                      # sources (objects files must have at least 1)
+      LIBS=image_libs                                  # libraries
+   )
+
+if 'IMAGE_BUILD_POST_LINK' in env:
+   #-------------------------------------------------------------------------
+   # Install ELF, reloc files
+   #-------------------------------------------------------------------------
+   # copy elf and reloc to needed locations for AMSS tools to load on target
+   install_target_elf = env.InstallAs("${BUILD_MS_ROOT}/M${BUILD_ASIC}${BUILD_ID}${BUILD_VER}_WLAN_ELF_LOADER.elf", image_elf)
+   #keep this temporarily until multi_pd_img.scons changes are being picked up.
+   install_target_elf_temp = env.InstallAs("${BUILD_MS_ROOT}/M${BUILD_ASIC}${BUILD_ID}${BUILD_VER}_ELF_LOADER.elf", image_elf)
+
+   image_units += [
+      image_elf,
+      image_lf,
+      install_target_elf,
+      install_target_elf_temp,
+   ]
+#=========================================================================
+# Finish up...
+env.BindAliasesToTargets(image_units)

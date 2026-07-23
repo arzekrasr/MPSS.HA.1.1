@@ -1,0 +1,270 @@
+#===============================================================================
+#
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2014-2015 by QUALCOMM Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 09/02/15   AK      Dynamic Loading Changes
+# 11/24/14   KKO     Created
+#===============================================================================
+import os
+import sys
+Import('env')
+
+#------------------------------------------------------------------------------
+# Init image vars 
+#------------------------------------------------------------------------------
+
+#------------------------------------------------------------------------------
+# Init aliases array.
+# first alias (0th element in array) is always unique name, there should 
+# never be two images with the same unique name
+aliases = ['core_root_libs']
+build_tags = ['CORE_QDSP6_SW', 'CORE_ROOT_PD','CORE_MODEM','QMIMSGS_MPSS','QDSS_EN_IMG','CORE_MPSS_ROOT','CORE_Q6_ROOT']
+if os.path.exists(os.path.join(env.subst("${BUILD_ROOT}"), "build/manifest.xml")) or 'CRMSERVERNAME' in os.environ:
+   build_tags.append('IMAGE_TREE_UUID_AUTO_GENERATE')
+   build_tags.append('IMAGE_TREE_VERSION_AUTO_GENERATE')
+
+build_tools = ['buildspec_builder.py',
+                '${BUILD_ROOT}/core/bsp/build/scripts/dnt_builder.py',
+                '${BUILD_ROOT}/core/bsp/build/scripts/mbn_builder.py',
+                '${BUILD_ROOT}/core/bsp/build/scripts/swe_builder.py',
+                '${BUILD_ROOT}/core/bsp/build/scripts/cmm_builder.py',
+                '${BUILD_ROOT}/core/bsp/build/scripts/tms_builder_servreg',
+                '${BUILD_ROOT}/tools/build/scons/scripts/link_path_builder.py']
+
+#------------------------------------------------------------------------------
+# init environment variables
+env.InitImageVars(
+   alias_list=aliases,                                               # aliases
+   proc='qdsp6',                                                     # proc
+   config='qdsp6_sw',                                                # config type, proc_name
+   plat='qurt',
+   build_tags = build_tags,     #build_tags
+   deprecated_build_tags = ['CBSP_QDSP6_SW_IMAGE'],
+   tools = build_tools
+   )
+
+#------------------------------------------------------------------------------
+# Check if we need to load this script or just bail-out
+#------------------------------------------------------------------------------
+if not env.CheckAlias():
+   Return()
+
+#---------------------------------------------------------------------------
+# Include PWRDB to the build via USES_PWRDB flag
+#---------------------------------------------------------------------------
+#env.AddUsesFlags('USES_PWRDB')
+
+#---------------------------------------------------------------------------
+# Load in CBSP uses and path variables
+#---------------------------------------------------------------------------
+env.LoadToolScript('build_utils', toolpath = ['${BUILD_ROOT}/build/scripts'])
+env.InitTargetVariation()
+env.InitBuildConfig()
+if 'USES_ISLAND_BUILDER' in env:
+   env.LoadToolScript("${BUILD_ROOT}/core/bsp/build/scripts/island_builder.py")
+
+#env.Replace(MBN_FILE="${BUILD_MS_ROOT}/bin/${SHORT_BUILDPATH}/dsp2")
+env.Append(USES_QDSS_SWE_MULTIPD = True)
+
+if ('USES_FEATURE_DYNAMIC_LOADING_GLOBAL' in env and 'USES_INTERNAL_BUILD' in env) :
+   env.Replace(USES_FEATURE_DYNAMIC_LOADING = 'yes')
+
+#------------------------------------------------------------------------------
+# Image_cfg.xml setup
+#-----------------------------------------------------------------------------
+devcfg_toolpath = '${BUILD_ROOT}/core/kernel/devcfg/scripts'
+env.Replace(IMAGE_CONFIG_XML = env.subst("${BUILD_ROOT}/config/${CHIPSET}/image_cfg_core_root.xml"))
+if os.path.exists(env.subst('${BUILD_ROOT}/core/bsp/build/scripts/devcfg_builder.py')):
+    devcfg_toolpath = '${BUILD_ROOT}/core/bsp/build/scripts'
+    env.Replace(USES_DEVCFG = True)
+    env.Replace(USES_MULTI_DEVCFG = True)
+    env.Replace(DEVCONFIG_ASSOC_FLAG = 'DAL_DEVCFG_IMG')
+if env['USES_FLAGS_CL'] and 'USES_DEVCFG_STRICT_XML' in env['USES_FLAGS_CL']:
+    devcfg_toolpath = '${BUILD_ROOT}/core/kernel/devcfg_strict/scripts'
+env.LoadToolScript('devcfg_builder', toolpath = [devcfg_toolpath])
+#---------------------------------------------------------------------------
+# Load in the tools scripts
+#---------------------------------------------------------------------------
+
+env.Replace(CONFIG_XML = env.FindConfigFiles('cust_config.xml')[0])
+
+env.LoadToolScript('hexagon', toolpath = ['${BUILD_ROOT}/tools/build/scons/scripts'])
+env.LoadToolScript('qdsp6_defs', toolpath = ['${BUILD_ROOT}/tools/build/scons/scripts'])
+env.LoadToolScript('sleep_lpr_builder', toolpath = ['${BUILD_ROOT}/core/bsp/build/scripts'])
+
+#Load scripts needed for dynamic loading
+if env.has_key('USES_FEATURE_DYNAMIC_LOADING'):
+   env.LoadToolScript('${BUILD_ROOT}/core/bsp/build/scripts/dlfs_version_builder.py')
+   env.LoadToolScript('sharedlib_symbols', toolpath = ['${BUILD_ROOT}/core/bsp/build/scripts'])
+
+env.Append(CFLAGS = ARGUMENTS.get('T_CFLAGS', '') + ' ')
+env.Append(LFLAGS = ARGUMENTS.get('T_LFLAGS', '') + ' ')
+
+# Tell the linker to look for it's config files in the $BUILDPATH directory
+#linker_files_path = env.RealPath('$BUILDPATH').replace('\\', '/')
+#env.Append(LFLAGS = "-L " + linker_files_path + ' ')
+for config_path in env.FindConfigPaths():
+   env.Append(LFLAGS = "-L " + config_path + ' ')
+   
+env.Append(CPPDEFINES=['MODEM_FW_NUM_PRIO=64'])
+env.AddUsesFlags('USES_RCINIT_PLAYBOOK') # MUST OCCUR BEFORE FIRST LoadAreaSoftwareUnits
+env.AddUsesFlags('USES_SERVICE_REGISTRY_PLAYBOOK')
+
+# LTO/PGO support
+env.InterceptAddLibraryCalls()
+
+#---------------------------------------------------------------------------
+# Libs/Objs
+#---------------------------------------------------------------------------
+image_libs = []
+image_objs = []
+
+#---------------------------------------------------------------------------
+# Libraries Section
+#---------------------------------------------------------------------------
+
+#-----------------------------------Devcfg----------------------------------
+
+if not os.path.exists(env.subst('${BUILD_ROOT}/core/bsp/build/scripts/devcfg_builder.py')):
+    #-----LoadAreas other than 'core' for devcfg XMLs if any---------------
+    devcfg_env = env.Clone()
+    clearlist = env.get('DEPRECATED_BUILD_TAGS')+env.get('BUILD_TAGS')+['USES_RCINIT']
+    print clearlist
+    for keys in clearlist:
+        devcfg_env.Dictionary().pop(keys)
+    if env['USES_FLAGS_CL'] and 'USES_DEVCFG_STRICT_XML' in env['USES_FLAGS_CL']:
+        devcfg_build_tag = env.get('DEVCFG').devcfgImgBuildTag
+    else:
+        devcfg_build_tag = env.get('DEVCFG').getFeature('devcfgImgBuildTag')
+    devcfg_env.Replace(BUILD_TAGS = [devcfg_build_tag])
+    devcfg_env.Replace(DEPRECATED_BUILD_TAGS = [])
+    devcfg_env.Dictionary()[devcfg_build_tag] = env['PROC']
+
+    devcfgClients = ["qmimsgs", "mcfg"]
+    if 'USES_MPSS_MULTI_PD' not in env and 'USES_AUDIO' in env:
+        devcfgClients += ["audio_avs"]
+        devcfg_env.LoadToolScript('platform_builders', toolpath = ['${BUILD_ROOT}/platform/build'])
+    for client in devcfgClients:
+        if devcfg_env.PathExists(devcfg_env.RealPath('${{BUILD_ROOT}}/{}'.format(client))):
+           au_name_items = devcfg_env.LoadAreaSoftwareUnits(client)
+           image_objs.extend(au_name_items['OBJS'])
+
+#----------------------------------------------------------------------------
+# load au_name libs/objs build rules.
+
+# load Core USER PD
+au_name_items = env.LoadAreaSoftwareUnits('core')
+image_libs.extend(au_name_items['LIBS'])
+image_objs.extend(au_name_items['OBJS'])
+
+#Accumulate list of shared libraries being produced under core_root_libs
+if env.has_key('USES_FEATURE_DYNAMIC_LOADING'):
+   modem_proc_img_shlibs = []
+   image_versioned_shlibs = []   
+      
+   #Relative paths of all shared libs generated under core_root_libs
+   modem_proc_img_shlibs.extend(au_name_items['SHARED_LIBS'])
+   
+   #Relative paths of all the 'versioned' shared libs generated under core_root_libs
+   rootenv = env.get('IMAGE_ENV')
+   image_versioned_shlibs.extend(rootenv['SHLIB_INFO_COLLECTOR'])
+
+# load QMI User PD
+au_name_items = env.LoadAreaSoftwareUnits('qmimsgs')
+image_libs.extend(au_name_items['LIBS'])
+image_objs.extend(au_name_items['OBJS'])
+
+if env.PathExists('${BUILD_ROOT}/testframework') and 'USES_CBSP_TFW' in env:
+   # load testframework
+   au_name_items = env.LoadAreaSoftwareUnits('testframework')
+   image_libs.extend(au_name_items['LIBS'])
+   image_objs.extend(au_name_items['OBJS'])
+
+image_units = [image_objs, image_libs]
+
+if 'USES_ISLAND' in env:
+   island_list = env.GenerateIslandList()
+   image_units += [
+      island_list,
+   ]
+
+env.SaveSWEListBuilder(['${IMAGE_ROOT}/${SHORT_BUILDPATH}/sweevent_list.txt'],None)
+env.SaveCoreSleepLPRListBuilder(['${IMAGE_ROOT}/${SHORT_BUILDPATH}/sleep_LPR_list.txt'], None)
+env.SaveLinkPathListBuilder(['${IMAGE_ROOT}/${SHORT_BUILDPATH}/link_path_list.txt'], None)
+
+
+#--- RCINIT Playbook Extension, Library Specific Details ------------------- BEG
+
+# ONLY WHEN DNT_BUILDER SCONS TOOL LOADED
+if 'USES_RCINIT' in env and 'USES_RCINIT_PLAYBOOK' in env:
+   env.AddRcinitPlaylistParams(build_tags,image_units)
+#--- RCINIT Playbook Extension, Library Specific Details ------------------- END
+
+#--- SERVICE REGISTRY Playbook Extension, Library Specific Details ------------BEGIN
+
+# ONLY WHEN DNT_BUILDER_SREG SCONS TOOL LOADED
+if 'USES_SERVICE_REGISTRY' in env and 'USES_SERVICE_REGISTRY_PLAYBOOK' in env:
+    env.AddServregPlaylistParams(build_tags,image_units)
+
+#--- SERVICE REGISTRY Playbook Extension, Library Specific Details ------------END
+
+start_modem_scons_path= env.RealPath(env.subst("${BUILD_ROOT}") + "/scripts/build/start_modem.scons", posix=True)
+if os.path.exists(start_modem_scons_path) and start_modem_scons_path in sys.argv:
+    relative_path = "${TARGET_ROOT}"
+else:
+    relative_path = None
+    
+#------------------------------------------------------------------------------
+# Putting the image toghther
+#------------------------------------------------------------------------------
+
+if 'IMAGE_BUILD_LINK' in env:
+   #-------------------------------------------------------------------------
+   # Link image
+   #-------------------------------------------------------------------------
+   image_units = []
+   
+   if env.has_key('USES_FEATURE_DYNAMIC_LOADING'):
+      shlib_image_units = env.GenerateDynamicLoadingFiles(image_units, modem_proc_img_shlibs, image_versioned_shlibs, 'CORE_ROOT_LIBS')
+      
+   # this is  to generate lf file
+   image_elf = env.AddListFile("${SHORT_BUILDPATH}/${TARGET_NAME}.txt", image_objs, LIBS=image_libs, relative_path=relative_path, posix=True)
+
+if 'IMAGE_BUILD_POST_LINK' in env:
+   #-------------------------------------------------------------------------
+   # Post process image
+   #-------------------------------------------------------------------------
+   
+   # this is where any aditional rules after linking are done.
+   if 'USES_CMMBUILDER_V2' in env:
+      cmmfiles = env.CreateCMMComponentFile(None,None)
+      image_units += [cmmfiles]
+
+   #=========================================================================
+   # Define targets needed 
+   #
+   image_units += [
+      image_elf,
+   ]
+   
+   if env.has_key('USES_FEATURE_DYNAMIC_LOADING'):
+      image_units += shlib_image_units
+
+#=========================================================================
+# Finish up...
+env.BindAliasesToTargets(image_units)

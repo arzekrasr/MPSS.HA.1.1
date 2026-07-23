@@ -1,0 +1,106 @@
+#===============================================================================
+#
+# TCXOMGR Scons
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2010 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //source/qcom/qct/modem/lte/ML1/build/lte_ml1.scons#1$
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 11/21/10    ae     Initial version.
+#===============================================================================
+Import('env')
+
+# Enable warnings -> errors for all, except LLVM toolchain (6.x.x) during migration
+import os
+if not os.environ.get('HEXAGON_RTOS_RELEASE').startswith('6'):
+	env = env.Clone(HEXAGONCC_WARN = "${HEXAGONCC_WARN} -Werror")
+	env = env.Clone(HEXAGONCXX_WARN = "${HEXAGONCCXX_WARN} -Werror")
+env.Replace(HEXAGONCC_OPT = "${HEXAGON_OPT_2}")
+#-------------------------------------------------------------------------------
+# Publish test paths (will only happen when the paths are present in tree)
+#-------------------------------------------------------------------------------
+
+
+env.PublishProtectedApi('LTE_ML1_INTERNAL',
+                        ['${LTE_ROOT}/ML1/l1_common/inc',
+                         '${LTE_ROOT}/ML1/mclk/inc',
+                         '${LTE_ROOT}/ML1/schdlr/inc',
+                         '${LTE_ROOT}/ML1/manager/inc',
+			 '${LTE_ROOT}/ML1/tam/inc',
+			 '${LTE_ROOT}/ML1/msg_filter/inc',
+			 '${LTE_ROOT}/ML1/search/inc',
+                         '${LTE_ROOT}/ML1/sleepmgr/inc',
+                         '${LTE_ROOT}/ML1/msmgr/inc',
+                         '${LTE_ROOT}/ML1/dlm/inc',
+                         '${LTE_ROOT}/ML1/rfmgr/inc',
+                         '${LTE_ROOT}/ML1/search/src',
+                         '${LTE_ROOT}/ML1/md/inc',
+                         '${LTE_ROOT}/ML1/gapmgr/inc',
+                         '${LTE_ROOT}/ML1/gm/inc',
+                         '${LTE_ROOT}/ML1/gm/src',
+                         '${LTE_ROOT}/ML1/cxm/inc',
+                         '${LTE_ROOT}/ML1/dlm/src',
+                         '${LTE_ROOT}/ML1/manager/src',
+                         '${LTE_ROOT}/ML1/bplmn/inc',
+                         '${LTE_ROOT}/ML1/ulm/inc',
+                         '${LTE_ROOT}/ML1/schdlr/src',
+                         '${LTE_ROOT}/ML1/ulm/src',
+                         '${LTE_ROOT}/ML1/pos/inc',
+                         '${LTE_ROOT}/ML1/afc/inc',
+                         '${LTE_ROOT}/ML1/bplmn/src',
+                         '${LTE_ROOT}/ML1/gapmgr/src',
+                         '${LTE_ROOT}/ML1/cxm/src',
+                         '${LTE_ROOT}/ML1/sleepmgr/src',
+                         '${LTE_ROOT}/ML1/msmgr/src',
+                         '${LTE_ROOT}/ML1/rfmgr/src',
+                         '${LTE_ROOT}/ML1/afc/src',
+                         '${LTE_ROOT}/ML1/tunemgr/inc',
+                         '${LTE_ROOT}/ML1/tunemgr/src',
+                         '${LTE_ROOT}/ML1/cswitch/inc',
+                         '${LTE_ROOT}/ML1/cswitch/src',
+			 '${LTE_ROOT}/ML1/tam/src',
+			 '${LTE_ROOT}/ML1/msg_filter/src',
+                         ])
+env.RequireProtectedApi('LTE_ML1_INTERNAL')
+
+env.PublishProtectedApi('LTE_ML1_TEST',
+                        ['${LTE_ROOT}/ML1/afc/test',
+                         '${LTE_ROOT}/ML1/bplmn/test',
+                         '${LTE_ROOT}/ML1/dlm/test',
+                         '${LTE_ROOT}/ML1/gapmgr/test/inc',
+                         '${LTE_ROOT}/ML1/gm/test',
+                         '${LTE_ROOT}/ML1/l1_common/test/inc',
+                         '${LTE_ROOT}/ML1/manager/test',
+						 '${LTE_ROOT}/ML1/manager/test/inc',
+                         '${LTE_ROOT}/ML1/md/test',
+                         '${LTE_ROOT}/ML1/pos/test',
+                         '${LTE_ROOT}/ML1/rfmgr/test/',
+                         '${LTE_ROOT}/ML1/schdlr/test',
+                         '${LTE_ROOT}/ML1/search/test',
+                         '${LTE_ROOT}/ML1/sleepmgr/test',
+                         '${LTE_ROOT}/ML1/ulm/test',
+                         ])
+
+env.RequireProtectedApi('LTE_ML1_TEST')
+
+env.RequirePublicApi(['RFLM',],area='RFLM')
+
+#-------------------------------------------------------------------------------
+# Continue loading software units
+#-------------------------------------------------------------------------------
+env.LoadSoftwareUnits()
+

@@ -1,0 +1,96 @@
+#===============================================================================
+#
+# TMC Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2018 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/dataims.mpss/5.5/ps_media/rtp_sl_qc/build/rtp_sl_qc.scons#1 $
+#  $DateTime: 2021/06/30 03:57:39 $
+#  $Author: pwbldsvc $
+#  $Change: 31576690 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+#
+#===============================================================================
+Import('env')
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = '../src'
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Internal depends within IMS
+#-------------------------------------------------------------------------------
+
+MODEM_PUBLIC_APIS = [
+     'IMS',
+    ]
+
+#-------------------------------------------------------------------------------
+# We need MODEM PUBLIC API's
+#-------------------------------------------------------------------------------
+env.RequirePublicApi(MODEM_PUBLIC_APIS)
+	
+env.RequirePublicApi(['IMSRTP'], area='API')
+	
+IMS_API_PUB = [
+	'IMS_PS_MEDIA_COMMON_INC',
+	'IMS_PS_MEDIA_RTP_SL_QC',
+	'IMS_PS_MEDIA_RTP_CORE',
+	'IMS_PS_MEDIA_RTP_PROFILE',
+	'IMS_PS_MEDIA_RTP_AUDIO',
+]
+
+env.RequireProtectedApi(IMS_API_PUB)
+
+#-------------------------------------------------------------------------------
+# Necessary Multimedia Public API's
+#-------------------------------------------------------------------------------
+MM_PUBLIC_APIS = [
+	'AUDIO',
+	'APR',
+	'CVD',
+	'MMUTILS',
+	'VOICEMEM',	
+	'VOICELOG',	
+	'COMMON',
+	'VOICECFG',
+]
+
+env.RequirePublicApi(MM_PUBLIC_APIS, area='multimedia')
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+QVP_RTP_SL_QC_LIB_C_SOURCES=[
+	'${BUILDPATH}/qvp_rtp_sl_qc_api.c',
+	'${BUILDPATH}/qvp_rtp_sl_qc.c',
+	'${BUILDPATH}/qvp_rtp_sl_qc_audio.c',
+	'${BUILDPATH}/qvp_rtp_sl_qc_video.c',
+	'${BUILDPATH}/qvp_rtp_sl_qc_dcm.c',
+]
+
+#-------------------------------------------------------------------------------
+# Create the library with the specified name and path with the list of objects to be added to that library
+# and add the library to the Modem Image
+#-------------------------------------------------------------------------------
+
+env.AddBinaryLibrary(['MODEM_MODEM'], '${BUILDPATH}/qvp_sl_qc', [QVP_RTP_SL_QC_LIB_C_SOURCES])
+
+# Treat compiler warnings as errors
+#env.Append(HEXAGON_WARN = ' -Wno-inline-new-delete -Wno-error-inline-new-delete -Werror -Werror-all')

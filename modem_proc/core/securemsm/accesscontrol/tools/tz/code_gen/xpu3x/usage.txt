@@ -1,0 +1,8 @@
+python code_gen.py --enable_file=ACXpuStaticConfigEnable_V2.h --config_file=ACXpuStaticConfig_V2.c --header=header.txt --version_suffix=_V2 --xml=..\..\..\cfg\8996\tz\IstariAccessControl_V2.xml
+
+Napali :
+python code_gen.py --enable_file=ACXpuStaticConfigEnable.h --config_file=ACXpuStaticConfig.c --header=header.txt  --xml=..\..\..\..\cfg\845\mba\napaliAccessControl.xml
+python code_gen.py --enable_file=ACXpuStaticConfigEnable.h --config_file=ACXpuStaticConfig.c --header=header.txt  --xml=..\..\..\..\cfg\845\mba\napaliv2AccessControl.xml --version_suffix=_V2 
+
+Warlock:
+python code_gen.py --enable_file=ACXpuStaticConfigEnable.h --config_file=ACXpuStaticConfig.c --header=header.txt  --xml=..\..\..\..\cfg\670\mba\warlockAccessControl.xml

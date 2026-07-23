@@ -1,0 +1,34 @@
+#===============================================================================
+#
+# System Drivers INC PATHs
+#
+# GENERAL DESCRIPTION
+#    System Drivers INC PATHs
+#
+# Copyright (c) 2011 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/settings/pmic/build/pmic.api#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#===============================================================================
+
+Import('env')
+
+
+#-------------------------------------------------------------------------------
+# Publish Restricted APIs
+# PMIC has defined an interface to its settings. Publish this to the PMIC code.
+#-------------------------------------------------------------------------------
+env.PublishRestrictedApi('PMIC_DEVCFG_INTERFACE', [
+   "${INC_ROOT}/core/settings/pmic/pm/interface",
+   "${INC_ROOT}/core/settings/pmic/spmi/interface",
+])
+
+
+env.LoadAPIUnits()
+

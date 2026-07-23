@@ -1,0 +1,152 @@
+from glob import glob
+from os.path import join, basename
+
+Import('env')
+
+if 'USES_STRIP_NO_ODM' in env or 'USES_STRIDE' not in env:
+    Return()
+
+if 'USES_DATAMODEM_IPA' not in env:
+    Return()
+
+env.Append(HEXAGONCC_WARN = ' -Wno-error -Wno-error-all')
+env.Append(HEXAGONCXX_WARN = ' -Wno-error -Wno-error-all')
+
+#-------------------------------------------------------------------------------
+# Necessary Core Public API's
+#-------------------------------------------------------------------------------
+CORE_PUBLIC_APIS = [
+    'DEBUGTOOLS',
+    'SERVICES',
+    'SYSTEMDRIVERS',
+    'WIREDCONNECTIVITY',
+    'STORAGE',
+    'SECUREMSM',
+    'HWENGINES',
+    'BUSES',
+    'DAL',
+    'POWER',
+    'MPROC',
+
+    # needs to be last also contains wrong comdef.h
+    'KERNEL',
+    ]
+
+env.RequirePublicApi(CORE_PUBLIC_APIS, area='core')
+#-------------------------------------------------------------------------------
+# Necessary Modem Public API's
+#-------------------------------------------------------------------------------
+MODEM_PUBLIC_APIS = [
+    'MMODE',
+    'DATACOMMON',
+    'DATAMODEM',
+    'DATADRIVER',
+    'UIM',
+    'MCS',
+    'ONEX',
+    'DATA',
+    'HDR',
+    'WMS',
+    'PBM',
+    'NAS',
+    'WCDMA',
+    'UTILS',
+    'GERAN',
+    'CNE',
+    ]
+
+env.RequirePublicApi(MODEM_PUBLIC_APIS)
+#-------------------------------------------------------------------------------
+# Necessary Modem Restricted API's
+#-------------------------------------------------------------------------------
+MODEM_RESTRICTED_APIS = [
+    'DATA',
+    'MODEM_DATA',
+    'MODEM_DATACOMMON',
+    'DATACOMMON',
+    'DATAMODEM',
+    'DATADRIVER_IPA',
+    'MCS',
+    'QTF',
+    'MCS_OFFTARGET',
+    'ONEX',
+    'NAS',
+    'HDR',
+    'MMODE',
+    'RFA',
+    'GERAN',
+    'UIM',
+    'WCDMA',
+    'MDSP',
+    'UTILS',
+    'LTE',
+    'CNE',
+    ]
+
+env.RequireRestrictedApi(MODEM_RESTRICTED_APIS)
+
+# Need to get access to MCS Protected headers
+env.RequireProtectedApi(['DATAMODEM'])
+
+#-------------------------------------------------------------------------------
+# Setup source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "../"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+
+IPA_IMAGE_TAGS = ['MODEM_MODEM', 'CORE_MODEM']
+
+#-------------------------------------------------------------------------------
+# Sources
+#-------------------------------------------------------------------------------
+IPA_TEST_SRC = ['${BUILDPATH}/' + basename(fname)
+                   for fname in glob(join(env.subst(SRCPATH), '*.cpp'))]
+IPA_TEST_SRC += ['${BUILDPATH}/' + basename(fname)
+                   for fname in glob(join(env.subst(SRCPATH), '*.c'))]
+IPA_TEST_SRC += ['${BUILDPATH}/' + basename(fname)
+                   for fname in glob(join(env.subst(SRCPATH), '*.cc'))]
+                   
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+lib = env.AddLibrary(IPA_IMAGE_TAGS, '${BUILDPATH}/ipa_test', IPA_TEST_SRC)
+# lib = env.AddObject(IPA_IMAGE_TAGS, IPA_TEST_SRC)
+
+
+#-------------------------------------------------------------------------------
+# RCINIT Task definitions
+#-------------------------------------------------------------------------------
+#TBD: Tweak The task configuration later. As of now using A2 Per tasks config
+RCINIT_TASK_IPA_TEST = {
+            'thread_name'          : 'ipa_test',
+            'sequence_group'       : 'RCINIT_GROUP_3',
+            'stack_size_bytes'     : '8192',
+            'priority_amss_order'  : 'A2_UL_PER_PRI_ORDER',
+            'thread_entry'         : 'ipa_test_task_main',
+            'cpu_affinity'         : 'REX_ANY_CPU_AFFINITY_MASK'
+    }
+
+# Add tasks to RCInit
+if 'USES_MODEM_RCINIT' in env:
+    env.AddRCInitTask(IPA_IMAGE_TAGS, RCINIT_TASK_IPA_TEST)
+
+
+#-------------------------------------------------------------------------------
+# STRIDE
+#-------------------------------------------------------------------------------
+env.Tool('stride', toolpath = ['${BUILD_ROOT}/stride']);
+
+IPA_TEST_SCL = [
+   '${BUILDPATH}/IPA_test_engine_ul_p0.h',
+]
+
+im, sidb = env.GenTestIM(IPA_IMAGE_TAGS, lib, '${BUILDPATH}/ipa', IPA_TEST_SCL)
+
+#-------------------------------------------------------------------------------
+# Add to RCINIT
+#-------------------------------------------------------------------------------
+if 'USES_RCINIT' in env:
+    env.AddRCInitFunc(IPA_IMAGE_TAGS, {'sequence_group' : 'RCINIT_GROUP_3', 'init_name' : 'ipa_stride'})
+

@@ -1,0 +1,122 @@
+#===============================================================================
+#
+# CCPM_R build script
+#
+# GENERAL DESCRIPTION
+#    Builds the CCPM_R libraries for all target.
+#
+# Copyright (c) 2009-2011 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary and Confidential
+#
+import glob, os
+import fnmatch
+import itertools
+import subprocess
+
+Import('env')
+env = env.Clone()
+env.Append(CFLAGS = "-Werror ")
+#env.Append(CFLAGS = "-Werror -pedantic -Wimplicit -Wunused-comparison -Wunused-value -Wno-error=typedef-redefinition")
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+# Use VariantDir to specify unique 'build path' directory for build artifacts.
+# Need to specify 'source path' parameter as .../core/power/ccpmr ('..') since
+# there are multiple src directories (src, test_src, mpd_src).
+env.VariantDir('${BUILDPATH}', '..', duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Publish Restricted APIs
+# these are accessible only within CoreBSP
+#-------------------------------------------------------------------------------
+
+env.PublishPrivateApi('CCPM_R_PRIV', [
+   '${BUILD_ROOT}/core/power/ccpm_r/tech_arb/inc',
+   ]
+)
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_API = [
+   'DAL',
+   'BUSES',
+   'DEBUGTOOLS',
+   'DEBUGTRACE',
+   'MPROC',
+   'POWER',
+   'SERVICES',
+   'SYSTEMDRIVERS',
+   'BOOT',
+   'MPROC',
+   'PMIC',
+   'STORAGE',
+   'SECUREMSM',
+   # needs to be last also contains wrong comdef.h      
+   'KERNEL',
+]
+
+CCPM_R_PRIV_API = [
+    'CCPM_R_PRIV',
+]
+
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_API)
+env.RequirePublicApi(CCPM_R_PRIV_API)
+env.RequireRestrictedApi(CCPM_R_PRIV_API)
+env.RequireProtectedApi(['POWER_UTILS'])
+env.RequirePublicApi(['COMMON'], area='QMIMSGS')
+
+#-------------------------------------------------------------------------------
+# Sources
+#-------------------------------------------------------------------------------
+if env['MSM_ID'] in ['8998', '8997', '845','670','6150','7150','nicobar','kamorta']:
+   # Use FindFiles and GlobFiles API's on 'src' and 'test_src' directories
+   srcroot = env.RealPath('..', posix=True)
+
+   sources = env.FindFiles(['*.c', '*.cpp'], srcroot + '/tech_arb', posix=True)
+   sources = [source.replace(srcroot, '${BUILDPATH}') for source in sources]
+
+#-------------------------------------------------------------------------------    
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+if env['MSM_ID'] in ['8998', '8997', '845', '670', '6150', '7150','nicobar','kamorta']:
+#   if 'CORE_USER_PD' in env:
+       # Library in audio process
+#       RCINIT_IMG = ['CORE_USER_PD']
+#       env.AddBinaryLibrary(RCINIT_IMG,'${BUILDPATH}/ccpm_r',[MPD_CCPM_R_WLAN_USER_SRC])
+#   else:
+       # For WLAN PD we do not have any RCINIT functions to register
+       #if 'USES_QURTOS_IMG' in env:
+       # Image built for Guest OS
+       RCINIT_IMG = ['CORE_QDSP6_SW']
+       env.AddBinaryLibrary(RCINIT_IMG,'${BUILDPATH}/ccpm_r',sources)
+       env.AddRCInitFunc(              
+            RCINIT_IMG,                       
+            {
+                 'sequence_group' : 'RCINIT_GROUP_0',                       # required
+                 'init_name'      : 'techarb',                               # required
+                 'init_function'  : 'tech_arb_init',                        # required
+                 'dependencies'   : ['npa']
+            })
+
+#-------------------------------------------------------------------------------
+# Remove all remining source files for cleanpack
+#-------------------------------------------------------------------------------
+IMAGE_SOURCES = ['SINGLE_IMAGE', 'CBSP_SINGLE_IMAGE', 'MODEM_IMAGE', 'CBSP_MODEM_IMAGE', 'QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE', 'CORE_QDSP6_SENSOR_SW', 'CORE_USER_PD']
+if 'USES_MPSS_MULTI_PD' in env and env['MSM_ID'] not in ['9655']:
+   ALL_SOURCE_FILES = env.FindFiles(['*'], '${BUILD_ROOT}/core/power/ccpm_r')
+   WAL_MD_SOURCE_FILES = env.FindFiles(['*'], '${BUILD_ROOT}/core/power/ccpm_r/wlan_md')
+   BINARY_FILES = env.FindFiles(['*'], '${BUILD_ROOT}/core/power/ccpm_r/build')
+   FILES_TO_PACKOUT = list(set(ALL_SOURCE_FILES) - set(BINARY_FILES) - set(WAL_MD_SOURCE_FILES))
+   env.CleanPack(IMAGE_SOURCES, FILES_TO_PACKOUT) 
+else:
+   FILES_TO_PACKOUT = env.FindFiles(['*'], '${BUILD_ROOT}/core/power/ccpm_r')
+   env.CleanPack(['CORE_MODEM'], FILES_TO_PACKOUT)
+   
+#-------------------------------------------------------------------------------
+# Load sub scripts
+#-------------------------------------------------------------------------------
+env.LoadSoftwareUnits() 

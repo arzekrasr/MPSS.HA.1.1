@@ -1,0 +1,92 @@
+#===============================================================================
+#
+# GENERAL DESCRIPTION
+#    Build script for HAL QDSS-STM Library.
+#
+# Copyright (c) 2015,2017,2021 QUALCOMM Technolgies Inc.
+# All rights reserved.
+# Qualcomm Confidential and Proprietary
+#
+#-------------------------------------------------------------------------------
+#
+# $Header: //components/rel/core.mpss/10.0/settings/debugtrace/tpdm/build/tpdm.scons#5 $
+#
+# EDIT HISTORY FOR MODULE
+# ---------------------------------------------------------------------------
+#
+# when         who         what, where, why
+# ----------   -------     -----------------
+# 06/30/17     rs          Added support for both sdm845 and sdm670 in this file.
+# ---------------------------------------------------------------------------
+
+Import('env')
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "../config"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_APIS = [
+   'DEBUGTRACE',
+   'SERVICES',
+   'HAL',
+   'DAL',
+   'SYSTEMDRIVERS',
+   'KERNEL'
+]
+
+
+env.RequirePublicApi(CBSP_APIS)
+env.RequireRestrictedApi(CBSP_APIS)
+env.RequireProtectedApi(['DEBUGTRACE'])
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+
+if 'USES_DEVCFG' in env:
+   DEVCFG_IMG = ['DAL_DEVCFG_IMG']
+   env.AddDevCfgInfo(DEVCFG_IMG,
+   {
+       '845_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tpdm/config/sdm845/daltpdm.xml',
+                     '${BUILDPATH}/sdm845/tpdm_config.c'],
+		     
+       '670_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tpdm/config/sdm670/daltpdm.xml',
+                     '${BUILDPATH}/sdm670/tpdm_config.c'],		     
+       '6150_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tpdm/config/sm6150/daltpdm.xml',
+                     '${BUILDPATH}/sm6150/tpdm_config.c'],		     
+       'nicobar_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tpdm/config/nicobar/daltpdm.xml',
+                     '${BUILDPATH}/nicobar/tpdm_config.c'],		
+       'kamorta_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tpdm/config/kamorta/daltpdm.xml',
+                       '${BUILDPATH}/kamorta/tpdm_config.c'],
+       'agatti_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tpdm/config/agatti/daltpdm.xml',
+                       '${BUILDPATH}/agatti/tpdm_config.c'],
+       'divar_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tpdm/config/divar/daltpdm.xml',
+                       '${BUILDPATH}/divar/tpdm_config.c'], 
+   })
+
+   if 'USES_WLAN_PD' in env:
+      env.AddDevCfgInfo(['DAL_DEVCFG_WLAN_PD_IMG','DEVCFG_CORE_WLAN_MPSS_USER'],      {
+       '845_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tpdm/config/sdm845/daltpdm.xml',
+                     '${BUILD_ROOT}/core/settings/debugtrace/tpdm/config/sdm845/tpdm_config.c'],
+		     
+       '670_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tpdm/config/sdm670/daltpdm.xml',
+                     '${BUILD_ROOT}/core/settings/debugtrace/tpdm/config/sdm670/tpdm_config.c'],		     
+       '6150_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tpdm/config/sm6150/daltpdm.xml',
+                     '${BUILD_ROOT}/core/settings/debugtrace/tpdm/config/sm6150/tpdm_config.c'],		     
+       'nicobar_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tpdm/config/nicobar/daltpdm.xml',
+                     '${BUILD_ROOT}/core/settings/debugtrace/tpdm/config/nicobar/tpdm_config.c'],	
+       'kamorta_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tpdm/config/kamorta/daltpdm.xml',
+                       '${BUILDPATH}/kamorta/tpdm_config.c'],
+       'agatti_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tpdm/config/agatti/daltpdm.xml',
+                       '${BUILDPATH}/agatti/tpdm_config.c'],
+       'divar_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/tpdm/config/divar/daltpdm.xml',
+                       '${BUILDPATH}/divar/tpdm_config.c'],
+       })
+
+

@@ -1,0 +1,17 @@
+/* List of RFC module using dynamic reclaiming feature. */
+  __dynrec_section_start__ = .;
+  __dynrec_rfc_section_start__ = .;
+  .dynamicReclaim :
+   {
+     __dynrec_rfc_section_start2__ = .;
+     /* comment next line out to keep dynrec feature disabled until RF test card issue is solved. */
+     INCLUDE dynrec.lst
+     /* Make the dynrec section 1024KB and reduce the heap size by 1024KB */
+     __dynrec_rfc_section_end2__ = .;
+     __dynrec_rfc_section_size2__ = __dynrec_rfc_section_end2__ - __dynrec_rfc_section_start2__;
+     __dynrec_rfc_section_end3__ = __dynrec_rfc_section_start2__ + 0x100000;
+     . = ((__dynrec_rfc_section_size2__ > 0x100000) ? (__dynrec_rfc_section_end2__) : (__dynrec_rfc_section_end3__));
+     . = ALIGN (4K);
+   } :dynamicReclaim
+  __dynrec_rfc_section_end__ = .;
+  __dynrec_section_end__ = .;

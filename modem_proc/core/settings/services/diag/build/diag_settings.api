@@ -1,0 +1,32 @@
+#===============================================================================
+#
+# Settings API Registration
+#
+# GENERAL DESCRIPTION
+#    Settings API Registration
+#
+# Copyright (c) 2017-2018 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/settings/services/diag/build/diag_settings.api#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#===============================================================================
+
+Import('env')
+
+#-------------------------------------------------------------------------------
+# Publish Restricted APIs
+#-------------------------------------------------------------------------------
+env.PublishRestrictedApi('SERVICES', [
+   "${INC_ROOT}/core/settings/services/diag/interface",
+])
+
+# --------------------------------------------------------------------------- #
+# Search for additional APIs                                                  #
+# --------------------------------------------------------------------------- #
+env.LoadAPIUnits()

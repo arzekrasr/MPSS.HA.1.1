@@ -1,0 +1,9 @@
+{
+    dlopen;
+    dlclose;
+    dlsym;
+    dladdr;
+    dlerror;
+    dlinfo;
+    _rtld_debug;
+};

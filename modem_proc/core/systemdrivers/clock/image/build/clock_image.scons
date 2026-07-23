@@ -1,0 +1,109 @@
+#===============================================================================
+#
+# CLOCK DRIVER HW (CHIPSET) LIBRARY
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2018 Qualcomm Technologies Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/systemdrivers/clock/image/build/clock_image.scons#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#
+#===============================================================================
+
+import os
+Import('env')
+env = env.Clone()
+
+#-------------------------------------------------------------------------------
+# Add API folders
+#-------------------------------------------------------------------------------
+
+CLOCK_BUILD_ROOT = os.getcwd();
+
+#-------------------------------------------------------------------------------
+# Define paths
+#-------------------------------------------------------------------------------
+
+SRCPATH = "../"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Define any features or compiler flags
+#-------------------------------------------------------------------------------
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+
+CBSP_API = [
+   'DAL',
+   'DEBUGTRACE'
+   'HAL',
+   'KERNEL',
+   'MPROC',
+   'POWER',
+   'SERVICES',
+   'SYSTEMDRIVERS',
+]
+ 	 
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_API)
+
+#-------------------------------------------------------------------------------
+# Define sources
+#-------------------------------------------------------------------------------
+
+CLOCK_IMAGE_SOURCES = [
+   '${BUILDPATH}/ClockImage.c',
+   '${BUILDPATH}/ClockCPU.c',
+   '${BUILDPATH}/ClockEnv.c',
+   '${BUILDPATH}/ClockImageBIST.c',
+]
+
+#-------------------------------------------------------------------------------
+# Add libraries to image
+#-------------------------------------------------------------------------------
+
+env.AddLibrary(
+   ['CORE_MODEM'],
+   '${BUILDPATH}/ClockImage',
+   CLOCK_IMAGE_SOURCES)
+
+#-------------------------------------------------------------------------------
+# Register initialization function and dependencies.
+#-------------------------------------------------------------------------------
+
+if 'USES_RCINIT' in env:
+  RCINIT_IMG = ['CORE_MODEM']
+
+  env.AddRCInitFunc(RCINIT_IMG, {
+    'sequence_group' : 'RCINIT_GROUP_0',
+    'init_name'      : 'clk_regime_imagepostinit',
+    'init_function'  : 'Clock_ImagePostInit',
+    'dependencies'   : ['vcs', 'sys_m_smsm_init'],
+  })
+
+#-------------------------------------------------------------------------------
+# Invoke the image-specific scons scripts
+#-------------------------------------------------------------------------------
+
+images = ['mss']
+for image in images:
+  build_scons_path = "../{IMAGE}/hw/{{CHIPSET}}/build".format(IMAGE=image)
+  test_scons_file = os.getcwd() + "/" + build_scons_path.format(CHIPSET=env['CHIPSET']) + "/clock_{IMAGE}.scons".format(IMAGE=image)
+
+  # Stub image if no chipset-specific scons file defined yet.
+  if os.path.exists(test_scons_file):
+    build_scons_path = build_scons_path.format(CHIPSET=env['CHIPSET'])
+  else:
+    build_scons_path = build_scons_path.format(CHIPSET="stub")
+
+  env.LoadSoftwareUnits(level=1, dir_patterns=[build_scons_path])

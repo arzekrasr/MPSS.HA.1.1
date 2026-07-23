@@ -1,0 +1,183 @@
+{
+  "version" : "1.0",
+  "environment" : [
+    "HEXAGON_ROOT",
+    "ARMTOOLS"
+  ],
+  "tools" : [
+    {
+      "name" : "python",
+      "version" : "2.7.5"
+    }
+  ],
+  "variant_info" : {
+    "divar.genla2.prod" : {
+      "commands" : [
+        {
+          "build" : [
+            {
+              "path" : "modem_proc/build/ms"
+            },
+            {
+              "command" : "./build.sh divar.genla2.prod"
+            }
+          ]
+        },
+        {
+          "clean" : [
+            {
+              "path" : "modem_proc/build/ms"
+            },
+            {
+              "command" : "./build.sh divar.genla2.prod -c"
+            }
+          ]
+        }
+      ]
+    },
+    "divar.gen3kla2.prod" : {
+      "commands" : [
+        {
+          "build" : [
+            {
+              "path" : "modem_proc/build/ms"
+            },
+            {
+              "command" : "./build.sh divar.gen3kla2.prod"
+            }
+          ]
+        },
+        {
+          "clean" : [
+            {
+              "path" : "modem_proc/build/ms"
+            },
+            {
+              "command" : "./build.sh divar.gen3kla2.prod -c"
+            }
+          ]
+        }
+      ]
+    },
+    "divar.gennm.prod" : {
+      "commands" : [
+        {
+          "build" : [
+            {
+              "path" : "modem_proc/build/ms"
+            },
+            {
+              "command" : "./build.sh divar.gennm.prod"
+            }
+          ]
+        },
+        {
+          "clean" : [
+            {
+              "path" : "modem_proc/build/ms"
+            },
+            {
+              "command" : "./build.sh divar.gennm.prod -c"
+            }
+          ]
+        }
+      ]
+    },
+    "divar.genw3k.prod" : {
+      "commands" : [
+        {
+          "build" : [
+            {
+              "path" : "modem_proc/build/ms"
+            },
+            {
+              "command" : "./build.sh divar.genw3k.prod"
+            }
+          ]
+        },
+        {
+          "clean" : [
+            {
+              "path" : "modem_proc/build/ms"
+            },
+            {
+              "command" : "./build.sh divar.genw3k.prod -c"
+            }
+          ]
+        }
+      ]
+    },
+    "divar.gen.prod" : {
+      "commands" : [
+        {
+          "build" : [
+            {
+              "path" : "modem_proc/build/ms"
+            },
+            {
+              "command" : "./build.sh divar.gen.prod"
+            }
+          ]
+        },
+        {
+          "clean" : [
+            {
+              "path" : "modem_proc/build/ms"
+            },
+            {
+              "command" : "./build.sh divar.gen.prod -c"
+            }
+          ]
+        }
+      ]
+    },
+    "divar.genla2md.prod" : {
+      "commands" : [
+        {
+          "build" : [
+            {
+              "path" : "modem_proc/build/ms"
+            },
+            {
+              "command" : "./build.sh divar.genla2md.prod"
+            }
+          ]
+        },
+        {
+          "clean" : [
+            {
+              "path" : "modem_proc/build/ms"
+            },
+            {
+              "command" : "./build.sh divar.genla2md.prod -c"
+            }
+          ]
+        }
+      ]
+    },
+    "divar.gen3kla2md.prod" : {
+      "commands" : [
+        {
+          "build" : [
+            {
+              "path" : "modem_proc/build/ms"
+            },
+            {
+              "command" : "./build.sh divar.gen3kla2md.prod"
+            }
+          ]
+        },
+        {
+          "clean" : [
+            {
+              "path" : "modem_proc/build/ms"
+            },
+            {
+              "command" : "./build.sh divar.gen3kla2md.prod -c"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

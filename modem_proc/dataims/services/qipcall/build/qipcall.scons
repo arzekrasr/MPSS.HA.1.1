@@ -1,0 +1,136 @@
+#===============================================================================
+#
+# TMC Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2009 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/dataims.mpss/5.5/services/qipcall/build/qipcall.scons#1 $
+#  $DateTime: 2021/06/30 03:57:39 $
+#  $Author: pwbldsvc $
+#  $Change: 31576690 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+#
+#===============================================================================
+
+Import('env')
+
+
+
+#-------------------------------------------------------------------------------
+# Building feature flags based on features being built
+#-------------------------------------------------------------------------------
+
+# Execute the sconsript in which the variables needs to be imported for the Current Script
+# and export the current environment to that script into which the variables will be exported to the it's export list
+
+# Import the required Variables from the export list of the Environment to which the other script file has added
+
+SRCPATH = '../'
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Internal depends within IMS
+#-------------------------------------------------------------------------------
+
+IMS_API = [
+   'IMS_DPL',
+   'IMS_DPL_MEDIA',
+   'IMS_SETTINGS_PROCESS_INC',
+   'IMS_PS_MEDIA_SDP',
+   'IMS_PS_MEDIA_QDJ',
+   'IMS_FRAMEWORK',
+   'IMS_SIP',
+   'IMS_IMSCORE',
+   'IMS_REGMGR',
+   'IMS_PS_MEDIA_RTP_CORE',
+   'IMS_PS_MEDIA_RTP_JITTER_BUFFER',
+   'IMS_PS_MEDIA_RTP_PROFILE',
+   'IMS_PS_MEDIA_SDP',
+   'IMS_PS_MEDIA_QDJ',
+   'IMS_PS_MEDIA_COMMON_INC',
+   'IMS_SETTINGS',
+   'IMS_PROCESS',
+   'IMS_XML',
+   'IMS_QIPCALL',
+   'IMS_AUTO_CONFIG',
+   'IMS_REG_PM'
+]
+
+env.RequireProtectedApi(IMS_API)
+
+# Secure variant only - Enable IMS Secure Call
+if 'USES_IMS_SECURED' in env:
+	IMS_QIPCALL_FLAGS = ['FEATURE_IMS_SECURE_CALL']
+	env.Append( CPPDEFINES = IMS_QIPCALL_FLAGS )
+
+IMS_QIPCALL_LIB_C_SOURCES=[
+	'${BUILDPATH}/src/qipcall.c',
+	'${BUILDPATH}/src/qipcall_call_transfer.c',
+	'${BUILDPATH}/src/qipcall_cmd_mgr.c',
+	'${BUILDPATH}/src/qipcall_conf_and_transfer_call.c',
+	'${BUILDPATH}/src/qipcall_indication.c',
+	'${BUILDPATH}/src/qipcall_media_config.c',
+	'${BUILDPATH}/src/qipcall_refer_package.c',
+	'${BUILDPATH}/src/qipcall_reneg_mo.c',
+	'${BUILDPATH}/src/qipcall_reneg_mt.c',
+	'${BUILDPATH}/src/qipcall_reneg_util.c',
+	'${BUILDPATH}/src/qipcall_text.c',
+	'${BUILDPATH}/src/qipcall_srvcc.c',
+	'${BUILDPATH}/src/qipcallcodec.c',
+	'${BUILDPATH}/src/qipcalldialog.c',
+	'${BUILDPATH}/src/qipcalldtmf.c',
+	'${BUILDPATH}/src/qipcallh.c',
+    '${BUILDPATH}/src/qipcallh_videoutil.c',
+	'${BUILDPATH}/src/qipcallmedia.c',
+	'${BUILDPATH}/src/qipcallmisc.c',
+	'${BUILDPATH}/src/qipcallpull.c',
+	'${BUILDPATH}/src/qipcallqos.c',
+	'${BUILDPATH}/src/qipcall_sdp_audio.c',
+	'${BUILDPATH}/src/qipcall_sdp_video.c',
+	'${BUILDPATH}/src/qipcall_sdp_text.c',
+	'${BUILDPATH}/src/qipcall_sdp_precondition.c',
+	'${BUILDPATH}/src/qipcallrtp.c',
+	'${BUILDPATH}/src/qipcallsdp.c',
+    '${BUILDPATH}/src/qipcallSipMsgHandle.c',
+	'${BUILDPATH}/src/qipcallh_emergency.c',
+	'${BUILDPATH}/src/qipcallmgr.c',
+	'${BUILDPATH}/src/qipcallearlymedia.c',
+	'${BUILDPATH}/src/qipcallcrs.c'
+]
+
+IMS_QIPCALL_LIB_CPP_SOURCES=[
+	'${BUILDPATH}/src/qimfif_cbs.cpp',
+	'${BUILDPATH}/src/qimfif.cpp',
+	'${BUILDPATH}/src/qipcalltimer.cpp',
+	'${BUILDPATH}/src/qipcallparser.cpp',
+	'${BUILDPATH}/src/ConfigListener.cpp',
+	'${BUILDPATH}/src/USSDHandler.cpp',
+	'${BUILDPATH}/src/qipcall_ils.cpp'
+
+]
+
+# Create the library with the specified name and path with the list of objects to be added to that library
+# and add the library to the Apps Image
+# Use AddBinaryIMSSecuredLibrary to deliver Regular & Secure IMS_QIPCALL Libs.
+env.AddBinaryIMSSecuredLibrary(['MODEM_MODEM'], '${BUILDPATH}/ims_qipcall', [IMS_QIPCALL_LIB_C_SOURCES,IMS_QIPCALL_LIB_CPP_SOURCES],
+                               '${BUILDPATH}', SRCPATH)
+
+
+# Non-Secure mechanism Create the library with the specified name and path with the list of objects to be added to that library
+# and add the library to the Apps Image
+
+#env.AddBinaryLibrary(['MODEM_MODEM'], '${BUILDPATH}/ims_qipcall', [IMS_QIPCALL_LIB_C_SOURCES,IMS_QIPCALL_LIB_CPP_SOURCES])

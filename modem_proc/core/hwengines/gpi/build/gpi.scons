@@ -1,0 +1,321 @@
+#===============================================================================
+#
+# GPI Libs
+#
+# GENERAL DESCRIPTION
+#    GPI Libs build script
+#
+# Copyright (c) 2016-2018, 2021 by Qualcomm Technologies, Inc.
+# All Rights Reserved.
+# Qualcomm Technologies Proprietary and Confidential.
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/hwengines/gpi/build/gpi.scons#4 $
+#  $DateTime: 2021/06/19 11:01:20 $
+#  $Author: pwbldsvc $
+#  $Change: 31373260 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     -----------------------------------------------------------
+# 06/10/21   BN      Divar Support
+# 01/20/21   BN      Treat "no-void-pointer-to-enum-cast" as warning
+# 05/30/18   pc      Talos/Moorea support.
+# 01/05/18   jjo     Common SCons support.
+# 10/17/17   ah      Hana support.
+# 05/18/17   ah      Added symbols to island whitelist.
+# 04/26/17   ah      Added island mode condition.
+# 03/09/17   ah      Added SDM830 to GPI_COMMON_SOURCES.
+# 03/08/17   ah      Moved settings to core/settings.
+# 11/23/16   ah      Additions to support ADSP and SLPI.
+# 03/22/16   ah      File created.
+#===============================================================================
+import os
+Import('env')
+env = env.Clone()
+
+#-------------------------------------------------------------------------------
+# Treat "no-void-pointer-to-enum-cast" Error as warning due to common ISR 
+# between TOP TCSR and Dedicated GPI interrupt type casting.
+#-------------------------------------------------------------------------------
+if os.environ.get('HEXAGON_RTOS_RELEASE').startswith('8.5'):
+   env.Append(CFLAGS = "-Wno-void-pointer-to-enum-cast")
+
+#-------------------------------------------------------------------------------
+# Configuration
+#-------------------------------------------------------------------------------
+# List of MSM_IDs where GPI driver is fully supported. Driver code is packed out
+# unless the target is supported or stubbed out, e.g. 855 is supported but not 24
+SUPPORTED_TARGETS = ['6150', '7150','nicobar','kamorta','divar']
+
+# List of chips or prefixes that should be packed out instead of stubbed because
+# they are not supported, e.g. modems
+UNSUPPORTED_CHIPS = ['mdm', 'sdx']
+
+# List of procs where GPI is supported. Driver code is packed out unless
+# supported, e.g. supported on SLPI_PROC but not CDSP_PROC
+SUPPORTED_PROCS = ['ADSP_PROC', 'SLPI_PROC', 'SDC_PROC', 'MODEM_PROC', 'APPS_PROC']
+
+# List of procs that support FW loading
+FW_LOADING_PROCS = ['SLPI_PROC', 'APPS_PROC']
+
+# List of images where GPI is supported
+GPI_IMAGES = ['CORE_ADSP_ROOT', 'CORE_SLPI_ROOT', 'CORE_SLPI_SDC', 'CORE_MODEM', 'TZOS_IMAGE']
+
+# List of images used for packing out GPI code
+PACK_IMAGES = ['CORE_Q6_ROOT', 'CORE_SLPI_SDC', 'CORE_MODEM', 'TZOS_IMAGE']
+
+#-------------------------------------------------------------------------------
+# Check what level of GPI is supported
+#-------------------------------------------------------------------------------
+if all(x not in env for x in SUPPORTED_PROCS) or any(x in env.get('CHIPSET') for x in UNSUPPORTED_CHIPS):
+   GPI_DRV = env.FindFiles(['*'], '${COREBSP_ROOT}/hwengines/gpi')
+   env.CleanPack(PACK_IMAGES, GPI_DRV)
+   GPI_API = env.FindFiles(['gpi.h'], '${COREBSP_ROOT}/hwengines/api')
+   env.CleanPack(PACK_IMAGES, GPI_API)
+   Return()
+
+if env['MSM_ID'] in SUPPORTED_TARGETS:
+   stubbed = False
+else:
+   env.PrintWarning('GPI not implemented for ${CHIPSET}. Using stub.')
+   stubbed = True
+
+if all(x not in env for x in FW_LOADING_PROCS):
+   load_fw = False
+else:
+   load_fw = True
+
+if 'SLPI_PROC' in env and ('USES_ISLAND' in env or 'USES_ISLAND_FEATURE' in env):
+   island_mode = True
+else:
+   island_mode = False
+
+if 'APPS_PROC' in env:
+   trustzone = True
+else:
+   trustzone = False
+
+#-------------------------------------------------------------------------------
+# Publish Private APIs
+#-------------------------------------------------------------------------------
+env.PublishPrivateApi('HWENGINES_GPI_PRIVATE', [
+   '${COREBSP_ROOT}/hwengines/gpi/inc',
+   '${COREBSP_ROOT}/hwengines/gpi/hal/${CHIPSET}',
+])
+
+if 'SDC_PROC' in env:
+   env.PublishPrivateApi('HWENGINES_GPI_PRIVATE', [
+      '${COREBSP_ROOT}/hwengines/gpi/config/${CHIPSET}',
+   ])
+
+#-------------------------------------------------------------------------------
+# Defines
+#-------------------------------------------------------------------------------
+if 'ADSP_PROC' in env:
+   env.Append(CPPDEFINES = ['GPI_LPASS'])
+   env.Append(CPPDEFINES = ['GPI_IRQ_MUXING'])
+   env.Append(CPPDEFINES = ['GPI_DALSYS'])
+   env.Append(CPPDEFINES = ['GPI_MT'])        # this is a multi-threaded environment
+   env.Append(CPPDEFINES = ['GPI_QURT'])      # Q6 present
+   env.Append(CPPDEFINES = ['GPI_MMU'])
+   env.Append(CPPDEFINES = ['GPI_XML_PROPS'])
+   env.Append(CPPDEFINES = ['GPI_DEBUGGING'])
+elif 'SLPI_PROC' in env:
+   env.Append(CPPDEFINES = ['GPI_SENSORS'])
+   env.Append(CPPDEFINES = ['GPI_SSC'])
+   env.Append(CPPDEFINES = ['GPI_DALSYS'])
+   env.Append(CPPDEFINES = ['GPI_MT'])        # this is a multi-threaded environment
+   env.Append(CPPDEFINES = ['GPI_QURT'])      # Q6 present
+   env.Append(CPPDEFINES = ['GPI_MMU'])
+   env.Append(CPPDEFINES = ['GPI_XML_PROPS'])
+   env.Append(CPPDEFINES = ['GPI_DEBUGGING'])
+elif 'SDC_PROC' in env:
+   env.Append(CPPDEFINES = ['GPI_SENSORS'])
+   env.Append(CPPDEFINES = ['GPI_SDC'])       # SDC specific handling
+   env.Append(CPPDEFINES = ['GPI_ST'])        # Single-threaded environment
+elif 'MODEM_PROC' in env:
+   env.Append(CPPDEFINES = ['GPI_MODEM'])
+   env.Append(CPPDEFINES = ['GPI_IRQ_MUXING'])
+   env.Append(CPPDEFINES = ['GPI_DALSYS'])
+   env.Append(CPPDEFINES = ['GPI_MT'])        # this is a multi-threaded environment
+   env.Append(CPPDEFINES = ['GPI_QURT'])      # Q6 present
+   env.Append(CPPDEFINES = ['GPI_MMU'])
+   env.Append(CPPDEFINES = ['GPI_XML_PROPS'])
+   # env.Append(CPPDEFINES = ['GPI_DEBUGGING'])
+elif trustzone:
+   env.Append(CPPDEFINES = ['GPI_TZ'])
+   env.Append(CPPDEFINES = ['GPI_INT'])
+   env.Append(CPPDEFINES = ['GPI_OEM'])
+   env.Append(CPPDEFINES = ['GPI_MMU'])
+   env.Append(CPPDEFINES = ['GPI_XML_PROPS'])
+
+if island_mode:
+   env.Append(CPPDEFINES = ['GPI_ISLAND_MODE_ENABLE'])
+   env.Append(CPPDEFINES = ['ENABLE_GPI_MICRO_ULOG'])
+
+#-------------------------------------------------------------------------------
+# Build options
+#-------------------------------------------------------------------------------
+# Turn off optimizations
+# env.Append(CCFLAGS = ' -O0')
+
+#-------------------------------------------------------------------------------
+# Internal depends
+#-------------------------------------------------------------------------------
+GPI_PUBLIC_API = [
+   'HWENGINES',
+   'SERVICES',
+   'SYSTEMDRIVERS',
+   'DAL',
+   'KERNEL',
+   'POWER',
+   'DEBUGTOOLS',
+]
+
+GPI_RESTRICTED_API = [
+   'HWENGINES',
+   'GPI_SETTINGS',
+]
+
+GPI_PRIVATE_API = [
+  'HWENGINES_GPI_PRIVATE',
+]
+
+if 'SLPI_PROC' in env:
+   GPI_PUBLIC_API.append('PRODUCTS')
+
+if 'SDC_PROC' in env:
+   GPI_PUBLIC_API = [
+      'DAL',
+      'SYSTEMDRIVERS',
+      'TIMETICK',
+      'SERVICES',
+      'PRODUCTS',
+      'KERNEL',
+      'BUSYWAIT',
+      'HWIO',
+      'INTERRUPTCONTROLLER',
+   ]
+
+   GPI_RESTRICTED_API = [
+      'HWENGINES_GPI',
+   ]
+
+
+env.RequirePublicApi(GPI_PUBLIC_API)
+env.RequireRestrictedApi(GPI_RESTRICTED_API)
+env.RequirePrivateApi(GPI_PRIVATE_API)
+
+if trustzone:
+   SSG_API = [
+      'MINK',
+      'SECUREMSM',
+      'TZCHIPSET',
+      'SSGPLATFORM',
+   ]
+   env.RequirePublicApi(SSG_API, area = 'ssg')
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = '${COREBSP_ROOT}/hwengines/gpi'
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+if not stubbed:
+   GPI_IMG_SOURCES = [
+      '${BUILDPATH}/src/gpi_init.c',
+   ]
+
+   GPI_UIMG_SOURCES =  [
+      '${BUILDPATH}/src/gpi.c',
+      '${BUILDPATH}/src/gpi_ee.c',
+      '${BUILDPATH}/src/gpi_i.c',
+      '${BUILDPATH}/src/gpi_isr.c',
+      '${BUILDPATH}/src/gpi_threads.c',
+      '${BUILDPATH}/src/gpi_utils.c',
+      '${BUILDPATH}/hal/${CHIPSET}/gpi_tgt.c',
+   ]
+
+   if load_fw:
+      GPI_IMG_SOURCES.append('${BUILDPATH}/src/gpi_fwload.c')
+
+   if 'SDC_PROC' in env:
+      GPI_IMG_SOURCES.append('${BUILDPATH}/config/${CHIPSET}/gpi_sdc.c')
+else:
+   GPI_IMG_SOURCES = []
+
+   GPI_UIMG_SOURCES =  [
+      '${BUILDPATH}/stub/gpi_stub.c',
+   ]
+
+GPI_COMMON_SOURCES = GPI_IMG_SOURCES + GPI_UIMG_SOURCES
+
+if trustzone:
+   env.AddBinaryLibrary(GPI_IMAGES,
+                        '${BUILDPATH}/gpi',
+                        GPI_COMMON_SOURCES)
+
+elif island_mode:
+   gpi_lib = env.AddLibrary(GPI_IMAGES,
+                            '${BUILDPATH}/gpi_uimg',
+                            GPI_UIMG_SOURCES)
+
+   env.AddLibrary(GPI_IMAGES,
+                  '${BUILDPATH}/gpi_img',
+                  GPI_IMG_SOURCES)
+
+   env.AddIslandLibrary(GPI_IMAGES, gpi_lib)
+   env.AddSymbolToIslandWhitelist('CORE_SLPI_ROOT',
+                                  gpi_lib,
+                                  ['qurt_lookup_physaddr',
+                                   'gpi_init_all',
+                                   'qurt_mem_cache_clean',
+                                   'DAL_DeviceAttach',
+                                   'pram_acquire_partition',
+                                   'qurt_thread_create',
+                                   'DAL_DeviceDetach'])
+else:
+   env.AddLibrary(GPI_IMAGES,
+                  '${BUILDPATH}/gpi',
+                  GPI_COMMON_SOURCES)
+
+#-------------------------------------------------------------------------------
+# RCINIT
+#-------------------------------------------------------------------------------
+if 'USES_RCINIT' in env:
+  env.AddRCInitFunc(
+    GPI_IMAGES,
+    {
+      'sequence_group' : 'RCINIT_GROUP_0',
+      'init_name'      : 'gpi_drv',
+      'init_function'  : 'gpi_init',
+      'dependencies'   : ['clk_regime', 'qup_fw_init', 'pram_mgr']
+    })
+
+#-------------------------------------------------------------------------------
+# Pack files (files to remove)
+#-------------------------------------------------------------------------------
+ALL_HAL_FILES = env.FindFiles(['*'], '${COREBSP_ROOT}/hwengines/gpi/hal/')
+MY_HAL_FILES =  env.FindFiles(['*'], '${COREBSP_ROOT}/hwengines/gpi/hal/${CHIPSET}/')
+PACK_HAL_FILES = list(set(ALL_HAL_FILES) - set(MY_HAL_FILES))
+env.CleanPack(PACK_IMAGES, PACK_HAL_FILES)
+
+if 'SDC_PROC' in env:
+   ALL_CFG_FILES = env.FindFiles(['*'], '${COREBSP_ROOT}/hwengines/gpi/config/')
+   MY_CFG_FILES =  env.FindFiles(['*'], '${COREBSP_ROOT}/hwengines/gpi/config/${CHIPSET}/')
+   PACK_CFG_FILES = list(set(ALL_HAL_FILES) - set(MY_HAL_FILES))
+   env.CleanPack(PACK_IMAGES, PACK_CFG_FILES)
+
+if not stubbed:
+   GPI_STUB = env.FindFiles(['*'], '${COREBSP_ROOT}/hwengines/gpi/stub/')
+   env.CleanPack(PACK_IMAGES, GPI_STUB)
+

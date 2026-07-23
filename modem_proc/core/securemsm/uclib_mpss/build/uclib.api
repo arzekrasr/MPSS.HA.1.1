@@ -1,0 +1,19 @@
+#===============================================================================
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2020 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary
+#
+#-------------------------------------------------------------------------------
+
+Import('env')
+
+env.PublishRestrictedApi('UCLIB_MPSS', [
+                                     '${BUILD_ROOT}/core/securemsm/uclib_mpss/mpss/legacy/ce/inc',
+                                     '${BUILD_ROOT}/core/securemsm/uclib_mpss/mpss/legacy/ce/inc2',
+                                    ])
+
+env.LoadAPIUnits()

@@ -1,0 +1,365 @@
+#===============================================================================
+#
+# Target-Level Build Script for Modem Processor
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2014-2015 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 09/02/15   AK      Dynamic Loading Changes
+# 11/24/14   KKO     Created
+#===============================================================================
+import sys
+import os
+from glob import glob
+from sets import Set
+
+Import('env')
+
+#------------------------------------------------------------------------------
+# Check if we need to load this script or just bail-out
+#------------------------------------------------------------------------------
+# alias first alias is always the target then the other possibles
+aliases = ['modem_root_libs','modem_audio_bringup']
+
+build_tags = ['CORE_QDSP6_SW', 'CORE_ROOT_PD', 'MODEM_MODEM', 'CORE_MODEM', 'MULTIMEDIA_QDSP6_SW', 'MULTIMEDIA_ROOT_PD', 'QDSS_EN_IMG', 'QMIMSGS_MPSS', 'CTA_APPS']
+
+
+# init environment variables
+env.InitImageVars(
+   alias_list=aliases,           # aliases
+   proc='qdsp6',              # proc
+   config='qdsp6_sw',                # config type, proc_name
+   plat='qurt',
+   build_tags = build_tags,
+   deprecated_build_tags = ['CBSP_QDSP6_SW_IMAGE'],
+   tools = ['buildspec_builder.py',
+            '${BUILD_ROOT}/core/bsp/build/scripts/mbn_builder.py',
+            '${BUILD_ROOT}/core/bsp/build/scripts/dnt_builder.py',
+            '${BUILD_ROOT}/core/bsp/build/scripts/cmm_builder.py',
+            '${BUILD_ROOT}/core/bsp/build/scripts/swe_builder.py',
+            '${BUILD_ROOT}/core/bsp/build/scripts/tms_builder_servreg',
+            '${BUILD_ROOT}/tools/build/scons/scripts/link_path_builder.py']
+   )
+
+if not env.CheckAlias():
+   Return()
+
+#---------------------------------------------------------------------------
+# Load in CBSP uses and path variables
+#---------------------------------------------------------------------------
+env.LoadToolScript('build_utils', toolpath = ['${BUILD_ROOT}/build/scripts'])
+env.InitTargetVariation()
+env.InitBuildConfig()
+if 'USES_ISLAND_BUILDER' in env:
+   env.LoadToolScript("${BUILD_ROOT}/core/bsp/build/scripts/island_builder.py")
+
+if os.path.exists(env.subst('${BUILD_ROOT}/ssc_api/build/ssc_pb_builder.py')):
+   env.LoadToolScript("${BUILD_ROOT}/ssc_api/build/ssc_pb_builder.py")
+
+if os.path.exists(env.subst('${BUILD_ROOT}/core/bsp/build/scripts/devcfg_builder.py')):
+    devcfg_toolpath = '${BUILD_ROOT}/core/bsp/build/scripts'
+    env.LoadToolScript('devcfg_builder', toolpath = [devcfg_toolpath])
+    env.Replace(USES_DEVCFG = True)
+    env.Replace(USES_MULTI_DEVCFG = True)
+    env.Replace(DEVCONFIG_ASSOC_FLAG = 'DAL_DEVCFG_IMG')
+env.Append(USES_QDSS_SWE_MULTIPD = True)
+
+if ('USES_FEATURE_DYNAMIC_LOADING_GLOBAL' in env and 'USES_INTERNAL_BUILD' in env) :
+   env.Replace(USES_FEATURE_DYNAMIC_LOADING = 'yes')
+ 
+#---------------------------------------------------------------------------
+# root PD virtual address
+#---------------------------------------------------------------------------
+env.Replace(HEXAGON_IMAGE_ENTRY = '0xC0000000')
+
+#---------------------------------------------------------------------------
+# Load in the tools scripts
+#---------------------------------------------------------------------------
+env.LoadToolScript('hexagon', toolpath = ['${BUILD_ROOT}/tools/build/scons/scripts'])
+env.LoadToolScript('qdsp6_defs', toolpath = ['${BUILD_ROOT}/tools/build/scons/scripts'])
+env.LoadToolScript('sleep_lpr_builder', toolpath = ['${BUILD_ROOT}/core/bsp/build/scripts'])
+
+#Load scripts needed for dynamic loading
+if env.has_key('USES_FEATURE_DYNAMIC_LOADING'):
+   env.LoadToolScript('${BUILD_ROOT}/core/bsp/build/scripts/dlfs_version_builder.py')
+   env.LoadToolScript('sharedlib_symbols', toolpath = ['${BUILD_ROOT}/core/bsp/build/scripts'])
+
+#------------------------------------------------------------------------------
+# Find the location of the config XML for CoreBSP.
+#---------------------- --------------------------------------------------------
+env.Replace(CONFIG_XML = env.FindConfigFiles('cust_config.xml')[0])
+
+env.Append(CFLAGS = ARGUMENTS.get('T_CFLAGS', '') + ' ')
+env.Append(LFLAGS = ARGUMENTS.get('T_LFLAGS', '') + ' ')
+
+#---------------------------------------------------------------------------
+# Proof of concept, need to find a correct location
+#---------------------------------------------------------------------------
+
+env.Append(CPPDEFINES=['MODEM_FW_NUM_PRIO=64'])
+
+#---------------------------------------------------------------------------
+# Enable Modem AU Attributes Parsing
+#---------------------------------------------------------------------------
+modem_au_attrib_files = []
+modem_task_stksz_files = env.FindConfigFiles('modem_task_stksz.csv')
+if len(modem_task_stksz_files) > 0 :
+    modem_au_attrib_files += [modem_task_stksz_files[0]]
+modem_task_heap_quota_files = env.FindConfigFiles('modem_task_heap_quota.csv')
+if len(modem_task_heap_quota_files) > 0 :
+    modem_au_attrib_files += [modem_task_heap_quota_files[0]]
+env.Replace( MODEM_AU_ATTRIB_FILE = modem_au_attrib_files)
+
+#---------------------------------------------------------------------------
+# If merging of constants is inhibited, re-enable it for memory savings.
+# This is disabled in hexagon.py for legacy targets supporting paging.
+#---------------------------------------------------------------------------
+env.Replace(HEXAGON_LANIND = env.get('HEXAGON_LANIND', '').replace("-fno-merge-constants",""))
+
+#---------------------------------------------------------------------------
+# Load cleanpack script, if available
+#---------------------------------------------------------------------------
+if env.PathExists("../../../pack/scripts_cleanpack.py"):
+   env.LoadToolScript("../../../pack/scripts_cleanpack.py")
+#env.LoadToolScript('platform_builders', toolpath = ['${BUILD_ROOT}/platform/build'])
+
+env.AddUsesFlags('USES_RCINIT_PLAYBOOK') # MUST OCCUR BEFORE FIRST LoadAreaSoftwareUnits
+env.AddUsesFlags('USES_SERVICE_REGISTRY_PLAYBOOK')
+
+# LTO/PGO support
+env.InterceptAddLibraryCalls()
+
+#---------------------------------------------------------------------------
+# Libs/Objs
+#---------------------------------------------------------------------------
+modem_proc_img_libs = []
+modem_proc_img_objs = []
+if env.has_key('USES_FEATURE_DYNAMIC_LOADING'):
+   modem_proc_img_shlibs = []
+
+#---------------------------------------------------------------------------
+# Libraries Section
+#---------------------------------------------------------------------------
+def find_components (env):
+
+   if 'USES_GNSS_ONLY_NO_WWAN' in env:
+       # GPS-only builds (Architectural change from legacy images GPS only build)
+       components = [
+               'mcs','mpower','utils',
+               'gps','stubs','mcfg_fwk','perf'
+       ]
+       if 'USES_ATHERTON_MODEM' in env:
+           components.append('ssc_api')
+   else: 
+       non_modem_lib_components = ['platform', 'qdsp6', 'hap','audio_avs', 'core', 'qmimsgs', 'apr', 'loc', 'testframework']
+       su_names_set = Set( env.GetAreaSoftwareUnitNames() )
+       for su in non_modem_lib_components:
+          su_names_set.discard( su )
+       components = list( su_names_set )
+   return components
+
+components  = find_components(env)
+
+#Pack APQ only components for SRC-APQ format
+if 'USES_PACK_APQ_ONLY' in env:
+   white_list = ['build', 'config', 'tools', 'scripts', 'core', 'qmimsgs', 'sectools']  
+   white_list.extend(components)
+   
+   all_components  = glob('../../../../*')
+   for comp in all_components:
+      comp = comp.replace('../../../..'+os.sep,'')
+      if comp not in white_list:
+         env.CleanPack("CLEANPACK_TARGET", env.FindFiles('*', '${BUILD_ROOT}/' + comp))
+
+# rfa scons to be analyzed at the end. This is needed to create one lib for RF.
+components.sort(key='rfa'.__eq__)
+
+build_tools = [
+  '${BUILD_ROOT}/mcs/tools/build/stm1_builder.py',
+  '${BUILD_ROOT}/mcs/tools/build/stm2_builder.py',
+  '${BUILD_ROOT}/mcs/tools/build/msgr_builder.py',
+  '${BUILD_ROOT}/mcs/tools/build/mtrace_builder.py',
+]
+for tool in build_tools:
+  env.LoadToolScript(tool)
+
+
+def add_umid(env, umid_file, umid_headers):
+  if type(umid_headers) is not list:
+	 umid_headers = [umid_headers]
+
+  env.PrintDebugInfo('msgr', "add_umid: " + str(umid_headers))
+  # Call the UMID builder to autogenerate the .umid file
+  umid = env.UMID(source = umid_headers, target = umid_file)
+  # Save a reference to the umid file
+  env['UMID_ENV'].Append(UMIDS = umid)
+
+
+if 'USES_MSGR' in env:
+  # Save a pointer to the environment for gathering UMID's
+  env.Replace(UMID_ENV = env)
+  # Create a wrapper method for calling UMID builder and saving in environment
+  env.AddMethod(add_umid, "AddUMID")
+  
+
+# Load Modem AU Attributes if specified
+if 'MODEM_AU_ATTRIB_FILE' in env:
+  files = env['MODEM_AU_ATTRIB_FILE']
+  env.PrintDebugInfo('modemau', 'Modem Attrib Files: ' + str(files))
+  # Make sure that files is a list
+  if type(files) is not list:
+	 files = [files]
+  # Loop through each file
+  for fname in files:
+	 # Substitute to get the full path
+	 fname = env.subst(fname)
+	 env.PrintDebugInfo('modemau', "Loading attributes from: " + fname)
+	 # Open the file
+	 f = open(fname, "rb")
+	 # Read all lines into a list
+	 lines = f.readlines();
+	 # Process each line in the file
+	 for line in lines:
+		# Strip off newline and split on commas
+		line = line.strip()
+		if line:  # Don't process blank lines
+		   elems = line.strip().split(',')
+		   key   = elems[0].upper()
+		   value = elems[1]
+		   # Add to the SCons environment
+		   env[key] = value
+	 f.close()
+
+for component in components:
+   au_items = env.LoadAreaSoftwareUnits(component)
+   modem_proc_img_libs.extend(au_items['LIBS'])
+   modem_proc_img_objs.extend(au_items['OBJS'])
+
+   #Get list of dynamic shared libs generated under modem_proc_libs
+   if env.has_key('USES_FEATURE_DYNAMIC_LOADING'):
+      modem_proc_img_shlibs.extend(au_items['SHARED_LIBS'])
+   
+#Accumulate list of shared libraries being produced under modem_root_libs
+if env.has_key('USES_FEATURE_DYNAMIC_LOADING'):
+   image_versioned_shlibs = []   
+         
+   #SO-Names of all 'versioned' shared libs generated under core_root_libs
+   rootenv = env.get('IMAGE_ENV')
+   image_versioned_shlibs.extend(rootenv['SHLIB_INFO_COLLECTOR'])
+            
+#au_items = env.LoadAreaSoftwareUnits('audio_avs', filter_list=['pd']) 
+#modem_proc_img_libs.extend(au_items['LIBS'])
+image_units= [modem_proc_img_libs,modem_proc_img_objs]
+
+if 'USES_ISLAND' in env:
+   island_list = env.GenerateIslandList()
+   image_units += [
+      island_list,
+   ]
+
+env.SaveSWEListBuilder(['${IMAGE_ROOT}/${SHORT_BUILDPATH}/sweevent_list.txt'],None)
+env.SaveCoreSleepLPRListBuilder(['${IMAGE_ROOT}/${SHORT_BUILDPATH}/sleep_LPR_list.txt'], None)
+env.SaveLinkPathListBuilder(['${IMAGE_ROOT}/${SHORT_BUILDPATH}/link_path_list.txt'], None)
+
+
+#--- RCINIT Playbook Extension, Library Specific Details ------------------- BEG
+
+# ONLY WHEN DNT_BUILDER SCONS TOOL LOADED
+if 'USES_RCINIT' in env and 'USES_RCINIT_PLAYBOOK' in env:
+   env.AddRcinitPlaylistParams(build_tags,image_units)
+#--- RCINIT Playbook Extension, Library Specific Details ------------------- END
+
+#--- SERVICE REGISTRY Playbook Extension, Library Specific Details ------------BEGIN
+
+# ONLY WHEN DNT_BUILDER_SREG SCONS TOOL LOADED
+if 'USES_SERVICE_REGISTRY' in env and 'USES_SERVICE_REGISTRY_PLAYBOOK' in env:
+    env.AddServregPlaylistParams(build_tags,image_units)
+
+#--- SERVICE REGISTRY Playbook Extension, Library Specific Details ------------END
+
+start_modem_scons_path= env.RealPath(env.subst("${BUILD_ROOT}") + "/scripts/build/start_modem.scons", posix=True)
+if os.path.exists(start_modem_scons_path) and start_modem_scons_path in sys.argv:
+    relative_path = "${TARGET_ROOT}"
+else:
+    relative_path = None
+    
+def find_all_files(d):
+   matches = []
+   for root, dirnames, filenames in os.walk(d):
+     for filename in filenames:
+        matches.append(os.path.join(root, filename))
+   return matches
+
+if 'USES_BINARY_DIST' in env:
+   # Use bindist dir plus our image subdir to load libs and objects
+   bindistdir = env.subst('${BUILD_ROOT}/bindist/' + aliases[0])
+   files = find_all_files(bindistdir)
+   # Also load all files in the rootdir
+   files += glob(env.subst('${BUILD_ROOT}/bindist/*'))
+   for f in files:
+      if os.path.isfile(f):
+         f = f.replace(os.sep, '/')
+         env.PrintDebugInfo('bindist', "Adding binary dist file: " + str(f))
+         if f.endswith(env.subst('${LIBSUFFIX}')):
+            modem_proc_img_libs.append(env.File(f))
+         elif f.endswith(env.subst('${OBJSUFFIX}')):
+            modem_proc_img_objs.append(env.File(f))
+         else:
+            env.PrintError("Unknown suffix adding binary dist files: " + str(f))
+
+
+# --------------------------------------------------------------------------
+# <edwinj> Process all UMIDs that have been added by above LoadAreaSoftwareUnits()
+# --------------------------------------------------------------------------
+if 'USES_MSGR' in env and 'UMIDS' in env:
+
+  env.PrintDebugInfo('msgr', "UMIDS: " + str(env['UMIDS']))
+  msgr_umid_h = '${BUILD_ROOT}/mcs/msgr/build/${BUILDPATH}/__msgr_global_umids.h'
+  # Run the MSGR builder to generate the MSGR header file
+  env.MSGR(source = env['UMIDS'], target = msgr_umid_h)
+
+
+#------------------------------------------------------------------------------
+# Init secure varables
+#------------------------------------------------------------------------------
+env.Replace(ENABLE_ENCRYPT = True)
+
+  
+if 'IMAGE_BUILD_LINK' in env:
+   image_units = []
+
+   if env.has_key('USES_FEATURE_DYNAMIC_LOADING'):
+      shlib_image_units = env.GenerateDynamicLoadingFiles(image_units, modem_proc_img_shlibs, image_versioned_shlibs, 'MODEM_ROOT_LIBS')
+
+   # this is  to generate lf file
+   image_elf = env.AddListFile("${SHORT_BUILDPATH}/${TARGET_NAME}.txt", modem_proc_img_objs, LIBS=modem_proc_img_libs, relative_path=relative_path, posix=True)
+
+if 'IMAGE_BUILD_POST_LINK' in env:
+
+   if 'USES_CMMBUILDER_V2' in env:
+      cmmfiles = env.CreateCMMComponentFile(None,None)
+      image_units += [cmmfiles]
+      
+   image_units += [
+      image_elf,
+      # target_mbn,
+   ]
+   if env.has_key('USES_FEATURE_DYNAMIC_LOADING'):
+     image_units += shlib_image_units
+
+#=========================================================================
+# Finish up...
+env.BindAliasesToTargets(image_units)

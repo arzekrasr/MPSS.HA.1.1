@@ -1,0 +1,131 @@
+#===============================================================================
+#
+# DL PAGER Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2016 by QUALCOMM, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who      what, where, why
+# ---------- -------- ----------------------------------------------------------
+# 03/10/2016 martyj   So many changes. Nuked all dependencies on Q6ZIP.
+# 06/28/2015 anandj   For core-only builds, Q6Zip plugin cannot be used 
+# 06/14/2015 anandj   Added hooks to coexist with USES_Q6ZIP_PLUGIN
+# 05/10/2015 anandj   Exclude Q6ZIP IPA dependencies for core-only builds
+# 03/15/2010 op       created 
+#===============================================================================
+Import('env')
+env = env.Clone()
+
+if 'USES_QURT_DEMAND_PAGE' not in env:
+    Return()
+
+env.Replace(HEXAGON_WARN = "-Wpointer-arith -Wno-missing-braces")
+env.Replace(HEXAGONCC_OPT = "${HEXAGON_OPT_2}")
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "${COREBSP_ROOT}/kernel/dlpager"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+IMAGE_SOURCES = ['MODEM_MODEM','CBSP_MODEM_IMAGE','CORE_MODEM','CORE_QDSP6_SW']
+
+#-------------------------------------------------------------------------------
+# External depends within CoreBSP
+#-------------------------------------------------------------------------------
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_API = [ 'KERNEL' , 'DAL', 'POWER' , 'SERVICES', 'STORAGE', 'DEBUGTOOLS', 'WIREDCONNECTIVITY']
+
+env.PublishPrivateApi('DLPAGER', ['${COREBSP_ROOT}/kernel/dlpager/inc'])
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_API)
+
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+DL_PAGER_LOADER_C_SOURCES = [
+   '${BUILDPATH}/src/dlpager_debug.c',
+   '${BUILDPATH}/src/dlpager_gaps.c',
+   '${BUILDPATH}/src/dlpager_handlers.c',
+   '${BUILDPATH}/src/dlpager_log.c',
+   '${BUILDPATH}/src/dlpager_lpr.c',
+   '${BUILDPATH}/src/dlpager_meta.c',
+   '${BUILDPATH}/src/dlpager_pagesm.c',
+   '${BUILDPATH}/src/dlpager_q6zip_iface.c',
+   '${BUILDPATH}/src/dlpager_queue.c',
+   '${BUILDPATH}/src/dlpager_rwbuffer.c',
+   '${BUILDPATH}/src/dlpager_stats.c',
+   '${BUILDPATH}/src/dlpager_swapmem.c',
+   '${BUILDPATH}/src/dlpager_swappool.c',
+   '${BUILDPATH}/src/dlpager_waitlist.c',
+]
+
+DL_PAGER_LIB_C_SOURCES = [
+   '${BUILDPATH}/src/dlpager.c', 
+]
+
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+
+if env.has_key('USES_QURT_DEMAND_PAGE'):
+
+   sources = [ DL_PAGER_LIB_C_SOURCES, DL_PAGER_LOADER_C_SOURCES ]
+
+   env.AddLibrary(
+      ['MODEM_MODEM','CBSP_MODEM_IMAGE','MODEM_IMAGE','CORE_MODEM','CORE_QDSP6_SW'],
+      '${BUILDPATH}/dlpager', sources )
+
+RCINIT_IMG = ['CORE_MODEM', 'CORE_QDSP6_SW']
+if 'USES_RCINIT' in env and 'USES_QURT_DEMAND_PAGE' in env:
+
+   env.AddRCInitFunc(           # Code Fragment in TMC: NO
+    RCINIT_IMG,                 # define RCINIT_IMG
+    {
+     'sequence_group'             : 'RCINIT_GROUP_0',              # required
+     'init_name'                  : 'dlpager',                     # required
+     'init_function'              : 'dlpager_init',                # required
+     'dependencies'               : ['dlpager_q6zip',]
+
+    })
+
+#------------------------------------------------------------------------------
+# LPR
+#------------------------------------------------------------------------------
+if 'USES_RCINIT' in env:
+    env.AddRCInitFunc(         
+        RCINIT_IMG,               
+        {
+            'sequence_group' : 'RCINIT_GROUP_2',   # required
+            'init_name'      : 'dlpager_lpr',      # required
+            'init_function'  : 'dlpager_lpr_init', # required
+            'dependencies'   : [ 'sleep' ]
+        } )
+
+if 'USES_CORESLEEP_TOOL' in env:
+    env.AddCoreSleepLPR(
+        'CORE_QDSP6_SW',
+        { 'sleep_lpr_xml' : [ env[ 'BUILD_ROOT' ] + '/core/kernel/dlpager/src/dlpager_lpr.xml' ] } )
+
+#-------------------------------------------------------------------------------
+# Pack out files
+#-------------------------------------------------------------------------------
+# Remove test source files
+DOCSRC_FILES = env.FindFiles( ['*'],
+  '${BUILD_ROOT}/core/kernel/dlpager/test/' )
+env.CleanPack(['CORE_MODEM'], DOCSRC_FILES)

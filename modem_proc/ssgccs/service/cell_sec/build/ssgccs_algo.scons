@@ -1,0 +1,129 @@
+#===============================================================================
+#
+# SSGCCS ALGO 
+#
+# GENERAL DESCRIPTION
+#    Build scirpt.
+#
+# Copyright (c) 2019 by QUALCOMM Technologies, Inc.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: P4 Location
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 01/27/19    ab      Initial version.
+#===============================================================================
+
+Import('env')
+env = env.Clone()
+
+import re
+from glob import glob
+from os.path import join, basename
+
+#-------------------------------------------------------------------------------
+# Setup source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "../"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+env.RequirePublicApi([
+    'COMMON',
+    'SSGCCS',
+    ], area='QMIMSGS')  
+  
+env.RequireProtectedApi([
+    'SSGCCS'
+    ])
+
+
+#-------------------------------------------------------------------------------
+# Generate the library and add to an image
+#-------------------------------------------------------------------------------
+Import('CELLSEC_PATH')
+
+#final list of all source files to compile for CCS
+SOURCE_FILES     = []
+CELLSEC_SOURCE_FILES  = [] #list of all *.c files in HW folders
+VAR_SOURCE_FILES = []
+CELLSEC_TOP_DIR       ='cell_sec/'
+cellsec_files_to_filter = []
+   
+for cellsec_paths in CELLSEC_PATH:
+  src_file     = env.FindFiles([ '*.c' ], cellsec_paths, posix=True)
+  if src_file:
+    CELLSEC_SOURCE_FILES += src_file
+    
+for cellsec_files in CELLSEC_SOURCE_FILES:
+  filter_file = False
+  for dup_source_files in cellsec_files_to_filter:
+    if dup_source_files in cellsec_files:
+      filter_file = True
+
+  if not filter_file:
+    # Add this file to list of files to compile as it's name is not in filter list
+    SOURCE_FILES += [ cellsec_files ]
+
+
+for fname in SOURCE_FILES:
+  var_str = re.sub(r".*" + CELLSEC_TOP_DIR, '', fname)
+  VAR_SOURCE_FILES += ['${BUILDPATH}/' + var_str ]
+
+# Ship code as source and add the binary library to MODEM image
+env.AddBinaryLibrary(['MODEM_MODEM', 'MOB_SSGCCS'], '${BUILDPATH}/ssgccs_service_cellsec', VAR_SOURCE_FILES, pack_exception=['USES_CUSTOMER_GENERATE_LIBS'])
+
+
+
+# --------------------------------------------------------------------------- #
+#                           RCInit framework                                  #
+# --------------------------------------------------------------------------- #
+
+# Build products for RCINIT
+RCINIT_SSGCCS_BUILD_TAG = ['MODEM_MODEM', 'MOB_SSGCCS'] # modem
+
+# RCInit: Initialization function descriptor for SSGCCS
+# This entry defines the function to be called to initialize SSGCCS data
+# structures before the task is started.  The function associated with
+# 'init_function' is called during the initialization phase of RCInit.
+RCINIT_SSGCCS_INIT_FUNC = {
+   'sequence_group'       : env.subst('$MODEM_UPPERLAYER'),       # 'RCINIT_GROUP_5'
+   'init_name'            : 'ssgccs_init',
+   'init_function'        : 'ssgccs_init_before_task_start',
+   #'dependencies'        : ['one,two,three'],                    # optional [python list]
+   #'policy_optin'        : ['default', 'ftm', ],
+}
+
+# RCInit: Task descriptor for SSGCCS (compile-time provisioning information)
+# This entry defines the task parameters that will be used by RCInit to
+# start the SSGCCS task.  The task will be started once ALL of the initialization
+# functions within the sequence group have been completed.
+RCINIT_SSGCCS_TASK_FUNC = {
+   'thread_name'         : 'ssgccs',
+   'sequence_group'      : env.subst('$MODEM_UPPERLAYER'),
+   'stack_size_bytes'    : '9216',
+   'priority_amss_order' : 'SSGCCS_PRI_ORDER',
+   'stack_name'          : 'ssgccs_stack',
+   'thread_entry'        : 'ssgccs_task',
+   'tcb_name'            : 'ssgccs_tcb',
+   'cpu_affinity'        : env.subst('$MODEM_CPU_AFFINITY'),
+   'policy_optin'        : ['default', 'ftm', ],
+}
+
+if 'USES_MODEM_RCINIT' in env:
+   # Add the init and task definitions to the RCInit framework.
+   # These entries will be used to generate sections in rcinit_autogen.c
+   env.PrintDebugInfo('ssgccs', "RCINIT has been enabled in SSGCCS")
+   env.AddRCInitFunc(RCINIT_SSGCCS_BUILD_TAG, RCINIT_SSGCCS_INIT_FUNC)
+   env.AddRCInitTask(RCINIT_SSGCCS_BUILD_TAG, RCINIT_SSGCCS_TASK_FUNC)
+else:
+   env.PrintDebugInfo('ssgccs', "RCINIT has NOT been enabled in SSGCCS")

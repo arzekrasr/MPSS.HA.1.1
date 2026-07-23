@@ -1,0 +1,196 @@
+#==============================================================================
+# QDSS Control Qualcomm Messaging Interface (QMI)
+#
+# GENERAL DESCRIPTION
+#    Build script
+#
+#==============================================================================
+#  Copyright (c) 2013,2015,2018 Qualcomm Technologies, Inc.
+#  All rights reserved.
+#  Confidential and Proprietary - Qualcomm Technologies, Inc.
+#==============================================================================
+#
+#$Header: //components/rel/core.mpss/10.0/debugtrace/qmi/build/qdss_qmi_ctrl.scons#1 $
+#
+#==============================================================================
+
+Import('env')
+env = env.Clone()
+
+#-------------------------------------------------------------------------------
+# Identity subsystem of this build image
+#   Any modifications here should also propagate to those files where used.
+#
+if env.IsTargetEnable(['CORE_MODEM','MODEM_IMAGE','CBSP_MODEM_IMAGE','MCFG_SW']):
+   ssimage = 'MODEM'
+elif env.IsTargetEnable(['CORE_ADSP']):
+   ssimage = 'ADSP'
+elif env.IsTargetEnable(['WCN_IMAGE','CBSP_WCN_IMAGE','CORE_QDSP6_WLAN_PD','CORE_WLAN_MPSS_USER']):
+   ssimage = 'WCN'
+elif env.IsTargetEnable(['CORE_QDSP6_AUDIO_SW','CORE_QDSP6_AUDIO_PD']):
+   ssimage = 'AUDIO'
+elif env.IsTargetEnable(['CORE_QDSP6_SENSOR_SW']):
+   ssimage = 'SENSOR'
+else:
+   ssimage = 'NONE'
+
+# Used for QMI QDSSC service instance, see qdss_qmi_ctrl_svc.c
+env.Append(CCFLAGS = " -DQDSS_QMI_CTRL_SS_ME=QDSS_QMI_CTRL_SVC_" + ssimage)
+
+#-------------------------------------------------------------------------------
+# Image types
+#-------------------------------------------------------------------------------
+APPS_IMG = ['CORE_APPS','APPS_IMAGE','CBSP_APPS_IMAGE']
+           #'APPS_PROC'
+
+#-------------------------------------------------------------------------------
+# OS specific
+#-------------------------------------------------------------------------------
+RCINIT_REX = ['CORE_MODEM','CORE_QDSP6_SW','WCN_IMAGE','CBSP_WCN_IMAGE']
+RCINIT_QURT = ['CORE_ADSP','CORE_QDSP6_SENSOR_SW','CORE_QDSP6_AUDIO_SW',
+   'CORE_QDSP6_AUDIO_PD'
+]
+
+# Use REX by default unless otherwise specified.
+if env.IsTargetEnable(RCINIT_QURT):
+   env.Append(CCFLAGS = " -DQDSS_QMI_CTRL_SVC_USING_QURT")
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = ".."
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Internal depends
+#-------------------------------------------------------------------------------
+env.RequirePublicApi([
+   'DEBUGTRACE',
+   'DAL',            #timetick
+   'DEBUGTOOLS',     #rcinit
+   'MPROC',          #qmi
+   'SERVICES',       #comdef
+   'SYSTEMDRIVERS',  #timetick
+   'KERNEL',         #qurt
+])
+
+qmimsgs_area = ''
+if env.PathExists(env.RealPath('${BUILD_ROOT}/api')):
+   qmimsgs_area = 'API'
+if env.PathExists(env.RealPath('${BUILD_ROOT}/qmimsgs')):
+   qmimsgs_area = 'QMIMSGS'
+if qmimsgs_area != '':
+   env.RequirePublicApi([
+      'COMMON',
+      'QDSSC'
+      ], area=qmimsgs_area)
+
+env.RequireRestrictedApi([
+   'DEBUGTRACE',
+   'DAL',
+   'KERNEL'
+])
+env.RequireProtectedApi([
+   'DEBUGTRACE'
+])
+
+#-------------------------------------------------------------------------------
+# Publish Private APIs
+#-------------------------------------------------------------------------------
+CTRL_SVC_IMG = ['CORE_MODEM','MODEM_IMAGE','CBSP_MODEM_IMAGE',
+   'MCFG_SW','CORE_ADSP','CORE_QDSP6_AUDIO_SW','CORE_QDSP6_SENSOR_SW',
+   'WCN_IMAGE','CBSP_WCN_IMAGE','CORE_QDSP6_AUDIO_PD','CORE_QDSP6_WLAN_PD','CORE_QDSP6_WLAN_PD','CORE_WLAN_MPSS_USER'
+   ]
+if env.IsTargetEnable(CTRL_SVC_IMG):
+   env.PublishPrivateApi('QDSS_QMI_CTRL_SERVICE', [
+      "../ctrl_service/src",
+      "../common"
+   ])
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+
+QDSS_QMI_CTRL_SERVICE_SRC = [
+   '${BUILDPATH}/ctrl_service/src/qdss_qmi_ctrl_etm.c',
+   '${BUILDPATH}/ctrl_service/src/qdss_qmi_ctrl_hwe.c',
+   '${BUILDPATH}/ctrl_service/src/qdss_qmi_ctrl_svc_thread.c',
+   '${BUILDPATH}/ctrl_service/src/qdss_qmi_ctrl_svc.c',
+   '${BUILDPATH}/ctrl_service/src/qdss_qmi_ctrl_tracer.c',
+   ]
+
+QDSS_QMI_CTRL_CLIENT_SRC = [
+   '${BUILDPATH}/ctrl_client/src/qdss_qmi_ctrl_client.c',
+   ]
+
+# Local copy of SW Event IDs header
+if 'USES_QDSS_SWE' in env:
+   env.SWEBuilder(['${BUILDPATH}/debugtrace_qmi_event_ids.h'],None)
+   env.Append(CPPPATH = ['${BUILD_ROOT}/core/debugtrace/qmi/build/$BUILDPATH'])
+
+# QDSSC Service
+env.AddBinaryLibrary(CTRL_SVC_IMG,
+   '${BUILDPATH}/qdss_qmi_ctrl_service', QDSS_QMI_CTRL_SERVICE_SRC)
+
+# QDSSC Client
+env.AddLibrary(APPS_IMG,
+   '${BUILDPATH}/qdss_qmi_ctrl_client', QDSS_QMI_CTRL_CLIENT_SRC)
+
+#-------------------------------------------------------------------------------
+# Determine whether QDSS Control Service is include in build.
+#-------------------------------------------------------------------------------
+
+# Internal build
+cleanpack = env.GetOption('cleanpack')
+if (('USES_NO_STRIP_NO_ODM' in env) and ('USES_CLEAN_PACK' not in env) and
+   not cleanpack):
+   is_internal_build = 'yes'
+else:
+   is_internal_build = 'no'
+
+# Identify as ADSP (own core; not multiPD) image.
+if env.IsTargetEnable(['CORE_ADSP','CORE_QDSP6_SENSOR_SW',
+   'CORE_QDSP6_AUDIO_SW']):
+   is_adsp_build = 'yes'
+else:
+   is_adsp_build = 'no'
+
+
+#-------------------------------------------------------------------------------
+# Build for RCINIT
+#-------------------------------------------------------------------------------
+if ('USES_RCINIT' in env):
+   env.AddRCInitFunc(
+      RCINIT_QURT,
+      {
+         'sequence_group'             : 'RCINIT_GROUP_1',              # required
+         'init_name'                  : 'qdssc_svc_init',              # required
+         'init_function'              : 'qdss_qmi_ctrl_svc_task_init', # required
+         'dependencies'               : ['qdss','qmi_fw','qdss_ctrl']
+      }
+   )
+   env.AddRCInitTask(
+      RCINIT_REX,
+      {
+         'sequence_group'             : 'RCINIT_GROUP_1',              # required
+         'thread_name'                : 'qdssc_svc_task',              # required
+         'thread_type'                : 'RCINIT_TASK_REXTASK',
+         'thread_entry'               : 'qdss_qmi_ctrl_svc_task',
+         'priority_amss_order'        : 'SHARED_DRIVER_SERVICE_PRI_ORDER',
+         'stack_size_bytes'           : '4096',
+      }
+   )
+
+
+
+if 'USES_RCINIT' in env:
+   env.AddRCInitFunc(
+      APPS_IMG,
+      {
+         'sequence_group'          : 'RCINIT_GROUP_1',
+         'init_name'               : 'qdssc_clnt_init',
+         'init_function'           : 'qdss_qmi_ctrl_client_init',
+         'dependencies'            : ['qdss','qmi_fw','qdss_control']
+      }
+   )
+

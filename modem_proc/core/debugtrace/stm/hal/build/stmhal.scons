@@ -1,0 +1,53 @@
+#===============================================================================
+#
+# GENERAL DESCRIPTION
+#    Build script for HAL QDSS-STM Library.
+#
+# Copyright (c) 2009-2010,2015 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/debugtrace/stm/hal/build/stmhal.scons#1 $
+
+
+Import('env')
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "../src"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+
+
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_APIS = [
+  'DEBUGTRACE',
+   'SERVICES',
+   'HAL',
+   'DAL',
+   'SYSTEMDRIVERS',
+   'KERNEL'
+]
+
+env.RequirePublicApi(CBSP_APIS)
+env.RequireProtectedApi(['DEBUGTRACE'])
+env.RequirePrivateApi('QDSS_STM_HAL')
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+
+STM_HAL_SRC = ['${BUILDPATH}/halqdss_stm_config.c']
+
+env.AddLibrary(['RPM_IMAGE','MODEM_IMAGE','CORE_QDSP6_SW','WCN_IMAGE',
+   'CBSP_WCN_IMAGE','CORE_GSS','CORE_QDSP6_AUDIO_PD','CORE_MODEM','CORE_QDSP6_WLAN_PD','CORE_WLAN_MPSS_USER'],
+   '${BUILDPATH}/stm_hal',STM_HAL_SRC)
+
+
+

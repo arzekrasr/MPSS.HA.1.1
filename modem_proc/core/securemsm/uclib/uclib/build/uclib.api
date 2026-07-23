@@ -1,0 +1,77 @@
+#===============================================================================
+# Copyright (c) 2017 - 2021 Qualcomm Technologies, Inc. and/or its subsidiaries.
+# All Rights Reserved.
+# Confidential and Proprietary - Qualcomm Technologies, Inc.
+#-------------------------------------------------------------------------------
+#
+# Unified Crypto Library
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+#===============================================================================
+Import('env')
+import os
+
+UC_PATH = ''
+BLD_PATH = env.RealPath("${BUILDPATH}")
+
+if env.has_key('UCLIB_IMAGE') and env['UCLIB_IMAGE'] == 'QDSP6':
+    UC_PATH = '${BUILD_ROOT}/core/securemsm/uclib'
+    # do not create buildpath dirs for modem core user pd
+    if 'CORE_USER_PD' in env:
+        BLD_PATH = None
+else:
+    UC_PATH = '${INC_ROOT}/uclib'
+
+env['UCLIB_PRV_INCPATH'] = [
+            UC_PATH + '/api/uclib',
+            UC_PATH + '/uclib/env',
+            UC_PATH + '/uclib/util',
+            UC_PATH + '/uclib/heap',
+            UC_PATH + '/uclib/engine/hal',
+            UC_PATH + '/uclib/engine/rand',
+            UC_PATH + '/uclib/engine/hash',
+            UC_PATH + '/uclib/engine/cipher',
+            UC_PATH + '/uclib/engine/cipher/sw',
+            UC_PATH + '/uclib/engine/cipher/sw/aes',
+            UC_PATH + '/uclib/engine/cipher/sw/aes/cfb',
+            UC_PATH + '/uclib/engine/cipher/sw/aes/ofb',
+            UC_PATH + '/uclib/engine/cipher/sw/stream/zuc',
+            UC_PATH + '/uclib/engine/cipher/sw/stream/kasumi',
+            UC_PATH + '/uclib/engine/cipher/sw/stream/snow3g',
+            UC_PATH + '/uclib/engine/cipher/sw/stream',
+            UC_PATH + '/uclib/engine/cipher/hw/ce5x',
+            UC_PATH + '/uclib/engine/cipher/hw/ce5x/ccm',
+            UC_PATH + '/uclib/engine/cipher/sw/aes/ccm',
+            UC_PATH + '/uclib/engine/cipher/sw/aes/gcm',
+            UC_PATH + '/uclib/engine/cipher/sw/des',
+            UC_PATH + '/uclib/engine/cipher/sw/sm4',
+            UC_PATH + '/uclib/engine/cipher/sw/chacha20',
+            UC_PATH + '/uclib/engine/mac/poly1305',
+            UC_PATH + '/uclib/engine/pka',
+            UC_PATH + '/uclib/crypto',
+            UC_PATH + '/uclib/crypto/hash',
+            UC_PATH + '/uclib/crypto/cipher',
+            UC_PATH + '/uclib/crypto/pkey',
+            UC_PATH + '/uclib/crypto/kdf',
+            UC_PATH + '/uclib/crypto/mac',
+            UC_PATH + '/uclib/crypto/bigint',
+            UC_PATH + '/uclib/selftest/inc',
+            UC_PATH + '/uclib/external/openssl',
+            UC_PATH + '/uclib/external/openssl/include/openssl',
+            UC_PATH + '/uclib/external/openssl/crypto',
+            UC_PATH + '/uclib/external/openssl/crypto/include',
+]
+
+if BLD_PATH is not None:
+    env['UCLIB_PRV_INCPATH'].append(BLD_PATH)
+    # The Sconscripts in TZ do not add a path to includes list if it doesn't exist.
+    # So explicitly creating the build directory, as we are now autogenerating the
+    # cfg.h header file there and it doesn't exist yet when Scons reaches this code.
+    if not os.path.isdir(BLD_PATH):
+        os.makedirs(BLD_PATH)
+
+env.PublishRestrictedApi('UCLIB_PRV', env['UCLIB_PRV_INCPATH'])
+
+env.LoadAPIUnits()

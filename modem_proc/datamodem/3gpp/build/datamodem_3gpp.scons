@@ -1,0 +1,47 @@
+#===============================================================================
+#
+# Modem wrapper script
+#
+# GENERAL DESCRIPTION
+#    build script to load modem data software units
+#
+# Copyright (c) 2010 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/data.mpss/3.5..2.1/3gpp/build/datamodem_3gpp.scons#5 $
+#  $DateTime: 2021/04/06 03:14:40 $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 08/31/10   ack     Initial revision
+#
+#===============================================================================
+Import('env')
+
+env.Replace(USES_PDCP = True)
+
+if 'USES_MOB' in env:
+  env.Append(MSVC_WARN = '/W3 /WX /wd4013 /wd4005 /wd4244')
+
+if env['PRODUCT_LINE'] not in ['MPSS.AT.1.0']:
+  env.Append(CPPDEFINES = ['FEATURE_DATA_POWER_STATS'])
+
+if env['PRODUCT_LINE'] in ['MPSS.TH.2.0.1']:
+  env.Append(CPPDEFINES = ['FEATURE_DATA_WCDMA_DOWNLINK_STATS'])
+
+if env['PRODUCT_LINE'] not in ['MPSS.AT.4.3', 'MPSS.AT.4.3.r1', 'MPSS.AT.4.0', 'MPSS.HA.1.0', 'MPSS.HA.1.0.c2', 'MPSS.HA.2.0','MPSS.HA.1.1']:
+  env.Append(CPPDEFINES = ['FEATURE_DATA_LTE_RAN_ASSIST_CODEC_RATE'])
+
+# Add FEATURE_DATA_DIAG_SUPPORT feature 
+if 'USES_INTERNAL_BUILD' in env:
+  env.Append(CPPDEFINES = ['FEATURE_DATA_DIAG_SUPPORT'])
+  
+env.LoadSoftwareUnits()

@@ -1,0 +1,18 @@
+###############################################################################
+# HWKM API
+# Copyright (c) 2019 by Qualcomm technologies Inc. All Rights Reserved.
+###############################################################################
+
+Import('env')
+
+env.PublishPublicApi('HWKM', [
+    '${BUILD_ROOT}/core/api/securemsm/hwkm',
+])
+
+env.PublishRestrictedApi('HWKM', [
+    '${BUILD_ROOT}/core/securemsm/hwkm_hal/inc',
+])
+
+env.LoadAPIUnits()
+
+#env.Deploy('hwkm.api')

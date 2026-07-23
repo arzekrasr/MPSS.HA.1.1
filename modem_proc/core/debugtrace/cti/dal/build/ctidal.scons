@@ -1,0 +1,37 @@
+#----------------------------------------------------------------------------
+# Copyright (c) 2014-2017 Qualcomm Technologies, Inc. All Rights Reserved.
+#
+# FILE:            core/debugtrace/cti/dal/build/ctidal.scons
+#
+# DESCRIPTION:     SCons for CTI DAL Interface.
+#
+#
+# EDIT HISTORY FOR MODULE
+# ---------------------------------------------------------------------------
+#
+# when         who         what, where, why
+# ----------   -------     -----------------
+# 06/27/17     rs          Changes w.r.t warlock. Changes MSM_ID for warlock
+# 01/24/14     rpoddar     Initial revision.
+#
+#----------------------------------------------------------------------------
+
+Import('env')
+
+#----------------------------------------------------------------------------
+# Source PATH
+#----------------------------------------------------------------------------
+SRCPATH = "../src"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+env.RequirePublicApi(['HAL', 'DAL', 'DEBUGTRACE', 'SERVICES', 'KERNEL'])
+env.RequireRestrictedApi(['DEBUGTRACE'])
+env.RequireProtectedApi(['DEBUGTRACE'])
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+
+CTI_DAL_SRC = ['${BUILDPATH}/DalCTI.c']
+
+env.AddLibrary(['CORE_MODEM','CORE_QDSP6_WLAN_PD','CORE_WLAN_MPSS_USER'], '${BUILDPATH}/cti_dal', CTI_DAL_SRC)

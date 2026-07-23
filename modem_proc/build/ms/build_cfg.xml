@@ -1,0 +1,244 @@
+<build_cfg>
+
+  <environ version="1.0">
+    <tool name="python">
+      <windows_version> 2.7.5+ </windows_version>
+      <linux_version>   2.7.5+ </linux_version>
+        </tool>
+        <env_var>
+        HEXAGON_ROOT, ARMTOOLS
+        </env_var>
+    </environ>
+
+  <build_data>
+    <pl_name>MPSS.HA.1.1</pl_name>
+  </build_data>
+
+  <variant_info>
+    
+<pl_name> MPSS.HA.1.1</pl_name>
+    <image>
+core_user_pic,elf_loader_wlan,core_root_libs,platform_libs,core_user_libs,modem_root_libs,audio_root_libs,root_pd_img,efs_image_header,mcfg_hw,mcfg_sw,multi_pd_img</image>
+    <cflags>
+ -fdisable-sp-updates -Wno-parentheses-equality  -Wno-tautological-pointer-compare -Wno-comment -Wno-macro-redefined -Wno-duplicate-decl-specifier -Wno-unknown-warning-option -Wno-unused-function -Wno-missing-braces -Wno-shift-negative-value -g -mllvm -split-derived-symbols=0 </cflags>
+    <lflags> --gc-sections --hash-size=31 </lflags>
+    <parallel> True </parallel>
+    <uses_flags>                    </uses_flags>
+    <compiler_type>     Hexagon     </compiler_type>
+    <hexagon_rtos_release> 8.3.12  </hexagon_rtos_release>
+    <hexagon_q6version>    v67      </hexagon_q6version>
+  <pl_name> MPSS.HA.1.1</pl_name>
+    <image>
+core_user_pic,elf_loader_wlan,core_root_libs,platform_libs,core_user_libs,modem_root_libs,audio_root_libs,root_pd_img,efs_image_header,mcfg_hw,mcfg_sw,multi_pd_img</image>
+    <cflags>
+ -fdisable-sp-updates -Wno-parentheses-equality  -Wno-tautological-pointer-compare -Wno-comment -Wno-macro-redefined -Wno-duplicate-decl-specifier -Wno-unknown-warning-option -Wno-unused-function -Wno-missing-braces -Wno-shift-negative-value -g -mllvm -split-derived-symbols=0 </cflags>
+    <lflags> --gc-sections --hash-size=31 </lflags>
+    <parallel> True </parallel>
+    <uses_flags>                    </uses_flags>
+    <compiler_type>     Hexagon     </compiler_type>
+    <hexagon_rtos_release> 8.3.12  </hexagon_rtos_release>
+    <hexagon_q6version>    v67      </hexagon_q6version>
+  <chip_info>
+      <chip_name> divar    </chip_name>
+      <chip_type>      </chip_type>
+      <chip_id>   divar    </chip_id>
+      <chip_ver>  A        </chip_ver>
+      <hexagon_image_entry>
+ 0x4AB00000 </hexagon_image_entry>
+      <build_variant>
+        <variant_name>genw3k</variant_name>
+        <purpose>
+          
+          <purpose_name>prod</purpose_name>
+          <build_id>  divar.genw3k.prod  </build_id>
+        </purpose>
+		
+     </build_variant>
+	 
+      <build_variant>
+        <variant_name>gen3kla2</variant_name>
+        <purpose>
+          
+          <purpose_name>prod</purpose_name>
+          <build_id>  divar.gen3kla2.prod  </build_id>
+        </purpose>
+		
+     </build_variant>
+	 
+	 <build_variant>
+        <variant_name>gen3kla2md</variant_name>
+        <purpose>
+          
+          <purpose_name>prod</purpose_name>
+          <build_id>  divar.gen3kla2md.prod  </build_id>
+        </purpose>
+		
+     </build_variant>
+	 
+	 <build_variant>
+        <variant_name>gen</variant_name>
+        <purpose>
+          
+          <purpose_name>prod</purpose_name>
+          <build_id>  divar.gen.prod  </build_id>
+        </purpose>
+		
+     </build_variant>
+	 
+	 <build_variant>
+        <variant_name>genla2</variant_name>
+        <purpose>
+          
+          <purpose_name>prod</purpose_name>
+          <build_id>  divar.genla2.prod  </build_id>
+        </purpose>
+		
+     </build_variant>
+	 
+	 <build_variant>
+        <variant_name>genla2md</variant_name>
+        <purpose>
+          
+          <purpose_name>prod</purpose_name>
+          <build_id>  divar.genla2md.prod  </build_id>
+        </purpose>
+		
+     </build_variant>
+	 
+	 <build_variant>
+        <variant_name>gennm</variant_name>
+		<image> core_user_pic,elf_loader_wlan,core_root_libs,root_pd_img,efs_image_header,multi_pd_img</image>
+        <purpose>
+          
+          <purpose_name>prod</purpose_name>
+          <build_id>  divar.gennm.prod  </build_id>
+        </purpose>
+		
+     </build_variant>
+	  
+	  </chip_info>	  
+
+</variant_info>
+
+
+<description>
+     Out of date.
+
+     This configuration file consists of a series of "pl_info" elements
+     that define the configuration of each PL supported by this branch
+     of the Build component.
+
+     Each "pl_info" element can consist of the following fields, some of
+     which are required, and some of which are optional:
+
+        "pl_name"  Required:
+
+            This element identifies which PL is being built.  The string
+            must match what is specified in the "pl_cfg.xml" file for
+            the PL.  CPLs can inherit the name of the PL that they
+            branched from, in order to minimize the amount of work done
+            to branch a PL.
+            
+        "image"   Optional
+
+            This element defines the image, or list of images, that
+            need to be build.  For MPSS.NI.*, this will default to
+            'mpss'.
+
+            This element can be overridden on the command line with the
+            IMAGE= parameter.
+
+        "build_id"   Required:
+
+            This element defines the default set of build IDs to be built.
+
+            This element can be overridden on the command line with the
+            BUILD_ID= parameter.  It can be a single build ID, or a
+            comma-separated list of build IDs.
+
+        "chip_type"   Required:
+
+            This element is typically either 'msm' or 'mdm', and represents
+            the prefix to the Chip ID used by various tech teams in identifying
+            which chip is being built.
+
+        "chip_id"   Required:
+
+            This element is typically either '8960' or '9x15', and represents
+            the suffix to the Chip ID used by various tech teams in identifying
+            which chip is being built.
+
+        "chip_ver"   Optional:
+
+            This element is typically either 'A' or 'B' and represents the
+            version of the chip used by various tech teams in identifying
+            which chip is being built.  It defaults to 'A'.
+
+        "cflags"   Optional:
+
+            This element allows the PL to specify a set of compiler flags to
+            be used when compiling all objects for the PL.  The default is no
+            additional compiler flags.
+
+        "lflags"   Optional:
+
+            This element allows the PL to specify a set of linker flags to
+            be used when linking images for the PL.  The default is no
+            additional linker flags.
+
+        "compiler_type"   Optional:
+
+            This string identifies the type of compiler being used.  On
+            MPSS.NI.XXX PLs, it defaults to "Hexagon".
+
+        "hexagon_rtos_release"   Optional:
+
+            This element identifies the version of Hexagon compiler used.
+            On MPSS.DI.XXX PLs, this defaults to "5.0.07".
+
+        "hexagon_q6version"    Optional:
+
+            This element identifies the hardware that the Hexagon compiler
+            must compile for.  On MPSS.NI.XXX PLs, this defaults to 'v4'.
+
+        "hexagon_image_entry"    Required:
+
+            This element identifies address at which the Hexagon linker should
+            place the starting code for the image being built.
+
+        "uses_flags"   Optional:
+
+            This element allows the PL to define additional USES flags to
+            be defined for a build.
+
+        "build_variant"  Optional:
+
+            This element defines a particular variant of the build.  It
+            consists of sub-elements, which must include a "variant_name"
+            element that names the variant, and a list of any of the
+            above elements for the parent "pl_info" element that need to be 
+            overridden for the variant.
+
+            The variant name can be specifies on the build command line
+            as a stand-alone string, e.g. a variant named "release" could
+            be specified as follows:
+
+                build release
+
+            If a variant name is specifed on the command line that does
+            not match any of the variants specified in this file, it is
+            assumed to be a build ID.  Therefore, variants that differ
+            only in the build ID don't need to be explicitly defined in
+            this file.
+
+            Sub-elements include:
+
+                "variant_name"
+
+                    This element names the variant.
+
+                Any element from the "pl_info" element.
+
+
+  </description> 
+</build_cfg>

@@ -1,0 +1,77 @@
+
+#====include path optimized=====================================================
+#
+#
+# GENERAL DESCRIPTION
+#
+# Copyright (c) 2011 - 2014 Qualcomm Technologies Incorporated. All Rights Reserved
+#
+# Qualcomm Proprietary
+#
+# Export of this technology or software is regulated by the U.S. Government.
+# Diversion contrary to U.S. law prohibited.
+#
+# All ideas, data and information contained in or disclosed by
+# this document are confidential and proprietary information of
+# Qualcomm Technologies Incorporated and all rights therein are expressly reserved.
+# By accepting this material the recipient agrees that this material
+# and the information contained therein are held in confidence and in
+# trust and will not be used, copied, reproduced in whole or in part,
+# nor its contents revealed in any manner to others without the express
+# written permission of Qualcomm Technologies Incorporated.
+#
+#-------------------------------------------------------------------------------
+#
+# $Header: //components/rel/rfmodem_habanero.mpss/1.11/rflm/ccs/build/rfmodem_tabasco_rflm_ccs.scons#1 $
+# $DateTime: 2021/03/09 05:29:45 $ 
+#
+#                      EDIT HISTORY FOR FILE
+#                      
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#  
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 10/16/14   dej     Clean-up SCons and add support for TABASCO
+# 06/02/14   dr      Adding support for JOLOKIA
+# 10/02/13   ra     Added Publish CCS API support
+# 08/05/12   ra      Created
+#===============================================================================
+
+Import('env')
+
+
+
+from glob import glob
+
+env = env.Clone()
+
+
+env.PublishPublicApi
+'${RFMODEM_ROOT}/api/ccs',
+
+env.PublishPrivateApi('RFMODEM_PRIVATE_RFLM_CCS',[
+	'${RFMODEM_ROOT}/rflm/ccs/rf_ccs/protected',
+        '${RFMODEM_ROOT}/rflm/ccs/downloader/protected',
+	'${RFMODEM_ROOT}/rflm/ccs/hwio',
+	'${RFMODEM_ROOT}/api/ccs',
+        ])
+
+if 'USES_STANDALONE_FW' in env and 'USES_RF_TEST_APP' in env:   
+   env.RequireProtectedApi(['RFMODEM'])
+else:
+   env.RequirePublicApi(['CCS'], area=env.get('RF_GLOBALS')['RFMODEM_AREA'])
+
+env.RequirePublicApi([
+    'RFLM'],
+     area='RFLM')
+env.RequirePublicApi([
+    'KERNEL',
+    'SYSTEMDRIVERS', 
+    ],
+    area='CORE')
+
+env.RequirePublicApi(['RFMODEM_PRIVATE_RFLM_CCS'])
+env.RequireProtectedApi(['RFMODEM_PRIVATE_RFLM_CCS'])
+
+

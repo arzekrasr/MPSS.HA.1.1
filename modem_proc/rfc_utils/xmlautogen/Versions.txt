@@ -1,0 +1,11 @@
+Version Information for XmlAutoGen
+
+XmlAutoGen_1.0v4.5_dd1.0v4.5_rcg1.0v4.5_rdata1.0v4.5_rdom1.0v4.5_xsd1.2
+
+XmlAutoGen / Code Line 1.0 / Version 4.5
+DataDirector (dd) / Code Line 1.0 / Version 4.5
+rfc_code_generator (rcg) / Code Line 1.0 / Version 4.5
+rfc_data (rdata) / Code Line 1.0 / Version 4.5
+rfc_domain (rdom) / Code Line 1.0 / Version 4.5
+rfc_xml_templates / Code Line 1.0 / Version 4.5
+XSD Schema 1.2

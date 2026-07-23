@@ -1,0 +1,83 @@
+#===============================================================================
+#
+# GENERAL DESCRIPTION
+#    Build script for QDSS control library
+#
+# Copyright (c) 2011-2012, 2017, 2021 QUALCOMM Technologies, Inc.
+# All rights reserved.
+# Qualcomm Confidential and Proprietary
+#
+#-------------------------------------------------------------------------------
+#
+#--------------------------------------------------------------------------------------
+#
+#                              Edit History
+#
+#  $Header: //components/rel/core.mpss/10.0/debugtrace/control/build/control.scons#3 $
+#
+# when       who     what, where, why
+# --------   ---     ----------------------------------------------------------
+# 06/27/17   rs      First Revision
+#
+#--------------------------------------------------------------------------------------
+
+Import('env')
+
+if (env['MSM_ID'] not in  ['845','670','6150','7150','nicobar','kamorta','agatti','divar']):     
+    Return()
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "../src"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+
+env.RequirePublicApi(['HAL','DAL','DEBUGTRACE','DEBUGTOOLS','SERVICES','SYSTEMDRIVERS','HWENGINES', 'POWER','WIREDCONNECTIVITY','MEMORY','KERNEL'])
+env.RequireRestrictedApi(['DEBUGTRACE'])
+env.RequireProtectedApi(['DEBUGTRACE'])
+
+if 'USES_WLAN_PD' in env:
+    env.Append(CCFLAGS = " -DQDSS_DIAG_PROC_ID=0x0300")
+else:
+    env.Append(CCFLAGS = " -DQDSS_DIAG_PROC_ID=0x0200")
+
+
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+
+QDSS_CONTROL_SRC = [
+   '${BUILDPATH}/qdss_diag.c',
+   '${BUILDPATH}/qdss_control.c',
+   '${BUILDPATH}/qdss_tpdm.c',
+   '${BUILDPATH}/qdss_tpda.c',
+   '${BUILDPATH}/qdss_wcss.c',
+   '${BUILDPATH}/qdss_tfunnel.c',
+   '${BUILDPATH}/qdss_trace_sink.c',
+   '${BUILDPATH}/qdss_tmc.c',
+   '${BUILDPATH}/qdss_cti.c',
+   '${BUILDPATH}/qdss_test.c',
+]
+
+QDSS_CONTROL_SRC_USER = [ '${BUILDPATH}/qdss_control_stub.c']
+
+
+env.AddLibrary(['CORE_MODEM','CORE_QDSP6_WLAN_PD','CORE_WLAN_MPSS_USER',],
+   '${BUILDPATH}/qdss_control',QDSS_CONTROL_SRC)
+
+
+if 'USES_RCINIT' in env:
+   env.AddRCInitFunc(
+      ['CORE_MODEM','MODEM_IMAGE','CBSP_MODEM_IMAGE', 'CORE_QDSP6_SW',
+      'WCN_IMAGE','CORE_QDSP6_WLAN_PD','CORE_WLAN_MPSS_USER'],
+      {
+         'sequence_group'          : 'RCINIT_GROUP_1',
+         'init_name'               : 'qdss_control',
+         'init_function'           : 'qdss_control_init',
+         'dependencies'            : ['qdss_ctrl']
+      })
+
+
+

@@ -1,0 +1,472 @@
+
+#===============================================================================
+#
+# MCFG related SCons file
+#
+# GENERAL DESCRIPTION
+#    This build script provides tech areas with a method to select which groups 
+#    should be included in MCFG configurations at build time. 
+#
+# Copyright (c) 2017-2021 by QUALCOMM Technologies Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/data.mpss/3.5..2.1/datacfg/build/mcfg_datamodem_gen.scons#4 $
+#  $DateTime: 2021/06/04 05:34:14 $#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     -----------------------------------------------------------
+#===============================================================================
+
+Import('env')
+env = env.Clone()
+
+#------------------------------------------------------------------------------
+# MCFG Image Variables
+#------------------------------------------------------------------------------
+MCFG_HW_IMG = env.get('MCFG_HW_IMG')
+MCFG_SW_IMG = env.get('MCFG_SW_IMG')
+MCFG_IMGS   = env.get('MCFG_IMGS')
+
+env['MCFG_SW_FALLBACK'] = 'Disabled'
+
+#------------------------------------------------------------------------------
+# Add MCFG groups to accepted MBN configurations
+#------------------------------------------------------------------------------
+if 'USES_MCFG_XML_BUILDER' in env:
+    if MCFG_IMGS is not None and env.get('IMAGE_NAME') in MCFG_IMGS:
+        env.AddMcfgInfo(MCFG_SW_IMG,
+        {
+          'modem_proc/datamodem/datacfg/xml/APAC/DCM/mcfg_sw_gen_Commercial.xml':[
+                                                                          'DCM : Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/APAC/KDDI/mcfg_sw_gen_Commercial.xml':[
+                                                                          'KDDI : Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/APAC/Rakuten/mcfg_sw_gen_Commercial.xml':[
+                                                                          'Rakuten : Commercial',
+                                                                      ],                                                                      
+          'modem_proc/datamodem/datacfg/xml/APAC/Reliance/mcfg_sw_gen_Commercial.xml':[
+                                                                          'Reliance : Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/APAC/SBM/mcfg_sw_gen_Commercial.xml':[
+                                                                          'SBM : Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/AUNZ/Optus/mcfg_sw_gen_AU-Commercial.xml':[
+                                                                          'Optus : AU-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/AUNZ/Telstra/mcfg_sw_gen_Commercial.xml':[
+                                                                          'Telstra : Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/AUNZ/Vodafone/mcfg_sw_gen_Commercial.xml':[
+                                                                          'Vodafone : Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/Africa/CellC/mcfg_sw_gen_SAfrica-Commercial.xml':[
+                                                                          'CellC : SAfrica-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/Africa/MoroccoTel/mcfg_sw_gen_MA-Commercial.xml':[
+                                                                          'MoroccoTel : MA-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/China/CMCC/mcfg_sw_gen_Conf_VoLTE-Lab.xml':[
+                                                                          'CMCC : Conf_VoLTE-Lab',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/China/CMCC/mcfg_sw_gen_EPS_Only-Lab.xml':[
+                                                                          'CMCC : EPS_Only-Lab',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/China/CMCC/mcfg_sw_gen_LocTech_AGNSS-Lab.xml':[
+                                                                          'CMCC : AGNSS_LocTech-Lab',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/China/CMCC/mcfg_sw_gen_LocTech_LPP-Lab.xml':[
+                                                                          'CMCC : LPP_LocTech-Lab',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/China/CMCC/mcfg_sw_gen_LocTech_RRLP-Lab.xml':[
+                                                                          'CMCC : RRLP_LocTech-Lab',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/China/CMCC/mcfg_sw_gen_Nsiot_VoLTE-Lab.xml':[
+                                                                          'CMCC : Nsiot_VoLTE-Lab',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/China/CMCC/mcfg_sw_gen_TGL_Comb_Attach-Lab.xml':[
+                                                                          'CMCC : TGL_Comb_Attach-Lab',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/China/CMCC/mcfg_sw_gen_Volte_OpenMkt-Commercial.xml':[
+                                                                          'CMCC : Volte_OpenMkt-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/China/CMCC/mcfg_sw_gen_W_IRAT_Comb_Attach-Lab.xml':[
+                                                                          'CMCC : W_IRAT_Comb_Attach-Lab',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/China/CT/mcfg_sw_gen_CTA-Lab.xml':[
+                                                                          'CT : CTA-Lab',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/China/CT/mcfg_sw_gen_NoAPN_Vo_Conf-Lab.xml':[
+                                                                          'CT : NoAPN_Vo_Conf-Lab',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/China/CT/mcfg_sw_gen_OpenMkt-Commercial.xml':[
+                                                                          'CT : OpenMkt-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/China/CT/mcfg_sw_gen_TEST-Lab.xml':[
+                                                                          'CT : TEST-Lab',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/China/CT/mcfg_sw_gen_TEST_EPS_ONLY-Lab.xml':[
+                                                                          'CT : TEST_EPS_ONLY-Lab',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/China/CT/mcfg_sw_gen_TEST_NO_APN-Lab.xml':[
+                                                                          'CT : TEST_NO_APN-Lab',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/China/CT/mcfg_sw_gen_VoLTE_Conf-Lab.xml':[
+                                                                          'CT : VoLTE_Conf-Lab EPS_Only_VoLTE_Conf-Lab',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/China/CT/mcfg_sw_gen_VoLTE_OpenMkt-Commercial.xml':[
+                                                                          'CT : hVoLTE_OpenMkt-Commercial VoLTE_OpenMkt-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/China/CU/mcfg_sw_gen_OpenMkt-Commercial.xml':[
+                                                                          'CU : OpenMkt-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/China/CU/mcfg_sw_gen_Subsidized-Commercial.xml':[
+                                                                          'CU : Subsidized-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/China/CU/mcfg_sw_gen_Test-Lab.xml':[
+                                                                          'CU : Test-Lab',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/China/CU/mcfg_sw_gen_VoLTE-Commercial.xml':[
+                                                                          'CU : VoLTE-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/Bouygues/mcfg_sw_gen_France-Commercial.xml':[
+                                                                          'Bouygues : France-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/DT/mcfg_sw_gen_Austria-Commercial.xml':[
+                                                                          'DT : Austria-Commercial',
+                                                                      ],                                                                       
+          'modem_proc/datamodem/datacfg/xml/EU/DT/mcfg_sw_gen_CZ-Commercial.xml':[
+                                                                          'DT : CZ-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/DT/mcfg_sw_gen_Commercial-Non_VoLTE.xml':[
+                                                                          'DT : Commercial-Non_VoLTE',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/DT/mcfg_sw_gen_Commercial-VoLTE.xml':[
+                                                                          'DT : Commercial-VoLTE',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/DT/mcfg_sw_gen_Croatia-Commercial.xml':[
+                                                                          'DT : Croatia-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/DT/mcfg_sw_gen_Greece-Commercial.xml':[
+                                                                          'DT : Greece-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/DT/mcfg_sw_gen_Hungary-Commercial.xml':[
+                                                                          'DT : Hungary-Commercial',
+                                                                      ],                                                                      
+          'modem_proc/datamodem/datacfg/xml/EU/DT/mcfg_sw_gen_NL-Commercial.xml':[
+                                                                          'DT : NL-Commercial',
+                                                                      ],                                                                      
+          'modem_proc/datamodem/datacfg/xml/EU/DT/mcfg_sw_gen_PL-VoWiFi.xml':[
+                                                                          'DT : PL-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/DT/mcfg_sw_gen_Slovakia-Commercial.xml':[
+                                                                          'DT : Slovakia-Commercial',
+                                                                      ],                                                                      
+          'modem_proc/datamodem/datacfg/xml/EU/EE/mcfg_sw_gen_Commercial.xml':[
+                                                                          'EE : Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/Elisa/mcfg_sw_gen_FI-Commercial.xml':[
+                                                                          'Elisa : FI-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/H3G/mcfg_sw_gen_Austria-Commercial.xml':[
+                                                                          'H3G : Austria-Commercial',
+                                                                      ],                                                                      
+          'modem_proc/datamodem/datacfg/xml/EU/H3G/mcfg_sw_gen_Denmark-Commercial.xml':[
+                                                                          'H3G : Denmark-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/H3G/mcfg_sw_gen_Italy-Commercial.xml':[
+                                                                          'H3G : Italy-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/H3G/mcfg_sw_gen_Sweden-Commercial.xml':[
+                                                                          'H3G : SE-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/H3G/mcfg_sw_gen_UK-Commercial.xml':[
+                                                                          'H3G : UK-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/Orange/mcfg_sw_gen_France-Commercial.xml':[
+                                                                          'Orange : France-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/Orange/mcfg_sw_gen_Group_Non_IMS-Commercial.xml':[
+                                                                          'Orange : Group_Non_IMS-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/Orange/mcfg_sw_gen_Poland-Commercial.xml':[
+                                                                          'Orange : Poland-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/Orange/mcfg_sw_gen_Romania-Commercial.xml':[
+                                                                          'Orange : Romania-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/Orange/mcfg_sw_gen_Slovakia-Commercial.xml':[
+                                                                          'Orange : Slovakia-Commercial',
+                                                                      ],                                                                      
+          'modem_proc/datamodem/datacfg/xml/EU/Orange/mcfg_sw_gen_Spain-Commercial.xml':[
+                                                                          'Orange : Spain-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/SFR/mcfg_sw_gen_FR-Commercial.xml':[
+                                                                          'SFR : FR-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/TDC/mcfg_sw_gen_Denmark-Commercial.xml':[
+                                                                          'TDC : Denmark-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/TIM/mcfg_sw_gen_Italy-Commercial.xml':[
+                                                                          'TIM : Italy-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/Tele2/mcfg_sw_gen_NL-Commercial.xml':[
+                                                                          'Tele2 : NL-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/Tele2/mcfg_sw_gen_Sweden-Commercial.xml':[
+                                                                          'Tele2 : Sweden-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/Telefonica/mcfg_sw_gen_DE-Commercial.xml':[
+                                                                          'Telefonica : DE-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/Telefonica/mcfg_sw_gen_Spain-Commercial.xml':[
+                                                                          'Telefonica : Spain-Commercial',
+                                                                      ],                                                                      
+          'modem_proc/datamodem/datacfg/xml/EU/Telefonica/mcfg_sw_gen_Spain-Non_VoLTE.xml':[
+                                                                          'Telefonica : Spain-Non_VoLTE',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/Telefonica/mcfg_sw_gen_UK-Commercial.xml':[
+                                                                          'Telefonica : UK-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/Telefonica/mcfg_sw_gen_Colombia-VoLTE.xml':[
+                                                                          'Telefonica : Colombia-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/Telenor/mcfg_sw_gen_Denmark-Commercial.xml':[
+                                                                          'Telenor : Denmark-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/Telenor/mcfg_sw_gen_Norway-Commercial.xml':[
+                                                                          'Telenor : Norway-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/Telia/mcfg_sw_gen_Norway-Commercial.xml':[
+                                                                          'Telia : Norway-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/Telia/mcfg_sw_gen_Sweden-Commercial.xml':[
+                                                                          'Telia : Sweden-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/Vodafone/mcfg_sw_gen_CZ-VoLTE.xml':[
+                                                                          'Vodafone : CZ-VoLTE',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/Vodafone/mcfg_sw_gen_Germany-VoLTE.xml':[
+                                                                          'Vodafone : Germany-VoLTE',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/Vodafone/mcfg_sw_gen_Hungary-Commercial.xml':[
+                                                                          'Vodafone : Hungary-Commercial',
+                                                                      ],                                                                      
+          'modem_proc/datamodem/datacfg/xml/EU/Vodafone/mcfg_sw_gen_Ireland-Commercial.xml':[
+                                                                          'Vodafone : Ireland-Commercial',
+                                                                      ],                                                                   
+          'modem_proc/datamodem/datacfg/xml/EU/Vodafone/mcfg_sw_gen_Italy-VoLTE.xml':[
+                                                                          'Vodafone : Italy-VoLTE',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/Vodafone/mcfg_sw_gen_Netherlands-VoLTE.xml':[
+                                                                          'Vodafone : Netherlands-VoLTE',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/Vodafone/mcfg_sw_gen_Non_VoLTE.xml':[
+                                                                          'Vodafone : Non_VoLTE',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/Vodafone/mcfg_sw_gen_Portugal-VoLTE.xml':[
+                                                                          'Vodafone : Portugal-VoLTE',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/Vodafone/mcfg_sw_gen_SAfrica-VoLTE.xml':[
+                                                                          'Vodafone : SAfrica-VoLTE',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/Vodafone/mcfg_sw_gen_Spain-VoLTE.xml':[
+                                                                          'Vodafone : Spain-VoLTE',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/Vodafone/mcfg_sw_gen_Swisscom-VoLTE.xml':[
+                                                                          'Swisscom : Swiss-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/Vodafone/mcfg_sw_gen_Turkey-VoLTE.xml':[
+                                                                          'Vodafone : Turkey-VoLTE',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/EU/Vodafone/mcfg_sw_gen_UK-VoLTE.xml':[
+                                                                          'Vodafone : UK-VoLTE',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/Korea/LGU/mcfg_sw_gen_Commercial.xml':[
+                                                                          'LGU : Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/Korea/SKT/mcfg_sw_gen_Commercial.xml':[
+                                                                          'SKT : Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/Korea/TTA/mcfg_sw_gen_Commercial.xml':[
+                                                                          'TTA : Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/LATAM/AMX/mcfg_sw_gen_Colombia-Commercial.xml':[
+                                                                          'Claro : Colombia-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/LATAM/AMX/mcfg_sw_gen_Non_VoLTE.xml':[
+                                                                          'AMX : Non_VoLTE',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/LATAM/AMX/mcfg_sw_gen_VoLTE.xml':[
+                                                                          'AMX : MX-Commercial VoLTE',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/LATAM/Telefonica/mcfg_sw_gen_Peru-Commercial.xml':[
+                                                                          'Telefonica : Peru-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/MEA/STC/mcfg_sw_gen_Saudi-Commercial.xml':[
+                                                                          'STC : SA-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/NA/ATT/mcfg_sw_gen_FirstNet.xml':[
+                                                                          'ATT : FirstNet',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/NA/ATT/mcfg_sw_gen_Non_VoLTE.xml':[
+                                                                          'ATT : Non_VoLTE',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/NA/ATT/mcfg_sw_gen_VoLTE.xml':[
+                                                                          'ATT : VoLTE',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/NA/Bell/mcfg_sw_gen_CA-Commercial.xml':[
+                                                                          'Bell : CA-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/NA/Rogers/mcfg_sw_gen_CA-Commercial.xml':[
+                                                                          'Rogers : CA-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/NA/Sprint/mcfg_sw_gen_Commercial.xml':[
+                                                                          'Sprint : VoWiFi Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/NA/TMO/mcfg_sw_gen_Commercial.xml':[
+                                                                          'TMO : Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/NA/Telus/mcfg_sw_gen_CA-Commercial.xml':[
+                                                                          'Telus : CA-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/NA/USCC/mcfg_sw_gen_Commercial.xml':[
+                                                                          'USCC : Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/NA/Verizon/mcfg_sw_gen_CDMAless.xml':[
+                                                                          'Verizon : CDMAless',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/NA/Verizon/mcfg_sw_gen_IMSless.xml':[
+                                                                          'Verizon : IMSless',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/NA/Verizon/mcfg_sw_gen_hVoLTE.xml':[
+                                                                          'Verizon : hVoLTE',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/Russia/Beeline/mcfg_sw_gen_Gen_3GPP.xml':[
+                                                                          'Beeline : Gen_3GPP',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/Russia/MegaFon/mcfg_sw_gen_RU-Commercial.xml':[
+                                                                          'MegaFon : RU-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/Russia/MTS/mcfg_sw_gen_RU-Commercial.xml':[
+                                                                          'MTS : RU-Commercial',
+                                                                      ],                                                                       
+          'modem_proc/datamodem/datacfg/xml/SEA/3HK/mcfg_sw_gen_HK-Commercial.xml':[
+                                                                          '3HK : HK-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/SEA/AIS/mcfg_sw_gen_Thailand-VoLTE.xml':[
+                                                                          'AIS : Thailand-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/SEA/APT/mcfg_sw_gen_Commercial.xml':[
+                                                                          'APT : Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/SEA/ChunghwaTel/mcfg_sw_gen_TW-Commercial.xml':[
+                                                                          'ChunghwaTel : TW-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/SEA/DTAC/mcfg_sw_gen_Thailand-VoLTE.xml':[
+                                                                          'DTAC : VoLTE-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/SEA/FarEastOne/mcfg_sw_gen_Commercial.xml':[
+                                                                          'FarEastOne : Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/SEA/Globe/mcfg_sw_gen_PH-Commercial.xml':[
+                                                                          'Globe : PH-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/SEA/HKT/mcfg_sw_gen_HK-Commercial.xml':[
+                                                                          'HKT : HK-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/SEA/M1/mcfg_sw_gen_VoLTE-Commercial.xml':[
+                                                                          'M1 : SG-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/SEA/P1/mcfg_sw_gen_Malaysia-Commercial.xml':[
+                                                                          'P1 : Malaysia-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/SEA/SingTel/mcfg_sw_gen_Singapore-Commercial.xml':[
+                                                                          'Singtel : Singapore-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/SEA/SmarTone/mcfg_sw_gen_HK-Commercial.xml':[
+                                                                          'SmarTone : HK-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/SEA/Smartfren/mcfg_sw_gen_Commercial.xml':[
+                                                                          'Smartfren : VoWiFi-Commercial Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/SEA/StarHub/mcfg_sw_gen_Commercial.xml':[
+                                                                          'StarHub : SG-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/SEA/TM/mcfg_sw_gen_Commercial.xml':[
+                                                                          'TM : Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/SEA/TStar/mcfg_sw_gen_TW-Commercial.xml':[
+                                                                          'TStar : TW-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/SEA/Trumove/mcfg_sw_gen_Thailand-VoLTE.xml':[
+                                                                          'Truemove : VoLTE-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/SEA/UMobile/mcfg_sw_gen_Malaysia-Commercial.xml':[
+                                                                          'UMobile : Malaysia-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/SEA/Viettel/mcfg_sw_gen_Vietnam-Commercial.xml':[
+                                                                          'Viettel : Vietnam-Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/SEA/YTL/mcfg_sw_gen_Gen_3GPP.xml':[
+                                                                          'YTL : Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/common/ROW/mcfg_sw_gen_Gen_3GPP.xml':[
+                                                                          'ROW : Commercial',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/common/W_One/mcfg_sw_gen_Commercial.xml':[
+                                                                          'W_One : Commercial',
+                                                                      ],
+        })
+        env.AddMcfgInfo(MCFG_HW_IMG,
+        {
+          'modem_proc/datamodem/datacfg/xml/common/MDM9x55/mcfg_hw_gen_DR_DSDS-7+5_mode.xml':[
+                                                                          'MDM9x55 : DR_DSDS-7+7_mode',
+                                                                          'MDM9x55_Fusion : DR_DSDS-7+7_mode',
+                                                                          'SDX20M_Fusion : DR_DSDS-7+7_mode',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/common/MDM9x55/mcfg_hw_gen_SR_DSDS-7+5_mode.xml':[
+                                                                          'MDM9x55 : SR_DSDS-7+7_mode',
+                                                                          'MDM9x55_Fusion : SR_DSDS-7+7_mode',
+                                                                          'SDX20 : SR_DSDS-7+7_mode',
+                                                                          'SDX20M_Fusion : SR_DSDS-7+7_mode',
+                                                                          'SDX24 : SR_DSDS-7+7_mode',
+                                                                          'SDX24_Fusion : SR_DSDS-7+7_mode',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/common/MDM9x55/mcfg_hw_gen_SS.xml':[
+                                                                          'MDM9x55 : SS',
+                                                                          'MDM9x55_Fusion : SS',
+                                                                          'SDX20 : SS',
+                                                                          'SDX20M_Fusion : SS',
+                                                                          'SDX24 : SS',
+                                                                          'SDX24_Fusion : SS',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/common/MSM8998/mcfg_hw_gen_DR_DSDS-WP8-7+5_mode.xml':[
+                                                                          'MSM8998 : DR_DSDS-WP8-7+7_mode',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/common/MSM8998/mcfg_hw_gen_SR_DSDS-WP8-7+5_mode.xml':[
+                                                                          'MSM8998 : SR_DSDS-WP8-7+7_mode',
+                                                                          'SC8180X : SR_DSDS-WP8-7+7_mode',
+                                                                          'SDM845 : SR_DSDS-WP8-7+7_mode',
+                                                                          'SM8150 : SR_DSDS-WP8-7+7_mode',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/common/MSM8998/mcfg_hw_gen_SS-WP8.xml':[
+                                                                          'MSM8998 : SS-WP8',
+                                                                          'SC8180X : SS-WP8',
+                                                                          'SDM845 : SS-WP8',
+                                                                          'SM8150 : SS-WP8',
+                                                                      ],
+          'modem_proc/datamodem/datacfg/xml/common/WD/mcfg_hw_gen_SS-WD10.xml':[
+                                                                          'MSM8998 : SR_DSDS-WD-7+7_mode SS-WD',
+                                                                          'SC8180X : SR_DSDS-WD-7+7_mode SS-WD DSSA-WD',
+                                                                          'SDM845 : SR_DSDS-WD-7+7_mode SS-WD',
+                                                                          'SM8150 : SR_DSDS-WD-7+7_mode SS-WD',
+                                                                      ],
+        })

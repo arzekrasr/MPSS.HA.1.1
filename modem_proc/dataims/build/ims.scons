@@ -1,0 +1,618 @@
+#===============================================================================
+#
+# Core AU
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2009 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/dataims.mpss/5.5/build/ims.scons#2 $
+#  $DateTime: 2021/07/05 00:06:19 $
+#  $Author: pwbldsvc $
+#  $Change: 31648532 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 01-Dec-12  Prashanth M E  - SSL Dependency for DPL TLS Interface is added in IMS
+# 14-Mar-14  Prashanth M E  - IMS Settings header files include path added
+# 03-Feb-15  Sreenidhi      - Exclude apcs module from compilation for JO builds 
+# 11-Feb-15  Dipak          - CR: 766106 Include MCFG for SIM Swap FR
+# 23-Sep-15  Shashank       - CR: 889982 FR 29357 Compressed Heap changes
+# 04-May-20  Sirisha        - CR: 2671449 Deprecating legacy QSH api 
+#===============================================================================
+import os
+
+Import('env')
+#changes for pack
+
+env.Append(CCFLAGS = ' -fno-common ')
+
+#with IMS_USES flag, it will default enable all flags to True
+if 'USES_IMS' not in env:
+	Return()
+else:
+	env.AddUsesFlags('USES_IMS_DPL',True)
+	env.AddUsesFlags('USES_IMS_FRAMEWORK',True)
+	env.AddUsesFlags('USES_IMS_IMSPROCESS',True)
+	env.AddUsesFlags('USES_IMS_PROTOCOLS',True)
+	env.AddUsesFlags('USES_IMS_SDP',True)
+	env.AddUsesFlags('USES_IMS_SERVICES',True)
+	env.AddUsesFlags('USES_IMS_WIFI',True)
+	env.AddUsesFlags('USES_IMS_SETTINGS',True)
+	env.AddUsesFlags('USES_IMS_QMI',True)
+	env.AddUsesFlags('USES_IMS_SIPPROXY',True)
+
+
+
+if 'USES_CUST_2' in env:
+        env.AddUsesFlags('USES_IMS_RTP',True)
+
+#with MN flag it will only enable IMS_RTP and if CUST2_VOLE is not enable then disable IMS libraries
+#compilation except IMS_RTP
+if 'USES_CUST_2' in env:
+	if 'USES_CUST2_VOLTE' not in env:
+		env.AddUsesFlags('USES_IMS_DPL',False)
+		env.AddUsesFlags('USES_IMS_FRAMEWORK',False)
+		env.AddUsesFlags('USES_IMS_IMSPROCESS',False)
+		env.AddUsesFlags('USES_IMS_PROTOCOLS',False)
+		env.AddUsesFlags('USES_IMS_SDP',False)
+		env.AddUsesFlags('USES_IMS_SERVICES',False)
+		env.AddUsesFlags('USES_IMS_WIFI',False)
+		env.AddUsesFlags('USES_IMS_QMI',False)
+
+if 'USES_IMS_RTP' in env:
+    env.PrintDebugInfo('any',"USES_IMS_RTP in env")
+    env.Append(CPPDEFINES = ["FEATURE_QMI_MEDIA_SERVICE_EXT",])
+else:
+    env.PrintDebugInfo('any',"USES_IMS_RTP NOT in env")
+
+if 'USES_IMS_LE_TARGET' in env:
+    env.PrintDebugInfo('any',"USES_IMS_LE_TARGET in env")
+else:
+    env.PrintDebugInfo('any',"USES_IMS_LE_TARGET NOT in env")
+
+# No MOB compilation for IMS modules!
+if 'USES_MOB' in env:
+   Return()
+
+#---------------------------------------------------------------------------- #
+# Return from dataims if both dataims_r and dataims exists              #
+#---------------------------------------------------------------------------- #
+path = env.subst('${INC_ROOT}/dataims_r')
+curr_file_path = os.getcwd()
+if (os.path.exists(path) and '/modem_proc/dataims/' in curr_file_path):
+  Return()  
+
+#----------------------------------Amit---------------------------------------------
+# An Attempt to make IMS software Compiler-Warnings free
+# Override CCFLAGS for this Module. Make all Warnings to Errors!
+#
+# Flags -Wno-low, medium, high and no-error are being set inside 
+# modem_proc/config/internal_build_cfg.xml file. 
+# the below changes ensure that no warnings are going to be promoted from PW
+# in 1x code to keep it warnings free.
+#----------------------------------------------------------------------------#
+# Copy the CFLAGS list to a new environment for us
+# (somehow the list is a reference when cloned, so use deepcopy)
+import copy
+orig_env = env
+env = env.Clone()
+env['CFLAGS'] = copy.deepcopy(orig_env['CFLAGS'])
+
+
+
+# Set -Werror compiler flag to treat warnings as errors
+#if env['CFLAGS'].count('-Wno-low') > 0:
+#   env['CFLAGS'].remove('-Wno-low')
+
+#if env['CFLAGS'].count('-Wno-medium') > 0:
+#  env['CFLAGS'].remove('-Wno-medium')
+
+#if env['CFLAGS'].count('-Wno-high') > 0:
+#  env['CFLAGS'].remove('-Wno-high')
+
+#if env['CFLAGS'].count('-Wno-error') > 0:
+#   env['CFLAGS'].remove('-Wno-error')
+
+# Enable Compiler Warning Gate. For now, inline-new-delete is disabled for IMS folder.
+
+if not os.environ.get('HEXAGON_RTOS_RELEASE').startswith('6'):
+	env.Append(HEXAGON_WARN = ' -Wno-inline-new-delete -Wno-error-inline-new-delete -Werror -Werror-all') 
+
+env.Append(HEXAGONCXX_WARN = ' -Werror -Werror-all')
+env.Append(HEXAGONCC_WARN = ' -Werror -Werror-all')
+env.Append(HEXAGON_WARN = ' -Werror -Werror-all')
+#env.Append(CPPDEFINES = ['FEATURE_DATA_LLVM_7x'])
+
+if os.environ.get('HEXAGON_RTOS_RELEASE').startswith('8.3'):
+    env.Append(HEXAGONCC_WARN = ' -Wno-typedef-redefinition -Wno-enum-compare -Wno-c++11-narrowing -Wno-deprecated-register')
+    env.Append(HEXAGONCXX_WARN = ' -Wno-typedef-redefinition -Wno-enum-compare -Wno-c++11-narrowing -Wno-deprecated-register')
+
+env.Append(CCFLAGS = ' -fno-common ')
+
+###
+
+if 'USES_NO_STRIP_NO_ODM' in env or 'USES_INTERNAL_BUILD' in env:
+	if env.PathExists('${IMS_ROOT}/Configuration/IMSConfigurationVerifier/NVConfigGroups_Verifier.py'):
+		env.Append(CPPDEFINES = ['FEATURE_CONFIG_VALIDATION'])
+		MBNValidator = env.RealPath('${IMS_ROOT}/Configuration/IMSConfigurationVerifier/NVConfigGroups_Verifier.py')
+		scripts_location = env.RealPath('${IMS_ROOT}/Configuration/IMSConfigurationVerifier/')
+		MBNValidator_script_cmd_exec = "python " + MBNValidator+ '  ${SHORT_BUILDPATH}'
+		env.ExecCmds(MBNValidator_script_cmd_exec, dir=scripts_location)
+
+#The order of APIs in the ims_public_api_list determines the order the paths are listed on the build command line.
+#To optimize build times the API list is sorted in descending order of use.
+
+ims_public_api_list = [
+        ('CORE',                'KERNEL'),
+        ('CORE',                'SERVICES'),
+        ('DATAMODEM',           'PUBLIC'),
+        ('MMCP',                'PUBLIC'),
+        ('CORE',                'DAL'),
+        ('CORE',                'MEMORY'),
+        ('CORE',                'DEBUGTOOLS'),
+        ('CORE',                'SYSTEMDRIVERS'),
+        ('HDR',                 'PUBLIC'),
+        ('UIM',                 'UIM'),
+        ('UIM',                 'PUBLIC'),
+        ('APR',                 'APR'),
+        ('GPR',                 'GPR'),
+        ('CORE',                'MPROC'),
+        ('CORE',                'STORAGE'),
+        ('MCS',                 'MCS'),
+        ('SEC',                 'IPSEC'),
+        ('SEC',                 'SSL'),
+        ('AVS',                 'CVD'),
+        ('MMCP',                'MMCP'),
+        ('CORE',                'SECUREMSM'),
+        ('GERAN',               'PUBLIC'),
+        ('GERAN',               'GERAN'),
+        ('FW',               'GERAN'),
+        ('RFLM',               'RFLM'),
+        ('RF',               'RFLM'),
+        ('WCDMA',               'PUBLIC'),
+        ('WCDMA',               'WCDMA'),
+        ('AVS',               'MVS'),
+        ('RFA',               'MEAS'),
+        ('RF',               'MEAS'),
+        ('RFA',               'CDMA'),
+        ('RF',               'CDMA'),
+        ('RFA',               'LTE'),
+        ('RF',               'LTE'),
+        ('RFA',               'WCDMA'),
+        ('RF',               'WCDMA'),
+        ('QMIMSGS',             'IMSA'),
+        ('QMIMSGS',             'IMSP'),
+        ('QMIMSGS',             'IMSS'),
+        ('QMIMSGS',             'IMSPRIVATE'),
+        ('QMIMSGS',             'MS_EXT'),
+        ('QMIMSGS',             'LOC'),
+        ('QMIMSGS',             'IMSVT'),
+        ('QMIMSGS',             'IMSRTP'),
+        ('QMIMSGS',             'IMSDCM'),
+        ('AVS',                 'MMUTILS'),
+        ('LTE',                 'LTE'),
+        ('AVS',                 'VOICEMEM'),
+        ('AVS',                 'VOICELOG'),
+        ('AVS',                 'COMMON'),
+        ('AVS',                 'VOICECFG'),
+        ('AVS',                 'VADAPTER'),
+        ('UTILS',               'A2'),
+        ('UTILS',               'QSH_API'),
+        ('UTILS',               'QSH'),
+        ('MCFG',                'MCFG'),
+        ('DATAMODEM',           'DATAMODEM'),
+        ('PUBLIC',              'UTILS'),
+        ('UTILS',               'PUBLIC'),
+        ('AVS',                 'VS'),
+        ('NR5G',                'NR5G'),
+        ('L2_FW',               'L2_FW'),
+        ('DATAIPA',             'DATAMODEM'),
+        ('CORE',                'WIREDCONNECTIVITY'),
+		('DATAIMS',				'PS_MEDIA_MSGR'	),
+		('ENL2',				'ENL2'),
+		('ENL2',				'COMMON'),
+        ('QMIMSGS',             'PDC'),
+        ]
+
+
+for api_area,api_name in ims_public_api_list:
+    env.RequirePublicApi([api_name], area=api_area)
+
+env.RequireRestrictedApi(['IMS_VIOLATIONS'])
+
+MODEM_PUBLIC_APIS = [
+    'MMODE',
+    'DATACOMMON',
+    'DATAMODEM',
+    'UIM',
+    'MCS',
+    'DATA',
+    'HDR',
+    'WMS',
+    'GERAN',
+    'NAS',
+    'UTILS',
+    'WCDMA',
+    'MPROC',
+    'IPSEC',
+    'SSL',
+    'SAP',
+    'LTE',
+    'PERF',
+]
+
+#-------------------------------------------------------------------------------
+# Necessary Modem Restricted API's
+#-------------------------------------------------------------------------------
+MODEM_RESTRICTED_APIS = [
+    'MODEM_DATA',
+    'MODEM_DATACOMMON',
+    'MODEM_DATAMODEM',
+    'DATAMODEM',
+    'MCS',
+    'NAS',
+    'HDR',
+    'MMODE',
+    'UIM',
+    'WCDMA',
+    'UTILS',
+    'SAP',
+    'LTE',
+]
+
+env.RequirePublicApi(MODEM_PUBLIC_APIS)
+env.RequireRestrictedApi(MODEM_RESTRICTED_APIS)
+
+env.RequirePublicApi(['LSM','OSYS','A2','PUBLIC','COMMON','FC','PUBLIC','QSH','QSH_API','QSH_PUBLIC','MUTILS_DSM','LB'], area='UTILS')
+
+#Start AU paths that were included in the top level pasted block
+env.PublishProtectedApi('IMS',[
+        '${IMS_ROOT}/protocols/sip/inc',
+        '${IMS_ROOT}/protocols/http/inc',
+        '${IMS_ROOT}/protocols/imscore/inc',
+        '${IMS_ROOT}/protocols/sigcomp/inc',
+        '${IMS_ROOT}/protocols/imscore/sipcore/src',
+        '${IMS_ROOT}/protocols/sip/src',
+        '${IMS_ROOT}/dpl/inc',
+        '${IMS_ROOT}/dpl/inc/${BUILD_ID}',
+        '${IMS_ROOT}/framework/inc',
+        '${IMS_ROOT}/framework/FwStatHandler/inc',
+        '${IMS_ROOT}/cust/inc',
+        '${IMS_ROOT}/ps_media/rtp_core/inc',
+        '${IMS_ROOT}/variation/inc',
+        '${IMS_ROOT}/wifi/common/inc',
+        '${IMS_ROOT}/wifi/imm/inc',
+        '${IMS_ROOT}/wifi/utils/inc',
+        '${IMS_ROOT}/services/regmanager/src',
+        '${IMS_ROOT}/ps_media/SDP/src',
+        '${IMS_ROOT}/ps_media/SDP/inc',
+        '${IMS_ROOT}/ps_media/rtp_audio/inc',
+        '${IMS_ROOT}/ps_media/rtp_sl/inc',
+        '${IMS_ROOT}/ps_media/rtp_sl_qc/inc',
+        '${IMS_ROOT}/ps_media/common/inc',
+        '${IMS_ROOT}/imsprocess/inc',
+        '${IMS_ROOT}/dpl/src',
+        '${IMS_ROOT}/ps_media/rtp_profile/inc',
+        '${IMS_ROOT}/imsqmi/inc',
+        '${IMS_ROOT}/ps_media/rtp_profile/src',
+        '${IMS_ROOT}/ps_media/rtp_core/src',
+        '${IMS_ROOT}/ps_media/rtp_test/inc',
+        '${IMS_ROOT}/settings/src/amss',
+        '${IMS_ROOT}/settings/inc',
+        '${IMS_ROOT}/framework/coreutils/src',
+        '${IMS_ROOT}/ps_media/rtp_audio/src',
+        '${IMS_ROOT}/ps_media/rtp_sl/src',
+        '${IMS_ROOT}/framework/maf/src',
+        '${IMS_ROOT}/services/regmanager/src/amss',
+        '${IMS_ROOT}/services/ut/inc',
+        '${IMS_ROOT}/services/ut/src',
+        '${IMS_ROOT}/framework/reg_pm/inc',
+        '${IMS_ROOT}/services/qipcall/inc',
+        '${IMS_ROOT}/services/msgmanager/inc',
+        '${IMS_ROOT}/services/rcs/common/inc',
+        '${IMS_ROOT}/services/rcs/carrierconfig/inc/',
+        '${IMS_ROOT}/services/rcs/autoconfig/inc/',
+        '${IMS_ROOT}/services/rcs/autoconfig/common/inc/',
+        '${IMS_ROOT}/services/rcs/rcmservice/inc',
+        '${IMS_ROOT}/services/rcs/rcmservice/common/inc',
+        '${IMS_ROOT}/services/rcs/uce/inc',
+        '${IMS_ROOT}/services/rcs/uce/uceservice/inc',
+        '${IMS_ROOT}/services/rcs/uce/uceservice/common/inc',
+        '${IMS_ROOT}/services/ism/inc',
+        '${IMS_ROOT}/services/coreservice/src',
+        '${IMS_ROOT}/services/XML/inc',
+        '${IMS_ROOT}/framework/PubSub/inc',
+        '${IMS_ROOT}/framework/DB/inc',
+        '${IMS_ROOT}/framework/ils/inc',
+        '${IMS_ROOT}/framework/ish/inc',
+        '${IMS_ROOT}/framework/IRM/inc',
+        '${IMS_ROOT}/framework/pdpmanager/',
+        '${IMS_ROOT}/framework/pdpmanager/src',
+        '${IMS_ROOT}/framework/throttlingManager/src',
+        '${IMS_ROOT}/framework/ims_pm/inc',
+        '${IMS_ROOT}/framework/ims_pm/inc/${BUILD_ID}',
+        '${IMS_ROOT}/ps_media/media_service_qmi/inc',
+        ])
+
+env.RequireProtectedApi(['IMS'])
+
+if env['PRODUCT_LINE'].startswith("MPSS.AT."):
+    env.Append(CPPDEFINES = ["ATLAS_MODEM_DATAIMS_FEATURE"])
+
+if env['CHIPSET'].startswith(('sdx',
+                              'mdm',)):
+    env.Append(CPPDEFINES = ["FEATURE_IMS_HACK_CHIP_IS_MDM"])
+
+
+env.Append(CPPDEFINES = "FEATURE_QVP_RTP")
+
+if env['PRODUCT_LINE'] in ['MPSS.HI.1.0']:
+    if 'sdx55.gen.test' in env['BUILD_ID']:
+        env.Append(CPPDEFINES = "FEATURE_IMS_HACK_CHIP_IS_MDM_TEST")
+
+if env['PRODUCT_LINE'].startswith("MPSS.HA."):
+    env.Append(CPPDEFINES = ["DISABLE_RAN", "DISABLE_THRPT_CALC", "MMCP_ECALL_380_REDIAL_DISABLE","FEATURE_IMS_NON_5G_VALUETIRE_SUPPORT"])
+
+if 'USES_AUTO_PRODUCT' in env:
+    env.Append(CPPDEFINES = ["FEATURE_IMS_AUTO"])
+
+if env['PRODUCT_LINE'].startswith("MPSS.HI.1"):
+    env.Append(CPPDEFINES = ["MMCP_ECALL_380_REDIAL_DISABLE"])
+
+# ------------------------------------------------------------------------------
+# Sepcify the list of required include Paths
+#---------------------------------------------------------------------------------
+env.PublishProtectedApi('IMS_DPL',          ['${IMS_ROOT}/dpl/inc','${IMS_ROOT}/dpl/inc/${BUILD_ID}',])
+env.PublishProtectedApi('IMS_FRAMEWORK',    ['${IMS_ROOT}/framework/inc',])
+env.PublishProtectedApi('IMS_FRAMEWORK',    ['${IMS_ROOT}/framework/inc','${IMS_ROOT}/framework/DB/inc',])
+env.PublishProtectedApi('IMS_FRAMEWORK_PUBSUB',    ['${IMS_ROOT}/framework/PubSub/inc',])
+env.PublishProtectedApi('IMS_FRAMEWORK_ILS',    ['${IMS_ROOT}/framework/ils/inc',])
+env.PublishProtectedApi('IMS_FRAMEWORK_ISH',    ['${IMS_ROOT}/framework/ish/inc',])
+env.PublishProtectedApi('IMS_FRAMEWORK_IRM',    ['${IMS_ROOT}/framework/IRM/inc',])
+env.PublishProtectedApi('IMS_SIP',          ['${IMS_ROOT}/protocols/sip/inc',])
+env.PublishProtectedApi('IMS_SIPPROXY',    ['${IMS_ROOT}/protocols/sipproxy/inc',])
+env.PublishProtectedApi('IMS_SIPPROXY_PARSER',['${IMS_ROOT}/protocols/sipproxy/parser/inc',])
+env.PublishProtectedApi('IMS_IMSCORE',      ['${IMS_ROOT}/protocols/imscore/inc',])
+env.PublishProtectedApi('IMS_SIGCOMP',      ['${IMS_ROOT}/protocols/sigcomp/inc',])
+env.PublishProtectedApi('IMS_REGMGR',       ['${IMS_ROOT}/services/regmanager/src',])
+env.PublishProtectedApi('IMS_QIPCALL',      ['${IMS_ROOT}/services/qipcall/inc',])
+env.PublishProtectedApi('IMS_MSGMANAGER',   ['${IMS_ROOT}/services/msgmanager/inc',])
+env.PublishProtectedApi('IMS_WIFI_COMMON',  ['${IMS_ROOT}/wifi/common/inc',])
+env.PublishProtectedApi('IMS_WIFI_IMM',     ['${IMS_ROOT}/wifi/imm/inc',])
+env.PublishProtectedApi('IMS_WIFI_UTILS',   ['${IMS_ROOT}/wifi/utils/inc',])
+env.PublishProtectedApi('IMS_PROCESS',      ['${IMS_ROOT}/imsprocess/inc',])
+env.PublishProtectedApi('IMS_QMI',          ['${IMS_ROOT}/imsqmi/inc',])
+env.PublishProtectedApi('IMS_SETTINGS',     ['${IMS_ROOT}/settings/src/amss',])
+env.PublishProtectedApi('IMS_XML',          ['${IMS_ROOT}/services/XML/inc',])
+env.PublishProtectedApi('IMS_UT',           ['${IMS_ROOT}/services/ut/inc',])
+env.PublishProtectedApi('IMS_RCS_COMMON',   ["${IMS_ROOT}/services/rcs/common/inc",])
+env.PublishProtectedApi('IMS_AUTO_CONFIG',  ["${IMS_ROOT}/services/rcs/autoconfig/inc","${IMS_ROOT}/services/rcs/autoconfig/common/inc"])
+env.PublishProtectedApi('IMS_CARRIER_CONFIG',  ["${IMS_ROOT}/services/rcs/carrierconfig/inc",])
+env.PublishProtectedApi('IMS_RCM',          ["${IMS_ROOT}/services/rcs/rcmservice/inc","${IMS_ROOT}/services/rcs/rcmservice/common/inc"])
+env.PublishProtectedApi('IMS_UCE',          ["${IMS_ROOT}/services/rcs/uce/inc",])
+env.PublishProtectedApi('IMS_UCE_SERVICE_COMMON', ["${IMS_ROOT}/services/rcs/uce/uceservice/common/inc",])
+env.PublishProtectedApi('IMS_UCE_SERVICE',  ["${IMS_ROOT}/services/rcs/uce/uceservice/inc",])
+env.PublishProtectedApi('IMS_REG_PM',           ["${IMS_ROOT}/framework/reg_pm/inc",])
+
+# ------------------------------------------------------------------------------
+# ps media list of path 
+#-------------------------------------------------------------------------------
+env.PublishProtectedApi('IMS_PS_MEDIA_SDP',                 ['${IMS_ROOT}/ps_media/SDP/inc',])
+env.PublishProtectedApi('IMS_PS_MEDIA_QDJ',                 ['${IMS_ROOT}/ps_media/qdj/inc',])
+env.PublishProtectedApi('IMS_PS_MEDIA_RTP_CORE',            ['${IMS_ROOT}/ps_media/rtp_core/inc',])
+env.PublishProtectedApi('IMS_PS_MEDIA_RTP_AUDIO',            ['${IMS_ROOT}/ps_media/rtp_audio/inc',])
+env.PublishProtectedApi('IMS_PS_MEDIA_RTP_SL',              ['${IMS_ROOT}/ps_media/rtp_sl/inc',])
+env.PublishProtectedApi('IMS_PS_MEDIA_RTP_SL_API',          ['${IMS_ROOT}/api',])
+env.PublishProtectedApi('IMS_PS_MEDIA_RTP_SL_QC',           ['${IMS_ROOT}/ps_media/rtp_sl_qc/inc',])
+env.PublishProtectedApi('IMS_PS_MEDIA_RTP_TEST',            ['${IMS_ROOT}/ps_media/rtp_test/inc',])
+env.PublishProtectedApi('IMS_PS_MEDIA_RTP_JITTER_BUFFER',   ['${IMS_ROOT}/ps_media/rtp_jitter_buffer/inc',])
+env.PublishProtectedApi('IMS_PS_MEDIA_RTP_PROFILE',         ['${IMS_ROOT}/ps_media/rtp_profile/inc',])
+env.PublishProtectedApi('IMS_PS_MEDIA_COMMON_INC',          ['${IMS_ROOT}/ps_media/common/inc',])
+env.PublishProtectedApi('IMS_PS_MEDIA_MEDIA_SERVICE_QMI_API',          ['${IMS_ROOT}/ps_media/media_service_qmi/inc',])
+env.PublishProtectedApi('IMS_RTP_CLIENT_INC',          ['${IMS_ROOT}/ps_media/ims_rtp_client/inc',])
+
+
+
+if 'USES_IMS_NO_IPSEC' in env:
+   env.Append(CPPDEFINES = ["FEATURE_IMS_NO_IPSEC",])
+
+if 'USES_IMS_NO_BREW' in env:
+   env.Append(CPPDEFINES = ["FEATURE_IMS_NO_BREW",])
+
+if 'USES_IMS_NO_AMSS' in env:
+   env.Append(CPPDEFINES = ["FEATURE_IMS_NO_AMSS",])
+
+if 'USES_IMS_NO_RTP' in env:
+   env.Append(CPPDEFINES = ["FEATURE_IMS_NO_RTP",
+                            "QC_FEATURE_RTP_DISABLE",])
+
+if 'USES_IMS_NO_SDP' in env:
+   env.Append(CPPDEFINES = ["FEATURE_IMS_NO_SDP",])
+
+if 'USES_IMS_NO_MSRP' in env:
+   env.Append(CPPDEFINES = ["FEATURE_IMS_NO_MSRP",])
+
+if 'USES_IMS_NO_SESSION' in env:
+   env.Append(CPPDEFINES = ["FEATURE_IMS_NO_SESSION",])   
+
+if 'USES_IMS_NO_SIGCOMP' in env:
+   env.Append(CPPDEFINES = ["FEATURE_IMS_NO_SIGCOMP",])   
+
+if 'USES_IMS_NO_USB_LOGGING' in env:
+   env.Append(CPPDEFINES = ["FEATURE_IMS_NO_USB_LOGGING",])
+
+if 'USES_IMS_NO_QSR_LOGGING' in env:
+   env.Append(CPPDEFINES = ["FEATURE_IMS_NO_QSR_LOGGING",])
+
+if 'USES_IMS_NO_STANDALONE_AKA' in env:
+   env.Append(CPPDEFINES = ["FEATURE_IMS_NO_STANDALONE_AKA",])
+
+if 'USES_IMS_IMS_DPL_BMP' in env:
+   env.Append(CPPDEFINES = ["FEATURE_IMS_IMS_DPL_BMP",])
+
+if 'USES_IMS_IMS_RX_OPTIMIZED' in env:
+   env.Append(CPPDEFINES = ["FEATURE_IMS_IMS_RX_OPTIMIZED",])
+
+if 'USES_IMS_MEDIA_PROCESS' in env:
+   env.Append(CPPDEFINES = ["FEATURE_IMS_MEDIA_PROCESS",])
+
+#if 'USES_IMS_PROCESS' in env:
+   #env.Append(CPPDEFINES = ["FEATURE_IMS_PROCESS",])
+
+if 'USES_IMS_NO_VIDEO' in env:
+   env.Append(CPPDEFINES = ["FEATURE_IMS_NO_VIDEO",])
+
+if 'USES_IMS_NO_AUDIO' in env:
+   env.Append(CPPDEFINES = ["FEATURE_IMS_NO_AUDIO",])
+
+if 'USES_IMS_RTP_JITTERBUFFER' in env:
+   env.Append(CPPDEFINES = ["FEATURE_IMS_RTP_JITTERBUFFER",])
+   
+if 'USES_IMS_PRESENCE' in env:
+   env.Append(CPPDEFINES = ["FEATURE_IMS_QMI_PRESENCE_SERVICE",])
+
+if 'USES_IMS_APCS' in env:
+   env.Append(CPPDEFINES = ["FEATURE_IMS_APCS",])
+
+#if env['CHIPSET'].lower().find("mdm") == 0:
+#   env.Append(CPPDEFINES = ["FEATURE_IMS_HACK_CHIP_IS_MDM",])
+
+#if env['CHIPSET'].lower().find("mdm") == 0:
+#   env.Append(CPPDEFINES = ["FEATURE_IMS_HACK_CHIP_IS_MDM",])
+
+if 'USES_IMS_NO_MEDIA' in env:
+   env.Append(CPPDEFINES = ["FEATURE_IMS_NO_MEDIA",
+                            "FEATURE_IMS_NO_RTP",
+                            "FEATURE_IMS_NO_AUDIO",
+                            "FEATURE_IMS_NO_VIDEO",
+                            "QC_FEATURE_RTP_DISABLE",])
+
+#-------------------------------------------------------------------------------
+# For MSGR_DEFINE_UMID() calls
+#-------------------------------------------------------------------------------
+
+env.Append(CPPDEFINES = ["MAF_NO_GLOBALS",
+                         "QMAF",
+                         "IMS_AMSS_STATIC_BUILD",])
+
+env.RequirePublicApi([
+               'QSH_API',
+               ],area='UTILS')
+
+env.RequirePublicApi([
+               'QSH_PUBLIC',
+               ],area='UTILS')
+
+env.RequirePublicApi([
+               'QSH',
+               ],area='UTILS')
+
+env.RequirePublicApi([
+        'WIREDCONNECTIVITY',
+        'STORAGE',
+        'POWER',
+        ],
+        area='CORE')
+
+env.RequirePublicApi([
+               'COMPRESSED_HEAP',
+               ], area='PERF')
+
+# Load cleanpack script to remove private files etc. from customer builds:
+if os.path.exists('ims_cleanpack.py') and env.GetOption('cleanpack'):
+    env.LoadToolScript('ims_cleanpack.py')
+else:
+	if 'USES_MSGR' in env:
+		env.AddUMID('${BUILDPATH}/ims_msgr.umid', ['${IMS_ROOT}/imsprocess/inc/ims_msgr_msg.h']) 
+		env.AddUMID('${BUILDPATH}/ims_media_msgr.umid', ['${IMS_ROOT}/api/ims_media_msgr.h'])
+
+# Publish wrapper for env.AddBinaryLibrary() that looks at relevant flags to determine to compile/link standard libraries or IMS Secured libraries
+def AddBinaryIMSSecuredLibrary(env, targets, library, sources, variant_dir, srcpath):
+    # Three scenarios:
+    #
+    #    1: Test build:
+    #         * USES_INTERNAL_BUILD will be True
+    #         * env.IsBuildInternal() will return True
+    #         * USES_COMPILE_IMS_SECURED_PROTECTED_LIBS will be always False
+    #         * If USES_IMS_SECURED is defined, we'll want to build the IMS Secured versions of the library,
+    #           otherwise, we want to build and link the standard version of the library.
+    #    2: Strip build:
+    #         * USES_INTERNAL_BUILD will be FALSE
+    #         * env.IsBuildInternal() will return True
+    #         * USES_IMS_SECURED will always be False
+    #         * USES_COMPILE_IMS_SECURED_PROTECTED_LIBS will be always False
+    #         * We want to build both versions of the library, but we only want to link the standard versions.
+    #    3: Recompile/Customer build:
+    #         * USES_INTERNAL_BUILD will be FALSE
+    #         * env.IsBuildInternal() will return False
+    #         * USES_IMS_SECURED will always be False
+    #         * USES_COMPILE_IMS_SECURED_PROTECTED_LIBS will be False for the Standard and Premier builds,
+    #           but will be True when the RSRC-Modem-IMS-Secured format is copied over the build.
+    #         * If USES_COMPILE_IMS_SECURED_PROTECTED_LIBS is False, we want to build and link the standard
+    #           libraries, if True, then we want to build and link the IMS Secured libraries
+
+    def build_secured_lib(env, targets, library, sources, variant_dir, srcpath, add_to_list):
+        lib_ims_secured = library + '_secured'
+        secured_variant_dir = os.path.join(variant_dir, 'ims_secured')
+        secured_env = env.Clone()
+        secured_env.VariantDir(secured_variant_dir, srcpath, duplicate=0)
+        secured_sources = [x.replace(variant_dir, secured_variant_dir) for x in env.Flatten(sources)]
+        secured_env.Append(CPPDEFINES = ['FEATURE_IMS_SECURE_CALL'])
+        return secured_env.AddBinaryLibrary(targets, lib_ims_secured, secured_sources, add_to_list=add_to_list)
+
+    # The '.lib' suffix is optional for env.AddBinaryLibrary(), and we want to allow that in our interface,
+    # but internally our library name manipulations are easier if the .lib suffix is missing, so we'll
+    # remove it here.
+    # import pdb;pdb.set_trace()
+    if library.endswith('.lib'):
+        library = library[:-4]
+
+    # Test for first scenario:
+    if 'USES_INTERNAL_BUILD' in env:
+        if 'USES_IMS_SECURED' in env:
+            lib_name = library + '_secured'
+        else:
+            lib_name = library
+        libs = env.AddBinaryLibrary(targets, lib_name, sources)
+
+    # Test for the second scenario
+    elif env.IsBuildInternal():
+        # Build the standard library as normal
+        libs_1 = env.AddBinaryLibrary(targets, library, sources)
+        libs_2 = build_secured_lib(env, targets, library, sources, variant_dir, srcpath,
+                                   add_to_list=False)
+        # Manually add resulting libs to SCons's list of things to build
+        env.BindAliasesToTargets(libs_2)
+
+        if type(libs_1) is not list:
+            libs_1 = [libs_1]
+        if type(libs_2) is not list:
+            libs_2 = [libs_2]
+
+        libs = libs_1 + libs_2
+
+    # Test for third scenario:
+    else:
+        if 'USES_COMPILE_IMS_SECURED_PROTECTED_LIBS' in env:
+            libs = build_secured_lib(env, targets, library, sources, variant_dir, srcpath,
+                                     add_to_list=True)
+        else:
+            libs = env.AddBinaryLibrary(targets, library, sources)
+    
+    return libs
+
+# End of AddBinaryIMSSecuredLibrary()
+
+env.AddMethod(AddBinaryIMSSecuredLibrary, "AddBinaryIMSSecuredLibrary")		
+
+env.LoadSoftwareUnits()

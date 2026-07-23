@@ -1,0 +1,124 @@
+#===============================================================================
+#
+# Utils/QSH/mdb
+#
+# GENERAL DESCRIPTION
+#    QTrace build script
+#
+# Copyright (c) 2017 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/utils.mpss/5.4/qsh/mdb/build/utils_qsh_mdb.scons#1 $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 01/29/19   am      Initial checkin
+#===============================================================================
+Import('env')
+
+from glob import glob
+from os.path import join, basename
+import os
+
+if not 'UTILS_QSH_MDB' in env:
+  # not supported
+  Return()
+
+#-------------------------------------------------------------------------------
+# Setup source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "../src"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Generate the library and add to an image
+#-------------------------------------------------------------------------------
+
+
+env.RequirePublicApi(['RFTECH_CDMA'], area='RF')
+
+env.RequirePublicApi(['CDMA', 'COMMON', 'GNSS', 'GSM', 'LM', 'LTE', 'MEAS', 
+                      'TDSCDMA', 'WCDMA'], area='RF')
+
+env.RequirePublicApi(['RFLM'], area='RF')
+
+env.RequirePublicApi(['PERF'], area='PERF')
+env.RequirePublicApi(['RFTECH_CDMA'], area='RFTECH_CDMA')
+env.RequirePublicApi(['GERAN'], area='GERAN')
+env.RequirePublicApi(['C2K', 'GERAN', 'LTE', 'RF', 'WCDMA'], area='FW')
+env.RequirePublicApi(['ONEX', 'PUBLIC',], area='ONEX')
+env.RequirePublicApi(['CDMA', 'COMMON', 'GNSS', 'GSM', 'LM', 'LTE', 'MEAS', 
+                      'TDSCDMA', 'WCDMA'], area='RFA')
+env.RequirePublicApi(['RFLM'], area='RFLM')
+env.RequirePublicApi(['TDSCDMA',], area='TDSCDMA')
+env.RequirePublicApi(['PUBLIC','MMCP'], area='MMCP')
+env.RequirePublicApi(['MINIDUMP',], area='STABILITY')
+
+env.RequirePublicApi([
+        'SERVICES',
+        'DAL',
+        'MEMORY',
+        'DEBUGTOOLS',
+        'PRODUCTS',
+        ],
+        area='CORE')
+
+env.RequirePublicApi([
+        'MPROC',
+        ],
+        area='CORE')
+env.RequirePublicApi([
+        'STORAGE',
+        ],
+        area='CORE')
+
+env.Replace(UTILS_QSH_ROOT = '${BUILD_ROOT}/utils/qsh')
+
+PATH_BUILDER = '${UTILS_QSH_ROOT}/scripts/mdb_builder.py'
+USES_BUILDER = False
+
+# check if builder script exists
+if os.path.isfile(env.subst(PATH_BUILDER)):
+
+  USES_BUILDER = True
+  
+  # load builder script
+  env.LoadToolScript(PATH_BUILDER)
+
+  # build const header  
+  const_header = env.BuildQSH_MDB_ConstHeader(
+                 '${BUILDPATH}/qshi_mdb_const_autogen.h', [])
+  env.AlwaysBuild(const_header)
+  
+  # build const source  
+  const_source = env.BuildQSH_MDB_ConstSource(
+                '${BUILDPATH}/qsh_mdb_const_autogen.c', [])  
+  env.AlwaysBuild(const_source)
+
+# Construct the list of source files by looking for *.c
+MDB_SOURCES = ['${BUILDPATH}/' + basename(fname)
+                   for fname in glob(join(env.subst(SRCPATH), '*.c'))]
+
+if USES_BUILDER:
+  # append autogen files
+  MDB_SOURCES += [const_source]
+
+env.PublishPrivateApi('QSH', [
+  '${BUILDPATH}'])
+
+# Compile the UTILS QSH source and convert to a binary library
+env.AddBinaryLibrary(['MODEM_MODEM','MOB_UTILS'], '${BUILDPATH}/utils_qsh_mdb', MDB_SOURCES)
+
+#-------------------------------------------------------------------------------
+# Continue loading software units
+#-------------------------------------------------------------------------------
+env.LoadSoftwareUnits()

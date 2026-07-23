@@ -1,0 +1,174 @@
+# @file rcevt.scons
+# @brief This file contains the API for the Run Control Framework, API 3.0
+#===============================================================================
+# NOTE: The @brief description above does not appear in the PDF.
+# The tms_mainpage.dox file contains the group/module descriptions that
+# are displayed in the output PDF generated using Doxygen and LaTeX. To
+# edit or update any of the group/module text in the PDF, edit the
+# tms_mainpage.dox file or contact Tech Pubs.
+#===============================================================================
+#===============================================================================
+# Copyright (c) 2015-2016 Qualcomm Technologies, Inc.
+# All Rights Reserved.
+# Confidential and Proprietary - Qualcomm Technologies, Inc.
+#===============================================================================
+#===============================================================================
+# Edit History
+# $Header: //components/rel/core.mpss/10.0/debugtools/rcevt/build/rcevt.scons#1 $
+# $DateTime: 2019/04/24 00:03:26 $
+# $Change: 18983508 $
+# $Author: pwbldsvc $
+#===============================================================================
+
+# Module Version, Python Standard PEP8, 2001, https://www.python.org/dev/peps/pep-0008/
+__version__ = "$Header: //components/rel/core.mpss/10.0/debugtools/rcevt/build/rcevt.scons#1 $"
+
+# Shared Library Version, Semantic Versioning 2.0.0, http://semver.org/
+__version_info__ = "3.0.0"
+
+Import('env')
+
+BUILD_TAGS_ROOT = env.get('TMS_BUILD_TAGS_ROOT')
+BUILD_TAGS_USER = env.get('TMS_BUILD_TAGS_USER')
+BUILD_TAGS_ROOT_MODEM = env.get('TMS_BUILD_TAGS_ROOT_MODEM')
+BUILD_TAGS_ROOT_NON_MODEM = env.get('TMS_BUILD_TAGS_ROOT_NON_MODEM')
+
+BUILD_TAGS_COMMON = BUILD_TAGS_ROOT + BUILD_TAGS_USER
+
+if env.IsTargetEnable([ 'CORE_EOS', 'CNSS_IMAGE', ]):
+   env.Append(CPPDEFINES = ["RCINIT_EXCLUDE_TRACER_SWEVT"])      # EXCLUDE USE QDSS TRACER
+   env.Append(CPPDEFINES = ["RCINIT_EXCLUDE_MSG_SWEVT"])         # EXCLUDE USE MSG MACRO
+   env.Append(CPPDEFINES = ["RCINIT_EXCLUDE_ULOG_SWEVT"])        # EXCLUDE USE ULOG
+
+#env.Append(CPPDEFINES = ["RCEVT_EXCLUDE_NAME_API"]) # Handle Use Only
+
+# NHLOS API DETECTION
+
+if not 'USES_DAL' in env:
+   env.Append(CPPDEFINES = ["RCINIT_EXCLUDE_KERNEL_DAL"])
+if not 'USES_POSIX' in env:
+   env.Append(CPPDEFINES = ["RCINIT_EXCLUDE_KERNEL_POSIX"])
+if not 'USES_QURT' in env:
+   env.Append(CPPDEFINES = ["RCINIT_EXCLUDE_KERNEL_QURT"])
+if not 'USES_REX' in env:
+   env.Append(CPPDEFINES = ["RCINIT_EXCLUDE_KERNEL_REX"])
+#TODO:disable REX from USERPD lib/.SO 
+#if env.IsTargetEnable(['CORE_USER_PD']):
+#   env.Append(CPPDEFINES = ["RCINIT_EXCLUDE_KERNEL_REX"])
+#-------------------------------------------------------------------------------
+# Build Variant configurations
+#-------------------------------------------------------------------------------
+if 'USES_RMTS_ON_SPI_NOR' in env:
+   env.Append(CPPDEFINES = ["RCINIT_SPI_NOR_TIMEOUTS"])
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+
+env.VariantDir('${BUILDPATH}', '../src', duplicate=0)
+
+#-------------------------------------------------------------------------------
+# External Dependency
+#-------------------------------------------------------------------------------
+
+#env.RequirePublicApi([
+#   ['XYZ'], area='ABC'
+#])
+
+#-------------------------------------------------------------------------------
+# Internal Dependency
+#-------------------------------------------------------------------------------
+
+env.RequirePublicApi([
+   'DAL',
+   'TMS',
+   'DEBUGTOOLS',
+   'DEBUGTRACE',
+   'SERVICES',
+   'SYSTEMDRIVERS',
+   'KERNEL',   # needs to be last also contains wrong comdef.h
+])
+
+env.RequireRestrictedApi([
+   'TMS_RESTRICTED',
+   'DEBUGTOOLS',
+])
+
+#-------------------------------------------------------------------------------
+# Sources
+#-------------------------------------------------------------------------------
+
+BUILD_SOURCES = [
+   '${BUILDPATH}/rcecb.c',              # API
+   '${BUILDPATH}/rcesn.c',              # API
+   '${BUILDPATH}/rcevt.c',              # API
+   '${BUILDPATH}/rcevt_common.c',       # Internal
+   '${BUILDPATH}/rcevt_internal.c',     # Internal
+]
+
+OS_DEPENDENT_BUILD_SOURCES = [
+]
+
+if 'USES_DAL' in env:
+   OS_DEPENDENT_BUILD_SOURCES.append('${BUILDPATH}/rcevt_dal.c')
+if 'USES_POSIX' in env:
+   OS_DEPENDENT_BUILD_SOURCES.append('${BUILDPATH}/rcevt_posix.c')
+if 'USES_QURT' in env:
+   OS_DEPENDENT_BUILD_SOURCES.append('${BUILDPATH}/rcevt_qurt.c')
+if 'USES_REX' in env:
+   OS_DEPENDENT_BUILD_SOURCES.append('${BUILDPATH}/rcevt_rex.c')
+
+#-------------------------------------------------------------------------------
+# Libraries
+#-------------------------------------------------------------------------------
+
+env.AddLibrary(BUILD_TAGS_COMMON, '${BUILDPATH}/rcevt', BUILD_SOURCES + OS_DEPENDENT_BUILD_SOURCES)
+
+#-------------------------------------------------------------------------------
+# Task Provisioning Information
+#-------------------------------------------------------------------------------
+
+# NONE
+
+#-------------------------------------------------------------------------------
+# Tracer Software Events
+#-------------------------------------------------------------------------------
+
+TRACER_SWE_EVENTS = [
+
+   ['RCECB_SWE_CREATE',        'RCECB Create         %x %x', 'F'], # Event Created
+   ['RCECB_SWE_REGISTER',      'RCECB Register       %x %x', 'F'], # Event Notification Registration
+   ['RCECB_SWE_SIGNAL',        'RCECB Signal         %x %x', 'F'], # Event Posted
+   ['RCECB_SWE_UNREGISTER',    'RCECB Unregister     %x %x', 'F'], # Event Notification Unregistration
+
+   ['RCESN_SWE_CREATE',        'RCESN Create         %x %x', 'F'], # Event Created
+   ['RCESN_SWE_REGISTER',      'RCESN Register       %x %x', 'F'], # Event Notification Registration
+   ['RCESN_SWE_SIGNAL',        'RCESN Signal         %x %x', 'F'], # Event Posted
+   ['RCESN_SWE_UNREGISTER',    'RCESN Unregister     %x %x', 'F'], # Event Notification Unregistration
+
+   ['RCEVT_SWE_CREATE',        'RCECB Create         %x %x', 'F'], # Event Created
+   ['RCEVT_SWE_REGISTER',      'RCECB Register       %x %x', 'F'], # Event Notification Registration
+   ['RCEVT_SWE_SIGNAL',        'RCECB Signal         %x %x', 'F'], # Event Posted
+   ['RCEVT_SWE_UNREGISTER',    'RCECB Unregister     %x %x', 'F'], # Event Notification Unregistration
+
+]
+
+if 'USES_QDSS_SWE' in env and 0 != len(TRACER_SWE_EVENTS):
+   BUILDPATH = env.RealPath('${BUILDPATH}')
+   env.Append(CPPPATH = [ BUILDPATH ])
+   env.SWEBuilder([ ''.join([ BUILDPATH, '/', 'rcinit_tracer_swe.h' ]) ], None)
+   env.AddSWEInfo(BUILD_TAGS_COMMON, TRACER_SWE_EVENTS)
+else:
+   env.Append(CPPDEFINES = ["RCINIT_EXCLUDE_TRACER_SWEVT"])
+
+#-------------------------------------------------------------------------------
+# DALCFG Image "Static" Configuration Items
+#-------------------------------------------------------------------------------
+
+# NONE
+
+#-------------------------------------------------------------------------------
+# PACKOUT Configuration
+#-------------------------------------------------------------------------------
+
+# NONE

@@ -1,0 +1,160 @@
+#===============================================================================
+#
+# RPM build script
+#
+# GENERAL DESCRIPTION
+#    Builds the rpm library for MODEM uImage.
+#
+# Copyright (c) 2012 - 2015 by QUALCOMM Technologies Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary and Confidential
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/power/uimage_rpm/build/uimage_rpm.scons#3 $
+#
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+#
+#
+#===============================================================================
+Import('env')
+env = env.Clone()
+
+#-------------------------------------------------------------------------------
+# Target Checks
+#-------------------------------------------------------------------------------
+#Do not compile uRPM if target does not support island mode
+if 'USES_ISLAND_FEATURE' not in env:
+  env.PrintWarning('uImage RPM driver is not available for this target.')
+  Return()
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "../src"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0) 
+
+#-------------------------------------------------------------------------------
+# Internal depends within uImage
+#-------------------------------------------------------------------------------
+UIMAGE_API = [
+   'DAL',
+   'MPROC',
+   'DEBUGTOOLS',
+   'POWER',
+   'SERVICES',
+   'SYSTEMDRIVERS',
+
+   # needs to be last also contains wrong comdef.h
+   # required for micro ulog
+   'KERNEL',
+]
+
+env.RequirePublicApi(UIMAGE_API)
+env.RequireRestrictedApi(UIMAGE_API)
+env.RequireProtectedApi(['POWER_UTILS', 'POWER_SLEEP', 'UIMAGE_RPM'])
+env.Append(CCFLAGS = "-G0")
+#We don't support island functions with '-fstack-protector'
+if "-fstack-protector" in env['HEXAGON_STKPRO']:
+    env.Replace(HEXAGON_STKPRO = "")
+if "-fstack-protector-strong" in env['HEXAGON_STKPRO']:
+    env.Replace(HEXAGON_STKPRO = "")
+
+#-------------------------------------------------------------------------------
+# Regenerate HWIO Header: build hwio --filter=area/subsystem/etc/build/unit.scons
+#-------------------------------------------------------------------------------
+if env.has_key('HWIO_IMAGE'):
+    if env['MSM_ID'] in ['9x55']:
+        filepath = '${INC_ROOT}/core/power/uimage_rpm/src/client_smd/${MSM_ID}/HAL_uimage_rpm_hwio.h'
+    elif env['MSM_ID'] in ['8998','8997','9x65','660', 'nicobar','kamorta','divar']:
+        filepath = '${INC_ROOT}/core/power/uimage_rpm/src/client_glink/${MSM_ID}/HAL_uimage_rpm_hwio.h'
+
+    env.AddHWIOFile('HWIO', [
+        {
+            'filename': filepath,
+            'modules': [
+                'MSS_QDSP6V60SS_CSR',
+            ],
+            'module-filter-include': {
+                'MSS_QDSP6V60SS_CSR': ['MSS_QDSP6SS_IPC'],
+            },
+            'header': '''#include "msmhwiobase.h"''',
+        },
+    ])
+
+#-------------------------------------------------------------------------------
+# Add header file path
+#-------------------------------------------------------------------------------
+if env['MSM_ID'] in ['9x55']:
+    env.Append(CPPPATH = [
+       '${BUILD_ROOT}/core/power/uimage_rpm/src/client_smd',
+       '${BUILD_ROOT}/core/power/uimage_rpm/src/client_smd/${MSM_ID}',
+    ])
+elif env['MSM_ID'] in ['8998','8997','9x65','660', 'nicobar','kamorta','divar']:
+    env.Append(CPPPATH = [
+       '${BUILD_ROOT}/core/power/uimage_rpm/src/client_glink',
+       '${BUILD_ROOT}/core/power/uimage_rpm/src/client_glink/${MSM_ID}',
+    ])
+
+env.Append(CPPPATH = ['${BUILD_ROOT}/core/power/uimage_rpm/src/common'])
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+
+if env['MSM_ID'] in ['9x55']:
+    RPM_UIMAGE_TARGET_SOURCES = [
+       '${BUILDPATH}/client_smd/uimage_rpm.c',
+       '${BUILDPATH}/client_smd/uimage_rpm_init.c',
+       '${BUILDPATH}/client_smd/uimage_rpm_smd.c',
+       '${BUILDPATH}/client_smd/uimage_rpm_smd_init.c',
+    ]
+elif env['MSM_ID'] in ['8998','8997','9x65','660', 'nicobar','kamorta','divar']:
+    RPM_UIMAGE_TARGET_SOURCES = [
+       '${BUILDPATH}/client_glink/uimage_rpm.c',
+       '${BUILDPATH}/client_glink/uimage_rpm_init.c',
+       '${BUILDPATH}/client_glink/uimage_rpm_glink.c',
+       '${BUILDPATH}/client_glink/uimage_rpm_glink_init.c',
+    ]
+
+RPM_UIMAGE_COMMON_SOURCES = [
+   '${BUILDPATH}/common/uimage_rpm_log.c',
+   '${BUILDPATH}/common/uimage_rpm_log_init.c',
+   '${BUILDPATH}/common/uimage_rpm_resource_data.c',
+]
+
+RPM_UIMAGE_SOURCES = [RPM_UIMAGE_TARGET_SOURCES, RPM_UIMAGE_COMMON_SOURCES]
+
+rpm_uimage_obj = env.Object(RPM_UIMAGE_SOURCES)
+rpm_uimage_lib = env.Library('${BUILDPATH}/rpm_uimage', rpm_uimage_obj)
+rpm_uimage_tags = ['CORE_MODEM', 'CORE_QDSP6_SW']
+
+#-------------------------------------------------------------------------------
+# Tag library to TCM island image.
+#-------------------------------------------------------------------------------
+if 'USES_ISLAND' in env:
+   env.AddIslandLibrary(rpm_uimage_tags, rpm_uimage_lib)
+
+#-------------------------------------------------------------------------------
+# Add library to image
+#-------------------------------------------------------------------------------
+env.AddLibsToImage(rpm_uimage_tags, rpm_uimage_lib)
+
+#-------------------------------------------------------------------------------
+# User RCINIT
+#-------------------------------------------------------------------------------
+RCINIT_IMG = ['CORE_MODEM', 'CORE_QDSP6_SW']
+
+if 'USES_RCINIT' in env:
+    env.AddRCInitFunc(
+        RCINIT_IMG,
+        {
+          'sequence_group'             : 'RCINIT_GROUP_0',          # required
+          'init_name'                  : 'uImage_rpm',              # required
+          'init_function'              : 'uImage_rpm_init',         # required
+        }
+    )
+

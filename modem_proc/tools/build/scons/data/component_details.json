@@ -1,0 +1,650 @@
+{
+    "1x.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "1x.mpss",
+        "sync_directory": "modem_proc/1x/"
+    },
+    "apr.common": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "apr.common",
+        "sync_directory": "modem_proc/apr/"
+    },
+    "avs.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "avs.mpss",
+        "sync_directory": "modem_proc/avs/"
+    },
+    "build.qc": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "build.qc",
+        "sync_directory": "modem_proc/build/"
+    },
+    "config.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "config.mpss",
+        "sync_directory": "modem_proc/config/"
+    },
+    "core.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "core.mpss",
+        "sync_directory": "modem_proc/core/"
+    },
+    "cta.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "cta.mpss",
+        "sync_directory": "modem_proc/cta/"
+    },
+    "data.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "data.mpss",
+        "sync_directory": "modem_proc/datamodem/"
+    },
+    "datafta.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "datafta.mpss",
+        "sync_directory": "modem_proc/datafta/"
+    },
+    "dataims.mpss": {
+        "access_type": "red",
+        "artifact_directory": "modem_proc/dataims/",
+        "base_name": "dataims.mpss",
+        "sync_directory": "modem_proc/dataims_r/"
+    },
+    "dataipa.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "dataipa.mpss",
+        "sync_directory": "modem_proc/dataipa/"
+    },
+    "etf.common": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "etf.common",
+        "sync_directory": "modem_proc/testframework/"
+    },
+    "fw_build.mpss": {
+        "access_type": "red",
+        "artifact_directory": "modem_proc/fw_build/",
+        "base_name": "fw_build.mpss",
+        "sync_directory": "modem_proc/fw/build/"
+    },
+    "fw_c2k.mpss": {
+        "access_type": "red",
+        "artifact_directory": "modem_proc/fw_c2k/",
+        "base_name": "fw_c2k.mpss",
+        "sync_directory": "modem_proc/fw/c2k/"
+    },
+    "fw_common.mpss": {
+        "access_type": "red",
+        "artifact_directory": "modem_proc/fw_common/",
+        "base_name": "fw_common.mpss",
+        "sync_directory": "modem_proc/fw/common/"
+    },
+    "fw_geran.mpss": {
+        "access_type": "red",
+        "artifact_directory": "modem_proc/fw_geran/",
+        "base_name": "fw_geran.mpss",
+        "sync_directory": "modem_proc/fw/geran/"
+    },
+    "fw_lte.mpss": {
+        "access_type": "red",
+        "artifact_directory": "modem_proc/fw_lte/",
+        "base_name": "fw_lte.mpss",
+        "sync_directory": "modem_proc/fw/lte/"
+    },
+    "fw_psamp.mpss": {
+        "access_type": "red",
+        "artifact_directory": "modem_proc/fw_psamp/",
+        "base_name": "fw_psamp.mpss",
+        "sync_directory": "modem_proc/fw/psamp/"
+    },
+    "fw_target.mpss": {
+        "access_type": "red",
+        "artifact_directory": "",
+        "base_name": "fw_target.mpss",
+        "sync_directory": "modem_proc/fw/target/"
+    },
+    "fw_tdscdma.mpss": {
+        "access_type": "red",
+        "artifact_directory": "modem_proc/fw_tdscdma/",
+        "base_name": "fw_tdscdma.mpss",
+        "sync_directory": "modem_proc/fw/tdscdma/"
+    },
+    "fw_wcdma.mpss": {
+        "access_type": "red",
+        "artifact_directory": "modem_proc/fw_wcdma/",
+        "base_name": "fw_wcdma.mpss",
+        "sync_directory": "modem_proc/fw/wcdma/"
+    },
+    "geran.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "geran.mpss",
+        "sync_directory": "modem_proc/geran/"
+    },
+    "gnss8.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "gnss8.mpss",
+        "sync_directory": "modem_proc/gps/"
+    },
+    "gpr.common": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "gpr.common",
+        "sync_directory": "modem_proc/gpr/"
+    },
+    "gpsstubs.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "gpsstubs.mpss",
+        "sync_directory": "modem_proc/stubs/"
+    },
+    "hdr.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "hdr.mpss",
+        "sync_directory": "modem_proc/hdr/"
+    },
+    "lte.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "lte.mpss",
+        "sync_directory": "modem_proc/lte/"
+    },
+    "mcfg.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "mcfg.mpss",
+        "sync_directory": "modem_proc/mcfg/"
+    },
+    "mcfg_fwk.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "mcfg_fwk.mpss",
+        "sync_directory": "modem_proc/mcfg_fwk/"
+    },
+    "mcs.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "mcs.mpss",
+        "sync_directory": "modem_proc/mcs/"
+    },
+    "mmcp.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "mmcp.mpss",
+        "sync_directory": "modem_proc/mmcp/"
+    },
+    "mob.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "mob.mpss",
+        "sync_directory": "modem_proc/mob/"
+    },
+    "mpower.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "mpower.mpss",
+        "sync_directory": "modem_proc/mpower/"
+    },
+    "perf.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "perf.mpss",
+        "sync_directory": "modem_proc/perf/"
+    },
+    "platform.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "platform.mpss",
+        "sync_directory": "modem_proc/platform/"
+    },
+    "qmimsgs.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "qmimsgs.mpss",
+        "sync_directory": "modem_proc/qmimsgs/"
+    },
+    "rfa.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfa.mpss",
+        "sync_directory": "modem_proc/rfa/"
+    },
+    "rfc_habanero.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfc_habanero.mpss",
+        "sync_directory": "modem_proc/rfc_habanero/"
+    },
+    "rfc_utils.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfc_utils.mpss",
+        "sync_directory": "modem_proc/rfc_utils/"
+    },
+    "rfdevice_asm.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_asm.mpss",
+        "sync_directory": "modem_proc/rfdevice_asm/"
+    },
+    "rfdevice_coupler.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_coupler.mpss",
+        "sync_directory": "modem_proc/rfdevice_coupler/"
+    },
+    "rfdevice_elna.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_elna.mpss",
+        "sync_directory": "modem_proc/rfdevice_elna/"
+    },
+    "rfdevice_interface.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_interface.mpss",
+        "sync_directory": "modem_proc/rfdevice_interface/"
+    },
+    "rfdevice_pa.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_pa.mpss",
+        "sync_directory": "modem_proc/rfdevice_pa/"
+    },
+    "rfdevice_papm.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_papm.mpss",
+        "sync_directory": "modem_proc/rfdevice_papm/"
+    },
+    "rfdevice_qasm.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qasm.mpss",
+        "sync_directory": "modem_proc/rfdevice_qasm/"
+    },
+    "rfdevice_qat3514.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qat3514.mpss",
+        "sync_directory": "modem_proc/rfdevice_qat3514/"
+    },
+    "rfdevice_qat3516.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qat3516.mpss",
+        "sync_directory": "modem_proc/rfdevice_qat3516/"
+    },
+    "rfdevice_qat3518.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qat3518.mpss",
+        "sync_directory": "modem_proc/rfdevice_qat3518/"
+    },
+    "rfdevice_qat3522.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qat3522.mpss",
+        "sync_directory": "modem_proc/rfdevice_qat3522/"
+    },
+    "rfdevice_qat3550.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qat3550.mpss",
+        "sync_directory": "modem_proc/rfdevice_qat3550/"
+    },
+    "rfdevice_qat3555.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qat3555.mpss",
+        "sync_directory": "modem_proc/rfdevice_qat3555/"
+    },
+    "rfdevice_qat5515.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qat5515.mpss",
+        "sync_directory": "modem_proc/rfdevice_qat5515/"
+    },
+    "rfdevice_qcoupler.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qcoupler.mpss",
+        "sync_directory": "modem_proc/rfdevice_qcoupler/"
+    },
+    "rfdevice_qfe1035.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qfe1035.mpss",
+        "sync_directory": "modem_proc/rfdevice_qfe1035/"
+    },
+    "rfdevice_qfe1040.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qfe1040.mpss",
+        "sync_directory": "modem_proc/rfdevice_qfe1040/"
+    },
+    "rfdevice_qfe1045.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qfe1045.mpss",
+        "sync_directory": "modem_proc/rfdevice_qfe1045/"
+    },
+    "rfdevice_qfe1550.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qfe1550.mpss",
+        "sync_directory": "modem_proc/rfdevice_qfe1550/"
+    },
+    "rfdevice_qfe2082fc.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qfe2082fc.mpss",
+        "sync_directory": "modem_proc/rfdevice_qfe2082fc/"
+    },
+    "rfdevice_qfe2320.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qfe2320.mpss",
+        "sync_directory": "modem_proc/rfdevice_qfe2320/"
+    },
+    "rfdevice_qfe2340.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qfe2340.mpss",
+        "sync_directory": "modem_proc/rfdevice_qfe2340/"
+    },
+    "rfdevice_qfe2520.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qfe2520.mpss",
+        "sync_directory": "modem_proc/rfdevice_qfe2520/"
+    },
+    "rfdevice_qfe2550.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qfe2550.mpss",
+        "sync_directory": "modem_proc/rfdevice_qfe2550/"
+    },
+    "rfdevice_qfe3320.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qfe3320.mpss",
+        "sync_directory": "modem_proc/rfdevice_qfe3320/"
+    },
+    "rfdevice_qfe3340fc.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qfe3340fc.mpss",
+        "sync_directory": "modem_proc/rfdevice_qfe3340fc/"
+    },
+    "rfdevice_qfe4320.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qfe4320.mpss",
+        "sync_directory": "modem_proc/rfdevice_qfe4320/"
+    },
+    "rfdevice_qfe4373fc.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qfe4373fc.mpss",
+        "sync_directory": "modem_proc/rfdevice_qfe4373fc/"
+    },
+    "rfdevice_qpa.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qpa.mpss",
+        "sync_directory": "modem_proc/rfdevice_qpa/"
+    },
+    "rfdevice_qpa4340.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qpa4340.mpss",
+        "sync_directory": "modem_proc/rfdevice_qpa4340/"
+    },
+    "rfdevice_qpa4351.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qpa4351.mpss",
+        "sync_directory": "modem_proc/rfdevice_qpa4351/"
+    },
+    "rfdevice_qpa4360.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qpa4360.mpss",
+        "sync_directory": "modem_proc/rfdevice_qpa4360/"
+    },
+    "rfdevice_qpa6560.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qpa6560.mpss",
+        "sync_directory": "modem_proc/rfdevice_qpa6560/"
+    },
+    "rfdevice_qpa8675.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qpa8675.mpss",
+        "sync_directory": "modem_proc/rfdevice_qpa8675/"
+    },
+    "rfdevice_qpa8685.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qpa8685.mpss",
+        "sync_directory": "modem_proc/rfdevice_qpa8685/"
+    },
+    "rfdevice_qpa8686.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qpa8686.mpss",
+        "sync_directory": "modem_proc/rfdevice_qpa8686/"
+    },
+    "rfdevice_qpa8687.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qpa8687.mpss",
+        "sync_directory": "modem_proc/rfdevice_qpa8687/"
+    },
+    "rfdevice_qpa8688.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qpa8688.mpss",
+        "sync_directory": "modem_proc/rfdevice_qpa8688/"
+    },
+    "rfdevice_qsw2630.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qsw2630.mpss",
+        "sync_directory": "modem_proc/rfdevice_qsw2630/"
+    },
+    "rfdevice_qsw2820.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qsw2820.mpss",
+        "sync_directory": "modem_proc/rfdevice_qsw2820/"
+    },
+    "rfdevice_qsw8574.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qsw8574.mpss",
+        "sync_directory": "modem_proc/rfdevice_qsw8574/"
+    },
+    "rfdevice_qsw8820.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qsw8820.mpss",
+        "sync_directory": "modem_proc/rfdevice_qsw8820/"
+    },
+    "rfdevice_qtherm.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qtherm.mpss",
+        "sync_directory": "modem_proc/rfdevice_qtherm/"
+    },
+    "rfdevice_qtuner.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qtuner.mpss",
+        "sync_directory": "modem_proc/rfdevice_qtuner/"
+    },
+    "rfdevice_qxsw.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_qxsw.mpss",
+        "sync_directory": "modem_proc/rfdevice_qxsw/"
+    },
+    "rfdevice_rffe.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_rffe.mpss",
+        "sync_directory": "modem_proc/rfdevice_rffe/"
+    },
+    "rfdevice_tptuner.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_tptuner.mpss",
+        "sync_directory": "modem_proc/rfdevice_tptuner/"
+    },
+    "rfdevice_wtr2965.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_wtr2965.mpss",
+        "sync_directory": "modem_proc/rfdevice_wtr2965/"
+    },
+    "rfdevice_wtr3925.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfdevice_wtr3925.mpss",
+        "sync_directory": "modem_proc/rfdevice_wtr3925/"
+    },
+    "rffactory.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rffactory.mpss",
+        "sync_directory": "modem_proc/rffactory/"
+    },
+    "rflm.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rflm.mpss",
+        "sync_directory": "modem_proc/rflm/"
+    },
+    "rfmodem_habanero.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfmodem_habanero.mpss",
+        "sync_directory": "modem_proc/rfmodem_habanero/"
+    },
+    "rfnv.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rfnv.mpss",
+        "sync_directory": "modem_proc/rfnv/"
+    },
+    "rftarget_habanero.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rftarget_habanero.mpss",
+        "sync_directory": "modem_proc/rftarget_habanero/"
+    },
+    "rftech_cdma.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rftech_cdma.mpss",
+        "sync_directory": "modem_proc/rftech_cdma/"
+    },
+    "rftech_gnss.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rftech_gnss.mpss",
+        "sync_directory": "modem_proc/rftech_gnss/"
+    },
+    "rftech_gsm.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rftech_gsm.mpss",
+        "sync_directory": "modem_proc/rftech_gsm/"
+    },
+    "rftech_lte.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rftech_lte.mpss",
+        "sync_directory": "modem_proc/rftech_lte/"
+    },
+    "rftech_tdscdma.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rftech_tdscdma.mpss",
+        "sync_directory": "modem_proc/rftech_tdscdma/"
+    },
+    "rftech_wcdma.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "rftech_wcdma.mpss",
+        "sync_directory": "modem_proc/rftech_wcdma/"
+    },
+    "scons.qc": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "scons.qc",
+        "sync_directory": "modem_proc/tools/build/scons/"
+    },
+    "scripts.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "scripts.mpss",
+        "sync_directory": "modem_proc/scripts/"
+    },
+    "sectools.int": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "sectools.int",
+        "sync_directory": "modem_proc/sectools/"
+    },
+    "ssgccs.mpss": {
+        "access_type": "red",
+        "artifact_directory": "modem_proc/ssgccs/",
+        "base_name": "ssgccs.mpss",
+        "sync_directory": "modem_proc/ssgccs_r/"
+    },
+    "stability.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "stability.mpss",
+        "sync_directory": "modem_proc/stability/"
+    },
+    "tdscdma.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "tdscdma.mpss",
+        "sync_directory": "modem_proc/tdscdma/"
+    },
+    "uim.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "uim.mpss",
+        "sync_directory": "modem_proc/uim/"
+    },
+    "utils.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "utils.mpss",
+        "sync_directory": "modem_proc/utils/"
+    },
+    "wcdma.mpss": {
+        "access_type": "yellow",
+        "artifact_directory": "",
+        "base_name": "wcdma.mpss",
+        "sync_directory": "modem_proc/wcdma/"
+    }
+}

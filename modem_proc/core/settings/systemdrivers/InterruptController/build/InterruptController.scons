@@ -1,0 +1,102 @@
+#===============================================================================
+#
+# Settings Registrations
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2017 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/settings/systemdrivers/InterruptController/build/InterruptController.scons#2 $
+#  $DateTime: 2020/07/26 11:21:23 $
+#  $Author: pwbldsvc $
+#  $Change: 25101703 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+#
+#===============================================================================
+import os
+Import('env')
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "../config"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0) 
+
+# The LLVM compiler added in several dozen -Wunused-function warnings with entries
+# in device configuration.  We will suppress these warnings for the devcfg_img
+# SCons image only.
+env.Append(CFLAGS = ' -Wno-unused-function')
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_API = [
+   'DAL',
+   'SYSTEMDRIVERS',
+   'KERNEL'
+]
+
+#-------------------------------------------------------------------------------
+# Publish Private APIs
+#-------------------------------------------------------------------------------
+env.PublishPrivateApi('INTERRUPTCONTROLLER_DEVCFG', [
+   "../interface",
+])
+ 
+env.RequirePublicApi(CBSP_API)
+
+#-------------------------------------------------------------------------------
+# DEVCFG
+#-------------------------------------------------------------------------------
+
+if 'USES_DEVCFG' in env:
+  source_path = os.path.abspath(SRCPATH)
+ 
+  image_path = os.path.join(source_path,env['IMAGE'], env['CHIPSET'])
+ 
+  # Stub files if necessary
+  if not os.path.exists(image_path):
+    image_path = os.path.join(source_path, 'stub')
+ 
+  file_list = env.FindFiles(['*'], image_path)
+
+  # Replace absolute path with BUILDPATH for all compiled files.
+  build_file_list = [file.replace(source_path, '${BUILDPATH}') if file.endswith('.c') else file for file in file_list]
+
+  env.AddDevCfgInfo(['DAL_DEVCFG_IMG','DAL_DEVCFG_AUDIO_PD_IMG','DAL_DEVCFG_WLAN_PD_IMG'],
+  {
+    'soc_xml': build_file_list,
+  })
+
+  #---------------------------------------------------------------------------
+  # Pack out target specific files not needed
+  #---------------------------------------------------------------------------
+
+  # Remove target config files
+  ALL_CONFIG_FILES = env.FindFiles(
+  ['*'],
+  '../config/')
+  PACK_CONFIG_FILES = list(set(ALL_CONFIG_FILES) - set(file_list))
+  env.CleanPack(['CORE_MODEM'], PACK_CONFIG_FILES)
+
+  # Remove IRQ files
+  ALL_IRQ_FILES = env.FindFiles(
+  ['*'],
+  '${BUILD_ROOT}/core/api/systemdrivers/irqs')
+  CHIPSET_IRQ_FILES = env.FindFiles(
+  ['*'],
+  '${BUILD_ROOT}/core/api/systemdrivers/irqs/${CHIPSET}')
+  PACK_IRQ_FILES = list(set(ALL_IRQ_FILES) - set(CHIPSET_IRQ_FILES))
+  env.CleanPack(['CORE_MODEM'], PACK_IRQ_FILES)
+

@@ -1,0 +1,99 @@
+import os
+import fnmatch
+import itertools
+
+Import('env')
+env = env.Clone()
+
+SRCPATH = ".."
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+CBSP_API = [
+   'POWER',
+   'MPROC',
+   'DEBUGTOOLS',
+   'DAL',
+   'SERVICES',
+   'KERNEL',
+   'SYSTEMDRIVERS', # for msmhwiobase.h
+]
+
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_API)
+
+env.PublishPrivateApi('RPM', [
+   '${BUILD_ROOT}/core/power/rpm/common',   
+])
+
+env.Append(CPPDEFINES=['RPM_EDGE_TYPE=SMD_MODEM_RPM'])
+env.Append(CPPDEFINES=['ULOG_RPM_LOCK_TYPE=ULOG_LOCK_OS'])
+env.Append(CPPDEFINES=['DALSYS_RPM_SYNC_TYPE=DALSYS_SYNC_ATTR_RESOURCE'])
+
+if env['MSM_ID'] in ['8996','8998','8997','9x65','660', 'nicobar','kamorta','divar']:
+    other = 'client_smd'
+elif env['MSM_ID'] in ['9x45','9x55']:
+    other = 'client_glink'
+
+source_patterns = ['*.c', '*.cpp']
+sources = []
+for root, dirnames, filenames in os.walk(SRCPATH):
+    if not other in root:
+        matches = itertools.chain(*[fnmatch.filter(filenames, pattern) for pattern in source_patterns])
+        matches = ['${BUILDPATH}' + os.path.join(root, filename)[2:] for filename in matches]
+        sources.extend(matches)
+
+env.AddLibrary(['MODEM_IMAGE', 'CBSP_MODEM_IMAGE', 'QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE'], '${BUILDPATH}/rpm.lib', sources)
+
+#
+# CR 1052292 - WLAN freeze io workaround
+#
+if env['MSM_ID'] in ['8998', '660', 'nicobar','kamorta','divar'] and 'USES_WLAN_MPD' in env:
+    # Add rpm_messageram.o to CORE_ROOT_PD so that WLAN FM can access to the API.
+    # NOTE: must compile rpm_messageram.c only for API since glink driver is not compiled
+    #       in WLAN image and entire rpm driver cannot be compiled.
+    WLAN_PD_SRC = [
+       '${BUILDPATH}/common/rpm_messageram.c',
+      ]
+    env.AddLibrary(['CORE_USER_PD'], '${BUILDPATH}/rpm_messageram', WLAN_PD_SRC)
+
+
+if env['MSM_ID'] in ['8996','8998','8997','660','nicobar','kamorta','divar']:
+    # Handling system init.
+    RCINIT_IMG = ['CORE_MODEM', 'CORE_QDSP6_SW']
+    env.AddRCInitFunc(
+         RCINIT_IMG,
+         {
+             'sequence_group'             : 'RCINIT_GROUP_0',
+             'init_name'                  : 'rpm',
+             'init_function'              : 'rpmclient_init',
+             'dependencies'               : ['glink', 'xport_rpm', 'xport_smd', 'npa', 'smd']
+        }
+    )
+else:
+    # Handling system init.
+    RCINIT_IMG = ['CORE_MODEM', 'CORE_QDSP6_SW']
+    env.AddRCInitFunc(
+         RCINIT_IMG,
+         {
+             'sequence_group'             : 'RCINIT_GROUP_0',
+             'init_name'                  : 'rpm',
+             'init_function'              : 'rpmclient_init',
+             'dependencies'               : ['smd','npa']
+        }
+    )
+
+
+# Task for testing things.
+#env.AddRCInitTask(
+#    RCINIT_IMG,
+#    {
+#        'sequence_group'             : 'RCINIT_GROUP_0',    # required
+#        'thread_name'                : 'rpmtest',           # required
+#        'thread_entry'               : 'rpm_test_task',
+#        'stack_size_bytes'           : '8192',
+#        'priority_amss_order'        : 'SLEEP_PRI_ORDER',
+#        'cpu_affinity'               : 'REX_ANY_SMT_MASK',
+#        'dependencies'               : ['rpm']
+#        }
+#    )
+

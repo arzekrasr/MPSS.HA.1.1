@@ -1,0 +1,45 @@
+#===============================================================================
+#
+# MMODE Subsystem build script
+#
+# Copyright (c) 2010 by Qualcomm Technologies INCORPORATED.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/mmcp.mpss/7.9.0/mmode/build/mmode.scons#1 $
+#  $DateTime: 2021/06/15 22:40:27 $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 09/15/10   pm      Initial revision
+#
+#===============================================================================
+Import('env')
+
+env.PublishProtectedApi('MMODE', [
+        '${MMCP_ROOT}/mmode/cm/inc',
+        '${MMCP_ROOT}/mmode/sd/inc',
+         ])
+
+env.RequireProtectedApi(['MMODE'])
+
+if 'MOB_MMODE' in env:
+  env.PublishPrivateApi('MMODE_TEST', ["${INC_ROOT}/mmcp/mmode/test/subsys_test/test/inc",
+                                       "${INC_ROOT}/mmcp/mmode/mmoc/src",
+                                       "${INC_ROOT}/mmcp/mmode/sd/src",
+			               "${INC_ROOT}/mmcp/mmode/qmi/src"])
+  env.RequirePrivateApi(['MMODE_TEST'])
+  env.RequirePublicApi('QTF', area='MOB')
+  
+
+
+
+    
+env.LoadSoftwareUnits()

@@ -1,0 +1,72 @@
+#===============================================================================
+#
+# TLMM Settings
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2016 QUALCOMM Technologies Incorporated.
+#  All Rights Reserved.
+#  QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/settings/systemdrivers/tlmm/build/tlmm.scons#2 $
+#  $DateTime: 2020/07/26 11:21:23 $
+#  $Author: pwbldsvc $
+#  $Change: 25101703 $
+#
+#===============================================================================
+
+import os
+
+Import('env')
+
+SRCPATH = "../config"
+IFACEPATH = "../interface"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0) 
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_API = [
+   'SERVICES',
+   'SYSTEMDRIVERS',
+   'DAL',
+]
+
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(['TLMM_DEVCFG_INTERFACE'])
+
+#-------------------------------------------------------------------------------
+# Add DAL XML file
+#-------------------------------------------------------------------------------
+
+if 'USES_DEVCFG' in env:
+  source_path = os.path.abspath(SRCPATH)
+  iface_path = os.path.abspath(IFACEPATH)
+  image_path = os.path.join(source_path, env['CHIPSET'])
+
+  # Stub files if necessary
+  if not os.path.exists(image_path):
+    image_path = os.path.join(source_path, 'stub')
+
+  file_list = env.FindFiles(['*'], image_path)
+  file_list.append(os.path.join(iface_path, 'GPIOIFace.h'))
+
+  env.AddDevCfgInfo(['DAL_DEVCFG_IMG'], 
+   {
+      'soc_xml': file_list,
+   })
+
+  #---------------------------------------------------------------------------
+  # Pack out target specific files not needed
+  #---------------------------------------------------------------------------
+
+  # Remove target config files
+  ALL_CONFIG_FILES = env.FindFiles(
+  ['*'],
+  '../config/')
+  PACK_CONFIG_FILES = list(set(ALL_CONFIG_FILES) - set(file_list))
+  env.CleanPack(['CORE_MODEM'], PACK_CONFIG_FILES)

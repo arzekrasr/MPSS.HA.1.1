@@ -1,0 +1,48 @@
+#===============================================================================
+#
+# 9x55 Target Specific Scons file for Flash Iface
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2016 Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Confidential and Proprietary
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/storage/flash/src/iface/build/9x65.sconscript#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 02/23/16   eo      Update to support 9x65
+# 08/11/15   sb      Cleanup 
+# 02/20/15   sb      Update to support 9x55
+# 06/04/14   sb      Update to support 9x45
+# 10/15/12   sb      Add support for MBA
+# 09/04/12   sv      Initial Revision
+#===============================================================================
+
+Import('env')
+
+flash_bam_images = [
+   'MODEM_IMAGE', 'CBSP_MODEM_IMAGE',
+   'QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE',
+   'NAND_MBA_DRIVER',
+   ]
+
+
+dictionary_keys = set(env.Dictionary())
+
+# Find the intersection
+flash_bam_images_result_keys = set(flash_bam_images) & dictionary_keys
+
+if len(flash_bam_images_result_keys) != 0 :
+   env.Replace(ENABLE_FLASH_BAM = 'yes')

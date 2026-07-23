@@ -1,0 +1,162 @@
+#===============================================================================
+#
+# AC Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2014-2015 by Qualcomm Technologies, Inc.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/securemsm/accesscontrol/build/SConscript#4 $
+#  $DateTime: 2021/04/03 15:47:50 $
+#  $Author: pwbldsvc $
+#  $Change: 29910067 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 04/03/15   rs      Moved SMEM partition protections to Hypervisor
+# 02/09/12   PS      Initial release
+#===============================================================================
+import os
+Import('env')
+
+#-------------------------------------------------------------------------------
+# Load sub scripts
+#-------------------------------------------------------------------------------
+env.LoadSoftwareUnits()
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+env = env.Clone()
+
+if env['CHIPSET'] in ['sdm845']:
+  env.Replace(MSM_ID = '845')
+elif env['CHIPSET'] in ['sdx24']:
+  env.Replace(MSM_ID = '24')
+elif env['CHIPSET'] in ['sdm855']:
+  env.Replace(MSM_ID = '855')
+elif env['CHIPSET'] in ['sdm670']:
+  env.Replace(MSM_ID = '670')
+elif env['CHIPSET'] in ['sm6150']:
+  env.Replace(MSM_ID = '6150')
+elif env['CHIPSET'] in ['nicobar']:
+  env.Replace(MSM_ID = 'nicobar')
+elif env['CHIPSET'] in ['kamorta']:
+  env.Replace(MSM_ID = 'kamorta')  
+elif env['CHIPSET'] in ['sm7150']:
+  env.Replace(MSM_ID = '7150')
+
+ALL_AC_FILES = env.FindFiles(['*.c'], '${COREBSP_ROOT}/securemsm/accesscontrol/src')
+ALL_AC_FILES += env.FindFiles(['*.c'], '${COREBSP_ROOT}/securemsm/accesscontrol/cfg')
+
+if env['CHIPSET'] in ['sdx24','sdx55', 'sdm855', 'sdm1000','sm6150', 'sm7150','nicobar','kamorta','divar']:
+  ALL_AC_FILES += env.FindFiles(['*.h', '*.xml'], '${COREBSP_ROOT}/securemsm/accesscontrol/cfg')
+  ALL_AC_HEADERS_KEEP = env.FindFiles(['*.h'], '${COREBSP_ROOT}/securemsm/accesscontrol/cfg/${MSM_ID}')
+
+  PACK_AC_FILES = list(set(ALL_AC_FILES) - set(ALL_AC_HEADERS_KEEP))
+ 
+  env.CleanPack(['CORE_MODEM'], PACK_AC_FILES)
+  Return()
+
+if env['MSM_ID'] in ['845', '24', '670','855', '1000','kamorta']:
+  env.Append(CCFLAGS = " -DFEATURE_NO_XPU ")
+  env.Append(CPPDEFINES = "FEATURE_NO_XPU")
+  env.Append(AFLAGS = " -DFEATURE_NO_XPU ")
+
+# Additional defines
+env.Append(CPPDEFINES = ["FEATURE_LIBRARY_ONLY"])   
+
+SRCPATH = "../../accesscontrol"
+CBSP_APIS = []
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0) 
+
+if env['MSM_ID'] in ['845', '24', '670', '855','6150','7150','nicobar','kamorta','divar']:  
+    env.Replace(XPU_VERSION = 'v3')
+else:
+    env.Replace(XPU_VERSION = 'v2')
+
+IMAGES_MBA = ['MBA_CORE_SW', 'MODEM_IMAGE', 'CORE_MODEM', 'CORE_QDSP6_SW']
+
+if env.has_key('MBA_CORE_SW') or env.has_key('MODEM_IMAGE') or env.has_key('CORE_MODEM') or env.has_key('CORE_QDSP6_SW'):
+    env.Replace(AC_IMG = 'mba')
+else:
+    Return();
+
+if 'tzbsp_with_test_svc' in env:
+  if env['tzbsp_with_test_svc'] == 1:
+      print "With Test is turned on"
+      env.Append(CCFLAGS = " -DTZBSP_WITH_TEST_SVC ")
+
+if os.path.exists(env.subst("../../accesscontrol/src/tz/${TARGET_FAMILY}")):
+   env.Replace(AC_FAMILY_ID = '${TARGET_FAMILY}')
+else:   
+   env.Replace(AC_FAMILY_ID = 'stubs')
+   env.PrintWarning("No AC for the target yet... using stubs.")
+
+
+#-------------------------------------------------------------------------------
+# Publish Private APIs
+#-------------------------------------------------------------------------------
+env.PublishPrivateApi('AC', [
+   '${INC_ROOT}/core/securemsm/accesscontrol/src/components/xpu/${XPU_VERSION}',
+   '${INC_ROOT}/core/securemsm/accesscontrol/src/components',
+   '${INC_ROOT}/core/securemsm/accesscontrol/src',
+   '${INC_ROOT}/core/securemsm/accesscontrol/src/mba',
+   '${INC_ROOT}/core/securemsm/accesscontrol/api',
+   '${INC_ROOT}/core/securemsm/accesscontrol/cfg/${AC_MSM_ID}',
+   '${INC_ROOT}/core/securemsm/accesscontrol/cfg/${AC_MSM_ID}/${AC_IMG}',
+   '${INC_ROOT}/core/securemsm/accesscontrol/src/components/vmidmt'
+])
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_APIS += [
+    'BUSES',
+    'HAL',
+    'DAL',
+    'MPROC',
+    'SYSTEMDRIVERS',
+    'SERVICES',
+    'SECUREMSM',
+    'MINK',
+    'KERNEL',
+    'TZCHIPSET',
+    'DEBUGTOOLS',
+    'AC',
+]
+
+env.RequirePublicApi(CBSP_APIS)
+env.RequireRestrictedApi(CBSP_APIS)
+
+#-------------------------------------------------------------------------------
+# MBA Sources, libraries
+#-------------------------------------------------------------------------------
+AC_SOURCES_RAW_MBA = env.GlobFiles('../../accesscontrol/src/mba/AccessControlMba.c', posix=True)
+AC_SOURCES_RAW_MBA += env.GlobFiles('../../accesscontrol/src/mba/${AC_MSM_ID}/AccessControlMbaTarget.c', posix=True)
+AC_SOURCES_RAW_MBA += env.GlobFiles('../../accesscontrol/src/mba/${AC_FAMILY_ID}/AccessControlMbaFamily.c', posix=True)
+AC_SOURCES_RAW_MBA += env.GlobFiles('../../accesscontrol/src/components/xpu/${XPU_VERSION}/*.c', posix=True)
+#AC_SOURCES_RAW_MBA += env.GlobFiles('../../accesscontrol/src/*.c', posix=True)
+#AC_SOURCES_RAW_MBA += env.GlobFiles('../../accesscontrol/src/components/vmidmt/*.c', posix=True)
+AC_SOURCES_RAW_MBA += env.GlobFiles('../../accesscontrol/src/mba/${AC_MSM_ID}/*.c', posix=True)
+AC_SOURCES_RAW_MBA += env.GlobFiles('../../accesscontrol/cfg/${AC_MSM_ID}/mba/*.c', posix=True)
+AC_SOURCES_RAW_MBA += env.GlobFiles('../../accesscontrol/cfg/${AC_MSM_ID}/*.c', posix=True)
+AC_SOURCES_RAW_MBA = [path.replace(SRCPATH, '${BUILDPATH}') for path in AC_SOURCES_RAW_MBA]
+
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+env.AddBinaryLibrary(IMAGES_MBA, '${BUILDPATH}/AC', AC_SOURCES_RAW_MBA)
+  
+PACK_AC_FILES = list(set(ALL_AC_FILES) - set(AC_SOURCES_RAW_MBA))
+env.CleanPack(['CORE_MODEM'], PACK_AC_FILES)

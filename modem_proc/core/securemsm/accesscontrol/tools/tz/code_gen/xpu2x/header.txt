@@ -1,0 +1,13 @@
+/*===========================================================================
+   Copyright (c) 2012-2013 by QUALCOMM, Incorporated.  All Rights Reserved.
+===========================================================================*/
+
+/* This pragma allows anonymous unions that are used by XPU HAL API */
+#pragma anon_unions
+
+#include <comdef.h>
+#include <HALxpu2.h>
+#include "AccessControlTz.h"
+#include "ACVmidmt.h"
+#include "tzbsp_memory_map.h"
+

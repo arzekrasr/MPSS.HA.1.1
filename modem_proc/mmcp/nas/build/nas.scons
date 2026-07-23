@@ -1,0 +1,63 @@
+#===============================================================================
+#
+# NAS Subsystem build script
+#
+# Copyright (c) 2010 by Qualcomm Technologies INCORPORATED.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/mmcp.mpss/7.9.0/nas/build/nas.scons#1 $
+#  $DateTime: 2021/06/15 22:40:27 $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 09/15/10   pm      Initial revision
+#
+#===============================================================================
+Import('env')
+
+if env['PLATFORM'] in ['windows', 'win32']:
+  env.PrintInfo("OS is Windows ")
+elif env['PLATFORM'] in ['linux', 'linux2']:
+  env.PrintInfo("OS is linux")
+
+env.PublishProtectedApi('NAS', [
+        '${MMCP_ROOT}/nas/cnm/inc',
+        '${MMCP_ROOT}/nas/mm/inc',
+        '${MMCP_ROOT}/nas/mm/src',
+        '${MMCP_ROOT}/nas/mn/inc',
+        '${MMCP_ROOT}/nas/rabm/inc',
+        '${MMCP_ROOT}/nas/reg/inc',
+        '${MMCP_ROOT}/nas/reg/src',
+        '${MMCP_ROOT}/nas/services/inc',
+        '${MMCP_ROOT}/nas/sm/inc',
+         ])
+
+
+if 'MOB_NAS' in env:
+  env.PublishPrivateApi('NAS_TEST', ["${INC_ROOT}/mob/qtf/inc"])
+  env.PublishPrivateApi('NAS_TEST', ["${INC_ROOT}/mmcp/nas/test/common/inc"])
+  env.RequirePrivateApi(['NAS_TEST'])
+  env.RequirePublicApi('QTF', area='MOB')
+
+  if env['PLATFORM'] in ['linux', 'linux2']:
+    if 'ENABLE_AFL' in env:
+      env.Replace(CC = "afl-clang-fast") 
+      env.Replace(CXX = "afl-clang-fast++")
+      env.Prepend(CC_DFLAGS = '-DFEATURE_NAS_AFL ')
+      env.PrintInfo("FEATURE_NAS_AFL enabled in NAS")
+    else: 
+      env.Replace(CC = "/local/mnt/workspace/AFL/afl-2.42b/afl-clang")
+      env.Replace(CXX = "/local/mnt/workspace/AFL/afl-2.42b/afl-clang++")  
+      env.PrintInfo("FEATURE_NAS_AFL disabled in NAS")
+
+env.RequireProtectedApi(['NAS'])
+
+env.LoadSoftwareUnits()

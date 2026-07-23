@@ -1,0 +1,71 @@
+#===============================================================================
+#
+# GENERAL DESCRIPTION
+#    Build script for HAL QDSS-TMC Library.
+#
+# Copyright (c) 2011-2012,2015 Qualcomm Technologies, Inc.
+# All rights reserved.
+# Confidential and Proprietary - Qualcomm Technologies, Inc
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/debugtrace/hwevent/dal/build/hweventdal.scons#1 $
+#
+
+Import('env')
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+
+SRCPATH = "../src"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+env.RequirePublicApi([
+   'HAL',
+   'DAL',
+   'DEBUGTRACE',
+   'SERVICES',
+   'SYSTEMDRIVERS',
+   'POWER',
+   'KERNEL',
+   ])
+env.RequireRestrictedApi(['DEBUGTRACE'])
+env.RequireProtectedApi(['DEBUGTRACE'])
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+
+HWEVENT_DAL_SRC = [
+   '${BUILDPATH}/DalHWEvent.c',
+   '${BUILDPATH}/hwevent_cntrl.c'
+   ]
+
+if env.IsTargetEnable(['WCN_IMAGE']):
+   env.Append(CCFLAGS = " -DEVENT_SUBSYSTEM=PRONTO")
+elif env.IsTargetEnable(['CORE_MODEM','MODEM_IMAGE','CBSP_MODEM_IMAGE','MCFG_SW']):
+   env.Append(CCFLAGS = " -DEVENT_SUBSYSTEM=MODEM")
+elif env.IsTargetEnable(['CORE_QDSP6_AUDIO_SW','CORE_QDSP6_AUDIO_PD']):
+   env.Append(CCFLAGS = " -DEVENT_SUBSYSTEM=AUDIO")
+elif env.IsTargetEnable(['ADSP_PROC']):
+   env.Append(CCFLAGS = " -DEVENT_SUBSYSTEM=ADSP")
+
+
+#Add HWEvent image
+env.AddLibrary(['APPS_PROC','MCFG_SW','CBSP_QDSP6_SW_IMAGE','MODEM_IMAGE',
+   'CORE_QDSP6_SW','CORE_QDSP6_AUDIO_SW','CORE_MODEM','CORE_QDSP6_AUDIO_PD','CORE_QDSP6_WLAN_PD','CORE_WLAN_MPSS_USER'],
+   '${BUILDPATH}/hwevent_dal',HWEVENT_DAL_SRC)
+
+
+if 'USES_RCINIT' in env:
+   RCINIT_IMG = ['CORE_MODEM','CORE_QDSP6_SW','MCFG_SW','CBSP_QDSP6_SW_IMAGE',
+                 'CORE_QDSP6_AUDIO_SW','CORE_QDSP6_WLAN_PD','CORE_WLAN_MPSS_USER']
+   env.AddRCInitFunc(           # Code Fragment in TMC: NO
+   RCINIT_IMG,
+   {
+      'sequence_group'             : 'RCINIT_GROUP_2',            # required
+      'init_name'                  : 'hwevent_init',              # required
+      'init_function'              : 'hwevent_diag_init',         # required
+      'dependencies'               : ['dalsys','diag']
+   })

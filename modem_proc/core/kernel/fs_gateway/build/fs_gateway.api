@@ -1,0 +1,52 @@
+#===============================================================================
+#
+# Core APIs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2014-2015 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/kernel/fs_gateway/build/fs_gateway.api#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#                      EDIT HISTORY FOR FILE
+#                      
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#  
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+#
+#===============================================================================
+Import('env')
+
+#-------------------------------------------------------------------------------
+# Publish Restricted APIs
+# these are accessible only within CoreBSP
+#-------------------------------------------------------------------------------
+env.PublishRestrictedApi('FSGATEWAY', [
+	"${INC_ROOT}/core/kernel/fs_gateway/rfs_gateway/inc",
+])
+
+env.PublishRestrictedApi('FSGATEWAY_UTILS', [
+	"${INC_ROOT}/core/kernel/fs_gateway/utils/inc",
+])
+
+env.PublishRestrictedApi('FSGATEWAY_SECURITY', [
+	"${INC_ROOT}/core/kernel/fs_gateway/security/inc",
+])
+#-------------------------------------------------------------------------------
+# Publish Restricted APIs
+# these are accessible only within CoreBSP
+#-------------------------------------------------------------------------------
+env.PublishPrivateApi('LIBDL_SECURITY', [
+	"${INC_ROOT}/core/kernel/fs_gateway/security/inc",
+])
+
+env.LoadAPIUnits()

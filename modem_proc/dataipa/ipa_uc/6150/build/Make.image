@@ -1,0 +1,40 @@
+#-*-makefile-*-
+# Create an image
+# Inputs:
+#   IMAGE:       Image name (no suffix)
+#   IMAGE_SRCS:  List of source files
+#   IMAGE_LIBS:  List of user library files to link with
+
+#YAMLParser := /prj/llvm-arm/hexbuild_home/nightly/install/qc-mainline/cross/latest/tools/bin/YAMLMapParser.py
+YAMLParser := /local/mnt/workspace/tools/YAMLMapParser.py 
+
+IMAGE_ELF = $(IMG_DIR)/$(IMAGE).elf
+IMAGE_OBJS = $(addprefix $(BUILD_DIR)/,$(addsuffix .o,$(basename $(notdir $(IMAGE_SRCS)))))
+IMAGE_LINKER_CFG = $(LINK_TARGET).link
+
+VPATH += $(dir $(IMAGE_SRCS))
+VPATH += $(BUILD_DIR)
+VPATH += $(IMG_DIR)
+
+IMAGE_FILES += $(IMAGE_ELF)
+IMAGE_FILES += $(IMG_DIR)/$(IMAGE).dis
+IMAGE_FILES += $(IMG_DIR)/$(IMAGE).cdis
+
+IMAGE_LIBS += $(IU_TOOLS_PATH)/Tools/target/iu/lib/$(IU_ARCH)/libiu.a
+
+
+# Target to generate image ELF and post-processed files
+.PHONY: image
+image: $(IMAGE_FILES)
+
+$(IMAGE_ELF): $(IMAGE_OBJS) $(IMAGE_LIBS) $(IMAGE_LINKER_CFG)
+	@$(ECHO) ----: $(notdir $@)
+#	$(LD) -L $(IU_BUILD_PATH) -T $(IMAGE_LINKER_CFG) -Map=$(IMG_DIR)/$(IMAGE).map $(LDFLAGS_ALL) -o $@ $(IMAGE_OBJS) $(IMAGE_LIBS)
+	$(LD) -L $(IU_BUILD_PATH) -T $(IMAGE_LINKER_CFG) -MapStyle=yaml -Map=$(IMG_DIR)/$(IMAGE).yaml $(LDFLAGS_ALL) -o $@ $(IMAGE_OBJS) $(IMAGE_LIBS)
+	$(YAMLParser) --info=architecture,unused,unusedsymbols,sizes,summarysizes,totals --list=$(IMG_DIR)/$(IMAGE).lst $(IMG_DIR)/$(IMAGE).yaml # common,merge,map
+
+# Standard rules and dependency generation
+DEPEND_FILES = $(IMAGE_OBJS:.o=.d)
+
+include $(IU_BUILD_PATH)/Make.rules
+

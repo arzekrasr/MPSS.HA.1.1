@@ -1,0 +1,176 @@
+#===============================================================================
+#
+#                             Edit History
+#
+# $Header: //components/rel/core.mpss/10.0/settings/systemdrivers/icb/build/icb.scons#7 $
+# when         who     what, where, why
+# ----------   ---     ---------------------------------------------------------
+# 2017/04/26   vph     Add SDX24
+# 2016/10/10   jg      Initial Creation
+#
+#===============================================================================
+#            Copyright (c) 2016-2017 QUALCOMM Technologies,Incorporated.
+#                              All Rights Reserved.
+#                            QUALCOMM Proprietary/GTDR
+#===============================================================================
+Import('env')
+env = env.Clone()
+
+if env['CHIPSET'] in ['divar']:
+   env['CHIPSET'] = 'kamorta'
+
+import glob, os
+
+# The LLVM compiler added in several dozen -Wunused-function warnings with entries
+# in device configuration.  We will suppress these warnings for the devcfg_img
+# SCons image only.
+env.Append(CFLAGS = ' -Wno-unused-function')
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = '../config'
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_APIS = [
+  'DAL',
+  'POWER',
+  'SERVICES',
+  'SYSTEMDRIVERS',
+  'ICB_DEVCFG_INTERFACE',
+  'KERNEL'
+]
+
+env.RequireRestrictedApi(['ICB_DEVCFG_INTERFACE','POWER'])
+env.RequirePublicApi(CBSP_APIS)
+
+
+icb_src = []
+if env.GetUsesFlag('USES_MBA') is True:
+  # Look for data and xml file for the current CHIPSET   
+  icb_cfg_src = os.path.exists(os.path.join(env['BUILD_ROOT'],'core/settings/systemdrivers/icb/config',env['CHIPSET'],'icbcfg_query_data.c'))
+  icb_config_xml = os.path.exists(os.path.join(env['BUILD_ROOT'],'core/settings/systemdrivers/icb/config/icbcfg_mba.xml'))
+  
+  # If we have both, add to device configuration library   
+  if icb_cfg_src and icb_config_xml:      
+    DEVCFG_MBA_IMG = ['DEVCFG_MBA_CORE_SW']      
+    env.AddDevCfgInfo(DEVCFG_MBA_IMG,{
+                      'soc_xml' : ['${BUILD_ROOT}/core/settings/systemdrivers/icb/config/icbcfg_mba.xml',
+                                   '${BUILDPATH}/${CHIPSET}/icbcfg_query_data.c']
+                      }      
+                      )
+
+#-------------------------------------------------------------------------------
+# Device Configuration Sources
+#-------------------------------------------------------------------------------
+
+if 'USES_DEVCFG' in env:
+  env.AddDevCfgInfo(['DAL_DEVCFG_IMG'],{
+      '24_xml' : ['${BUILD_ROOT}/core/settings/systemdrivers/icb/config/icbcfg.xml',      
+                   '${BUILDPATH}/sdx24/ul_data.c',
+                   '${BUILD_ROOT}/core/settings/systemdrivers/icb/config/icbcfg_mba.xml',      
+                   '${BUILDPATH}/sdx24/icbcfg_query_data.c',
+                   '${BUILD_ROOT}/core/settings/systemdrivers/icb/config/ABT_modem.xml',
+                   '${BUILDPATH}/sdx24/ABT_data.c',
+                  ],
+      '845_xml' : ['${BUILD_ROOT}/core/settings/systemdrivers/icb/config/icbcfg.xml',      
+                   '${BUILDPATH}/sdm845/ul_data.c',
+                   '${BUILD_ROOT}/core/settings/systemdrivers/icb/config/icbcfg_mba.xml',      
+                   '${BUILDPATH}/sdm845/icbcfg_query_data.c',
+                   '${BUILD_ROOT}/core/settings/systemdrivers/icb/config/ABT_modem.xml',
+                   '${BUILDPATH}/sdm845/ABT_data.c',
+                  ],
+      '6150_xml' : ['${BUILD_ROOT}/core/settings/systemdrivers/icb/config/icbcfg.xml',      
+                   '${BUILDPATH}/sm6150/ul_data.c',
+                   '${BUILD_ROOT}/core/settings/systemdrivers/icb/config/icbcfg_mba.xml',      
+                   '${BUILDPATH}/sm6150/icbcfg_query_data.c',
+                   '${BUILD_ROOT}/core/settings/systemdrivers/icb/config/ABT_modem.xml',
+                   '${BUILDPATH}/sm6150/ABT_data.c',
+                  ],
+      'nicobar_xml' : ['${BUILD_ROOT}/core/settings/systemdrivers/icb/config/icbcfg.xml',      
+                   '${BUILDPATH}/nicobar/ul_data.c',
+                   '${BUILD_ROOT}/core/settings/systemdrivers/icb/config/ABT_modem.xml',
+                   '${BUILDPATH}/nicobar/ABT_data.c',
+				  ],
+      'kamorta_xml' : ['${BUILD_ROOT}/core/settings/systemdrivers/icb/config/icbcfg.xml',      
+                   '${BUILDPATH}/kamorta/ul_data.c',
+                   '${BUILD_ROOT}/core/settings/systemdrivers/icb/config/ABT_modem.xml',
+                   '${BUILDPATH}/kamorta/ABT_data.c',				   
+                  ],
+      'divar_xml' : ['${BUILD_ROOT}/core/settings/systemdrivers/icb/config/icbcfg.xml',      
+                   '${BUILDPATH}/kamorta/ul_data.c',
+                   '${BUILD_ROOT}/core/settings/systemdrivers/icb/config/ABT_modem.xml',
+                   '${BUILDPATH}/kamorta/ABT_data.c',				   
+                  ],
+      'agatti_xml' : ['${BUILD_ROOT}/core/settings/systemdrivers/icb/config/icbcfg.xml',      
+                   '${BUILDPATH}/agatti/ul_data.c',
+                   '${BUILD_ROOT}/core/settings/systemdrivers/icb/config/ABT_modem.xml',
+                   '${BUILDPATH}/agatti/ABT_data.c',				   
+                  ],
+      '7150_xml' : ['${BUILD_ROOT}/core/settings/systemdrivers/icb/config/icbcfg.xml',      
+                   '${BUILDPATH}/sm7150/ul_data.c',
+                   '${BUILD_ROOT}/core/settings/systemdrivers/icb/config/icbcfg_mba.xml',      
+                   '${BUILDPATH}/sm7150/icbcfg_query_data.c',
+                   '${BUILD_ROOT}/core/settings/systemdrivers/icb/config/ABT_modem.xml',
+                   '${BUILDPATH}/sm7150/ABT_data.c',
+                  ],
+      '670_xml' : ['${BUILD_ROOT}/core/settings/systemdrivers/icb/config/icbcfg.xml',      
+                   '${BUILDPATH}/sdm670/ul_data.c',
+                   '${BUILD_ROOT}/core/settings/systemdrivers/icb/config/icbcfg_mba.xml',      
+                   '${BUILDPATH}/sdm670/icbcfg_query_data.c',
+                   '${BUILD_ROOT}/core/settings/systemdrivers/icb/config/ABT_modem.xml',
+                   '${BUILDPATH}/sdm670/ABT_data.c',
+                  ],})
+
+if 'USES_WLAN_PD' in env:
+  env.AddDevCfgInfo(['DAL_DEVCFG_WLAN_PD_IMG'],{
+      '845_xml' : ['${BUILD_ROOT}/core/settings/systemdrivers/icb/config/ABT_wcss.xml',
+                    '${BUILDPATH}/sdm845/wcss/ABT_data.c',
+                    '${BUILDPATH}/sdm845/wcss/NOC_error_data.c',
+                  ],
+      '6150_xml' : ['${BUILD_ROOT}/core/settings/systemdrivers/icb/config/ABT_wcss.xml',
+                    '${BUILDPATH}/sm6150/wcss/ABT_data.c',
+                    '${BUILDPATH}/sm6150/wcss/NOC_error_data.c',
+                  ],
+      'nicobar_xml' : ['${BUILD_ROOT}/core/settings/systemdrivers/icb/config/ABT_wcss.xml',
+                    '${BUILDPATH}/nicobar/wcss/ABT_data.c',
+                    '${BUILDPATH}/nicobar/wcss/NOC_error_data.c',
+				  ],
+      'soc_xml' : ['${BUILD_ROOT}/core/settings/systemdrivers/icb/config/ABT_wcss.xml',
+                    '${BUILDPATH}/kamorta/wcss/ABT_data.c',
+                    '${BUILDPATH}/kamorta/wcss/NOC_error_data.c',					
+                  ],
+      'divar_xml' : ['${BUILD_ROOT}/core/settings/systemdrivers/icb/config/ABT_wcss.xml',
+                    '${BUILDPATH}/divar/wcss/ABT_data.c',
+                    '${BUILDPATH}/divar/wcss/NOC_error_data.c',					
+                  ],
+      '7150_xml' : ['${BUILD_ROOT}/core/settings/systemdrivers/icb/config/ABT_wcss.xml',
+                    '${BUILDPATH}/sm7150/wcss/ABT_data.c',
+                    '${BUILDPATH}/sm7150/wcss/NOC_error_data.c',
+                  ],
+      '670_xml' : ['${BUILD_ROOT}/core/settings/systemdrivers/icb/config/ABT_wcss.xml',
+                    '${BUILDPATH}/sdm670/wcss/ABT_data.c',
+                    '${BUILDPATH}/sdm670/wcss/NOC_error_data.c',
+                  ],})
+
+#-------------------------------------------------------------------------------
+# Clean pack configuration
+#-------------------------------------------------------------------------------
+if 'USES_DEVCFG' in env:
+  source_path = os.path.abspath(SRCPATH)
+  image_path = os.path.join(source_path, env['CHIPSET'])
+
+  used_files = env.FindFiles(['*'], image_path)
+  used_files.extend(env.FindFiles(['*.xml'], '../config/'))
+  all_files = env.FindFiles(['*'], '../config/')
+  if env['CHIPSET'] in ['kamorta']:
+    agatti_image_path = os.path.join(source_path, 'agatti')
+    agatti_used_files = env.FindFiles(['*'], agatti_image_path)
+    packed_files = list(set(all_files) - set(used_files) - set(agatti_used_files))
+  else:
+    packed_files = list(set(all_files) - set(used_files))
+  env.CleanPack(['CORE_MODEM'], packed_files)
+

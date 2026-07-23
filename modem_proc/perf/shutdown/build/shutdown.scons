@@ -1,0 +1,85 @@
+#===============================================================================
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2015, 2016 Qualcomm Technologies Incorporated.
+#-------------------------------------------------------------------------------
+#  $Header: //components/rel/perf.mpss/4.4.2/shutdown/build/shutdown.scons#1 $
+#  $DateTime: 2022/10/12 18:54:20 $
+#  $Author: pwbldsvc $
+#  $Change: 40258507 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 10/26/15   rr      Include perf_err_cb header for perf error callbacks
+# 06/30/15   ao      Initial revision
+#===============================================================================
+
+Import('env')
+env = env.Clone()
+    
+#-------------------------------------------------------------------------------
+# Internal definition
+#-------------------------------------------------------------------------------
+SRCPATH = '${BUILD_ROOT}/perf/shutdown/src'
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+env.PublishPrivateApi( 'SHUTDOWN', [ '${INC_ROOT}/perf/shutdown/inc' ] )
+
+#-------------------------------------------------------------------------------
+# External dependencies
+#-------------------------------------------------------------------------------
+env.RequirePublicApi([ 'KERNEL' , 'SERVICES' , 'DEBUGTOOLS', 'DAL', 'POWER' ,'MEMORY' ], area='CORE')
+env.RequirePublicApi(['PERF'], area='PERF')
+
+#-------------------------------------------------------------------------------
+# Sources
+#-------------------------------------------------------------------------------
+BASE_SOURCES = [
+    '${BUILDPATH}/crash_hook.c',
+    '${BUILDPATH}/shutdown.c',
+    '${BUILDPATH}/memory_stats.c',    
+]
+
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+
+env.AddLibrary(
+    ['CORE_QDSP6_SW'],
+    '${BUILDPATH}/shutdown', BASE_SOURCES )
+
+RCINIT_IMG = ['CORE_QDSP6_SW']
+if 'USES_RCINIT' in env:
+    env.AddRCInitFunc(
+    RCINIT_IMG,
+    {
+         'sequence_group'             : 'RCINIT_GROUP_0',      # required
+          'init_name'                 : 'perf_shutdown',       # required
+          'init_function'             : 'perf_shutdown_init',  # required
+          'dependencies'              : []
+    })
+
+if 'USES_RCINIT' in env:
+    env.AddRCInitFunc(
+        RCINIT_IMG,
+        {
+            'sequence_group'   : 'RCINIT_GROUP_1',
+            'init_name'        : 'perf_shutdown_crash_hook',
+            'init_function'    : 'perf_shutdown_crash_hook_rcinit',
+            'dependencies'     : [ 'integrity_check' ],
+        } )
+
+if 'USES_FEATURE_HEAP_ALLOC_PROFILE' in env:
+    if 'USES_RCINIT' in env:
+        env.AddRCInitFunc(
+        RCINIT_IMG,
+        {
+            'sequence_group'             : 'RCINIT_GROUP_0',      # required
+            'init_name'                 : 'perf_memory_stats_rcinit',       # required
+            'init_function'             : 'perf_memory_stats_rcinit',  # required
+            'dependencies'              : []
+        })

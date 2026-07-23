@@ -1,0 +1,111 @@
+#===============================================================================
+#
+# DAL Timetick Lib
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2010-2016 QUALCOMM Technolgies Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/systemdrivers/timetick/build/timetick.scons#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#
+#===============================================================================
+
+Import('env')
+env = env.Clone()
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+
+SRCPATH = "${BUILD_ROOT}/core/systemdrivers/timetick/src"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0) 
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+
+CBSP_API = [
+   'DAL',
+   'HAL',
+   'SERVICES',
+   'SYSTEMDRIVERS',
+   
+   # needs to be last also contains wrong comdef.h      
+   'KERNEL',   
+]
+
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_API)
+
+env.PublishPrivateApi("SYSTEMDRIVERS_TIMETICK", [
+   "${BUILD_ROOT}/core/systemdrivers/timetick/src"
+])
+
+if env.has_key('HWIO_IMAGE'):
+
+  env.AddHWIOFile('HWIO', [
+    {
+      'filename': '${BUILDPATH}/TimetickHWIO.h',
+
+      # Filter to include only the QTMR symbol.
+      'filter-include': ['QTMR'],
+    }
+  ]
+)
+
+#-------------------------------------------------------------------------------
+# Source Code
+#-------------------------------------------------------------------------------
+
+DAL_TIMETICK_COMMON_SOURCES =  [
+   '${BUILDPATH}/DalTimetickInfo.c',
+   '${BUILDPATH}/DalTimetickFwk.c',
+]
+DAL_TIMETICK_ROOT_SOURCES =  [
+   '${BUILDPATH}/DalTimetick.c',
+   '${BUILDPATH}/timetickLegacy.c',
+]
+UTIMETICK_SOURCES =  [
+   '${BUILDPATH}/uTimetick.c',
+]
+	  
+uTimetick_objs = env.Object(UTIMETICK_SOURCES)
+
+uTimetick_lib = env.Library('${BUILDPATH}/uTimetick', uTimetick_objs)
+
+#-------------------------------------------------------------------------------
+# Add libraries to image
+#-------------------------------------------------------------------------------
+
+if 'USES_ISLAND' in env:
+   env.AddIslandLibrary(['CORE_MODEM'], uTimetick_lib)
+   env.AddSymbolToIslandWhitelist(['CORE_MODEM'], uTimetick_lib, ['DALSYS_GetPropertyValue', 'DALSYS_GetDALPropertyHandleStr', 'DAL_DeviceAttach'])
+env.AddLibsToImage(['CORE_MODEM'], uTimetick_lib)
+env.AddLibrary(
+   ['CORE_MODEM'],
+   '${BUILDPATH}/DALTimetick_modem',
+   [DAL_TIMETICK_COMMON_SOURCES,DAL_TIMETICK_ROOT_SOURCES])
+
+#-------------------------------------------------------------------------------
+#  RC INIT
+#-------------------------------------------------------------------------------
+
+if 'USES_RCINIT' in env:
+  RCINIT_IMG = ['CORE_MODEM']
+  env.AddRCInitFunc(       # Code Fragment in TMC: NO
+  RCINIT_IMG,              # define TMC_RCINIT_INIT_UTIMETICK_INIT
+  {
+    'sequence_group'             : 'RCINIT_GROUP_0',       # required
+    'init_name'                  : 'uTimetick',              # required
+    'init_function'              : 'uTimetick_Init',         # required
+    'dependencies'               : ['dalsys']
+  })

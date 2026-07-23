@@ -1,0 +1,178 @@
+#===============================================================================
+#
+# TLMM LIBRARY
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2011-2018 QUALCOMM Technologies Incorporated.
+#  All Rights Reserved.
+#  QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/systemdrivers/tlmm/build/tlmm.scons#1 $
+#  $DateTime: 2019/04/24 00:03:26 $
+#  $Author: pwbldsvc $
+#  $Change: 18983508 $
+#
+#===============================================================================
+
+import os
+
+Import('env')
+env = env.Clone()
+
+#------------------------------------------------------------------------------
+# Add API folders
+#------------------------------------------------------------------------------
+
+env.PublishPrivateApi("SYSTEMDRIVERS_TLMM", [
+   "${INC_ROOT}/core/systemdrivers/tlmm/inc",
+   "${INC_ROOT}/core/systemdrivers/tlmm/hal/inc",
+])
+
+SRCPATH = "../"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0) 
+
+#-------------------------------------------------------------------------------
+# Check if chipset is supported yet and use stub directory if not.
+#-------------------------------------------------------------------------------
+
+if not os.path.isfile(env['BUILD_ROOT'] + '/core/systemdrivers/tlmm/hw/' + env['CHIPSET'] + '/TLMMBSP.c') :
+  env['CHIPSET']='stub'
+   
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+
+env.Append(CPPPATH = [
+   "${INC_ROOT}/core/systemdrivers/tlmm/hal/src",
+   "${INC_ROOT}/core/systemdrivers/tlmm/hal/hw/v1",
+   "${INC_ROOT}/core/systemdrivers/tlmm/hw/${CHIPSET}",
+   "${INC_ROOT}/core/systemdrivers/tlmm/image",
+   "${INC_ROOT}/core/systemdrivers/tlmm/src",
+   "${INC_ROOT}/core/systemdrivers/tlmm/src/qdi",
+   "${INC_ROOT}/core/systemdrivers/tlmm/src/legacy"
+])
+
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_API = [
+   'SERVICES',
+   'SYSTEMDRIVERS',
+   'DAL',
+   'TLMM_DEVCFG_INTERFACE',
+
+   # needs to be last also contains wrong comdef.h
+   'KERNEL',
+]
+
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_API)
+
+
+#-------------------------------------------------------------------------------
+# Build Images
+#-------------------------------------------------------------------------------
+
+TLMM_IMAGES = ['CORE_MODEM']
+TLMM_BASE_IMAGES = ['CORE_MODEM']
+USER_IMAGE = ['CORE_USER_PD']
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+
+TLMM_BASE_SOURCES = [
+   '${BUILDPATH}/hal/hw/v1/HALgpioCore.c',
+   '${BUILDPATH}/hal/src/HALtlmmCore.c',
+   '${BUILDPATH}/image/qdsp6/GPIOSvcSync.c',
+   '${BUILDPATH}/hw/${CHIPSET}/TLMMBSP.c',
+   '${BUILDPATH}/src/GPIOCore.c',
+   '${BUILDPATH}/src/qdi/GPIOCoreRoot.c'
+]
+
+TLMM_COMMON_SOURCES =  [
+   '${BUILDPATH}/src/legacy/DALTLMMFwk.c',
+   '${BUILDPATH}/src/legacy/DALTLMMInfo.c',
+   '${BUILDPATH}/src/legacy/DALTLMM.c',
+   '${BUILDPATH}/image/qdsp6/GPIOSvcDevice.c',
+   '${BUILDPATH}/hal/hw/v1/HALgpioExt.c',
+   '${BUILDPATH}/hal/src/HALtlmmExt.c',
+   '${BUILDPATH}/src/GPIOExt.c',
+   '${BUILDPATH}/src/qdi/GPIOExtRoot.c'
+]
+
+
+TLMM_USER_BASE_SOURCES = [
+   '${BUILDPATH}/src/qdi/GPIOCoreUser.c'
+]
+
+
+TLMM_USER_EXT_SOURCES = [
+   '${BUILDPATH}/src/qdi/GPIOExtUser.c'
+]
+
+
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+
+env.AddLibrary(TLMM_IMAGES, '${BUILDPATH}/DALtlmm', TLMM_COMMON_SOURCES)
+TlmmBaseLib = env.AddLibrary(TLMM_BASE_IMAGES, '${BUILDPATH}/TlmmBase', TLMM_BASE_SOURCES)
+GpioCoreUser = env.AddLibrary(USER_IMAGE, '${BUILDPATH}/GpioCoreUser', TLMM_USER_BASE_SOURCES)
+env.AddLibrary(USER_IMAGE, '${BUILDPATH}/GpioCoreBase', TLMM_USER_EXT_SOURCES)
+
+#---------------------------------------------------------------------------
+# Invoke document generation SConscript
+#---------------------------------------------------------------------------
+
+if os.path.exists(env['BUILD_ROOT'] + '/core/api/systemdrivers/docsrc/tlmm/SConscript') :
+  env.SConscript(
+    '${BUILD_ROOT}/core/api/systemdrivers/docsrc/tlmm/SConscript',
+    exports='env')
+
+#-------------------------------------------------------------------------------
+# Register initialization function and dependencies.
+#-------------------------------------------------------------------------------
+
+if 'USES_RCINIT' in env:
+  RCINIT_IMG = TLMM_BASE_IMAGES
+
+  env.AddRCInitFunc(RCINIT_IMG, {
+    'sequence_group' : 'RCINIT_GROUP_0',
+    'init_name'      : 'tlmm_core_init',
+    'init_function'  : 'GPIO_CoreInit',
+    'dependencies'   : ['dalsys'],
+  })
+
+  env.AddRCInitFunc(RCINIT_IMG, {
+    'sequence_group' : 'RCINIT_GROUP_0',
+    'init_name'      : 'tlmm_ext_init',
+    'init_function'  : 'GPIO_ExtInit',
+    'dependencies'   : ['dalsys', 'tlmm_core_init'],
+  })
+  
+  
+#---------------------------------------------------------------------------
+# Pack out target specific files not needed
+#---------------------------------------------------------------------------
+
+# Remove target specific hardware files
+ALL_HW_FILES = env.FindFiles(
+  ['*'],
+  '../hw/')
+MY_HW_FILES = env.FindFiles(
+  ['*'],
+  '../hw/${CHIPSET}')
+COMMON_IMAGE_HW_FILES = env.FindFiles(
+  ['*'],
+  '../image/qdsp6')
+COMMON_HW_FILES = env.FindFiles(
+  ['*'],
+  '../hal/hw/v1')
+PACK_HW_FILES = list(set(ALL_HW_FILES) - set(MY_HW_FILES) - set(COMMON_IMAGE_HW_FILES) - set(COMMON_HW_FILES))
+env.CleanPack(TLMM_IMAGES, PACK_HW_FILES)

@@ -1,0 +1,66 @@
+#===============================================================================
+#
+# Modem wrapper script
+#
+# GENERAL DESCRIPTION
+#    build script to load modem data software units
+#
+# Copyright (c) 2010 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/data.mpss/3.5..2.1/interface/build/datamodem_interface.scons#2 $
+#  $DateTime: 2019/10/22 02:53:17 $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 08/31/10   ack     Initial revision
+#
+#===============================================================================
+Import('env')
+
+if 'USES_MOB' in env:
+  env.Append(MSVC_WARN = '/W3 /WX /wd4013 /wd4005 /wd4244')
+
+#Enable internal flags!
+env.Replace(USES_DATAMODEM_DSS_PING = True)
+env.Replace(USES_QMI_SERVICE_SPLIT = True)
+env.Replace(USES_DATAMODEM_NETIFACE = True)
+env.Replace(USES_DATAMODEM_NETIFACE_SOCK_REARCH = True)
+env.Replace(USES_DATAMODEM_QMI = True)
+env.Replace(USES_DATAMODEM_QMI_QOS = True)
+env.Replace(USES_DATAMODEM_RMIFACECTLS = True)
+env.Replace(USES_MODEM_DATAMODEM_IPV6 = True)
+#env.Replace(USES_DATAMODEM_RMIFACECTLS_SLIP = True)
+env.Replace(USES_DATAMODEM_TASKS = True)
+env.Replace(USES_DATAMODEM_UTILS = True)
+env.Replace(USES_DATAMODEM_DSNET = True)
+env.Replace(USES_DATAMODEM_DSSVC = True)
+env.Replace(USES_DATAMODEM_DSSOCK = True)
+env.Replace(USES_DATAMODEM_DSS = True)
+env.Replace(USES_DATAMODEM_UTILS_SOCK_REARCH = True)
+env.Replace(USES_DATAMODEM_IFACECTLS_NAT = True)
+env.Replace(USES_DATAMODEM_QMI_NAT = True)
+#env.Replace(USES_DATA_MUX = True)
+
+if 'USES_DATAMODEM_SGLTE_FUSION' in env:
+  env.Replace(USES_DATA_MUX = True)
+  env.Replace(USES_DATA_QMI_QMUX = True)
+
+if ('USES_GSM' in env) or ('USES_UMTS' in env):
+    env.Replace(USES_DATAMODEM_QMI_UMTS = True)
+
+if 'USES_LTE' in env:
+    env.Replace(USES_DATAMODEM_QMI_LTE = True)
+	
+if env['PRODUCT_LINE'] in ['MPSS.AT.4.3']:
+  env.Append(CPPDEFINES = ['FEATURE_DATA_QTRACE_BUFFER_2K'])
+	
+env.LoadSoftwareUnits()

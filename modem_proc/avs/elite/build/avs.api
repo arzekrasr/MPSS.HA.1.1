@@ -1,0 +1,18 @@
+#===============================================================================
+# AVS PUBLIC APIs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (C) 2009, 2013, 2020 QUALCOMM Technologies Incorporated.
+# All Rights Reserved.
+# Qualcomm Confidential and Proprietary
+#===============================================================================
+Import('env')
+
+if "USES_AUDIO_GPR" in env:
+	print("skipping for elite")
+	Return()
+else:
+	env.LoadAPIUnits()
+

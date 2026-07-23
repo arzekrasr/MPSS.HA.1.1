@@ -1,0 +1,102 @@
+#===============================================================================
+#
+# GENERAL DESCRIPTION
+#    Build script for DAL QDSS-STM Library.
+#
+# Copyright (c) 2009-2010,2015,2017,2021 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/core.mpss/10.0/settings/debugtrace/stm/build/stm.scons#4 $
+# EDIT HISTORY FOR MODULE
+# ---------------------------------------------------------------------------
+#
+# when         who         what, where, why
+# ----------   -------     -----------------
+# 06/30/17     rs          Added support for both sdm845 and sdm670 in this file.
+# ---------------------------------------------------------------------------
+
+Import('env')
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "../config"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_APIS = [
+   'DEBUGTRACE',
+   'SERVICES',
+   'HAL',
+   'DAL',
+   'SYSTEMDRIVERS',
+   'POWER',
+   'KERNEL'
+]
+
+env.RequirePublicApi(CBSP_APIS)
+env.RequireRestrictedApi(CBSP_APIS)
+env.RequireProtectedApi(['DEBUGTRACE'])
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+
+
+if 'USES_DEVCFG' in env:
+   DEVCFG_IMG = ['DAL_DEVCFG_IMG']
+   env.AddDevCfgInfo(DEVCFG_IMG,
+   {
+      '845_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/sdm845/dalstmtrace.xml'],
+      '670_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/sdm670/dalstmtrace.xml'],      
+      '6150_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/sm6150/dalstmtrace.xml'],      
+      'nicobar_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/nicobar/dalstmtrace.xml'],      
+      'kamorta_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/kamorta/dalstmtrace.xml'],
+      'agatti_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/agatti/dalstmtrace.xml'],
+      'divar_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/divar/dalstmtrace.xml'],
+      '7150_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/sm7150/dalstmtrace.xml'],      
+   })
+   env.AddDevCfgInfo(DEVCFG_IMG,
+   {
+      '845_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/sdm845/dalsstmcfg.xml'],
+      '670_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/sdm670/dalsstmcfg.xml'],      
+      '6150_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/sm6150/dalsstmcfg.xml'],      
+      'nicobar_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/nicobar/dalsstmcfg.xml'],  
+      'kamorta_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/kamorta/dalsstmcfg.xml'],
+      'agatti_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/agatti/dalsstmcfg.xml'],
+      'divar_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/divar/dalsstmcfg.xml'],
+      '7150_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/sm7150/dalsstmcfg.xml'],      
+   })
+
+   if 'USES_WLAN_PD' in env:
+      env.AddDevCfgInfo(['DAL_DEVCFG_WLAN_PD_IMG','DEVCFG_CORE_WLAN_MPSS_USER'],      
+      {
+         '845_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/sdm845/wlan/dalstmtrace.xml'],
+         '670_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/sdm670/wlan/dalstmtrace.xml'],	 
+         '6150_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/sm6150/wlan/dalstmtrace.xml'],	 
+         'nicobar_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/nicobar/wlan/dalstmtrace.xml'],	
+         'kamorta_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/kamorta/wlan/dalstmtrace.xml'],
+         'agatti_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/agatti/wlan/dalstmtrace.xml'],
+         'divar_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/divar/wlan/dalstmtrace.xml'],
+         '7150_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/sm7150/wlan/dalstmtrace.xml'],	 
+      })
+      env.AddDevCfgInfo(['DAL_DEVCFG_WLAN_PD_IMG','DEVCFG_CORE_WLAN_MPSS_USER'],      
+      {
+            '845_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/sdm845/wlan/dalsstmcfg.xml'],
+            '670_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/sdm670/wlan/dalsstmcfg.xml'],	    
+            '6150_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/sm6150/wlan/dalsstmcfg.xml'],	    
+            'nicobar_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/nicobar/wlan/dalsstmcfg.xml'],
+            'kamorta_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/kamorta/wlan/dalsstmcfg.xml'],
+            'agatti_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/agatti/wlan/dalsstmcfg.xml'],
+            'divar_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/divar/wlan/dalsstmcfg.xml'],
+            '7150_xml' : ['${BUILD_ROOT}/core/settings/debugtrace/stm/config/sm7150/wlan/dalsstmcfg.xml'],	    
+      })
+
+
+
+

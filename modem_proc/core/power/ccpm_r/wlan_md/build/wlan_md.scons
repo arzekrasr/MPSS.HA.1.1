@@ -1,0 +1,105 @@
+#===============================================================================
+#
+# WLAN MD build script
+#
+# GENERAL DESCRIPTION
+#    Builds the CCPM_R libraries for all target.
+#
+# Copyright (c) 2009-2011 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary and Confidential
+#
+Import('env')
+env = env.Clone()
+
+env.Append(CFLAGS = "-Werror ")
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "${BUILD_ROOT}/core/power/ccpm_r/wlan_md/src"
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Internal depends within CoreBSP
+#-------------------------------------------------------------------------------
+CBSP_API = [
+   'DAL',
+   'BUSES',
+   'DEBUGTOOLS',
+   'DEBUGTRACE',
+   'MPROC',
+   'POWER',
+   'SERVICES',
+   'SYSTEMDRIVERS',
+   'BOOT',
+   'MPROC',
+   'PMIC',
+   'STORAGE',
+   'SECUREMSM',
+   # needs to be last also contains wrong comdef.h
+   'KERNEL',
+   'PRODUCTS',
+]
+
+env.PublishPrivateApi('WLAN_MD_PRIV', [
+   '${BUILD_ROOT}/core/power/ccpm_r/wlan_md/inc',
+   '${BUILD_ROOT}/core/power/ccpm_r/wlan_md/src',
+   ]
+)
+
+WLAN_MD_PRIV_API = [
+    'WLAN_MD_PRIV',
+]
+
+env.RequirePublicApi(CBSP_API)
+env.RequireRestrictedApi(CBSP_API)
+env.RequirePublicApi(WLAN_MD_PRIV_API)
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+
+WLAN_MD_LIB_SOURCES = [
+        '${BUILDPATH}/wlan_md.c',
+        '${BUILDPATH}/wlan_md_cipher.c',
+        '${BUILDPATH}/wlan_md_qdi.c',
+]
+
+VERSION_IMG = [
+   'IMAGE_TREE_VERSION_AUTO_GENERATE',
+]
+
+if env.IsTargetEnable(VERSION_IMG):
+   env.Append(CFLAGS = "-DWLAN_MD_IMAGE_VER")
+
+#-------------------------------------------------------------------------------
+# Add Libraries to image
+#-------------------------------------------------------------------------------
+env.AddLibrary(
+       ['SINGLE_IMAGE', 'CBSP_SINGLE_IMAGE',
+        'MODEM_IMAGE',  'CBSP_MODEM_IMAGE',
+        'APPS_IMAGE',   'CBSP_APPS_IMAGE',
+        'QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE'],
+        '${BUILDPATH}/wlan_md',
+       [WLAN_MD_LIB_SOURCES])
+
+#-------------------------------------------------------------------------------
+# Setup RCINIT 
+#------------------------------------------------------------------------------- 
+if 'USES_RCINIT' in env:
+   RCINIT_IMG = ['SINGLE_IMAGE', 'CBSP_SINGLE_IMAGE', 'MODEM_IMAGE',  'CBSP_MODEM_IMAGE',
+                 'APPS_IMAGE',   'CBSP_APPS_IMAGE',   'QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE']
+   env.AddRCInitFunc(RCINIT_IMG,                 
+    {
+     'sequence_group'             : 'RCINIT_GROUP_4',                 # required
+     'init_name'                  : 'wlan_md',                        # required
+     'init_function'              : 'wlan_md_init',                   # required
+    })
+
+
+#-------------------------------------------------------------------------------
+# Load sub scripts
+#-------------------------------------------------------------------------------
+env.LoadSoftwareUnits()

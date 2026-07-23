@@ -1,0 +1,93 @@
+#===============================================================================
+#
+# VMEM Scons
+#
+# Copyright (c) 2019 Qualcomm Technologies Incorporated.
+# All Rights Reserved.
+# Qualcomm Confidential and Proprietary
+
+# Export of this technology or software is regulated by the U.S. Government.
+# Diversion contrary to U.S. law prohibited.
+
+# All ideas, data and information contained in or disclosed by
+# this document are confidential and proprietary information of
+# Qualcomm Technologies Incorporated and all rights therein are expressly reserved.
+# By accepting this material the recipient agrees that this material
+# and the information contained therein are held in confidence and in
+# trust and will not be used, copied, reproduced in whole or in part,
+# nor its contents revealed in any manner to others without the express
+# written permission of Qualcomm Technologies Incorporated.
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/mcs.mpss/5.2/vmem/build/vmem.scons#4 $
+#
+#===============================================================================
+from glob import glob
+from os.path import join, basename
+
+Import('env')
+
+# Not supported on MOB and GNSS only Builds
+if 'USES_MOB' in env or 'USES_GNSS_ONLY_NO_WWAN' in env:
+    Return()
+    
+#-------------------------------------------------------------------------------
+# Need to get access to MCS Protected headers
+#-------------------------------------------------------------------------------
+env.RequireProtectedApi(['MCS'])
+if 'USES_COPROC_IMAGE' in env:
+  #FW APIs are needed for COPROC image
+  env.RequireRestrictedApi(['FW'])
+
+#-------------------------------------------------------------------------------
+# Setup source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = "../src"
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+#-------------------------------------------------------------------------------
+# Generate the library and add to an image
+#-------------------------------------------------------------------------------
+VMEM_SRC  = ['${BUILDPATH}/' + basename(fname)
+             for fname in glob(join(env.subst(SRCPATH), '*.c'))]
+VMEM_SRC += ['${BUILDPATH}/' + 'asm/' + basename(fname)
+             for fname in glob(join(env.subst(SRCPATH), 'asm/*.S'))]
+
+
+# Compile the vmem source and convert to a library
+env.AddBinaryLibrary(['MODEM_MODEM'],
+                     '${BUILDPATH}/vmem',
+                     VMEM_SRC,
+                     pack_exception=['USES_CUSTOMER_GENERATE_LIBS', 'USES_COMPILE_L1_OPT_AC_PROTECTED_LIBS'])
+
+# Load test units
+env.LoadSoftwareUnits()
+
+#-------------------------------------------------------------------------------
+# Register Task Info with RCINIT. 
+# vmem_init is placed in GROUP_2 to ensure that VMEM is initialized before any
+# of the tech stacks and therefore is available to them.
+#-------------------------------------------------------------------------------
+if 'USES_MODEM_RCINIT' in env:
+  RCINIT_IMG = ['MODEM_MODEM']
+  env.AddRCInitFunc(
+    RCINIT_IMG,                 
+    {
+     'init_name'                  : 'vmem_init',                       # required
+     'init_function'              : 'vmem_init',                       # required
+     'sequence_group'             : 'RCINIT_GROUP_2',                  # required
+     'policy_optin'               : ['default', 'ftm', ],
+    })
+  env.AddRCInitTask(
+    RCINIT_IMG,
+    {
+     'thread_name'               : 'VMEM',
+     'thread_type'               : 'RCINIT_TASK_POSIX',
+     'thread_entry'              : 'vmem_overlay_thread',
+     'sequence_group'            : 'RCINIT_GROUP_2',                   # required
+     'stack_size_bytes'          : '4096',
+     'priority_amss_order'       : 'VMEM_PRI_ORDER',
+     'cpu_affinity'              : env.subst('$MODEM_CPU_AFFINITY'),
+     'policy_optin'              : ['default', 'ftm', ],
+    })

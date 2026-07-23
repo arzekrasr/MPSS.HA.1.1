@@ -1,0 +1,214 @@
+#===============================================================================
+#
+# TMC Libs
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2009 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/dataims.mpss/5.5/framework/build/ims_framework.scons#1 $
+#  $DateTime: 2021/06/30 03:57:39 $
+#  $Author: pwbldsvc $
+#  $Change: 31576690 $
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+#
+#===============================================================================
+Import('env')
+
+env.Append(CCFLAGS = ' -fno-common ')
+if  'USES_IMS_FRAMEWORK' not in env:
+		Return()
+	
+# python script to generate source code
+if 'USES_NO_STRIP_NO_ODM' in env or 'USES_INTERNAL_BUILD' in env:
+  if env.PathExists('${IMS_ROOT}/Configuration/ConfigFramework/ConfigManagerCodeGen.py'):
+    ConfigManagerCodeGen_script = env.RealPath('${IMS_ROOT}/Configuration/ConfigFramework/ConfigManagerCodeGen.py')
+    scripts_location = env.RealPath('${IMS_ROOT}/Configuration/ConfigFramework/')
+    ConfigManagerCodeGen_script_cmd_exec = "python " + ConfigManagerCodeGen_script
+    env.ExecCmds(ConfigManagerCodeGen_script_cmd_exec, dir=scripts_location)
+    PolicyGenerator_script = env.RealPath('${IMS_ROOT}/Configuration/PolicyConfiguration/PolicyGenerator.py ${BUILD_ID}')
+    scripts_location = env.RealPath('${IMS_ROOT}/Configuration/PolicyConfiguration/')
+    PolicyGenerator_script_cmd_exec = "python " + PolicyGenerator_script
+    env.ExecCmds(PolicyGenerator_script_cmd_exec, dir=scripts_location)
+
+# Execute the sconsript in which the variables needs to be imported for the Current Script
+# and export the current environment to that script into which the variables will be exported to the it's export list
+# Import the required Variables from the export list of the Environment to which the other script file has added
+
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = '../'
+
+env.VariantDir('${BUILDPATH}',SRCPATH, duplicate=0)
+
+
+IMS_API = [
+	'IMS_DPL',	
+	'IMS_SIP',
+	'IMS_IMSCORE',
+	'IMS_FRAMEWORK',
+	'IMS_FRAMEWORK_PUBSUB',
+	'IMS_REGMGR',
+	'IMS_UT',
+	'IMS_REG_PM',
+	'IMS_FRAMEWORK_ISH',
+  'IMS_FRAMEWORK_IRM',
+	'IMS_FRAMEWORK_ILS',
+	'IMS_DB',
+	'IMS_PM']
+
+env.RequireProtectedApi(IMS_API)
+
+#-------------------------------------------------------------------------------
+# Sources, libraries
+#-------------------------------------------------------------------------------
+IMS_FRAMEWORK_FLAGS = ['AEE_STATIC',                          
+'MAF_NO_GLOBALS',                          
+'QMAF',
+]
+
+IMS_FRAMEWORK_LIB_C_SOURCES = [
+]
+
+IMS_FRAMEWORK_LIB_CPP_SOURCES=[
+	'${BUILDPATH}/coreutils/src/QimfEvManager.cpp',
+	'${BUILDPATH}/coreutils/src/QpConnection.cpp',
+        '${BUILDPATH}/coreutils/src/qpGAAGBAAuth.cpp',
+	'${BUILDPATH}/osih/src/osihAppInit.cpp',
+	'${BUILDPATH}/osih/src/osihCall.cpp',
+	'${BUILDPATH}/osih/src/osihIpc.cpp',
+	'${BUILDPATH}/osih/src/osihNet.cpp',
+	'${BUILDPATH}/osih/src/osMsg.cpp',
+	'${BUILDPATH}/osih/src/osihPublishEvent.cpp',
+	'${BUILDPATH}/maf/src/mafErrorHandler.cpp',
+	'${BUILDPATH}/maf/src/MafEvManagerAObj.cpp',
+	'${BUILDPATH}/maf/src/mafGlobals.cpp',
+	'${BUILDPATH}/maf/src/mafFSM.cpp',
+	'${BUILDPATH}/maf/src/mafInit.cpp',
+	'${BUILDPATH}/maf/src/mafMessage.cpp',
+	'${BUILDPATH}/maf/src/mafModule.cpp',
+	'${BUILDPATH}/maf/src/MafTimer.cpp',
+	'${BUILDPATH}/maf/src/mafTrace.cpp',
+	'${BUILDPATH}/maf/src/mafutils.cpp',
+	'${BUILDPATH}/maf/src/mafWorkerThread.cpp',
+	'${BUILDPATH}/singo/src/singoConfig.cpp',
+	'${BUILDPATH}/singo/src/SingoCallEvManager.cpp',
+	'${BUILDPATH}/singo/src/SingoSysErrEvManager.cpp',
+	'${BUILDPATH}/singo/src/SingoTimersEvManager.cpp',
+	'${BUILDPATH}/coreutils/src/qpOsihMmi.cpp',
+	'${BUILDPATH}/coreutils/src/qpCapabilityResult.cpp',
+	'${BUILDPATH}/coreutils/src/QpPDNIPTypeManager.cpp',
+	'${BUILDPATH}/coreutils/src/ConfigManagerListener.cpp',
+	'${BUILDPATH}/coreutils/src/ConfigManagerEvManager.cpp',
+	'${BUILDPATH}/coreutils/src/ConfigManager.cpp',
+	'${BUILDPATH}/coreutils/src/IMSACommonAdapter.cpp',
+	'${BUILDPATH}/coreutils/src/DigitsFeatureMangement.cpp',
+	'${BUILDPATH}/coreutils/src/IMSCommons.cpp',
+  '${BUILDPATH}/IRM/src/IMSRecoveryManager.cpp',
+	'${BUILDPATH}/ish/src/ISHSystemHandlerImpl.cpp',
+	'${BUILDPATH}/ish/src/WWANMobilityManagerImpl.cpp',
+	'${BUILDPATH}/ish/src/GenericMobilityManagerImpl.cpp',
+	'${BUILDPATH}/ish/src/ISH_IMS_StateMachineImpl.cpp',
+	'${BUILDPATH}/ish/src/ISH_IMS_StateMachineImpl_WAIT.cpp',
+	'${BUILDPATH}/ish/src/ISH_IMS_StateMachineImpl_RAT_EVALUATING.cpp',
+	'${BUILDPATH}/ish/src/ISH_IMS_StateMachineImpl_ACTIVATING.cpp',
+	'${BUILDPATH}/ish/src/ISH_IMS_StateMachineImpl_UP.cpp',
+	'${BUILDPATH}/ish/src/ISH_IMS_StateMachineImpl_DEACTIVATING.cpp',
+	'${BUILDPATH}/ish/src/ISH_IMS_StateMachineImpl_DEACTIVATING_PENDING_ACK.cpp',
+	'${BUILDPATH}/ish/src/ISH_OnDemand_StateMachineImpl.cpp',
+	'${BUILDPATH}/ish/src/ISH_OnDemand_StateMachineImpl_WAIT.cpp',
+	'${BUILDPATH}/ish/src/ISH_OnDemand_StateMachineImpl_ACTIVATING.cpp',
+	'${BUILDPATH}/ish/src/ISH_OnDemand_StateMachineImpl_UP.cpp',
+	'${BUILDPATH}/ish/src/ISH_OnDemand_StateMachineImpl_DEACTIVATING.cpp',
+	'${BUILDPATH}/ish/src/ISHRATThrottlingListener.cpp',
+    '${BUILDPATH}/ish/src/ISHFactory.cpp',
+	'${BUILDPATH}/ish/src/ISHUtility.cpp',
+	'${BUILDPATH}/ish/src/ISHConcurrencyManagerListener.cpp',
+	'${BUILDPATH}/ils/src/GeoLocInterface.cpp',
+	'${BUILDPATH}/ils/src/GeoLocConfigFactory.cpp',
+	'${BUILDPATH}/ils/src/GeoLocUtility.cpp',
+	'${BUILDPATH}/ils/src/GeoLocMain.cpp',
+	'${BUILDPATH}/ils/src/GeoLocInstance.cpp',
+	'${BUILDPATH}/ils/src/GeoLocQMI.cpp',
+	'${BUILDPATH}/DB/src/DB.c',
+	'${BUILDPATH}/DB/src/DB_SystemHandler_Impl.c',
+	'${BUILDPATH}/DB/src/DB_ImsServices_Impl.c',
+	'${BUILDPATH}/DB/src/DB_Qipcall_Impl.c',
+    '${BUILDPATH}/ims_pm/src/Policy.c',
+	'${BUILDPATH}/ims_pm/src/${BUILD_ID}/Policy_autogen.c',
+	'${BUILDPATH}/ims_pm/src/${BUILD_ID}/Policy_Rule_Matching_autogen.c',
+	'${BUILDPATH}/PubSub/src/PubSubIface.cpp',
+	'${BUILDPATH}/PubSub/src/PubSubImpl.cpp',
+	'${BUILDPATH}/FwStatHandler/src/FwStathandlerCall.c',
+	'${BUILDPATH}/FwStatHandler/src/FwStathandlerImsInterface.c',
+	'${BUILDPATH}/FwStatHandler/src/FwStathandlerImsKpi.c',
+	'${BUILDPATH}/FwStatHandler/src/FwStathandlerRtpInterface.c',
+	'${BUILDPATH}/pdpmanager/src/PdpManager.cpp',
+	'${BUILDPATH}/pdpmanager/src/PDPRATHandler.cpp',
+	'${BUILDPATH}/pdpmanager/src/PDPRATHandlerVoLTE.cpp',
+	'${BUILDPATH}/throttlingManager/src/PDNRetryPolicyRepository.cpp',
+	'${BUILDPATH}/throttlingManager/src/PDNRetryPolicyRepositoryXML.cpp',
+	'${BUILDPATH}/throttlingManager/src/PDNRetryPolicyHandler.cpp',
+	'${BUILDPATH}/throttlingManager/src/RATThrottlingManager.cpp'
+	
+	
+	
+]
+if not 'USES_IMS_NO_MEDIA' in env:
+   IMS_FRAMEWORK_LIB_CPP_SOURCES += [
+      '${BUILDPATH}/maf/src/MafAudioHandlerAObj.cpp',
+]
+
+if not 'USES_IMS_NO_SDP' in env:
+   IMS_FRAMEWORK_LIB_CPP_SOURCES += [
+      '${BUILDPATH}/coreutils/src/QOSHelper.cpp',
+]
+
+IMS_FRAMEWORK_LIB_C_SOURCES += [
+    '${BUILDPATH}/coreutils/src/qpAppConfigIds.c',
+    '${BUILDPATH}/coreutils/src/amss/qpConfig.c',
+    '${BUILDPATH}/coreutils/src/qpTcConfig.c',
+	'${BUILDPATH}/DB/src/DB.c',
+]
+
+IMS_FRAMEWORK_MSRP_CPP_SOURCES = [
+	'${BUILDPATH}/coreutils/src/qpDataConnMgmtSingleton.cpp',
+	'${BUILDPATH}/coreutils/src/QPMsrp.cpp',
+	'${BUILDPATH}/coreutils/src/QPMsrpParser.cpp',
+	'${BUILDPATH}/singo/src/SingoMSRPEvManager.cpp',
+	'${BUILDPATH}/coreutils/src/QpMsrpSessionManager.cpp',
+]
+
+IMS_FRAMEWORK_MSRP_C_SOURCES = [
+]
+
+IMS_FRAMEWORK_OTHER_C_SOURCES = ['${BUILDPATH}/osih/src/osihAudio.cpp','${BUILDPATH}/coreutils/src/BufferPool.cpp']
+
+if not 'USES_IMS_NO_MSRP' in env:
+   IMS_FRAMEWORK_LIB_CPP_SOURCES += IMS_FRAMEWORK_MSRP_CPP_SOURCES
+   IMS_FRAMEWORK_LIB_C_SOURCES += IMS_FRAMEWORK_MSRP_C_SOURCES
+
+env.Append(CPPDEFINES = IMS_FRAMEWORK_FLAGS)
+   
+
+# Create the library with the specified name and path with the list of objects to be added to that library
+# and add the library to the Apps Image
+
+env.AddBinaryLibrary(['MODEM_MODEM'], '${BUILDPATH}/ims_framework', [IMS_FRAMEWORK_LIB_CPP_SOURCES,IMS_FRAMEWORK_LIB_C_SOURCES])
+#-------------------------------------------------------------------------------
+# Continue loading software units
+#-------------------------------------------------------------------------------
+env.LoadSoftwareUnits()

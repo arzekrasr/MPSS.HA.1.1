@@ -1,0 +1,191 @@
+# vi: tw=128 ts=3 sw=3 et
+# @file tms_utils.scons
+# @brief This file contains the API for the TMS Utilities, API 0.1.0
+#===============================================================================
+# NOTE: The @brief description above does not appear in the PDF.
+# The tms_mainpage.dox file contains the group/module descriptions that
+# are displayed in the output PDF generated using Doxygen and LaTeX. To
+# edit or update any of the group/module text in the PDF, edit the
+# tms_mainpage.dox file or contact Tech Pubs.
+#===============================================================================
+#===============================================================================
+# Copyright (c) 2016-2021 by Qualcomm Technologies, Inc.
+# All Rights Reserved.
+# Confidential and Proprietary - Qualcomm Technologies, Inc.
+#===============================================================================
+#===============================================================================
+# Edit History
+# $Header: //components/rel/core.mpss/10.0/debugtools/utils/build/tms_utils.scons#4 $
+# $DateTime: 2021/04/03 13:18:12 $
+# $Change: 29909749 $
+# $Author: pwbldsvc $
+#===============================================================================
+
+Import('env')
+
+BUILD_TAGS_ROOT = env.get('TMS_BUILD_TAGS_ROOT')
+BUILD_TAGS_USER = env.get('TMS_BUILD_TAGS_USER')
+BUILD_TAGS_ROOT_MODEM = env.get('TMS_BUILD_TAGS_ROOT_MODEM')
+BUILD_TAGS_ROOT_NON_MODEM = env.get('TMS_BUILD_TAGS_ROOT_NON_MODEM')
+
+BUILD_TAGS_COMMON = BUILD_TAGS_ROOT + BUILD_TAGS_USER
+
+# OPTIONAL MANUAL TUNING (SMALL RESOURCE TARGETS)
+
+if env.IsTargetEnable(['CORE_EOS', 'CNSS_IMAGE', ]):
+   env.Append(CPPDEFINES = ["TMS_UTILS_EXCLUDE_MSG_SWEVT"])      # EXCLUDE USE MSG MACRO
+   env.Append(CPPDEFINES = ["TMS_UTILS_EXCLUDE_TRACER_SWEVT"])   # EXCLUDE USE QDSS TRACER
+
+if env.IsTargetEnable(BUILD_TAGS_ROOT):
+   env.Append(CPPDEFINES = ["TMS_ULOG_BUFFER_SIZE = ( 1024 * 20 )"])         # 20K
+   env.Append(CPPDEFINES = ["TMS_STARTUP_ULOG_BUFFER_SIZE = ( 1024 * 8 )"])  # 8K
+   env.Append(CPPDEFINES = ["TMS_SHUTDOWN_ULOG_BUFFER_SIZE = ( 1024 * 4 )"]) # 4K
+elif env.IsTargetEnable(BUILD_TAGS_USER):
+   env.Append(CPPDEFINES = ["TMS_ULOG_BUFFER_SIZE = ( 1024 * 8 )"])          # 8K
+   env.Append(CPPDEFINES = ["TMS_STARTUP_ULOG_BUFFER_SIZE = ( 1024 * 4 )"])  # 4K
+   env.Append(CPPDEFINES = ["TMS_SHUTDOWN_ULOG_BUFFER_SIZE = ( 1024 * 2 )"]) # 2K
+
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+
+env.VariantDir('${BUILDPATH}', '../src', duplicate=0)
+
+#-------------------------------------------------------------------------------
+# External Dependency
+#-------------------------------------------------------------------------------
+
+#env.RequirePublicApi([
+#   ['XYZ'], area='ABC'
+#])
+
+#-------------------------------------------------------------------------------
+# Internal Dependency
+#-------------------------------------------------------------------------------
+
+env.RequirePublicApi([
+   'DAL',
+   'TMS',
+   'DEBUGTOOLS', # alias to TMS
+   'DEBUGTRACE',
+   'POWER',
+   'SERVICES',
+   'SYSTEMDRIVERS',
+   'KERNEL', # needs to be last (also contains wrong comdef.h)
+])
+
+env.RequireRestrictedApi([
+   'TMS_RESTRICTED',
+   'DEBUGTOOLS', # alias to TMS
+])
+
+#-------------------------------------------------------------------------------
+# Sources
+#-------------------------------------------------------------------------------
+
+# See Libraries
+
+#-------------------------------------------------------------------------------
+# Libraries
+#-------------------------------------------------------------------------------
+
+env.AddLibrary(BUILD_TAGS_COMMON, '${BUILDPATH}/tms_utils', # Comment Out Non-Deliverables
+   [
+      '${BUILDPATH}/tms_utils_chr_append.c',
+      '${BUILDPATH}/tms_utils_chr_compare.c',
+      '${BUILDPATH}/tms_utils_chr_copy.c',
+      '${BUILDPATH}/tms_utils_chr_first.c',
+      '${BUILDPATH}/tms_utils_chr_last.c',
+      '${BUILDPATH}/tms_utils_chr_length.c',
+      '${BUILDPATH}/tms_utils_chr_set.c',
+      '${BUILDPATH}/tms_utils_fmt.c',
+      '${BUILDPATH}/tms_utils_fmt_nostring.c',
+      '${BUILDPATH}/tms_utils_hash.c',
+      '${BUILDPATH}/tms_utils_timetick.c',
+      '${BUILDPATH}/tms_utils_msg.c',
+      '${BUILDPATH}/tms_utils.c',
+      '${BUILDPATH}/tms_utils_task_qurt.c',
+   ])
+
+env.AddLibrary(BUILD_TAGS_ROOT, '${BUILDPATH}/tms_utils_root',
+   [
+      '${BUILDPATH}/tms_utils_clock.c',
+   ])
+
+#-------------------------------------------------------------------------------
+# Task Provisioning Information
+#-------------------------------------------------------------------------------
+
+if 'USES_RCINIT' in env:
+
+   env.AddRCInitFunc(
+      BUILD_TAGS_COMMON,
+      {
+         'sequence_group'             : 'RCINIT_GROUP_0',
+         'init_name'                  : 'tms_utils',
+         'init_function'              : 'tms_utils_init',
+         'dependencies'               : ['dalsys']
+      })
+
+   env.AddRCInitFunc(
+      BUILD_TAGS_ROOT,
+      {
+         'sequence_group'             : 'RCINIT_GROUP_0',
+         'init_name'                  : 'tms_utils_vote_init',
+         'init_function'              : 'tms_utils_vote_init',
+         'dependencies'               : ['dalsys', 'npa']
+      })
+
+#-------------------------------------------------------------------------------
+# Tracer Software Events
+#-------------------------------------------------------------------------------
+
+TMS_UTILS_SWE_EVENTS = [
+   ['TMS_UTILS_SWE_EVENT',     'Event Occur          %x %x', 'T'], # Comment on Use
+]
+
+if 'USES_QDSS_SWE' in env and len(TMS_UTILS_SWE_EVENTS) != 0:
+   env.Append(CPPPATH = ['${BUILD_ROOT}/core/debugtools/utils/build/${BUILDPATH}/'])
+   env.SWEBuilder(['${BUILD_ROOT}/core/debugtools/utils/build/${BUILDPATH}/tms_utils_tracer_swe.h'], None)
+   env.AddSWEInfo(BUILD_TAGS_COMMON, TMS_UTILS_SWE_EVENTS)
+else:
+   env.Append(CPPDEFINES = ["TMS_UTILS_EXCLUDE_TRACER_SWEVT"])
+
+#-------------------------------------------------------------------------------
+# DALCFG Image "Static" Configuration Items
+#-------------------------------------------------------------------------------
+
+# NONE
+
+#-------------------------------------------------------------------------------
+# DDR voting configurations
+#-------------------------------------------------------------------------------
+
+# Master-Slave pairs
+if 'MODEM_PROC' in env:
+   env.Append(CPPDEFINES = ["TMS_UTILS_VOTE_DDR_MSTER = ICBID_MASTER_MSS_PROC"])
+   env.Append(CPPDEFINES = ["TMS_UTILS_VOTE_DDR_SLAVE = ICBID_SLAVE_EBI1"])
+elif 'ADSP_PROC' in env:
+   env.Append(CPPDEFINES = ["TMS_UTILS_VOTE_DDR_MSTER = ICBID_MASTER_LPASS_PROC"])
+   env.Append(CPPDEFINES = ["TMS_UTILS_VOTE_DDR_SLAVE = ICBID_SLAVE_EBI1"])
+elif 'SLPI_PROC' in env:
+   env.Append(CPPDEFINES = ["TMS_UTILS_VOTE_DDR_MSTER = ICBID_MASTER_SENSORS_PROC"])
+   env.Append(CPPDEFINES = ["TMS_UTILS_VOTE_DDR_SLAVE = ICBID_SLAVE_EBI1"])
+elif 'CDSP_PROC' in env:
+   env.Append(CPPDEFINES = ["TMS_UTILS_VOTE_DDR_MSTER = ICBID_MASTER_CDSP_PROC"])
+   env.Append(CPPDEFINES = ["TMS_UTILS_VOTE_DDR_SLAVE = ICBID_SLAVE_EBI1"])
+else:
+   env.Append(CPPDEFINES = ["TMS_UTILS_VOTE_DDR_MSTER = ICBID_MASTER_MSS_PROC"])
+   env.Append(CPPDEFINES = ["TMS_UTILS_VOTE_DDR_SLAVE = ICBID_SLAVE_EBI1"])
+   env.PrintWarning('TMS UTILS VOTE: Unrecognized configuration, Using default Master-Slave pairs. Please update SCons for new platform.')
+
+# IB value in Bytes/second
+if env['HAL_PLATFORM'] in ['670','6150','7150','nicobar','kamorta','agatti','divar']:
+   env.Append(CPPDEFINES = ["TMS_UTILS_VOTE_IB_VALUE = 6000000000"])
+elif env['HAL_PLATFORM'] in ['845','855','1000']:
+   env.Append(CPPDEFINES = ["TMS_UTILS_VOTE_IB_VALUE = 3000000000"])
+elif env['HAL_PLATFORM'] in ['50m','50mv2','24','55']:
+   env.Append(CPPDEFINES = ["TMS_UTILS_VOTE_IB_VALUE = 4000000000"])
+else:
+   env.Append(CPPDEFINES = ["TMS_UTILS_VOTE_IB_VALUE = 3000000000"])
+   env.PrintWarning('TMS UTILS VOTE: Unrecognized configuration, Using default IB value. Please update SCons for new platform.')

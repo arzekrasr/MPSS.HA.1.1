@@ -1,0 +1,111 @@
+#===============================================================================
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+# Copyright (c) 2009-2009 by Qualcomm Technologies, Incorporated.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: //components/rel/data.mpss/3.5..2.1/Logger/build/Logger_sysapi.scons#2 $
+#  $DateTime: 2019/10/31 00:58:34 $
+#
+#                      EDIT HISTORY FOR FILE
+#
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 08/31/10   ack     Initial revision
+#===============================================================================
+Import('env')
+
+from glob import glob
+from os.path import join, basename
+
+
+#turn off debug if requested  
+if ARGUMENTS.get('DEBUG_OFF','no') == 'yes':
+    env.Replace(ARM_DBG = "")
+    env.Replace(HEXAGON_DBG = "")
+    env.Replace(GCC_DBG = "")
+
+
+#turn on debug if requested
+if ARGUMENTS.get('DEBUG_ON','no') == 'yes':
+    env.Replace(ARM_DBG = "-g --dwarf2") 
+    env.Replace(HEXAGON_DBG = "-g")  
+    env.Replace(GCC_DBG = "-g")
+
+	
+
+
+#-------------------------------------------------------------------------------
+# Necessary Modem Public API's
+#-------------------------------------------------------------------------------
+MODEM_PUBLIC_APIS = [
+	'DATAMODEM',
+    'UTILS',
+    ]
+
+env.RequirePublicApi(MODEM_PUBLIC_APIS)
+import os
+os.environ['IMS_ROOT'] = env.get('IMS_GLOBALS')['IMS_ROOT']
+
+#-------------------------------------------------------------------------------
+# Necessary Modem Restricted API's
+#-------------------------------------------------------------------------------
+MODEM_RESTRICTED_APIS = [
+    'UTILS',
+	'DATAMODEM',
+	'MODEM_DATA',
+    ]
+
+env.RequireRestrictedApi(MODEM_RESTRICTED_APIS)
+
+if 'USES_MOB' in env:
+  env.Append(MSVC_WARN = '/W3 /WX /wd4013 /wd4005 /wd4244')
+
+DATAIMS_LOGGER_API = [
+	'DATAIMS_LOGGER'
+]
+
+#-------------------------------------------------------------------------------
+# Setup source PATH
+#-------------------------------------------------------------------------------
+SRCPATH = ".."
+
+env.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+
+
+#-------------------------------------------------------------------------------
+# Code Generation
+#-------------------------------------------------------------------------------
+# python script to generate source code and text files
+if 'USES_NO_STRIP_NO_ODM' in env or 'USES_INTERNAL_BUILD' in env or 'USES_MOB' in env:
+    if env.PathExists('${DATAMODEM_ROOT}/Logger/LoggerAutoGen.py'):
+	LoggerAutoGen_script = env.RealPath('../LoggerAutoGen.py ${BUILD_ID}')
+	scripts_location = env.RealPath('${BUILD_PATH}/')
+	LoggerAutoGen_script_cmd_exec = "python " + LoggerAutoGen_script
+	env.ExecCmds(LoggerAutoGen_script_cmd_exec, dir=scripts_location)
+	
+	
+#-------------------------------------------------------------------------------
+# Specify the list of Sources, libraries with the proper path
+#-------------------------------------------------------------------------------
+
+DATAIMS_LOGGER_LIB_COMMON_CPP_SOURCES=[
+	'${BUILDPATH}/src/Logger.cpp',
+	'${BUILDPATH}/src/Logger_raisevent_autogen.cpp',
+	'${BUILDPATH}/src/Logger_types_autogen.cpp',
+]
+#-------------------------------------------------------------------------------
+# Generate the library and add to an image
+#-------------------------------------------------------------------------------
+
+env.AddBinaryLibrary(['MODEM_MODEM', 'MOB_DATAMODEM'], '${BUILDPATH}/dataims_logger', [DATAIMS_LOGGER_LIB_COMMON_CPP_SOURCES])
+env.LoadSoftwareUnits()

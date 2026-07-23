@@ -1,0 +1,176 @@
+#===============================================================================
+# Copyright (c) 2017 - 2021 Qualcomm Technologies, Inc. and/or its subsidiaries.
+# All Rights Reserved.
+# Confidential and Proprietary - Qualcomm Technologies, Inc.
+#-------------------------------------------------------------------------------
+#
+# Unified Crypto Library
+#
+# GENERAL DESCRIPTION
+#    build script
+#
+#===============================================================================
+import os
+import re
+from functools import reduce
+Import('env')
+env = env.Clone()
+# The below code is added to ignore the known compiler warnings.
+env.Replace(HEXAGON_WARN = "-Werror -Wno-unused-variable")
+#-------------------------------------------------------------------------------
+# Source PATH
+#-------------------------------------------------------------------------------
+if 'UCLIB_IMAGE' in env and env['UCLIB_IMAGE'] == 'QDSP6':
+    env['UCLIB_PATH'] = env.RealPath("${BUILD_ROOT}/core/securemsm/uclib")
+    SRCPATH = "${BUILD_ROOT}/core/securemsm/uclib/uclib"
+else:
+    env['UCLIB_PATH'] = env.RealPath("${BUILD_ROOT}/uclib")
+    SRCPATH = "${BUILD_ROOT}/uclib/uclib"
+
+
+#-------------------------------------------------------------------------------
+# Include PATH
+#-------------------------------------------------------------------------------
+#TODO: Remove the following dependencies (HALhwio.h)
+env.RequirePublicApi(['SERVICES', 'DAL', 'SYSTEMDRIVERS', 'HWENGINES'], area='core')
+env.RequireRestrictedApi(['UCLIB_PRV'])
+if 'UCLIB_IMAGE' in env and env['UCLIB_IMAGE'] == 'QDSP6':
+    env.RequireRestrictedApi(['HWENGINES'])
+else:
+    # Include generic ECC headers, which are needed for the SM2 implementation, as
+    # it uses ECC-generic and qrlbn types and APIs, and include paths for any
+    # headers that the ECC files include.
+    # If/when a big number library is brought inside UCLIB, this include path
+    # can be re-evaluated
+    env.Append(CPPPATH = [
+       "${INC_ROOT}/ssg/securemsm/uclib/usr/legacy/unifiedcrypto/core/ecc_generic/inc/",
+       "${INC_ROOT}/ssg/securemsm/uclib/usr/legacy/unifiedcrypto/shared/ecc_generic/inc/",
+       "${INC_ROOT}/ssg/securemsm/uclib/usr/legacy/unifiedcrypto/environment/inc/",
+       "${INC_ROOT}/ssg/securemsm/uclib/usr/legacy/unifiedcrypto/shared/sha/inc/",
+       "${INC_ROOT}/ssg/securemsm/uclib/usr/legacy/unifiedcrypto/core/inc/",
+    ])
+
+
+#-------------------------------------------------------------------------------
+# Unified Crypto Sources using sources_aarchxx.cfg file
+#-------------------------------------------------------------------------------
+UCLIB_SOURCES = []
+
+tgt_dst_to_img_map = {
+    'arm_tz': ['TZOS_IMAGE','TZBSPTEST_IMAGE','TZTESTEXEC_IMAGE'],
+    'arm_usr': ['CTZL64_IMAGE', 'CTZL_IMAGE'],
+    'x86_tz': ['OFFTARGET_QTEEEMU_IMAGE', 'SDK_OFFTARGET_IMAGE'],
+    'dsp_mpss': ['SINGLE_IMAGE', 'CBSP_SINGLE_IMAGE', 'MODEM_IMAGE', 'CBSP_MODEM_IMAGE', 'APPS_IMAGE', 'CBSP_APPS_IMAGE', 'QDSP6_SW_IMAGE', 'CBSP_QDSP6_SW_IMAGE'],
+    'dsp_mba': ['MBA_CORE_SW'],
+}
+
+images = reduce(lambda x,y: x+y, list(tgt_dst_to_img_map.values()))
+
+def load_tools(env):
+    env.LoadToolScript("config_generator", toolpath = [env['UCLIB_PATH'] + '/tools'])
+    if 'UCLIB_IMAGE' in env and env['UCLIB_IMAGE'] == 'QDSP6':
+        pass
+    else:
+        if env['UCLIB_OFFTARGET']:
+            env.LoadToolScript("offtarget_toolchain", toolpath = ['${BUILD_ROOT}/ssg/bsp/build/scripts/'])
+            env.Append(CPPDEFINES = ["UCLIB_EXPORT_API"])
+
+
+def enable_softvfp(env):
+    if not env['UCLIB_OFFTARGET']:
+        if env['TARGET_DESTINATION'] == 'arm_tz':
+            if env['PROC'] in ['A53_64']:
+                env.Append(CCFLAGS = " -fno-vectorize-loops -mgeneral-regs-only -mno-implicit-float ")
+            elif env['PROC'] in ['scorpion']:
+                env.Append(CCFLAGS = " -fno-vectorize-loops -mfpu=none ")
+            env.Append(CPPDEFINES = "-DUCLIB_NO_VFP_KERNEL")
+
+
+def get_UClib_sources(env, image):
+    load_tools(env)
+    arch = '32' if env[image].lower() in ['scorpion', 'x86-32', 'qdsp6'] else '64'
+    gen_files = env.generate_uclib_configs(arch=arch, buildpath=env.RealPath("${BUILDPATH}"))
+    env.Clean(image, gen_files)
+
+    sources_f = gen_files[0]     # i.e. the sources_aarchXX.cfg file
+    if not os.path.isfile(sources_f):
+        raise Exception("Path {} doesn't exist".format(sources_f))
+
+    srcs = []
+    with open(sources_f) as file:
+        for line in file:
+            line = line.strip()
+            if not line or '#' in line:
+                continue
+            srcs.append(line)
+    return srcs
+
+
+def build_UClib_SecureApp(env, image, sources, libname):
+    srcs = [x.replace('${BUILDPATH}','..') for x in sources]
+    uclib_lib = env.SecureAppLibBuilder(env['UCLIB_PRV_INCPATH'], srcs, libname)
+    return uclib_lib
+
+
+def get_tgt_dst(env, image):
+    for tgt_dst, imgs in tgt_dst_to_img_map.items():
+        if image in imgs:
+            if image in ['CTZL64_IMAGE', 'CTZL_IMAGE'] and env['UCLIB_OFFTARGET']:
+                tgt_dst = tgt_dst.replace('arm', 'x86')
+            return tgt_dst
+
+
+def clean_pack(env, image):
+    path = env.RealPath(os.path.join(env['UCLIB_PATH'], 'bsp'))
+    KEEP_FILES = env.FindFiles(['all_dependencies.json', 'engine_entries.json'], path)
+    DEL_FILES = env.FindFiles("*", path)
+
+    path = env.RealPath(os.path.join(env['UCLIB_PATH'], 'tools'))
+    KEEP_FILES.extend(env.FindFiles(['config_generator.py'], path))
+    DEL_FILES.extend(env.FindFiles("*", path))
+
+    path = env.RealPath(os.path.join(env['UCLIB_PATH'], 'uclib'))
+    DEL_FILES.extend(env.FindFiles(['*.h', '*.c', '*.ld', '*.s', '*.S', '*.txt'], path))
+
+    path = env.RealPath(os.path.join(env['UCLIB_PATH'], 'uctest'))
+    DEL_FILES.extend(env.FindFiles("*", path))
+
+    DEL_FILES = list(set(DEL_FILES) - set(KEEP_FILES))
+    env.CleanPack([image], DEL_FILES)
+
+#-------------------------------------------------------------------------------
+# Add Binary Libraries to image
+#-------------------------------------------------------------------------------
+# create binaries if compiling UCLIB
+if 'UCLIB_OBJ' in env:
+    UCLIB_SOURCES = get_UClib_sources(env, 'UCLIB_OBJ')
+    env.AddBinaryObject(['UCLIB_OBJ'], UCLIB_SOURCES)
+
+# add as library if compiling tz, uefitzt, commonlib, offtarget-tz etc.
+else:
+    for image in images:
+        if image in env:
+            envi = env.Clone()
+            envi.VariantDir('${BUILDPATH}', SRCPATH, duplicate=0)
+
+            envi['UCLIB_OFFTARGET'] = True if envi[image] in ['x86-32','x86-64'] else False
+            envi['TARGET_DESTINATION'] = get_tgt_dst(envi, image)
+            libname = ''.join(['uclib_', envi['TARGET_DESTINATION'].split('_')[1]])
+
+            UCLIB_SOURCES = get_UClib_sources(envi, image)
+
+            enable_softvfp(envi)
+
+            if image in tgt_dst_to_img_map['arm_usr']:
+                uclib_cmn_lib = build_UClib_SecureApp(envi, image, UCLIB_SOURCES, 'uclib_cmnlib')
+                Return ('uclib_cmn_lib')
+            if image in tgt_dst_to_img_map['x86_tz']:
+                uclib_offtgt_lib = build_UClib_SecureApp(envi, image, UCLIB_SOURCES, 'uclib_offtgt_tz')
+                Return ('uclib_offtgt_lib')
+
+            # pack out source files
+            if envi['TARGET_DESTINATION'] == 'dsp_mpss':
+                clean_pack(envi, image)
+
+            envi.AddBinaryLibrary(image, '${BUILDPATH}/'+libname, UCLIB_SOURCES)
+

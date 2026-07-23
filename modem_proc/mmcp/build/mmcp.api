@@ -1,0 +1,38 @@
+#===============================================================================
+#
+# Build script to load API's for MMCP
+#
+# Copyright (c) 2015 by Qualcomm Technologies INCORPORATED.
+# All Rights Reserved.
+# QUALCOMM Proprietary/GTDR
+#
+#-------------------------------------------------------------------------------
+#
+#  $Header: $
+#  $DateTime: $
+#
+#                      EDIT HISTORY FOR FILE
+#                      
+#  This section contains comments describing changes made to the module.
+#  Notice that changes are listed in reverse chronological order.
+#  
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 05/04/12   jgr     Add moved public files
+# 07/10/10   enj     Initial revision
+#
+#===============================================================================
+Import('env')
+
+env.Replace(MMCP_ROOT = '${INC_ROOT}/mmcp')
+
+env.PublishPublicApi('MMCP',[
+        '${INC_ROOT}/mmcp/api',
+        '${INC_ROOT}/mmcp/api/public',
+        ])
+
+env.PublishPublicApi('PUBLIC',[
+        '${INC_ROOT}/mmcp/api/public',
+        ])
+
+env.LoadAPIUnits()
